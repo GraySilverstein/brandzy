@@ -68,7 +68,7 @@ export function errorHandler(err: unknown, req: AuthenticatedRequest, res: Respo
         message: 'The request was aborted before the body was received.',
       },
     };
-    const mapped = map[parserError.type] ?? {
+    const mapped = (parserError.type ? map[parserError.type] : undefined) ?? {
       status: 400,
       code: 'BAD_REQUEST',
       message: 'The request body could not be read.',

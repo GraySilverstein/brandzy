@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { Database } from 'better-sqlite3';
+import type { DatabaseSync as Database } from 'node:sqlite';
 import { situationReasoningService } from '../../src/intelligence/reasoning/situation.service.js';
 import type { SituationInvestigation } from '../../src/intelligence/reasoning/types.js';
 

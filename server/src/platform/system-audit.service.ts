@@ -424,7 +424,13 @@ export class SystemAuditService {
       return Number(row.n);
     };
 
-    const signals = [
+    const signals: Array<{
+      kind: string;
+      label: string;
+      count: number;
+      severity: 'info' | 'warning' | 'critical';
+      filter: Record<string, string>;
+    }> = [
       {
         kind: 'invalid_webhook_signature',
         label: 'Invalid webhook signatures',

@@ -103,7 +103,6 @@ export async function runFreshnessCheck(options: { maxSources?: number; timeoutM
       result = 'unchanged';
       stats.unchanged++;
     }
-    if (result === 'error') stats.errors++;
 
     db.prepare(
       `INSERT INTO governance_retrieval_attempts (id, source_id, http_status, content_hash, result, error, latency_ms, details_json)

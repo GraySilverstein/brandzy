@@ -1,4 +1,4 @@
-import type { Database } from 'better-sqlite3';
+import type { DatabaseSync as Database } from 'node:sqlite';
 import { merchantMemoryService } from '../../src/memory/merchant-memory.service.js';
 import { CURRENT, PREVIOUS, seedOrders, seedProducts, seedTelemetry } from './reasoning-lab.js';
 import type { ArchetypeId, RelationshipKind } from '../../src/intelligence/reasoning/types.js';

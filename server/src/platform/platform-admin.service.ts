@@ -126,6 +126,7 @@ export class PlatformAdminService {
 
     this.recordAccess({
       actorUserId: input.grantedBy === 'cli' ? null : input.grantedBy,
+      actorPermission: null,
       action: 'platform_admin.grant',
       target: input.userId,
       outcome: 'allowed',
@@ -163,6 +164,7 @@ export class PlatformAdminService {
 
     this.recordAccess({
       actorUserId: input.revokedBy === 'cli' ? null : input.revokedBy,
+      actorPermission: null,
       action: 'platform_admin.revoke',
       target: input.userId,
       outcome: 'allowed',

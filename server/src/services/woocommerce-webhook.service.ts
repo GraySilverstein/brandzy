@@ -294,7 +294,7 @@ export class WooCommerceWebhookService {
         };
       }
       if (listed.ok) {
-        const rows: any[] = await listed.json().catch(() => []);
+        const rows = (await listed.json().catch(() => [])) as unknown;
         for (const row of Array.isArray(rows) ? rows : []) {
           if (row?.topic && row?.delivery_url === deliveryUrl) existingTopics.add(String(row.topic));
         }
@@ -328,7 +328,7 @@ export class WooCommerceWebhookService {
           signal: AbortSignal.timeout(15_000),
         });
         if (!res.ok) {
-          const body = await res.json().catch(() => null);
+          const body = (await res.json().catch(() => null)) as { message?: unknown } | null;
           failed.push({
             topic,
             error: String(body?.message || `HTTP ${res.status}`).slice(0, 200),
