@@ -49,7 +49,7 @@ const GenerateAssetSchema = z.object({
 const UpdateAssetSchema = z.object({
   content: z.string().min(1),
   metadata: z.record(z.string(), z.any()).optional(),
-  // Reference only: Talos serves no private files from this URL. https-only
+  // Reference only: Brandzy serves no private files from this URL. https-only
   // blocks file:// / loopback exfiltration if a client ever renders it.
   storageUrl: z
     .string()

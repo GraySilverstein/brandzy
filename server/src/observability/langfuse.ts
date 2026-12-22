@@ -63,20 +63,20 @@ export function initLangfuseTracing(): boolean {
     });
     sdk = new NodeSDK({
       spanProcessors: [processor],
-      serviceName: 'talos-api',
+      serviceName: 'brandzy-api',
       // Default detectors ship host name, OS and the full process command line
-      // to a third party. Talos only needs the service name in Langfuse, so the
+      // to a third party. Brandzy only needs the service name in Langfuse, so the
       // resource is kept to `service.name` alone.
       resourceDetectors: [],
     });
     sdk.start();
     started = true;
-    console.log(`[TALOS_BOOT] Langfuse tracing enabled → ${baseUrl}`);
+    console.log(`[BRANDZY_BOOT] Langfuse tracing enabled → ${baseUrl}`);
     return true;
   } catch (err) {
     // Observability is optional; a bad config must not block application boot.
     console.warn(
-      `[TALOS_BOOT] Langfuse tracing could not start: ${err instanceof Error ? err.message : String(err)}`
+      `[BRANDZY_BOOT] Langfuse tracing could not start: ${err instanceof Error ? err.message : String(err)}`
     );
     sdk = null;
     processor = null;

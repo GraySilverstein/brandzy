@@ -73,7 +73,7 @@ export const INDIA_PLANS: RegionalPlan[] = [
   },
   {
     planKey: 'talos_intelligence',
-    displayName: 'Talos Intelligence',
+    displayName: 'Brandzy Intelligence',
     productCategory: 'combined',
     region: 'IN',
     currency: 'INR',
@@ -166,7 +166,7 @@ export const INTL_PLANS: RegionalPlan[] = [
   },
   {
     planKey: 'talos_intelligence',
-    displayName: 'Talos Intelligence',
+    displayName: 'Brandzy Intelligence',
     productCategory: 'combined',
     region: 'INTL',
     currency: 'USD',

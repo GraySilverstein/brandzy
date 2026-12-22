@@ -73,7 +73,7 @@ const DRAFT = {
   subject: 'The quiet season, in slate and platinum',
   htmlContent: '<h1>Quiet season</h1><p>Objects built for edge control, not noise.</p>',
   textContent: 'Quiet season. Objects built for edge control, not noise.',
-  recipients: ['archivist@talos.test'],
+  recipients: ['archivist@brandzy.test'],
   tags: ['stage12', 'launch'],
 };
 
@@ -96,7 +96,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
     });
     vi.stubGlobal('fetch', fetchStub);
 
-    await withBrevoConfig({ apiKey: 'test-brevo-key', senderEmail: 'studio@talos.test' }, async () => {
+    await withBrevoConfig({ apiKey: 'test-brevo-key', senderEmail: 'studio@brandzy.test' }, async () => {
       const res = await request(app)
         .post('/api/creative/send')
         .set(auth(account))
@@ -110,7 +110,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
   it('fails closed with 503 when BREVO_API_KEY is absent and still writes an audit row', async () => {
     const account = await createTierAccount(app, 'Business');
 
-    await withBrevoConfig({ apiKey: undefined, senderEmail: 'studio@talos.test' }, async () => {
+    await withBrevoConfig({ apiKey: undefined, senderEmail: 'studio@brandzy.test' }, async () => {
       const res = await request(app).post('/api/creative/send').set(auth(account)).send(DRAFT);
 
       expect(res.status).toBe(503);
@@ -123,7 +123,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
       expect(audit!.details.errorCode).toBe('BREVO_NOT_CONFIGURED');
       expect(audit!.details.recipientCount).toBe(1);
       // The recipient address is PII: it must not appear in the trail.
-      expect(audit!.details_json).not.toContain('archivist@talos.test');
+      expect(audit!.details_json).not.toContain('archivist@brandzy.test');
     });
   });
 
@@ -149,7 +149,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
 
     let res: any;
     await withBrevoConfig(
-      { apiKey: 'test-brevo-key', senderEmail: 'studio@talos.test', senderName: 'Talos Studio' },
+      { apiKey: 'test-brevo-key', senderEmail: 'studio@brandzy.test', senderName: 'Brandzy Studio' },
       async () => {
         res = await request(app).post('/api/creative/send').set(auth(account)).send(DRAFT);
       }
@@ -165,8 +165,8 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
     expect(seen).toHaveLength(1);
     expect(seen[0].url).toBe('https://api.brevo.com/v3/smtp/email');
     expect(seen[0].headers['api-key']).toBe('test-brevo-key');
-    expect(seen[0].body.sender).toMatchObject({ email: 'studio@talos.test', name: 'Talos Studio' });
-    expect(seen[0].body.to).toEqual([{ email: 'archivist@talos.test' }]);
+    expect(seen[0].body.sender).toMatchObject({ email: 'studio@brandzy.test', name: 'Brandzy Studio' });
+    expect(seen[0].body.to).toEqual([{ email: 'archivist@brandzy.test' }]);
     expect(seen[0].body.subject).toBe(DRAFT.subject);
     expect(seen[0].body.htmlContent).toContain('Quiet season');
     expect(seen[0].body.textContent).toContain('edge control');
@@ -179,7 +179,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
     expect(audit!.details.messageId).toBe(brevoMessageId);
     expect(audit!.details.provider).toBe('brevo');
     expect(audit!.details.recipientCount).toBe(1);
-    expect(audit!.details_json).not.toContain('archivist@talos.test');
+    expect(audit!.details_json).not.toContain('archivist@brandzy.test');
   });
 
   it('surfaces a Brevo authentication failure as 502 and audits the failed attempt', async () => {
@@ -195,7 +195,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
     vi.stubGlobal('fetch', fetchStub);
 
     let res: any;
-    await withBrevoConfig({ apiKey: 'invalid-key', senderEmail: 'studio@talos.test' }, async () => {
+    await withBrevoConfig({ apiKey: 'invalid-key', senderEmail: 'studio@brandzy.test' }, async () => {
       res = await request(app).post('/api/creative/send').set(auth(account)).send(DRAFT);
     });
 
@@ -227,7 +227,7 @@ describe('POST /api/creative/send (Brevo dispatch)', () => {
     vi.stubGlobal('fetch', fetchStub);
 
     let res: any;
-    await withBrevoConfig({ apiKey: 'test-brevo-key', senderEmail: 'studio@talos.test' }, async () => {
+    await withBrevoConfig({ apiKey: 'test-brevo-key', senderEmail: 'studio@brandzy.test' }, async () => {
       res = await request(app).post('/api/creative/send').set(auth(account)).send(DRAFT);
     });
 

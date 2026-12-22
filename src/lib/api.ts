@@ -30,28 +30,32 @@ export class ApiError extends Error {
 function readCsrfCookie(): string | null {
   if (typeof document === 'undefined') return null;
   const cookies = document.cookie ? document.cookie.split(';') : [];
+  let legacy: string | null = null;
   for (const part of cookies) {
     const idx = part.indexOf('=');
     if (idx < 0) continue;
     const name = part.slice(0, idx).trim();
-    if (name === 'talos_csrf') {
+    if (name === 'brandzy_csrf' || name === 'talos_csrf') {
+      let decoded: string;
       try {
-        return decodeURIComponent(part.slice(idx + 1).trim());
+        decoded = decodeURIComponent(part.slice(idx + 1).trim());
       } catch {
-        return part.slice(idx + 1).trim();
+        decoded = part.slice(idx + 1).trim();
       }
+      if (name === 'brandzy_csrf') return decoded;
+      legacy = decoded;
     }
   }
-  return null;
+  return legacy;
 }
 
 /**
- * Centralized Talos API client — cookie-session edition.
+ * Centralized Brandzy API client — cookie-session edition.
  *
- * Native sessions travel in the HttpOnly `talos_session` cookie (set by the
+ * Native sessions travel in the HttpOnly `brandzy_session` cookie (set by the
  * server on login/register/exchange, sent automatically via
  * `credentials: include`). State-changing requests echo the readable
- * `talos_csrf` cookie back in `X-CSRF-Token`.
+ * `brandzy_csrf` cookie back in `X-CSRF-Token`.
  *
  * No application bearer token is stored in localStorage. An explicit `token`
  * may still be passed for the single Firebase bootstrap call
@@ -77,7 +81,7 @@ export async function apiClient<T = any>(
   // Attach X-Organization-Id if available and not already specified
   if (typeof window !== 'undefined' && !headers['X-Organization-Id']) {
     try {
-      const activeOrgId = localStorage.getItem('talos_active_org_id');
+      const activeOrgId = localStorage.getItem('brandzy_active_org_id');
       if (activeOrgId) {
         headers['X-Organization-Id'] = activeOrgId;
       }
@@ -167,8 +171,8 @@ export async function apiClient<T = any>(
         errorCode === 'SESSION_IDLE_TIMEOUT'
       ) {
         try {
-          localStorage.removeItem('talos_active_org_id');
-          localStorage.removeItem('talos_user');
+          localStorage.removeItem('brandzy_active_org_id');
+          localStorage.removeItem('brandzy_user');
         } catch {
           // ignore storage error
         }

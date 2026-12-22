@@ -10,7 +10,7 @@ import { apiClient, ApiError } from '../lib/api';
  * the exact missing requirement instead of offering a button that cannot work.
  *
  * The two OAuth providers (Meta Ads, Google Ads) use a popup. The callback page
- * is served by Talos itself and hands back only a single-use ticket; the
+ * is served by Brandzy itself and hands back only a single-use ticket; the
  * provider token is redeemed server-side and never reaches this component.
  */
 
@@ -160,8 +160,8 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
       setOauth(null);
       setOpenProvider(id);
     };
-    window.addEventListener('talos:open-sources', openProvider);
-    return () => window.removeEventListener('talos:open-sources', openProvider);
+    window.addEventListener('brandzy:open-sources', openProvider);
+    return () => window.removeEventListener('brandzy:open-sources', openProvider);
   }, []);
 
   /**
@@ -189,7 +189,7 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
       const listener = (event: MessageEvent) => {
         if (event.source !== popup) return;
         const data = event.data as OAuthMessage | null;
-        if (!data || data.type !== 'talos-oauth-complete' || data.provider !== provider) return;
+        if (!data || data.type !== 'brandzy-oauth-complete' || data.provider !== provider) return;
         window.clearInterval(poll);
         window.clearTimeout(timeout);
         cleanupListener();
@@ -207,10 +207,10 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
     setBusy(`oauth:${provider}`);
     setNotice(null);
     setOauth(null);
-    const popup = window.open('about:blank', `talos_${provider}_oauth`, 'width=560,height=720');
+    const popup = window.open('about:blank', `brandzy_${provider}_oauth`, 'width=560,height=720');
     if (!popup) {
       setBusy(null);
-      setNotice({ text: 'The authorization window was blocked. Allow popups for Talos and try again.', kind: 'warn' });
+      setNotice({ text: 'The authorization window was blocked. Allow popups for Brandzy and try again.', kind: 'warn' });
       return;
     }
     popupRef.current = popup;
@@ -322,7 +322,7 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
           <div className="talos-connection-form">
             <p className="talos-sources-muted">
               {provider === 'meta_ads'
-                ? 'Authorize read-only access to the ad account you choose. Talos requests ads_read only; it cannot change campaigns.'
+                ? 'Authorize read-only access to the ad account you choose. Brandzy requests ads_read only; it cannot change campaigns.'
                 : 'Authorize read-only access after selecting an accessible Google Ads customer account. Campaign edits are never performed.'}
             </p>
             <button
@@ -338,7 +338,7 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
       }
       return (
         <div className="talos-connection-form">
-          <label className="talos-connection-label">Choose the account Talos may read</label>
+          <label className="talos-connection-label">Choose the account Brandzy may read</label>
           <div className="talos-connection-accounts">
             {oauth.accounts.map((account) => (
               <label key={account.id} className="talos-connection-account">
@@ -468,7 +468,7 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
         >
           <p className="talos-sources-muted">
             Paste a long-lived Meta Page access token for a Page with a linked Instagram Business
-            account. Talos reads public post counts and permitted insights only.
+            account. Brandzy reads public post counts and permitted insights only.
           </p>
           <label className="talos-connection-label">Page access token</label>
           <input
@@ -582,7 +582,7 @@ export const TalosProviderConnections: React.FC<TalosProviderConnectionsProps> =
 
               {kind === 'shopify' && !connected && (
                 <p className="talos-sources-muted">
-                  Connect Shopify from the setup step with OAuth, or from store settings. Talos never
+                  Connect Shopify from the setup step with OAuth, or from store settings. Brandzy never
                   accepts a Shopify password.
                 </p>
               )}

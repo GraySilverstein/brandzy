@@ -25,7 +25,7 @@ describe('Grounded AI provider hardening (no silent mock-as-real)', () => {
     app = env.app;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `aiprovider_${Date.now()}@talos.ai`,
+      email: `aiprovider_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'AI Owner',
       organizationName: 'Provider Test Co',
@@ -36,7 +36,7 @@ describe('Grounded AI provider hardening (no silent mock-as-real)', () => {
     orgId = res.body.organization.id;
 
     const other = await request(app).post('/api/auth/register').send({
-      email: `aiprovider_other_${Date.now()}@talos.ai`,
+      email: `aiprovider_other_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Other Owner',
       organizationName: 'Other Provider Co',

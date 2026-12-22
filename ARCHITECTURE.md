@@ -1,7 +1,7 @@
-# Talos — System Architecture & Handover
+# Brandzy — System Architecture & Handover
 
-Talos is a multi-tenant AI marketing operator. An authenticated operator connects a store, gives
-it business context, and asks it to do marketing work in natural language. Talos reads the
+Brandzy is a multi-tenant AI marketing operator. An authenticated operator connects a store, gives
+it business context, and asks it to do marketing work in natural language. Brandzy reads the
 business (catalogue, orders, strategy, prior decisions), proposes actions, and — for anything that
 changes the outside world — waits for a human owner to approve before executing, then verifies the
 result against the provider.
@@ -357,7 +357,7 @@ The Stage 12–14 feedback loop, end to end:
 3. **Audit** — `email.dispatched` (entity id = Brevo message id) or `email.dispatch_failed`, with
    `recipientCount` and `subjectHash`; never an address.
 4. **Telemetry** — `POST /api/webhooks/brevo` (Stage 13) verifies the credential, normalises Brevo's
-   event names to Talos's vocabulary (`delivered`, `opened`, `clicked`, `bounced`, `complaint`,
+   event names to Brandzy's vocabulary (`delivered`, `opened`, `clicked`, `bounced`, `complaint`,
    `unsubscribed`, `sent`), stores the raw name in `provider_event`, resolves the organization and
    `dispatch_id` through the `email.dispatched` audit row, and stores only a recipient hash.
    Accepts single objects and Brevo batches (≤ 200 events).
@@ -369,7 +369,7 @@ moved the key from the canonical `event` column to the provider's own name, beca
 `unique_opened` both canonicalise to `opened` and the old key silently discarded the second event.
 
 **Brevo webhook authentication is not HMAC.** Brevo documents no signature header; it supports
-URL basic-auth, bearer tokens, custom headers and IP allowlisting. Talos verifies
+URL basic-auth, bearer tokens, custom headers and IP allowlisting. Brandzy verifies
 `X-Brevo-Webhook-Secret`, `?secret=`, `Authorization: Bearer`, or `Authorization: Basic` in constant
 time, fails closed with 503 when `BREVO_WEBHOOK_SECRET` is unset, and additionally accepts an
 HMAC-SHA256 `brevo-signature` **only when** a signing proxy presents one.
@@ -464,8 +464,8 @@ limit → surface limiters → routes → 404 JSON → error handler.
 
 ## 10. Authentication & Session Model
 
-- **Native sessions are primary.** Login sets an HttpOnly `talos_session` cookie; state-changing
-  requests must echo the readable `talos_csrf` cookie in `X-CSRF-Token` (double-submit). The client
+- **Native sessions are primary.** Login sets an HttpOnly `brandzy_session` cookie; state-changing
+  requests must echo the readable `brandzy_csrf` cookie in `X-CSRF-Token` (double-submit). The client
   never stores a bearer token in `localStorage`; `apiClient` retries once by minting a fresh CSRF
   pair when the cookie is missing but the session is valid.
 - **Firebase is additive**, not a second source of truth: an optional ID token may bootstrap

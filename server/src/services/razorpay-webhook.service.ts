@@ -129,7 +129,7 @@ export class RazorpayWebhookService {
           id, organization_id, provider, provider_event_id, topic, external_account,
           payload_json, payload_sha256, signature_verified, status, last_error
         ) VALUES (?, NULL, 'razorpay', ?, ?, ?, ?, ?, 1, 'ignored', ?)`
-      ).run(id, providerEventId, eventName, envelope.account_id || null, payloadJson, payloadSha256, `Event '${eventName}' is not processed by Talos.`);
+      ).run(id, providerEventId, eventName, envelope.account_id || null, payloadJson, payloadSha256, `Event '${eventName}' is not processed by Brandzy.`);
 
       return { outcome: 'ignored_unsupported', httpStatus: 200, webhookEventId: id, reason: `Unsupported event '${eventName}'.` };
     }
@@ -150,7 +150,7 @@ export class RazorpayWebhookService {
         envelope.account_id || null,
         payloadJson,
         payloadSha256,
-        'Delivery could not be associated with a Talos organization via a verified gateway identifier.'
+        'Delivery could not be associated with a Brandzy organization via a verified gateway identifier.'
       );
 
       auditService.log({
@@ -165,7 +165,7 @@ export class RazorpayWebhookService {
         outcome: 'ignored_unassociated',
         httpStatus: 200,
         webhookEventId: id,
-        reason: 'Delivery is not associated with a known Talos order, payment, or subscription.',
+        reason: 'Delivery is not associated with a known Brandzy order, payment, or subscription.',
       };
     }
 
@@ -265,7 +265,7 @@ export class RazorpayWebhookService {
 
     if (!isSupportedRazorpayEvent(event.topic)) {
       db.prepare(`UPDATE webhook_events SET status = 'ignored', last_error = ?, processed_at = datetime('now') WHERE id = ?`).run(
-        `Event '${event.topic}' is not processed by Talos.`,
+        `Event '${event.topic}' is not processed by Brandzy.`,
         event.id
       );
       return { status: 'ignored', detail: { reason: 'unsupported_event', event: event.topic } };
@@ -458,7 +458,7 @@ export class RazorpayWebhookService {
       .get(payment.order_id) as any;
 
     if (!order) {
-      // Real money for an order Talos never created: record, never fabricate
+      // Real money for an order Brandzy never created: record, never fabricate
       // a local order or grant access from it.
       return {
         terminal: 'ignored',
@@ -481,7 +481,7 @@ export class RazorpayWebhookService {
       // The order already completed through another path (e.g. verify-payment)
       // without this gateway payment recorded: record the money truthfully but
       // do not extend the subscription a second time for the same order.
-      const receiptNumber = `TALOS-${Date.now().toString().slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+      const receiptNumber = `BRANDZY-${Date.now().toString().slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
       const transactionId = `txn_${crypto.randomUUID()}`;
       db.prepare(
         `INSERT INTO payment_transactions (
@@ -510,7 +510,7 @@ export class RazorpayWebhookService {
       throw new Error(`Order '${order.id}' is in '${order.status}' state and cannot be completed.`);
     }
 
-    const receiptNumber = `TALOS-${Date.now().toString().slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const receiptNumber = `BRANDZY-${Date.now().toString().slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const transactionId = `txn_${crypto.randomUUID()}`;
 
     db.prepare(

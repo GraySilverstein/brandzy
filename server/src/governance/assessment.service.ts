@@ -28,7 +28,7 @@ import type {
  */
 
 const SCOPE_LIMITATION =
-  'Automated screening of the supplied content only. Talos does not certify legal compliance and this is not legal advice.';
+  'Automated screening of the supplied content only. Brandzy does not certify legal compliance and this is not legal advice.';
 
 interface ScreeningResult {
   status: FindingStatus;
@@ -322,11 +322,11 @@ export class GovernanceAssessmentService {
         ? 'This assessment covers Indian regulatory requirements only, and the merchant reported that the business does not operate in India. No requirement was assessed.'
         : `The merchant reported that the facts this check depends on do not apply, so the requirement was not assessed against this activity. Based on merchant declaration only.`;
       recommendedAction = 'No action required on the basis of the declaration supplied. Re-run the assessment if the business changes.';
-      limitations = `${SCOPE_LIMITATION} Applicability rests on the merchant's own declaration, which Talos has not verified.`;
+      limitations = `${SCOPE_LIMITATION} Applicability rests on the merchant's own declaration, which Brandzy has not verified.`;
     } else if (applicability === 'unknown') {
       status = 'not_assessed';
       evidenceQuality = 'insufficient';
-      explanation = `Talos could not determine whether this requirement applies because the necessary business facts were not supplied (${check.title.toLowerCase()}).`;
+      explanation = `Brandzy could not determine whether this requirement applies because the necessary business facts were not supplied (${check.title.toLowerCase()}).`;
       recommendedAction = `Provide the business facts this check depends on: ${check.evidenceRequired}`;
       limitations = `${SCOPE_LIMITATION} Applicability unknown — nothing was assumed in either direction.`;
       businessEvidence.missingInformation = ['Business facts needed to decide applicability'];
@@ -338,7 +338,7 @@ export class GovernanceAssessmentService {
         status = 'needs_review';
         evidenceQuality = 'insufficient';
         explanation =
-          'No verified provision from an official source has been stored for this requirement yet, so Talos cannot show the legal basis for a finding. ' +
+          'No verified provision from an official source has been stored for this requirement yet, so Brandzy cannot show the legal basis for a finding. ' +
           'The requirement was not assessed against the business content.';
         recommendedAction =
           'Retrieve and verify the official source, then store the relevant provision before relying on this check.';
@@ -547,7 +547,7 @@ export class GovernanceAssessmentService {
 
   /**
    * Human review. The prior status is recorded in the review row, so a
-   * correction never erases what Talos originally reported.
+   * correction never erases what Brandzy originally reported.
    */
   review(
     organizationId: string,
@@ -636,7 +636,7 @@ export class GovernanceAssessmentService {
       regulatoryCoverage,
       verifiedSources: regulatoryCoverage.filter((s) => s.verificationStatus === 'verified').length,
       disclaimer:
-        'Talos assesses supplied business content against stored official provisions. It does not certify legal compliance and is not a substitute for qualified legal advice.',
+        'Brandzy assesses supplied business content against stored official provisions. It does not certify legal compliance and is not a substitute for qualified legal advice.',
     };
   }
 }

@@ -28,21 +28,21 @@ function esc(value: string): string {
 }
 
 const WRAP = (title: string, body: string) =>
-  `<!doctype html><html><body style="font-family:sans-serif;color:#111"><h2>${esc(title)}</h2>${body}<hr><p style="color:#666;font-size:12px">Talos · automated transactional message. Do not reply.</p></body></html>`;
+  `<!doctype html><html><body style="font-family:sans-serif;color:#111"><h2>${esc(title)}</h2>${body}<hr><p style="color:#666;font-size:12px">Brandzy · automated transactional message. Do not reply.</p></body></html>`;
 
 function renderTemplate(template: EmailTemplate, vars: Record<string, string>): { subject: string; html: string; text: string } {
   switch (template) {
     case 'welcome':
       return {
-        subject: `Welcome to Talos, ${vars.businessName || 'operator'}`,
-        html: WRAP('Welcome to Talos', `<p>Your workspace <strong>${esc(vars.businessName || '')}</strong> is ready. Connect your store to unlock grounded recommendations.</p>`),
-        text: `Welcome to Talos. Your workspace ${vars.businessName || ''} is ready.`,
+        subject: `Welcome to Brandzy, ${vars.businessName || 'operator'}`,
+        html: WRAP('Welcome to Brandzy', `<p>Your workspace <strong>${esc(vars.businessName || '')}</strong> is ready. Connect your store to unlock grounded recommendations.</p>`),
+        text: `Welcome to Brandzy. Your workspace ${vars.businessName || ''} is ready.`,
       };
     case 'password_reset':
       return {
-        subject: 'Reset your Talos password',
+        subject: 'Reset your Brandzy password',
         html: WRAP('Password reset', `<p>Use this link within 60 minutes:</p><p><a href=\"${esc(vars.resetUrl || '#')}\">Reset password</a></p><p>If you did not request this, ignore this message.</p>`),
-        text: `Reset your Talos password within 60 minutes: ${vars.resetUrl || ''}`,
+        text: `Reset your Brandzy password within 60 minutes: ${vars.resetUrl || ''}`,
       };
     case 'approval_requested':
       return {
@@ -58,19 +58,19 @@ function renderTemplate(template: EmailTemplate, vars: Record<string, string>): 
       };
     case 'subscription_receipt':
       return {
-        subject: `Talos receipt ${vars.receiptNumber || ''}`,
+        subject: `Brandzy receipt ${vars.receiptNumber || ''}`,
         html: WRAP('Payment receipt', `<p>Plan <strong>${esc(vars.planName || '')}</strong> · ${esc(vars.amount || '')} ${esc(vars.currency || '')} · receipt <strong>${esc(vars.receiptNumber || '')}</strong>.</p>`),
         text: `Plan ${vars.planName || ''} · ${vars.amount || ''} ${vars.currency || ''} · receipt ${vars.receiptNumber || ''}.`,
       };
     case 'integration_failure':
       return {
-        subject: `Talos integration needs attention: ${vars.provider || ''}`,
+        subject: `Brandzy integration needs attention: ${vars.provider || ''}`,
         html: WRAP('Integration failure', `<p>The <strong>${esc(vars.provider || '')}</strong> connection failed: ${esc(vars.error || '')}. Reconnect in Integrations.</p>`),
         text: `The ${vars.provider || ''} connection failed: ${vars.error || ''}.`,
       };
     case 'security_alert':
       return {
-        subject: 'Talos security notice',
+        subject: 'Brandzy security notice',
         html: WRAP('Security notice', `<p>${esc(vars.message || 'A security-relevant event occurred on your account.')}</p>`),
         text: vars.message || 'A security-relevant event occurred on your account.',
       };

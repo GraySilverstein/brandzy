@@ -4,15 +4,15 @@ import { entitlementService } from '../services/entitlements.service.js';
 import { DiscoveryService } from '../discovery/assessment.service.js';
 
 /**
- * Talos Setup Intelligence.
+ * Brandzy Setup Intelligence.
  *
- * A real system, not a widget: it continuously reads what Talos actually holds
+ * A real system, not a widget: it continuously reads what Brandzy actually holds
  * for an organization — the onboarding profile, owner statements, connected
  * provider accounts, ingested products/orders/metrics, assessments and the
  * payment/subscription gate — and derives three things:
  *
  *  1. data readiness per domain (what is available, what is missing),
- *  2. capability readiness (what Talos can do right now, and why not),
+ *  2. capability readiness (what Brandzy can do right now, and why not),
  *  3. the next smallest step that unlocks the most value.
  *
  * Rules it never breaks:
@@ -33,7 +33,7 @@ export interface SetupDataSource {
   domain: 'business_profile' | 'store' | 'advertising' | 'email' | 'telemetry';
   label: string;
   status: DataDomainStatus;
-  /** Human-readable sources Talos actually read, e.g. "WooCommerce · synced 2026-11-04". */
+  /** Human-readable sources Brandzy actually read, e.g. "WooCommerce · synced 2026-11-04". */
   sources: string[];
   /** What would fill the gap, in priority order. Never a demand. */
   missing: string[];
@@ -178,7 +178,7 @@ export class SetupIntelligenceService {
       organizationId
     );
     // Registration creates a skeletal profile (a name). A name alone is not a
-    // business understanding: hasProfile means Talos holds at least one real
+    // business understanding: hasProfile means Brandzy holds at least one real
     // content record — an onboarding fact or an owner statement.
     const hasProfile = onboardingFacts > 0 || ownerStatements > 0;
     const hasSkeletalProfile = Boolean(profile?.business_name);
@@ -329,8 +329,8 @@ export class SetupIntelligenceService {
         label: 'First business briefing',
         status: hasProfile ? 'ready' : 'needs_info',
         reason: hasProfile
-          ? 'Talos holds a business profile and can brief from it.'
-          : 'Talos has no business description yet — one sentence in the Brain is enough to start.',
+          ? 'Brandzy holds a business profile and can brief from it.'
+          : 'Brandzy has no business description yet — one sentence in the Brain is enough to start.',
         dependsOn: ['business_profile'],
       },
       {
@@ -347,7 +347,7 @@ export class SetupIntelligenceService {
             ? 'Measured sales records exist, so growth is computed from them.'
             : productCount > 0 || storeConnected
               ? 'Catalogue or store connection exists but no order history yet — revenue stays unknown, not estimated.'
-              : 'No sales records of any kind yet. Talos will not invent a revenue figure.',
+              : 'No sales records of any kind yet. Brandzy will not invent a revenue figure.',
         dependsOn: ['store', 'business_profile'],
       },
       {
@@ -416,7 +416,7 @@ export class SetupIntelligenceService {
     if (!hasProfile) {
       nextSteps.push({
         id: 'describe_business',
-        label: 'Tell Talos what your business does',
+        label: 'Tell Brandzy what your business does',
         detail: 'One sentence in the Business Brain — what you sell and who buys it.',
         kind: 'answer_question',
         target: 'brain',
@@ -445,7 +445,7 @@ export class SetupIntelligenceService {
       nextSteps.push({
         id: 'state_revenue',
         label: 'State last month’s revenue, roughly',
-        detail: 'A stated figure is labelled as yours — Talos never upgrades it to a measured fact.',
+        detail: 'A stated figure is labelled as yours — Brandzy never upgrades it to a measured fact.',
         kind: 'answer_question',
         target: 'brain',
       });
@@ -471,10 +471,10 @@ export class SetupIntelligenceService {
 
     const readyCount = capabilities.filter((c) => c.status === 'ready').length;
     const statement = hasProfile
-      ? `Talos holds ${onboardingFacts} onboarding record${onboardingFacts === 1 ? '' : 's'} and ${ownerStatements} owner statement${ownerStatements === 1 ? '' : 's'}; ${readyCount} of ${capabilities.length} capabilities are ready, and nothing is blocked on setup completeness.`
+      ? `Brandzy holds ${onboardingFacts} onboarding record${onboardingFacts === 1 ? '' : 's'} and ${ownerStatements} owner statement${ownerStatements === 1 ? '' : 's'}; ${readyCount} of ${capabilities.length} capabilities are ready, and nothing is blocked on setup completeness.`
       : hasSkeletalProfile
-        ? 'Talos holds only your workspace name so far — describe the business in one sentence and the first briefing follows.'
-        : 'Talos has no business information for this workspace yet — describe it in one sentence and the first briefing follows.';
+        ? 'Brandzy holds only your workspace name so far — describe the business in one sentence and the first briefing follows.'
+        : 'Brandzy has no business information for this workspace yet — describe it in one sentence and the first briefing follows.';
 
     return {
       organizationId,
@@ -518,17 +518,17 @@ export class SetupIntelligenceService {
       options.push(
         { kind: 'connect_source', label: 'Connect Shopify or WooCommerce', target: 'sources', connectorId: 'shopify' },
         { kind: 'import_csv', label: 'Import the product/order CSV', target: 'sources' },
-        { kind: 'answer_question', label: 'State the figure — Talos labels it as yours', target: 'brain' }
+        { kind: 'answer_question', label: 'State the figure — Brandzy labels it as yours', target: 'brain' }
       );
     } else if (kind === 'campaigns') {
       options.push(
         { kind: 'connect_source', label: 'Connect Meta Ads or Google Ads', target: 'sources', connectorId: 'meta_ads' },
-        { kind: 'answer_question', label: 'State spend and results — Talos labels them as yours', target: 'brain' }
+        { kind: 'answer_question', label: 'State spend and results — Brandzy labels them as yours', target: 'brain' }
       );
     } else if (kind === 'email') {
       options.push(
         { kind: 'connect_source', label: 'Connect Klaviyo', target: 'sources', connectorId: 'klaviyo' },
-        { kind: 'answer_question', label: 'State campaign figures — Talos labels them as yours', target: 'brain' }
+        { kind: 'answer_question', label: 'State campaign figures — Brandzy labels them as yours', target: 'brain' }
       );
     } else {
       options.push(

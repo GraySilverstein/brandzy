@@ -280,7 +280,7 @@ List any critical missing information needed for marketing strategy.
       runWith: (adapter) => adapter.transcribeAudio(audioBuffer, mimeType, { languageHint }),
     });
 
-    // The raw buffer is dropped here: Talos never retains recordings.
+    // The raw buffer is dropped here: Brandzy never retains recordings.
     // Only the (editable) transcript proceeds into the shared pipeline.
     const factResult = await this.processConversationalText(organizationId, userId, transcription.text);
 

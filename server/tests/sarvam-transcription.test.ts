@@ -132,7 +132,7 @@ describe('POST /api/voice/transcribe (Sarvam STT gateway)', () => {
       return {
         status: 200,
         ok: true,
-        text: async () => JSON.stringify({ transcript: 'Namaste Talos', language_code: 'te-IN', duration: 2.4, confidence: 0.97 }),
+        text: async () => JSON.stringify({ transcript: 'Namaste Brandzy', language_code: 'te-IN', duration: 2.4, confidence: 0.97 }),
       };
     });
     vi.stubGlobal('fetch', fetchStub);
@@ -144,7 +144,7 @@ describe('POST /api/voice/transcribe (Sarvam STT gateway)', () => {
         .attach('audio', wavFixture(), { filename: 'voice.wav', contentType: 'audio/wav' });
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
-      expect(res.body.text).toBe('Namaste Talos');
+      expect(res.body.text).toBe('Namaste Brandzy');
       expect(res.body.language).toBe('te-IN');
       expect(res.body.verified).toBe(true);
       expect(res.body.durationSeconds).toBe(2);

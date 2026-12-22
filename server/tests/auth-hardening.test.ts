@@ -61,7 +61,7 @@ describe('Auth hardening: rate limiting + session lifecycle', () => {
   }
 
   it('throttles repeated login attempts with HTTP 429 and a retry hint', async () => {
-    const email = `login_limit_${Date.now()}@talos.ai`;
+    const email = `login_limit_${Date.now()}@brandzy.ai`;
     const reg = await register(email);
     expect(reg.status).toBe(201);
 
@@ -84,7 +84,7 @@ describe('Auth hardening: rate limiting + session lifecycle', () => {
   it('throttles repeated registrations with HTTP 429', async () => {
     let throttled = false;
     for (let i = 0; i < config.AUTH_REGISTER_IP_MAX + 3; i++) {
-      const res = await register(`reg_limit_${Date.now()}_${i}@talos.ai`, `Org ${i}`);
+      const res = await register(`reg_limit_${Date.now()}_${i}@brandzy.ai`, `Org ${i}`);
       if (res.status === 429) {
         throttled = true;
         expect(res.body?.error?.code).toBe('RATE_LIMIT_EXCEEDED');
@@ -96,7 +96,7 @@ describe('Auth hardening: rate limiting + session lifecycle', () => {
   });
 
   it('resets the window after reset: login succeeds again', async () => {
-    const email = `login_reset_${Date.now()}@talos.ai`;
+    const email = `login_reset_${Date.now()}@brandzy.ai`;
     expect((await register(email)).status).toBe(201);
     for (let i = 0; i < config.AUTH_LOGIN_IP_MAX + 1; i++) {
       await request(app).post('/api/auth/login').send({ email, password: 'WrongPassword999!' });
@@ -111,11 +111,11 @@ describe('Auth hardening: rate limiting + session lifecycle', () => {
   });
 
   it('does not reveal whether an account exists', async () => {
-    const email = `enum_${Date.now()}@talos.ai`;
+    const email = `enum_${Date.now()}@brandzy.ai`;
     expect((await register(email)).status).toBe(201);
     resetRateLimiters();
 
-    const unknown = await request(app).post('/api/auth/login').send({ email: `ghost_${Date.now()}@talos.ai`, password: 'Whatever123!' });
+    const unknown = await request(app).post('/api/auth/login').send({ email: `ghost_${Date.now()}@brandzy.ai`, password: 'Whatever123!' });
     const wrong = await request(app).post('/api/auth/login').send({ email, password: 'WrongPassword999!' });
     expect(unknown.status).toBe(401);
     expect(wrong.status).toBe(401);
@@ -125,7 +125,7 @@ describe('Auth hardening: rate limiting + session lifecycle', () => {
   });
 
   it('rejects expired sessions and supports rotation with previous-session revocation', async () => {
-    const email = `rotate_${Date.now()}@talos.ai`;
+    const email = `rotate_${Date.now()}@brandzy.ai`;
     const reg = await register(email);
     expect(reg.status).toBe(201);
     const token: string = reg.body.token;
@@ -163,11 +163,11 @@ describe('Auth hardening: rate limiting + session lifecycle', () => {
   });
 
   it('logout revokes the session and preserves cross-tenant isolation', async () => {
-    const emailA = `logout_a_${Date.now()}@talos.ai`;
+    const emailA = `logout_a_${Date.now()}@brandzy.ai`;
     const regA = await register(emailA, 'Org Alpha');
     expect(regA.status).toBe(201);
     resetRateLimiters();
-    const regB = await register(`logout_b_${Date.now()}@talos.ai`, 'Org Beta');
+    const regB = await register(`logout_b_${Date.now()}@brandzy.ai`, 'Org Beta');
     expect(regB.status).toBe(201);
 
     const tokenA: string = regA.body.token;

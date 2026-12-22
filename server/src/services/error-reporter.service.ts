@@ -84,7 +84,7 @@ class ErrorReporterService {
         platform: 'node',
         level: 'error',
         environment: config.SENTRY_ENVIRONMENT || config.NODE_ENV,
-        logger: 'talos-backend',
+        logger: 'brandzy-backend',
         transaction: context.route ? `${context.method || 'GET'} ${context.route}` : undefined,
         tags: {
           route: context.route,
@@ -107,7 +107,7 @@ class ErrorReporterService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Sentry-Auth': `Sentry sentry_version=7, sentry_client=talos/1.0, sentry_key=${dsn.publicKey}`,
+          'X-Sentry-Auth': `Sentry sentry_version=7, sentry_client=brandzy/1.0, sentry_key=${dsn.publicKey}`,
         },
         body: JSON.stringify(event),
       }).catch(() => {

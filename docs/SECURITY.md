@@ -1,4 +1,4 @@
-# Talos Security Posture and Incident Response
+# Brandzy Security Posture and Incident Response
 
 Last reviewed: 2026-11-02 (hardening pass). This document describes what is
 actually enforced in code, what is only configured, and what an operator must
@@ -11,8 +11,8 @@ still do. Claims here are limited to behaviour covered by the automated suite
 |---|---|---|
 | Browser → API | Session cookie or bearer JWT (`authenticateUser`) | `enforceTenantBoundary()` + `requireRole()` per route; organization id always resolved from the authenticated membership, never from a body field |
 | Provider → API (webhooks) | HMAC over raw bytes (`X-Shopify-Hmac-Sha256`, Razorpay `X-Razorpay-Signature`), fail-closed when the secret is missing | Tenant is derived from the verified shop/gateway identifier stored in `integrations`, never from a header |
-| API → provider | Sealed credentials opened per call in one place (`loadActiveCredential`, `secret-box`) | Provider responses are validated before they touch Talos state |
-| AI → application | Talos builds prompts and executes tools | Tool gateway allowlist + Zod-validated arguments + per-tool timeouts; deterministic governance verdicts are computed by Talos and never written by a model |
+| API → provider | Sealed credentials opened per call in one place (`loadActiveCredential`, `secret-box`) | Provider responses are validated before they touch Brandzy state |
+| AI → application | Brandzy builds prompts and executes tools | Tool gateway allowlist + Zod-validated arguments + per-tool timeouts; deterministic governance verdicts are computed by Brandzy and never written by a model |
 
 Firebase Admin credentials exist server-side only. Firestore is **not** the
 system of record: business data lives in SQLite. Firebase Admin bypasses
@@ -111,7 +111,7 @@ replica. This is documented rather than silently assumed away.
 - **Compliance webhooks** (migration 021): `customers/data_request`,
   `customers/redact`, `shop/redact`. Invalid HMAC → 401. Valid calls are
   acknowledged and recorded durably:
-  - Talos stores no names, emails, phones or addresses. Orders keep the
+  - Brandzy stores no names, emails, phones or addresses. Orders keep the
     pseudonymous `shopify_customer_<id>` reference and the merchant's own
     monetary totals.
   - `customers/redact` clears that reference; financial totals are retained as
@@ -124,8 +124,8 @@ replica. This is documented rather than silently assumed away.
 
 Public App Store distribution requires the three compliance topics to be
 declared in the app configuration (`compliance_topics`) — Shopify rejects them
-in `webhookSubscriptionCreate`, which is why Talos never registers them over
-the Admin API. Custom/private distribution does not require them, but Talos
+in `webhookSubscriptionCreate`, which is why Brandzy never registers them over
+the Admin API. Custom/private distribution does not require them, but Brandzy
 implements them unconditionally: they are harmless for a private app and
 mandatory the moment distribution changes. **Manual step:** add the three
 topics under *App setup → Compliance webhooks* (or `compliance_topics` in
@@ -157,7 +157,7 @@ need a publicly reachable HTTPS deployment (§9).
 
 ## 9. Production blockers
 
-1. `talos.business` still serves a parked page: there is no public HTTPS
+1. `brandzy.business` still serves a parked page: there is no public HTTPS
    backend, so Shopify cannot reach the OAuth callback or webhook endpoints and
    no live install can be completed.
 2. `SHOPIFY_WEBHOOK_CALLBACK_URL` and `SHOPIFY_OAUTH_REDIRECT_URL` are unset;

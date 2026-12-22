@@ -664,7 +664,7 @@ export class RegulatoryLibraryService {
    * Store a provision captured from an official document. Registration never
    * implies verification: the row starts at `pending_verification` and stays
    * uncitable until an operator verifies it separately. A direct quotation
-   * requires the verbatim text and a page/section reference; Talos never
+   * requires the verbatim text and a page/section reference; Brandzy never
    * paraphrases and then presents the paraphrase as a quotation.
    */
   registerProvision(input: RegisterProvisionInput): RegulatoryProvision {

@@ -2,8 +2,10 @@ import crypto from 'crypto';
 import type { Response, Request } from 'express';
 import { config } from '../config.js';
 
-export const SESSION_COOKIE = 'talos_session';
-export const CSRF_COOKIE = 'talos_csrf';
+export const SESSION_COOKIE = 'brandzy_session';
+export const CSRF_COOKIE = 'brandzy_csrf';
+export const LEGACY_SESSION_COOKIE = 'talos_session';
+export const LEGACY_CSRF_COOKIE = 'talos_csrf';
 export const CSRF_HEADER = 'x-csrf-token';
 
 /** Minimal cookie parsing (avoids a new dependency). */
@@ -81,12 +83,15 @@ export function clearSessionCookies(res: Response, req: Request): void {
       : [];
   cookies.push(`${SESSION_COOKIE}=; Path=/; SameSite=Lax;${secureFlag} HttpOnly; Max-Age=0`);
   cookies.push(`${CSRF_COOKIE}=; Path=/; SameSite=Lax;${secureFlag} Max-Age=0`);
+  cookies.push(`${LEGACY_SESSION_COOKIE}=; Path=/; SameSite=Lax;${secureFlag} HttpOnly; Max-Age=0`);
+  cookies.push(`${LEGACY_CSRF_COOKIE}=; Path=/; SameSite=Lax;${secureFlag} Max-Age=0`);
   res.setHeader('Set-Cookie', cookies);
 }
 
 export interface SessionTokenSource {
   token: string | null;
   viaCookie: boolean;
+  viaLegacyCookie?: boolean;
 }
 
 /** Cookie-first, Bearer-fallback. Frontend uses cookies; API clients/tests may use Bearer. */
@@ -94,7 +99,11 @@ export function extractSessionToken(req: Request): SessionTokenSource {
   const cookies = parseCookies(req);
   const cookieToken = cookies[SESSION_COOKIE];
   if (cookieToken) {
-    return { token: cookieToken, viaCookie: true };
+    return { token: cookieToken, viaCookie: true, viaLegacyCookie: false };
+  }
+  const legacyToken = cookies[LEGACY_SESSION_COOKIE];
+  if (legacyToken) {
+    return { token: legacyToken, viaCookie: true, viaLegacyCookie: true };
   }
   const authHeader = req.header('authorization');
   if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -120,10 +129,10 @@ export function csrfCheck(req: Request): { ok: true } | { ok: false; reason: str
   if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') {
     return { ok: true };
   }
-  const { viaCookie } = extractSessionToken(req);
+  const { viaCookie, viaLegacyCookie } = extractSessionToken(req);
   if (!viaCookie) return { ok: true };
   const cookies = parseCookies(req);
-  const expected = cookies[CSRF_COOKIE];
+  const expected = cookies[viaLegacyCookie ? LEGACY_CSRF_COOKIE : CSRF_COOKIE];
   const headers = req?.headers ?? {};
   const provided = (headers[CSRF_HEADER] as string) || (headers['x-csrf-token'] as string) || '';
   if (!expected || !provided) {

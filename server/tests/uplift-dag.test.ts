@@ -5,7 +5,7 @@ import { establishPaidAccess } from './helpers/paid-access.js';
 import { upliftService, UpliftProposalItem } from '../src/services/uplift.service.js';
 import type { Express } from 'express';
 
-describe('Talos Uplift (Store Audits, Dependency DAG & Rollback)', () => {
+describe('Brandzy Uplift (Store Audits, Dependency DAG & Rollback)', () => {
   let app: Express;
   let token: string;
   let orgId: string;
@@ -19,7 +19,7 @@ describe('Talos Uplift (Store Audits, Dependency DAG & Rollback)', () => {
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: `uplift_tester_${Date.now()}@talos.ai`,
+        email: `uplift_tester_${Date.now()}@brandzy.ai`,
         password: 'Password123!',
         fullName: 'Conversion Lead',
         organizationName: 'Nordic Apparel Co',

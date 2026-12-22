@@ -11,7 +11,7 @@ const router = Router();
 /**
  * POST /api/voice/transcribe — canonical speech-to-text surface (Stage 9).
  *
- * The browser sends the recorded audio (webm/wav/…) to Talos; the Sarvam
+ * The browser sends the recorded audio (webm/wav/…) to Brandzy; the Sarvam
  * key never leaves this server. multipart `audio` = the recording, optional
  * `languageHint` = language to transcribe as (omitted = auto-detect, which
  * covers Hindi / Telugu / English code-switching). Multer uses memory

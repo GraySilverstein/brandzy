@@ -8,7 +8,7 @@ import './TalosGovernanceView.css';
  *
  * This surface shows exactly what the backend knows: findings with their
  * business evidence beside the regulatory provision that was actually stored,
- * plus a plain statement of everything Talos could not examine. It never
+ * plus a plain statement of everything Brandzy could not examine. It never
  * presents a green status as legal certification.
  */
 
@@ -347,7 +347,7 @@ export const TalosGovernanceView: React.FC<Props> = ({ campaigns = [] }) => {
               <div className="talos-gov-field">
                 <span>What applies to this business</span>
                 <p className="talos-gov-hint">
-                  Talos only applies a requirement you confirm. Anything left unstated stays unknown rather than assumed.
+                  Brandzy only applies a requirement you confirm. Anything left unstated stays unknown rather than assumed.
                 </p>
                 <div className="talos-gov-checks">
                   {DECLARATIONS.map((d) => (
@@ -391,7 +391,7 @@ export const TalosGovernanceView: React.FC<Props> = ({ campaigns = [] }) => {
                 <span>{busy ? 'Assessing…' : 'Run assessment'}</span>
               </button>
               <p className="talos-gov-disclaimer">
-                Assessments are automated screening of the content you supply. Talos does not certify legal compliance and
+                Assessments are automated screening of the content you supply. Brandzy does not certify legal compliance and
                 does not replace qualified legal advice.
               </p>
             </div>
@@ -466,7 +466,7 @@ export const TalosGovernanceView: React.FC<Props> = ({ campaigns = [] }) => {
                       )}
                       {c.interpretation && (
                         <p className="talos-gov-interpretation">
-                          <strong>Talos interpretation:</strong> {c.interpretation}
+                          <strong>Brandzy interpretation:</strong> {c.interpretation}
                         </p>
                       )}
                       <p className="talos-gov-citation__meta">

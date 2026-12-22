@@ -84,7 +84,7 @@ export class ManualContextConnector implements DataSourceConnector {
         metrics: [],
         observations: [],
         skippedReason:
-          'The merchant has not confirmed any business facts. Talos will not infer identity or positioning in their place.',
+          'The merchant has not confirmed any business facts. Brandzy will not infer identity or positioning in their place.',
       };
     }
 
@@ -136,7 +136,7 @@ export class CsvImportConnector implements DataSourceConnector {
     resources: [{ key: 'import', label: 'Import job', description: 'Latest catalogue import outcome' }],
     providesMetrics: true,
     supportsIncremental: false,
-    limitations: ['CSV rows are merchant-supplied; Talos records them as merchant data, not provider-verified'],
+    limitations: ['CSV rows are merchant-supplied; Brandzy records them as merchant data, not provider-verified'],
   };
 
   public async connect(input: {

@@ -97,7 +97,7 @@ provider itself does not permit access yet.
 2. Add `META_OAUTH_REDIRECT_URL` to **Valid OAuth Redirect URIs**.
 3. Grant the app access to at least one ad account in Meta Business settings.
 4. Set `META_APP_ID`, `META_APP_SECRET`, `META_OAUTH_REDIRECT_URL`.
-5. Grant `ads_read` only. Talos never requests write permissions and never edits
+5. Grant `ads_read` only. Brandzy never requests write permissions and never edits
    campaigns.
 
 ### Google Ads
@@ -119,7 +119,7 @@ provider itself does not permit access yet.
 3. The merchant pastes the store URL, consumer key and consumer secret in
    **Sources → Connected platforms**.
 4. Optional webhooks: set `WOOCOMMERCE_WEBHOOK_SECRET` and
-   `WOOCOMMERCE_WEBHOOK_CALLBACK_URL`; Talos registers order/product topics with
+   `WOOCOMMERCE_WEBHOOK_CALLBACK_URL`; Brandzy registers order/product topics with
    the delivery URL `…?accountId=<connection id>`.
 5. Customer PII is never stored; `customer_ref` is a one-way tenant-scoped hash.
 
@@ -219,6 +219,6 @@ and no mock was treated as a live connection:
   metric (e.g. “Placed Order”); it is never reported as zero.
 - WooCommerce history before the first sync is unavailable; webhooks only apply
   after connection.
-- All provider integrations are read-only. Talos does not create or edit
+- All provider integrations are read-only. Brandzy does not create or edit
   campaigns, ad sets, budgets, products or orders.
 - TikTok remains blocked by provider app review.

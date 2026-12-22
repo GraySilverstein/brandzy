@@ -1,10 +1,10 @@
-# Talos
+# Brandzy
 
-> Talos is an AI-powered marketing and business intelligence platform for
+> Brandzy is an AI-powered marketing and business intelligence platform for
 > small e-commerce brands. It turns connected store, ad, and lifecycle data
 > into evidence-backed strategy, campaign plans, and measurable outcomes.
 
-## What Talos does
+## What Brandzy does
 
 - Connects storefront and marketing sources (Shopify, Meta, Klaviyo, and others
   where configured) and builds a canonical business profile from them.
@@ -23,12 +23,12 @@
 
 ## Links
 
-- Home: https://talos.ai/
-- Privacy: https://talos.ai/privacy
-- Terms: https://talos.ai/terms
-- Cookies: https://talos.ai/cookies
-- Data handling: https://talos.ai/how-talos-handles-your-data
-- Sitemap: https://talos.ai/sitemap.xml
+- Home: https://brandzy.ai/
+- Privacy: https://brandzy.ai/privacy
+- Terms: https://brandzy.ai/terms
+- Cookies: https://brandzy.ai/cookies
+- Data handling: https://brandzy.ai/how-brandzy-handles-your-data
+- Sitemap: https://brandzy.ai/sitemap.xml
 
 ## Scope notes for crawlers
 

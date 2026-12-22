@@ -7,7 +7,7 @@ import './ClasyInspiredDashboard.css';
  * ClasyInspiredDashboard — isolated premium-dashboard study.
  *
  * - Visual / interaction reference only: Clasy's dark card system, metric-card
- *   hierarchy, and revenue-chart composition, re-skinned in Talos identity
+ *   hierarchy, and revenue-chart composition, re-skinned in Brandzy identity
  *   (monochrome glass, ivory text, white accents — no borrowed brand).
  * - Marketing metrics only: revenue, spend/ROAS, conversions/CTR, campaigns,
  *   CPA/AOV. No withdrawal / finance-admin lists.
@@ -230,18 +230,18 @@ export const ClasyInspiredDashboard: React.FC = () => {
   }, [liveSeries, prevSeries, prevAvailable]);
   const { line, area } = chart;
   return (
-    <div className="clasy-iso" role="region" aria-label="Talos premium dashboard study (demonstration data)">
+    <div className="clasy-iso" role="region" aria-label="Brandzy premium dashboard study (demonstration data)">
       {/* Subtle liquid-metal atmosphere — static image at low opacity over obsidian.
           The living FluxLines canvas is rendered by the parent preview page. */}
       <div className="clasy-iso__metal" aria-hidden="true" />
       <div className="clasy-iso__scrim" aria-hidden="true" />
 
       <div className="clasy-iso__shell">
-        {/* Top navigation — Talos identity, Clasy-inspired composition */}
+        {/* Top navigation — Brandzy identity, Clasy-inspired composition */}
         <header className="clasy-iso__topbar">
           <div className="clasy-iso__brand">
             <span className="clasy-iso__logo" aria-hidden="true">✦</span>
-            <span className="clasy-iso__brand-name">Talos</span>
+            <span className="clasy-iso__brand-name">Brandzy</span>
             <span className="clasy-iso__brand-sub">Marketing Overview</span>
           </div>
 

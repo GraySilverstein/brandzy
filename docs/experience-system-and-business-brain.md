@@ -1,14 +1,14 @@
 # Experience System & Business Brain
 
 Two foundations delivered together: one interaction language for every focused
-task, and one shared intelligence layer that answers from the records Talos
+task, and one shared intelligence layer that answers from the records Brandzy
 already holds. Neither replaces an existing service. The window system replaces
 duplicated modal markup; the Brain reads Discovery, governance, objectives,
 entitlements and business context through their existing services.
 
 ---
 
-## 1. Talos Floating Window System
+## 1. Brandzy Floating Window System
 
 ### Files
 
@@ -33,7 +33,7 @@ children, not as booleans:
 ```tsx
 <TalosFloatingWindow
   title="Record the starting value"
-  description="Talos will not estimate it."
+  description="Brandzy will not estimate it."
   eyebrow="Objective"
   size="compact"            // compact | standard | wide | conversation
   depth="popover"           // base | raised | popover
@@ -202,9 +202,9 @@ Every fact carries `evidence_class` with a database `CHECK` constraint:
 | :--- | :--- | :--- |
 | `business_provided` | The owner stated it. | Independently verified. |
 | `connected_data` | Retrieved from an authorized integration. | Available when the connection is revoked. |
-| `verified_external` | Established by an independent source. | A Talos opinion. |
+| `verified_external` | Established by an independent source. | A Brandzy opinion. |
 | `ai_hypothesis` | Interpretation, estimate or prediction. | A fact. |
-| `unknown` | Talos cannot currently establish it. | An assumption in use. |
+| `unknown` | Brandzy cannot currently establish it. | An assumption in use. |
 
 `confidence` is separate: `stated`, `measured`, `inferred`, `unknown`.
 
@@ -614,7 +614,7 @@ committed work and the staged milestone files on the running dev servers
 - Intended project: **`talos-login`** (sole non-placeholder evidence). The
   local `.env` was deliberately left untouched: with no service account for any
   project, editing the ID would change nothing and partial secret edits would
-  be worse. Owner confirmation needed: (1) `talos-login` is the Talos project
+  be worse. Owner confirmation needed: (1) `talos-login` is the Brandzy project
   (or name the correct one); (2) supply that project's service-account
   `project_id` + `client_email` + `private_key` together — only then can the
   server verify ID tokens.
@@ -634,7 +634,7 @@ committed work and the staged milestone files on the running dev servers
   now." without claiming delivery.
 - Owner Console steps (unchanged from §10): project `talos-login` →
   Authentication → Sign-in method → enable **Email/Password** → Save; add all
-  Talos origins to Authorized domains. No Console value was viewed or changed
+  Brandzy origins to Authorized domains. No Console value was viewed or changed
   from here.
 
 ### Brevo — still unconfigured, still honest

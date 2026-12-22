@@ -4,7 +4,7 @@ import { getDatabase } from '../db/connection.js';
 /**
  * Brevo delivery telemetry ingestion (Stage 13).
  *
- * Maps Brevo's transactional webhook events onto Talos's canonical event
+ * Maps Brevo's transactional webhook events onto Brandzy's canonical event
  * vocabulary and writes them to `email_events`, linked back to the dispatch
  * that produced them through the `email.dispatched` audit row.
  *
@@ -121,7 +121,7 @@ export class EmailDeliveryService {
   }
 
   /**
-   * Resolves the Talos dispatch behind a provider message id.
+   * Resolves the Brandzy dispatch behind a provider message id.
    * The send route writes `email.dispatched` with `entity_id = messageId`, so
    * that row is the join between provider telemetry and our own lineage.
    */

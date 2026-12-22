@@ -7,7 +7,7 @@
 --
 -- Privacy posture (deliberate, see docs/SECURITY.md):
 --   * No direct identifiers are persisted. The customer is referenced only by
---     the pseudonymous `shopify_customer_<id>` value Talos already stores on
+--     the pseudonymous `shopify_customer_<id>` value Brandzy already stores on
 --     orders (customer_ref); the webhook's email/phone fields are discarded on
 --     receipt and never written to disk or logs.
 --   * `orders_referenced` is a count, never the order identifiers themselves.

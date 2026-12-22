@@ -19,10 +19,10 @@ import { establishPaidAccess } from './helpers/paid-access.js';
 const SHOP = 'talos-oauth-test.myshopify.com';
 const CLIENT_ID = 'test-shopify-client-id';
 const CLIENT_SECRET = 'test-shopify-client-secret';
-const REDIRECT_URL = 'https://talos.test/api/commerce/shopify/oauth/callback';
+const REDIRECT_URL = 'https://brandzy.test/api/commerce/shopify/oauth/callback';
 const TOKEN = 'shpat_oauth_test_token_abc123';
 const FULL_SCOPE = 'read_products,read_inventory,read_orders';
-const WEBHOOK_CALLBACK = 'https://talos.test/api/webhooks/shopify';
+const WEBHOOK_CALLBACK = 'https://brandzy.test/api/webhooks/shopify';
 
 function signCallback(params: Record<string, string>, secret: string): string {
   const message = Object.keys(params)
@@ -58,7 +58,7 @@ function stubShopify(opts: {
           JSON.stringify(
             opts.graphqlBody ?? {
               data: {
-                shop: { name: 'Talos OAuth Test Shop', myshopifyDomain: SHOP, currencyCode: 'USD' },
+                shop: { name: 'Brandzy OAuth Test Shop', myshopifyDomain: SHOP, currencyCode: 'USD' },
               },
             }
           ),
@@ -92,7 +92,7 @@ function stubShopifyWebhooks(existingTopics: string[]): string[] {
       throw new Error(`Unexpected outbound fetch in test: ${u}`);
     }
     const body = JSON.parse(String(init?.body ?? '{}'));
-    if (String(body.query).includes('TalosWebhookSubscriptions')) {
+    if (String(body.query).includes('BrandzyWebhookSubscriptions')) {
       return jsonResponse({
         data: {
           webhookSubscriptions: {
@@ -105,7 +105,7 @@ function stubShopifyWebhooks(existingTopics: string[]): string[] {
         },
       });
     }
-    if (String(body.query).includes('TalosWebhookSubscriptionCreate')) {
+    if (String(body.query).includes('BrandzyWebhookSubscriptionCreate')) {
       created.push(body.variables.topic);
       return jsonResponse({
         data: {
@@ -119,7 +119,7 @@ function stubShopifyWebhooks(existingTopics: string[]): string[] {
         },
       });
     }
-    return jsonResponse({ data: { shop: { name: 'Talos Webhook Shop', myshopifyDomain: 'x.myshopify.com', currencyCode: 'USD' } } });
+    return jsonResponse({ data: { shop: { name: 'Brandzy Webhook Shop', myshopifyDomain: 'x.myshopify.com', currencyCode: 'USD' } } });
   });
   return created;
 }

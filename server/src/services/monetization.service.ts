@@ -67,7 +67,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
   INR: {
     starter: {
       planId: 'starter',
-      name: 'Talos Starter (India)',
+      name: 'Brandzy Starter (India)',
       currency: 'INR',
       amountMinorUnits: 89900, // ₹899 / month
       pricingStatus: 'approved',
@@ -79,7 +79,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
     },
     premium: {
       planId: 'premium',
-      name: 'Talos Premium (India)',
+      name: 'Brandzy Premium (India)',
       currency: 'INR',
       amountMinorUnits: 299900, // ₹2,999 / month
       pricingStatus: 'approved',
@@ -91,7 +91,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
     },
     enterprise: {
       planId: 'enterprise',
-      name: 'Talos Enterprise',
+      name: 'Brandzy Enterprise',
       currency: 'INR',
       amountMinorUnits: 799900, // ₹7,999 / month
       pricingStatus: 'approved',
@@ -103,7 +103,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
     },
     studio: {
       planId: 'studio',
-      name: 'Talos Studio (India)',
+      name: 'Brandzy Studio (India)',
       currency: 'INR',
       amountMinorUnits: 599900, // ₹5,999 / month — PROPOSED, pending cost validation
       pricingStatus: 'pending-validation',
@@ -117,7 +117,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
   USD: {
     starter: {
       planId: 'starter',
-      name: 'Talos Starter',
+      name: 'Brandzy Starter',
       currency: 'USD',
       amountMinorUnits: 19900, // $199 / month — legacy, pending pricing research
       pricingStatus: 'legacy-review',
@@ -129,7 +129,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
     },
     premium: {
       planId: 'premium',
-      name: 'Talos Premium',
+      name: 'Brandzy Premium',
       currency: 'USD',
       amountMinorUnits: 49900, // $499 / month — legacy, pending pricing research
       pricingStatus: 'legacy-review',
@@ -141,7 +141,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
     },
     enterprise: {
       planId: 'enterprise',
-      name: 'Talos Enterprise',
+      name: 'Brandzy Enterprise',
       currency: 'USD',
       amountMinorUnits: 89900, // $899 / month — legacy, pending pricing research (see F7)
       pricingStatus: 'legacy-review',
@@ -153,7 +153,7 @@ export const PLAN_DEFINITIONS: Record<CurrencyCode, Record<SubscriptionPlanId, P
     },
     studio: {
       planId: 'studio',
-      name: 'Talos Studio',
+      name: 'Brandzy Studio',
       currency: 'USD',
       amountMinorUnits: 0, // NOT PRICED — international pricing custom/unapproved
       pricingStatus: 'pending-approval',
@@ -452,8 +452,8 @@ export class MonetizationService {
     }
 
     const terms =
-      'Transparent Referral Disclosure: Talos partners with accredited domain registrars and may earn a referral fee if you register a domain through this link. Domain registration is optional.';
-    const referralUrl = `https://domains.google.com/registrar/search?searchTerm=${encodeURIComponent(suggestedDomain)}&utm_source=talos_operator`;
+      'Transparent Referral Disclosure: Brandzy partners with accredited domain registrars and may earn a referral fee if you register a domain through this link. Domain registration is optional.';
+    const referralUrl = `https://domains.google.com/registrar/search?searchTerm=${encodeURIComponent(suggestedDomain)}&utm_source=brandzy_operator`;
 
     return {
       recommended: true,

@@ -83,7 +83,7 @@ export interface ValidationResult {
   removedChannels: string[];
 }
 
-/** Channels Talos can actually plan for, with the source that enables them. */
+/** Channels Brandzy can actually plan for, with the source that enables them. */
 const CHANNEL_SOURCES: Record<string, { category: string; label: string; requiresSource?: string[] }> = {
   instagram: { category: 'social', label: 'Instagram', requiresSource: ['instagram'] },
   facebook: { category: 'social', label: 'Facebook Page', requiresSource: ['facebook'] },
@@ -116,7 +116,7 @@ export function describeAvailableChannels(context: CanonicalBusinessContext): {
     } else {
       unavailable.push({
         channel,
-        reason: `${spec.label} needs the ${spec.requiresSource.join(' or ')} source connected before Talos can plan for it.`,
+        reason: `${spec.label} needs the ${spec.requiresSource.join(' or ')} source connected before Brandzy can plan for it.`,
       });
     }
   }
@@ -229,7 +229,7 @@ export class RecommendationValidator {
           localFindings.push({
             code: 'unsupported_channel',
             severity: 'warning',
-            message: `Channel '${rawChannel}' is not a channel Talos can execute; it was removed from the plan.`,
+            message: `Channel '${rawChannel}' is not a channel Brandzy can execute; it was removed from the plan.`,
             strategyTitle: strategy.title,
             field: 'channels',
           });
@@ -287,7 +287,7 @@ export class RecommendationValidator {
         localFindings.push({
           code: 'absolute_claim',
           severity: 'warning',
-          message: `The phrasing '${absolute[0]}' promises an outcome Talos cannot verify.`,
+          message: `The phrasing '${absolute[0]}' promises an outcome Brandzy cannot verify.`,
           strategyTitle: strategy.title,
           field: 'rationale',
         });
@@ -443,7 +443,7 @@ export class RecommendationValidator {
 
     const statement =
       rows.length === 0
-        ? 'No valid evidence supports this analysis. Talos is withholding recommendations until observations exist.'
+        ? 'No valid evidence supports this analysis. Brandzy is withholding recommendations until observations exist.'
         : `${rows.length} valid observation(s) from ${sources.length} source(s). Evidence quality is '${grade}' (score ${score}).${
             conflicts > 0 ? ` ${conflicts} unresolved context conflict(s) reduce confidence.` : ''
           }`;

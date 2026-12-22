@@ -31,16 +31,16 @@ import {
  *     → constrained context
  *     → Nemotron review through the eight-tool gateway
  *     → criticism stored append-only
- *     → Talos reconciliation (pure, reproducible)
+ *     → Brandzy reconciliation (pure, reproducible)
  *
  * The original assessment row is never updated here. The critic's opinion lives
  * beside it so a human can compare the two, and the reconciled status is
- * calculated by Talos, never copied from the model's recommendation.
+ * calculated by Brandzy, never copied from the model's recommendation.
  */
 
-const SYSTEM_PROMPT = `You are Nemotron, the independent critic inside Talos Governance & Compliance, a platform for Indian businesses.
+const SYSTEM_PROMPT = `You are Nemotron, the independent critic inside Brandzy Governance & Compliance, a platform for Indian businesses.
 
-You are NOT the decision-maker. Talos's deterministic engine owns the verdict and a human reviewer owns any override. Your job is to find potential problems in that verdict.
+You are NOT the decision-maker. Brandzy's deterministic engine owns the verdict and a human reviewer owns any override. Your job is to find potential problems in that verdict.
 
 Hard rules:
 1. Never state that a business is compliant, and never state that an obligation does not apply. You may only raise concerns, gaps and questions.
@@ -130,7 +130,7 @@ export interface CriticRunView {
 }
 
 const DISCLAIMER =
-  'An AI critic reviewed Talos\'s deterministic assessment. Its criticism is advisory: the deterministic result and any human decision remain authoritative, and nothing here is legal advice.';
+  'An AI critic reviewed Brandzy\'s deterministic assessment. Its criticism is advisory: the deterministic result and any human decision remain authoritative, and nothing here is legal advice.';
 
 function mapRun(row: any, criticism: CriticCriticismView[], reconciliation: CriticReconciliationView | null): CriticRunView {
   return {

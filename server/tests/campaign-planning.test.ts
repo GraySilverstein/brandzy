@@ -38,7 +38,7 @@ describe('Natural-Language Campaign Planning Pipeline', () => {
     app = env.app;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `planner_${Date.now()}@talos.ai`,
+      email: `planner_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Campaign Planner',
       organizationName: 'Diwali Organics Co',
@@ -73,7 +73,7 @@ describe('Natural-Language Campaign Planning Pipeline', () => {
 
     // A second user with a marketer membership for role tests.
     const other = await request(app).post('/api/auth/register').send({
-      email: `marketer_${Date.now()}@talos.ai`,
+      email: `marketer_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Team Marketer',
       organizationName: 'Other Shop',
@@ -223,7 +223,7 @@ describe('Natural-Language Campaign Planning Pipeline', () => {
     const campaignId = created.body.campaign.id;
 
     const other = await request(app).post('/api/auth/register').send({
-      email: `outsider_${Date.now()}@talos.ai`,
+      email: `outsider_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Outsider',
       organizationName: 'Rival Store',

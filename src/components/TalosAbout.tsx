@@ -34,7 +34,7 @@ export const TalosAbout: React.FC = () => {
               Effective marketing depends on more than producing content. It requires an understanding of the business, the people it serves, its goals, its positioning, and its limitations.
             </p>
             <p>
-              Talos is designed to use that context to help businesses make more informed marketing decisions and translate them into practical work.
+              Brandzy is designed to use that context to help businesses make more informed marketing decisions and translate them into practical work.
             </p>
             <p className="talos-about-highlight">
               The aim is to connect the reasoning behind a marketing decision with what gets created next.

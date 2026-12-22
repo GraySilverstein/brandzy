@@ -57,9 +57,9 @@ export class MetaAdsConnector implements DataSourceConnector {
     supportsIncremental: true,
     docsUrl: 'https://developers.facebook.com/docs/marketing-apis',
     limitations: [
-      'Attribution windows are provider-defined; Talos reports the provider window it read',
+      'Attribution windows are provider-defined; Brandzy reports the provider window it read',
       'Conversion values are only available when the account has Meta Pixel/CAPI purchase events',
-      'Spend is returned in the ad account currency; Talos does not convert it',
+      'Spend is returned in the ad account currency; Brandzy does not convert it',
       'Read-only: campaign creation, edits, pausing and budget changes are not performed',
     ],
   };

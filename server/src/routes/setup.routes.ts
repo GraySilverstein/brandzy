@@ -6,7 +6,7 @@ import { SetupIntelligenceService } from '../setup/setup-intelligence.service.js
 /**
  * Setup Intelligence API.
  *
- * A read-only view over what Talos actually holds for the tenant: the
+ * A read-only view over what Brandzy actually holds for the tenant: the
  * business profile, connected sources, ingested records and the payment gate.
  * It never writes, never invents, and never reports an integration count as
  * onboarding progress. Every route derives the tenant from the session.

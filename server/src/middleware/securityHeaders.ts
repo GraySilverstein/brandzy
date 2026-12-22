@@ -5,11 +5,11 @@ import type { AuthenticatedRequest } from '../types/index.js';
  * Minimal security headers (no new dependency).
  *
  * - X-Content-Type-Options: nosniff — blocks MIME-sniffing XSS.
- * - X-Frame-Options: DENY — Talos is never embeddable (clickjacking).
+ * - X-Frame-Options: DENY — Brandzy is never embeddable (clickjacking).
  * - Referrer-Policy: strict-origin-when-cross-origin.
  * - Content-Security-Policy: baseline for the JSON API + SPA shell. The SPA
  *   needs Google Fonts + Firebase + Shopify CDN imagery; inline scripts are
- *   not used by the Talos bundle. Adjust directives only after testing the
+ *   not used by the Brandzy bundle. Adjust directives only after testing the
  *   built client, never by adding 'unsafe-inline'.
  * - HSTS is intentionally NOT set here: it must only be served over HTTPS in
  *   production. Enable it at the TLS-terminating proxy / host.

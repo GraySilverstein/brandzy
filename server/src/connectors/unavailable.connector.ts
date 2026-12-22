@@ -33,7 +33,7 @@ export class UnavailableConnector implements DataSourceConnector {
 
   public async sync(_input: SyncInput): Promise<SyncResult> {
     throw new ConnectorNotConfiguredError(
-      `${this.definition.name} sync is not available. Talos will not substitute sample or estimated data.`,
+      `${this.definition.name} sync is not available. Brandzy will not substitute sample or estimated data.`,
       this.definition.operatorRequirements
     );
   }
@@ -95,7 +95,7 @@ const BREVO: ConnectorDefinition = {
   docsUrl: 'https://developers.brevo.com/reference/get-email-campaigns',
   limitations: [
     'Transactional email statistics are separate from marketing campaign statistics in Brevo',
-    'Open rates are affected by provider privacy proxies; Talos reports them as provider-reported',
+    'Open rates are affected by provider privacy proxies; Brandzy reports them as provider-reported',
   ],
 };
 

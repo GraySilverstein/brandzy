@@ -1,4 +1,4 @@
-# Talos Development Tier Accounts (DEV ONLY)
+# Brandzy Development Tier Accounts (DEV ONLY)
 
 > These credentials work **only** against a local development database seeded
 > with `npx tsx server/scripts/seed-tier-accounts.ts`. The seeder refuses to
@@ -8,11 +8,11 @@
 
 | Tier | Email | Password | Plan | AI credits | Video credits |
 |---|---|---|---|---|---|
-| Free | free@talos.dev | TalosDev123! | none | 0 | 0 |
-| Starter | starter@talos.dev | TalosDev123! | starter | 200 | 0 |
-| Pro | pro@talos.dev | TalosDev123! | premium | 2000 | 5 |
-| Business | business@talos.dev | TalosDev123! | enterprise | 10000 | 20 |
-| Enterprise | enterprise@talos.dev | TalosDev123! | enterprise | 10000 | 20 |
+| Free | free@brandzy.dev | BrandzyDev123! | none | 0 | 0 |
+| Starter | starter@brandzy.dev | BrandzyDev123! | starter | 200 | 0 |
+| Pro | pro@brandzy.dev | BrandzyDev123! | premium | 2000 | 5 |
+| Business | business@brandzy.dev | BrandzyDev123! | enterprise | 10000 | 20 |
+| Enterprise | enterprise@brandzy.dev | BrandzyDev123! | enterprise | 10000 | 20 |
 
 What each tier experiences:
 

@@ -105,7 +105,7 @@ describe('Razorpay Webhook Lifecycle (signature, idempotency, billing transition
 
   async function registerOrg(tag: string) {
     const res = await request(app).post('/api/auth/register').send({
-      email: `rzp_${tag}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}@talos.ai`,
+      email: `rzp_${tag}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Razorpay Operator',
       organizationName: `Razorpay Test ${tag}`,

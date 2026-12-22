@@ -1,6 +1,6 @@
 -- 018 Governance critic foundation (Nemotron via OpenRouter).
 --
--- Talos remains the decision-maker. This migration only adds the storage the
+-- Brandzy remains the decision-maker. This migration only adds the storage the
 -- deterministic engine needs to (a) hold retrieved legal documents and their
 -- versions without promoting anything to "verified legislation", and (b)
 -- record an independent critic's criticism as immutable, append-only evidence
@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS governance_critic_runs (
   id TEXT PRIMARY KEY,
   organization_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
   assessment_id TEXT NOT NULL REFERENCES governance_assessments(id) ON DELETE CASCADE,
-  -- Talos-authored execution state; the model cannot set this.
+  -- Brandzy-authored execution state; the model cannot set this.
   status TEXT NOT NULL DEFAULT 'running'
     CHECK(status IN ('running', 'completed', 'incomplete', 'unavailable', 'failed')),
   provider TEXT,
@@ -132,7 +132,7 @@ CREATE TABLE IF NOT EXISTS governance_critic_items (
   confidence REAL,
   recommended_action TEXT NOT NULL DEFAULT '',
   requires_human_review INTEGER NOT NULL DEFAULT 0,
-  -- Reference validation: what the model cited vs. what Talos could verify.
+  -- Reference validation: what the model cited vs. what Brandzy could verify.
   valid_provision_ids_json TEXT NOT NULL DEFAULT '[]',
   invalid_provision_ids_json TEXT NOT NULL DEFAULT '[]',
   valid_evidence_ids_json TEXT NOT NULL DEFAULT '[]',
@@ -162,7 +162,7 @@ CREATE TABLE IF NOT EXISTS governance_critic_reconciliations (
   -- The deterministic engine's own verdict, copied verbatim.
   original_status TEXT NOT NULL,
   original_evidence_quality TEXT NOT NULL,
-  -- Talos-calculated outcome. Never copied from the model's recommendation.
+  -- Brandzy-calculated outcome. Never copied from the model's recommendation.
   reconciled_status TEXT NOT NULL,
   decision TEXT NOT NULL,
   human_review_required INTEGER NOT NULL DEFAULT 0,

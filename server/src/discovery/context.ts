@@ -17,7 +17,7 @@ import type {
  *
  * Two rules shape this file:
  *
- *  1. Compliance is decided by Talos's stored regulatory library, never by a
+ *  1. Compliance is decided by Brandzy's stored regulatory library, never by a
  *     model. A check is included because a deterministic keyword mapping found
  *     the business fact that makes it relevant, and a citation is included only
  *     when an operator has verified the source *and* the provision. When that
@@ -170,7 +170,7 @@ function citationFor(source: RegulatorySource, provision: RegulatoryProvision): 
     jurisdiction: String(source.jurisdiction ?? '').slice(0, 120) || undefined,
     sectionRef: String(provision.sectionRef).slice(0, 120),
     clauseRef: provision.clauseRef ? String(provision.clauseRef).slice(0, 120) : null,
-    // Only verbatim text is ever shown as a quotation; Talos's reading is kept
+    // Only verbatim text is ever shown as a quotation; Brandzy's reading is kept
     // separate by the library and is not exposed as if it were the law.
     excerpt: provision.isDirectQuotation && provision.excerpt ? String(provision.excerpt).slice(0, 1200) : null,
     isDirectQuotation: Boolean(provision.isDirectQuotation),
@@ -182,7 +182,7 @@ function citationFor(source: RegulatorySource, provision: RegulatoryProvision): 
     expiryDate: source.expiryDate,
     verifiedAt: provision.verifiedAt ?? source.lastVerifiedAt,
     limitations: [
-      'Applicability rests on the business facts you supplied, which Talos has not independently verified.',
+      'Applicability rests on the business facts you supplied, which Brandzy has not independently verified.',
       ...(provision.effectiveDate ? [`Provision effective from ${provision.effectiveDate}.`] : []),
       ...(source.expiryDate ? [`Source expiry recorded as ${source.expiryDate}.`] : []),
     ],
@@ -223,9 +223,9 @@ export function buildGovernanceBlock(input: {
     const applicability: GovernanceCheckView['applicability'] = inScope ? 'applies' : 'unknown';
     const applicabilityReason = inScope
       ? relevant
-        ? 'Included because the facts you described match what this requirement covers. Applicability rests on your own description, which Talos has not verified.'
-        : 'Talos could not establish from your answers whether this requirement applies.'
-      : 'Talos’s verified regulatory library currently covers Indian requirements only, and your operating jurisdiction was not established. Applicability is unknown rather than assumed, so no provision is cited.';
+        ? 'Included because the facts you described match what this requirement covers. Applicability rests on your own description, which Brandzy has not verified.'
+        : 'Brandzy could not establish from your answers whether this requirement applies.'
+      : 'Brandzy’s verified regulatory library currently covers Indian requirements only, and your operating jurisdiction was not established. Applicability is unknown rather than assumed, so no provision is cited.';
 
     const evidence: NonNullable<GovernanceCheckView['evidence']> = {
       availability: citations.length > 0 ? 'verified_citation' : 'insufficient_evidence',
@@ -266,7 +266,7 @@ export function buildGovernanceBlock(input: {
     assessedByTalos: true,
     checks,
     note: [
-      'This block is produced by Talos’s deterministic regulatory library, not by an AI model. A requirement appears here only with a verified source and provision from that library; where verification has not happened, the check says so.',
+      'This block is produced by Brandzy’s deterministic regulatory library, not by an AI model. A requirement appears here only with a verified source and provision from that library; where verification has not happened, the check says so.',
       legal.length
         ? 'Citations marked “legal obligation” are verified provisions from official sources. Industry standards and platform policies are labelled separately and are not law.'
         : 'No verified legal provision was available for the checks below, so nothing here is presented as a legal finding.',
@@ -336,7 +336,7 @@ export function buildSourceUsage(organizationId: string | null): SourceUsage {
  * Record which verified provisions a stored report relied on.
  *
  * The report itself is immutable. This ledger exists so that when evidence is
- * later superseded, withdrawn or expires, Talos can identify the reports that
+ * later superseded, withdrawn or expires, Brandzy can identify the reports that
  * relied on it and flag those citations — without rewriting history.
  */
 export function recordReportCitations(

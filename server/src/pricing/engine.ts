@@ -170,7 +170,7 @@ export class CustomerPricingEngine {
     if (!input.businessStage) missingInformation.push('Business stage');
     if (requirements.campaignsPerMonth === null) missingInformation.push('Approximate campaigns per month');
     if (requirements.connectedChannels === null) missingInformation.push('Channels you publish to');
-    if (!input.aiNeeds || input.aiNeeds.length === 0) missingInformation.push('What you want Talos to handle');
+    if (!input.aiNeeds || input.aiNeeds.length === 0) missingInformation.push('What you want Brandzy to handle');
 
     const assumptions: string[] = [];
     if (requirements.aiActionsPerMonth !== null) {
@@ -186,7 +186,7 @@ export class CustomerPricingEngine {
     const reasons: RecommendationReason[] = [];
 
     if (currency === 'USD') {
-      // International pricing is quote-based in the backend. Talos does not
+      // International pricing is quote-based in the backend. Brandzy does not
       // invent a dollar price for a product that is not approved for sale.
       configuration = {
         kind: 'custom_quote',
@@ -207,7 +207,7 @@ export class CustomerPricingEngine {
       reasons.push({
         requirement: 'billing_region',
         statement:
-          'International customers receive a manual quote; Talos does not display an unapproved USD price as if it were available for purchase.',
+          'International customers receive a manual quote; Brandzy does not display an unapproved USD price as if it were available for purchase.',
       });
     } else if (requirements.campaignsPerMonth === null || requirements.connectedChannels === null) {
       configuration = {
@@ -228,7 +228,7 @@ export class CustomerPricingEngine {
       reasons.push({
         requirement: 'missing_information',
         statement:
-          'Talos cannot price a configuration responsibly until it knows your campaign volume and the channels you publish to.',
+          'Brandzy cannot price a configuration responsibly until it knows your campaign volume and the channels you publish to.',
       });
     } else {
       const standard = this.selectStandardPlan(requirements, currency);
@@ -493,7 +493,7 @@ export class CustomerPricingEngine {
         priceLines,
         additionalUsageNote: needsMotion
           ? `${definition.motionCreditsIncluded} Motion Studio video credits are included each month; additional credits are billed separately.`
-          : 'Work beyond the included allowances is not purchased automatically — Talos asks before anything extra is charged.',
+          : 'Work beyond the included allowances is not purchased automatically — Brandzy asks before anything extra is charged.',
       };
 
       const reasons: RecommendationReason[] = [
@@ -521,7 +521,7 @@ export class CustomerPricingEngine {
       if (missing.length > 0) {
         reasons.push({
           requirement: 'plan_comparison',
-          statement: `Talos did not recommend the smaller option because ${missing[0]}`,
+          statement: `Brandzy did not recommend the smaller option because ${missing[0]}`,
         });
       }
 
@@ -620,7 +620,7 @@ export class CustomerPricingEngine {
     const reasons: RecommendationReason[] = [
       {
         requirement: 'campaign_volume',
-        statement: `Your requirements exceed every standard plan, so Talos built a configuration sized to ${configuration.campaignsIncluded} campaigns, ${configuration.channelsIncluded} channels and ${configuration.aiActionsIncluded?.toLocaleString('en-IN')} AI actions per month.`,
+        statement: `Your requirements exceed every standard plan, so Brandzy built a configuration sized to ${configuration.campaignsIncluded} campaigns, ${configuration.channelsIncluded} channels and ${configuration.aiActionsIncluded?.toLocaleString('en-IN')} AI actions per month.`,
       },
     ];
     for (const line of configuration.priceLines) {
@@ -639,7 +639,7 @@ export class CustomerPricingEngine {
       case 'tailored_configuration':
         return 'Review the component breakdown and confirm the tailored configuration. Nothing is charged until you approve it.';
       case 'custom_quote':
-        return 'Share your business details with the Talos team to receive a written quote for international billing.';
+        return 'Share your business details with the Brandzy team to receive a written quote for international billing.';
       default:
         return 'Add your campaign volume and channels to receive a priced recommendation.';
     }
@@ -701,7 +701,7 @@ export class CustomerPricingEngine {
 
     if (features.size === 1) {
       // No explicit capability request: every business still gets planning and
-      // strategy, and content generation is the default use of Talos.
+      // strategy, and content generation is the default use of Brandzy.
       features.add('marketing_strategy');
       features.add('content_generation');
     }

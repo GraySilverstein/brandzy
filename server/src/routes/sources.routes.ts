@@ -73,7 +73,7 @@ router.get('/runs', authenticateUser, enforceTenantBoundary(), (req: Request, re
 /**
  * GET /api/sources/:connectorId/oauth/start
  * Starts a provider authorization. The returned URL belongs to the provider;
- * no Talos credential is included.
+ * no Brandzy credential is included.
  */
 router.get(
   '/:connectorId/oauth/start',

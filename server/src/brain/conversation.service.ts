@@ -19,7 +19,7 @@ import type {
  *
  * Division of authority, which everything below obeys:
  *
- *  - Talos (this file) decides the intent, which facts are relevant, which single
+ *  - Brandzy (this file) decides the intent, which facts are relevant, which single
  *    question to ask, what the recommendation is and which pillar it serves.
  *  - The AI provider, when one is configured, may only *rephrase* that answer in
  *    the user's language. It cannot add a number, a claim, a fact, a
@@ -45,7 +45,7 @@ type Intent =
 
 const INTENT_PATTERNS: Array<{ intent: Intent; pattern: RegExp }> = [
   { intent: 'governance', pattern: /\b(complian\w*|regulat\w*|licen\w*|gst|legal|tax|law|permit|fssai|msme|incorporat\w*)\b/i },
-  { intent: 'pricing', pattern: /\b(price|pricing|plan|plans|subscription|upgrade|billing|invoice|charge|cost of talos)\b/i },
+  { intent: 'pricing', pattern: /\b(price|pricing|plan|plans|subscription|upgrade|billing|invoice|charge|cost of brandzy)\b/i },
   { intent: 'objectives', pattern: /\b(objective|objectives|goal|goals|progress|deadline|target|kpi)\b/i },
   { intent: 'marketing', pattern: /\b(market\w*|advertis\w*|campaign|acquisition|leads?|ads?|social media|instagram|content|seo)\b/i },
   { intent: 'profitability', pattern: /\b(profit\w*|margin\w*|costs?|expense\w*|cash ?flow|burn|unit economics)\b/i },
@@ -110,7 +110,7 @@ const QUESTIONS: BrainQuestion[] = [
   {
     id: 'business_description',
     prompt: 'In your own words, what does your business sell, and who buys it?',
-    why: 'Everything else Talos recommends depends on knowing what the business actually does.',
+    why: 'Everything else Brandzy recommends depends on knowing what the business actually does.',
     answerKind: 'text',
     factKey: 'business_description',
     domain: 'identity',
@@ -120,7 +120,7 @@ const QUESTIONS: BrainQuestion[] = [
   {
     id: 'revenue_baseline',
     prompt: 'What was your revenue in the last full month? A rough figure is fine — say "not sure" if you do not track it.',
-    why: 'Without a starting figure Talos cannot set a growth objective, and it will not guess one.',
+    why: 'Without a starting figure Brandzy cannot set a growth objective, and it will not guess one.',
     answerKind: 'number',
     factKey: 'revenue_baseline',
     domain: 'financial',
@@ -131,7 +131,7 @@ const QUESTIONS: BrainQuestion[] = [
   {
     id: 'revenue_unit',
     prompt: 'Is that figure monthly revenue in rupees, or in another currency?',
-    why: 'Talos needs the unit before the number can be compared with a target.',
+    why: 'Brandzy needs the unit before the number can be compared with a target.',
     answerKind: 'choice',
     options: ['INR per month', 'USD per month', 'Other currency', 'It varies a lot'],
     factKey: 'revenue_unit',
@@ -175,7 +175,7 @@ const QUESTIONS: BrainQuestion[] = [
   {
     id: 'operating_region',
     prompt: 'Which country and state do you operate from?',
-    why: 'Regulatory evidence is jurisdiction-specific; Talos will not cite a source that does not apply.',
+    why: 'Regulatory evidence is jurisdiction-specific; Brandzy will not cite a source that does not apply.',
     answerKind: 'text',
     factKey: 'operating_region',
     domain: 'identity',
@@ -185,7 +185,7 @@ const QUESTIONS: BrainQuestion[] = [
   {
     id: 'compliance_scope',
     prompt: 'Which registrations does the business already hold — for example GST, Udyam/MSME, FSSAI or a shop licence?',
-    why: 'Talos can only reason about what is registered if you tell it; it will not assume a registration exists.',
+    why: 'Brandzy can only reason about what is registered if you tell it; it will not assume a registration exists.',
     answerKind: 'text',
     factKey: 'registrations_held',
     domain: 'operations',
@@ -238,7 +238,7 @@ function evidenceSummary(context: BrainContext): string {
   const provided = context.facts.filter((f) => f.evidenceClass === 'business_provided');
   const hypotheses = context.facts.filter((f) => f.evidenceClass === 'ai_hypothesis');
   if (measured.length === 0 && provided.length === 0) {
-    return 'Talos holds no business records for this workspace yet, so anything below would be a guess. Nothing is guessed here.';
+    return 'Brandzy holds no business records for this workspace yet, so anything below would be a guess. Nothing is guessed here.';
   }
   const parts: string[] = [];
   if (measured.length > 0) parts.push(`${measured.length} measured figure${measured.length === 1 ? '' : 's'} from connected data`);
@@ -262,7 +262,7 @@ function objectiveAction(context: BrainContext, pillar: Pillar): BrainSuggestedA
     kind: 'create_objective',
     label: `Set a baseline for "${candidate.title}"`,
     description:
-      'This objective has no recorded starting value. Add one and Talos can measure real progress instead of an estimate.',
+      'This objective has no recorded starting value. Add one and Brandzy can measure real progress instead of an estimate.',
     requiresConfirmation: true,
     payload: { objectiveId: candidate.id, metric: candidate.metric, unit: candidate.unit },
     evidenceClass: 'business_provided',
@@ -307,7 +307,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
         factsUsed.push('assessment:latest');
       } else {
         lines.push(
-          'There is no completed Business Discovery assessment for this workspace, so Talos has no scored baseline to grow from.'
+          'There is no completed Business Discovery assessment for this workspace, so Brandzy has no scored baseline to grow from.'
         );
       }
 
@@ -316,12 +316,12 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
         factsUsed.push(measuredRevenue.key);
       } else if (statedRevenue) {
         lines.push(
-          `You reported revenue of ${statedRevenue.value}. That is your statement, not an independently verified figure, and Talos will treat it as such.`
+          `You reported revenue of ${statedRevenue.value}. That is your statement, not an independently verified figure, and Brandzy will treat it as such.`
         );
         factsUsed.push(statedRevenue.key);
       } else {
         lines.push(
-          'Talos has no revenue figure — measured or stated — so it will not compute a growth percentage, a projection or a target it cannot measure.'
+          'Brandzy has no revenue figure — measured or stated — so it will not compute a growth percentage, a projection or a target it cannot measure.'
         );
         limitations.push('No revenue baseline: growth percentages are withheld until one exists.');
       }
@@ -377,7 +377,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
       if (context.conflicts.length > 0) {
         const conflict = context.conflicts[0];
         lines.push(
-          `One record conflicts: ${conflict.statements.map((s) => `"${s.value}" (${s.provenance})`).join(' vs ')}. Talos keeps both and will not silently pick one.`
+          `One record conflicts: ${conflict.statements.map((s) => `"${s.value}" (${s.provenance})`).join(' vs ')}. Brandzy keeps both and will not silently pick one.`
         );
         limitations.push('Conflicting records present; confirm the current value.');
       }
@@ -398,7 +398,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
         actions.push({
           kind: 'open_assessment',
           label: 'Run a Business Discovery assessment',
-          description: 'Scored, evidence-labelled baseline for the six dimensions Talos measures.',
+          description: 'Scored, evidence-labelled baseline for the six dimensions Brandzy measures.',
           requiresConfirmation: true,
           payload: { type: 'business' },
           evidenceClass: 'business_provided',
@@ -412,7 +412,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
           kind: 'connect_data',
           label: 'Supply sales records',
           description:
-            'Connect Shopify or WooCommerce to read real orders, import the product CSV, or state the figure — Talos labels a stated figure as yours, never as measured.',
+            'Connect Shopify or WooCommerce to read real orders, import the product CSV, or state the figure — Brandzy labels a stated figure as yours, never as measured.',
           requiresConfirmation: true,
           payload: {
             connectorId: 'shopify',
@@ -433,12 +433,12 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
       const lines = [
         marginMetric
           ? `Measured: ${marginMetric.label} = ${marginMetric.value} (${marginMetric.provenance}).`
-          : 'Talos has no measured margin, cost or cash-flow figure for this workspace, so it will not estimate one.',
+          : 'Brandzy has no measured margin, cost or cash-flow figure for this workspace, so it will not estimate one.',
       ];
       if (marginMetric) factsUsed.push(marginMetric.key);
       else limitations.push('No cost or margin data: no profitability projection is produced.');
       lines.push(
-        'Profitability work in Talos uses Performance Intelligence: connect a sales source so unit economics come from orders rather than assumption.'
+        'Profitability work in Brandzy uses Performance Intelligence: connect a sales source so unit economics come from orders rather than assumption.'
       );
       answer = lines.join(' ');
       if (!marginMetric) {
@@ -446,7 +446,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
           kind: 'connect_data',
           label: 'Connect your sales data',
           description:
-            'Authorized connection only. Talos reads orders and never guesses them. A product CSV import or a stated figure works too.',
+            'Authorized connection only. Brandzy reads orders and never guesses them. A product CSV import or a stated figure works too.',
           requiresConfirmation: true,
           payload: {
             connectorId: 'shopify',
@@ -473,7 +473,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
         lines.push(`Channels on record: ${channels.map((c) => c.value).join('; ')}.`);
         factsUsed.push(...channels.map((c) => c.key));
       } else {
-        lines.push('Talos has no record of which channels actually bring customers in, so it will not recommend a budget split.');
+        lines.push('Brandzy has no record of which channels actually bring customers in, so it will not recommend a budget split.');
         limitations.push('No channel data: no spend recommendation is made.');
       }
       if (summary) {
@@ -489,7 +489,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
           kind: 'connect_data',
           label: 'Connect an ads or commerce source',
           description:
-            'Lets Talos measure cost per acquisition instead of assuming one. A stated spend figure works too.',
+            'Lets Brandzy measure cost per acquisition instead of assuming one. A stated spend figure works too.',
           requiresConfirmation: true,
           payload: {
             connectorId: 'meta_ads',
@@ -508,7 +508,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
         const obligations = g.citations.filter((c) => c.obligationClass === 'legal_obligation');
         const policies = g.citations.filter((c) => c.obligationClass === 'platform_policy');
         lines.push(
-          `The latest report carries ${g.citations.length} citation${g.citations.length === 1 ? '' : 's'}: ${obligations.length} legal obligation${obligations.length === 1 ? '' : 's'} and ${policies.length} Talos platform polic${policies.length === 1 ? 'y' : 'ies'}, labelled separately.`
+          `The latest report carries ${g.citations.length} citation${g.citations.length === 1 ? '' : 's'}: ${obligations.length} legal obligation${obligations.length === 1 ? '' : 's'} and ${policies.length} Brandzy platform polic${policies.length === 1 ? 'y' : 'ies'}, labelled separately.`
         );
         for (const citation of g.citations.slice(0, 3)) {
           lines.push(`• ${citation.title}, ${citation.sectionRef} — ${citation.checkTitle}.`);
@@ -516,7 +516,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
         factsUsed.push('governance:citations');
       }
       lines.push(
-        'Talos will not declare your business compliant. It reports what a verified source says and, where the evidence is missing, says so.'
+        'Brandzy will not declare your business compliant. It reports what a verified source says and, where the evidence is missing, says so.'
       );
       limitations.push('Legal compliance is not assessed by AI; only verified sources are cited.');
       answer = lines.join(' ');
@@ -537,7 +537,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
       const lines = [
         region
           ? `Your workspace is set to ${region === 'INTL' ? 'international' : 'India'} pricing, so the regional catalogue for that book applies.`
-          : 'No operating region is set yet, so Talos cannot choose between the India and international price books.',
+          : 'No operating region is set yet, so Brandzy cannot choose between the India and international price books.',
         capabilities.length > 0
           ? `Your current plan includes: ${capabilities.slice(0, 6).join(', ')}.`
           : 'No active subscription entitlements were found for this workspace.',
@@ -561,7 +561,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
       answer =
         ops.length > 0
           ? `On record: ${ops.map((o) => `${o.label} — ${o.value}`).join('; ')}.`
-          : 'Talos has no inventory, supplier or capacity data for this workspace yet, so it will not propose an operational change.';
+          : 'Brandzy has no inventory, supplier or capacity data for this workspace yet, so it will not propose an operational change.';
       factsUsed.push(...ops.map((o) => o.key));
       if (ops.length === 0) limitations.push('No operational data: no process recommendation is made.');
       break;
@@ -571,7 +571,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
       const latest = context.assessments.latest;
       answer = latest
         ? `The most recent assessment (v${latest.version}) scored ${latest.overall}/100, band "${latest.band}". ${context.assessments.total} assessment${context.assessments.total === 1 ? '' : 's'} on record; historical versions are preserved, never overwritten.`
-        : 'No Business Discovery assessment exists for this workspace yet. Talos can validate an idea or assess an operating business, and both produce a scored, evidence-labelled report.';
+        : 'No Business Discovery assessment exists for this workspace yet. Brandzy can validate an idea or assess an operating business, and both produce a scored, evidence-labelled report.';
       if (latest) factsUsed.push('assessment:latest');
       else
         actions.push({
@@ -588,7 +588,7 @@ function composeAnswer(context: BrainContext, intent: Intent, message: string): 
     case 'onboarding':
     default: {
       const lines = [
-        `Here is what Talos currently understands about ${context.businessName}: ${context.completeness.statement}`,
+        `Here is what Brandzy currently understands about ${context.businessName}: ${context.completeness.statement}`,
       ];
       if (context.industry) lines.push(`Industry: ${context.industry}.`);
       if (context.businessModel) lines.push(`Model: ${context.businessModel}.`);

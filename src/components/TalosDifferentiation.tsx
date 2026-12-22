@@ -16,7 +16,7 @@ export const TalosDifferentiation: React.FC = () => {
               Many marketing workflows begin with a request to generate something: a post, an advertisement, an email, or a campaign.
             </p>
             <p className="talos-differentiation-body">
-              Talos is being designed around a different starting point: understanding the business and why a particular piece of marketing should exist.
+              Brandzy is being designed around a different starting point: understanding the business and why a particular piece of marketing should exist.
             </p>
           </div>
 

@@ -17,7 +17,7 @@ const router = Router();
 /**
  * POST /api/webhooks/shopify
  *
- * Public endpoint (Shopify cannot present a Talos session), authenticated
+ * Public endpoint (Shopify cannot present a Brandzy session), authenticated
  * exclusively by the HMAC signature over the raw request body.
  *
  * Ordering is deliberate:
@@ -34,7 +34,7 @@ const router = Router();
 /**
  * POST /api/webhooks/woocommerce?accountId=<id>
  *
- * Public by design: WooCommerce cannot present a Talos session. The delivery
+ * Public by design: WooCommerce cannot present a Brandzy session. The delivery
  * is authenticated by the HMAC-SHA256 signature over the exact raw bytes using
  * the shared webhook secret, then deduplicated on the delivery id and applied
  * inline. A 2xx means applied or already applied — never merely queued.
@@ -114,7 +114,7 @@ router.post('/shopify', (req: Request, res: Response) => {
 /**
  * POST /api/webhooks/razorpay
  *
- * Public endpoint (Razorpay cannot present a Talos session), authenticated
+ * Public endpoint (Razorpay cannot present a Brandzy session), authenticated
  * exclusively by the HMAC-SHA256 signature over the raw request body, as
  * documented at https://razorpay.com/docs/webhooks/validate-test
  *
@@ -176,7 +176,7 @@ router.post('/razorpay', (req: Request, res: Response) => {
 /**
  * POST /api/webhooks/paddle
  *
- * Public endpoint (Paddle cannot present a Talos session), authenticated
+ * Public endpoint (Paddle cannot present a Brandzy session), authenticated
  * exclusively by the HMAC-SHA256 signature over the raw request body.
  * Same ordering as Razorpay: verify -> associate -> deduplicate -> persist
  * -> enqueue -> acknowledge with 2xx. Acknowledgement means receipt recorded,
@@ -212,7 +212,7 @@ router.post('/paddle', (req: Request, res: Response) => {
  * POST /api/webhooks/brevo
  *
  * Brevo delivery-event webhook: sent, delivered, opened, clicked, bounced,
- * complaint, unsubscribed. Public by design (Brevo holds no Talos session),
+ * complaint, unsubscribed. Public by design (Brevo holds no Brandzy session),
  * authenticated only by the credential the operator configured on the Brevo
  * webhook — see brevo-webhook.verifier.ts for why that is a shared secret and
  * not an HMAC signature: Brevo signs nothing.

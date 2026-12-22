@@ -1,6 +1,6 @@
 // Frontend consent enforcement: single source of truth for cookie prefs.
 // TalosCookieBanner persists prefs to localStorage and dispatches
-// talos_cookie_consent_updated. All non-essential tracking must consult
+// brandzy_cookie_consent_updated. All non-essential tracking must consult
 // these helpers — never read localStorage directly.
 
 export interface CookiePrefs {
@@ -9,7 +9,7 @@ export interface CookiePrefs {
   marketing: boolean;
 }
 
-const STORAGE_KEY = 'talos_cookie_consent_v1';
+const STORAGE_KEY = 'brandzy_cookie_consent_v1';
 
 export function readCookiePrefs(): CookiePrefs {
   try {
@@ -54,6 +54,6 @@ export function onConsentChange(cb: (prefs: CookiePrefs) => void): () => void {
     const detail = (e as CustomEvent<CookiePrefs>).detail;
     if (detail) cb({ essential: true, analytics: Boolean(detail.analytics), marketing: Boolean(detail.marketing) });
   };
-  window.addEventListener('talos_cookie_consent_updated', handler as EventListener);
-  return () => window.removeEventListener('talos_cookie_consent_updated', handler as EventListener);
+  window.addEventListener('brandzy_cookie_consent_updated', handler as EventListener);
+  return () => window.removeEventListener('brandzy_cookie_consent_updated', handler as EventListener);
 }

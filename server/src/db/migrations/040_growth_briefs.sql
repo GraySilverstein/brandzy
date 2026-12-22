@@ -5,7 +5,7 @@
 -- rows are never updated in place except for the generating→ready/failed
 -- transition of the row the worker owns. Evidence is pinned at generation
 -- time (context_version + evidence_ids_json) so a Brief is always traceable
--- to what Talos actually knew. Expensive generation never runs inline: the
+-- to what Brandzy actually knew. Expensive generation never runs inline: the
 -- request path only inserts the 'generating' row and enqueues a
 -- background job; the worker fills in the sections.
 CREATE TABLE IF NOT EXISTS growth_briefs (

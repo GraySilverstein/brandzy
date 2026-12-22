@@ -7,7 +7,7 @@ import type { Response, NextFunction } from 'express';
 /**
  * Operational features that process a specific business's own operational data.
  *
- * Talos policy: none of these may begin until the backend has verified a real
+ * Brandzy policy: none of these may begin until the backend has verified a real
  * payment for the organization AND the organization has granted the consent
  * each feature depends on. Payment does not imply consent, and a frontend
  * "payment success" redirect is never evidence of payment.
@@ -239,7 +239,7 @@ export class EntitlementService {
       blockers.push({
         code: 'PAYMENT_REQUIRED',
         message:
-          'A backend-verified payment is required before Talos can process this business\'s operational data.',
+          'A backend-verified payment is required before Brandzy can process this business\'s operational data.',
         details: {
           lastOrderStatus: payment.lastOrderStatus,
           testPaymentRejected: payment.isTestMode && !this.testPaymentsAcceptable(),
@@ -292,7 +292,7 @@ export class EntitlementService {
       throw new AppError(
         402,
         'PAYMENT_REQUIRED',
-        'Talos cannot process this organization\'s operational data until payment is verified. Complete checkout first.',
+        'Brandzy cannot process this organization\'s operational data until payment is verified. Complete checkout first.',
         { blockers: gate.blockers, feature }
       );
     }

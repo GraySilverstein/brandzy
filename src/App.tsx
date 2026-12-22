@@ -78,8 +78,8 @@ const TalosAppContent: React.FC = () => {
         }
       }
     };
-    window.addEventListener('talos:welcome-brain', welcome);
-    return () => window.removeEventListener('talos:welcome-brain', welcome);
+    window.addEventListener('brandzy:welcome-brain', welcome);
+    return () => window.removeEventListener('brandzy:welcome-brain', welcome);
   }, []);
   // Workspace → Discovery handoff (Phase 2): the dashboard greeting routes a
   // `run_assessment` next step here. Discovery unmounts the workspace and
@@ -91,8 +91,8 @@ const TalosAppContent: React.FC = () => {
       setViewDiscovery(true);
       window.history.pushState({}, '', '/discovery');
     };
-    window.addEventListener('talos:open-discovery', open);
-    return () => window.removeEventListener('talos:open-discovery', open);
+    window.addEventListener('brandzy:open-discovery', open);
+    return () => window.removeEventListener('brandzy:open-discovery', open);
   }, []);
   // The Business Brain is a window over the workspace, not a separate product:
   // one shared intelligence layer reachable from anywhere the owner is working.
@@ -145,6 +145,7 @@ const TalosAppContent: React.FC = () => {
       '/privacy',
       '/terms',
       '/cookies',
+      '/how-brandzy-handles-your-data',
       '/how-talos-handles-your-data',
       '/trust',
       '/governance',
@@ -160,7 +161,10 @@ const TalosAppContent: React.FC = () => {
       return;
     }
 
-    if (path === '/how-talos-handles-your-data') {
+    if (path === '/how-brandzy-handles-your-data' || path === '/how-talos-handles-your-data') {
+      if (path === '/how-talos-handles-your-data' && typeof window !== 'undefined') {
+        window.history.replaceState({}, '', '/how-brandzy-handles-your-data');
+      }
       setLegalModalTab('data_handling');
       setLegalModalOpen(true);
     } else if (path === '/privacy') {
@@ -304,7 +308,7 @@ const TalosAppContent: React.FC = () => {
     return (
       <div id="pwb-body-wrap" className="talos-body-wrap">
         {/* Discovery shares the workspace atmosphere so it reads as a native
-            Talos workspace, not a standalone microsite. No behavior change. */}
+            Brandzy workspace, not a standalone microsite. No behavior change. */}
         <TalosBackdrop mode="workspace" />
         <AmbientLightField />
       <Suspense

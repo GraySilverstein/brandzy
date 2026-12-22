@@ -17,13 +17,13 @@ import {
 /**
  * Deterministic Business Discovery engine.
  *
- * Everything here runs in Talos's own code: scores, evidence labels, gaps,
+ * Everything here runs in Brandzy's own code: scores, evidence labels, gaps,
  * roadmap and KPIs. Consequences that matter for honesty:
  *
  *  - Market size, competitor revenue, demand and financial projections are never
  *    produced. The engine has no data source for them, so it says so.
  *  - Every statement carries a basis. `user_input` means the reader supplied it,
- *    `model_reasoning` means Talos derived it from what they said, `estimate`
+ *    `model_reasoning` means Brandzy derived it from what they said, `estimate`
  *    means it is a judgement, `unknown` means it is missing.
  *  - A thin answer produces a low score and an explicit evidence gap, not a
  *    confident-sounding paragraph.
@@ -81,7 +81,7 @@ function listOrDefault(values: string[], fallback: string): string[] {
   return values.length > 0 ? values : [fallback];
 }
 
-/** Business goals → the Talos capability that would actually support them. */
+/** Business goals → the Brandzy capability that would actually support them. */
 const GOAL_CAPABILITY: Record<string, { name: string; why: string }> = {
   revenue_growth: {
     name: 'Business Intelligence',
@@ -329,7 +329,7 @@ function scoreDimensionsForBusiness(a: ReturnType<typeof BusinessAnswersSchema.p
       'competitive',
       'Competitive position',
       0,
-      'No competitor information was supplied. Talos has not compared you to any other business in this assessment.',
+      'No competitor information was supplied. Brandzy has not compared you to any other business in this assessment.',
       'unknown'
     ),
     dimension(
@@ -466,7 +466,7 @@ export interface BuildReportInput {
 }
 
 /**
- * The action a gap calls for, and which Talos pillars it draws on. Text is
+ * The action a gap calls for, and which Brandzy pillars it draws on. Text is
  * deliberately operational — it describes work the reader can do this week, not
  * a feature to buy.
  */
@@ -583,7 +583,7 @@ function recommendationsFor(dimensions: Dimension[]): Recommendation[] {
       text: action.text,
       addresses: dimension.label,
       pillars: action.pillars,
-      // The recommendation itself is Talos's judgement, whatever the underlying
+      // The recommendation itself is Brandzy's judgement, whatever the underlying
       // dimension was based on.
       provenance: 'model_reasoning',
       measure: action.measure,
@@ -654,8 +654,8 @@ export function buildDeterministicReport(input: BuildReportInput): DiscoveryRepo
   if (gaps.length === 0) gaps.push('No major evidence gap was detected from the answers provided — verify before relying on that.');
 
   const providerNote = input.provider.aiUsed
-    ? `Narrative assistance: ${input.provider.name}${input.provider.model ? ` (${input.provider.model})` : ''}. Scores, evidence labels and roadmap were produced by Talos's deterministic engine.`
-    : 'No AI provider was used. This report is produced entirely by Talos\'s deterministic assessment engine from the information you provided.';
+    ? `Narrative assistance: ${input.provider.name}${input.provider.model ? ` (${input.provider.model})` : ''}. Scores, evidence labels and roadmap were produced by Brandzy's deterministic engine.`
+    : 'No AI provider was used. This report is produced entirely by Brandzy\'s deterministic assessment engine from the information you provided.';
 
   const ideaAnswers = answers as ReturnType<typeof IdeaAnswersSchema.parse>;
   const businessAnswers = answers as ReturnType<typeof BusinessAnswersSchema.parse>;

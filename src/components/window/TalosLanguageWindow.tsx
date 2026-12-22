@@ -12,7 +12,7 @@ import {
  * Language selection window.
  *
  * The preference is platform-wide, not Business-Brain-only: a Marketing-only
- * customer sets it once and Talos honours it everywhere. Several languages can be
+ * customer sets it once and Brandzy honours it everywhere. Several languages can be
  * selected (mixed-language input is normal), and conversation, voice and report
  * languages are chosen separately because a reader and a listener need different
  * things.
@@ -123,7 +123,7 @@ export const TalosLanguageWindow: React.FC<TalosLanguageWindowProps> = ({ onClos
   return (
     <TalosFloatingWindow
       title="Languages you work in"
-      description="Choose every language you are comfortable using. Talos keeps business names, figures and financial terms exactly as written."
+      description="Choose every language you are comfortable using. Brandzy keeps business names, figures and financial terms exactly as written."
       eyebrow="Business Brain"
       size="wide"
       // Sits above the Brain window rather than replacing it, so the thread
@@ -238,13 +238,13 @@ export const TalosLanguageWindow: React.FC<TalosLanguageWindowProps> = ({ onClos
 
             <TalosWindowNote>
               {languages.filter((l) => l.verified).length} of {languages.length} languages have tested
-              Talos copy in this build (
+              Brandzy copy in this build (
               {languages
                 .filter((l) => l.verified)
                 .map((l) => l.name)
                 .join(', ')}
               ). Others are stored as your preference and used when a configured model supports them;
-              Talos will not claim fluency it has not verified.
+              Brandzy will not claim fluency it has not verified.
             </TalosWindowNote>
           </>
         )}

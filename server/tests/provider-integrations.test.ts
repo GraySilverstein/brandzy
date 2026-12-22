@@ -22,10 +22,10 @@ import { providerOAuthStore } from '../src/services/provider-oauth.service.js';
  * credentials.
  */
 
-const WOO_STORE = 'https://woo.talos-test.example';
-const WOO_KEY = 'ck_talos_test_key';
-const WOO_SECRET = 'cs_talos_test_secret';
-const KLAVIYO_KEY = 'pk_talos_test_private_key';
+const WOO_STORE = 'https://woo.brandzy-test.example';
+const WOO_KEY = 'ck_brandzy_test_key';
+const WOO_SECRET = 'cs_brandzy_test_secret';
+const KLAVIYO_KEY = 'pk_brandzy_test_private_key';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -131,7 +131,7 @@ function stubKlaviyo(options: { rejectKey?: boolean } = {}) {
           data: [
             {
               id: 'klaviyo_account_1',
-              attributes: { contact_information: { organization_name: 'Talos Test Brand' } },
+              attributes: { contact_information: { organization_name: 'Brandzy Test Brand' } },
             },
           ],
         });
@@ -457,7 +457,7 @@ describe('Landing-page provider integrations', () => {
 
     it('verifies webhook signatures, applies once, and rejects forged deliveries', async () => {
       const previousSecret = config.WOOCOMMERCE_WEBHOOK_SECRET;
-      (config as any).WOOCOMMERCE_WEBHOOK_SECRET = 'whsec_talos_test';
+      (config as any).WOOCOMMERCE_WEBHOOK_SECRET = 'whsec_brandzy_test';
       try {
         const account = getDatabase()
           .prepare(`SELECT id FROM connector_accounts WHERE organization_id = ? AND connector_id = 'woocommerce'`)
@@ -472,13 +472,13 @@ describe('Landing-page provider integrations', () => {
           line_items: [{ product_id: 101, quantity: 1, total: '42.00' }],
         });
         const signature = crypto
-          .createHmac('sha256', 'whsec_talos_test')
+          .createHmac('sha256', 'whsec_brandzy_test')
           .update(Buffer.from(raw, 'utf8'))
           .digest('base64');
         const headers = {
           'Content-Type': 'application/json',
           'X-WC-Webhook-Topic': 'order.created',
-          'X-WC-Webhook-Delivery-ID': 'delivery_talos_1',
+          'X-WC-Webhook-Delivery-ID': 'delivery_brandzy_1',
           'X-WC-Webhook-Signature': signature,
         };
 

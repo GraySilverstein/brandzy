@@ -20,7 +20,7 @@
   --talos-font-display: "Libre Bodoni", "Bodoni 72", Didot, "Bodoni MT", "Times New Roman", serif;
   --talos-font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* ---- Talos type scale (single source for the floating-window system and
+  /* ---- Brandzy type scale (single source for the floating-window system and
      product surfaces; components reference these instead of hard-coding
      sizes, so hierarchy cannot drift per screen) ---- */
   --talos-text-display: clamp(24px, 2.4vw, 29px);

@@ -30,7 +30,7 @@ export const TalosClosingFooter: React.FC<TalosClosingFooterProps> = ({ onOpenMo
             Understand more. Decide better. Grow intelligently.
           </h2>
           <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-closing-subtext" id="ispyh-2-3-5-closing">
-            Your business is constantly evolving. Your decisions should evolve with it. Bring business understanding, marketing intelligence, performance insights and regulatory oversight together with Talos.
+            Your business is constantly evolving. Your decisions should evolve with it. Bring business understanding, marketing intelligence, performance insights and regulatory oversight together with Brandzy.
           </p>
           <div className="pw-block-style talos-closing-actions" id="i81y03-4-3">
             <button
@@ -74,18 +74,18 @@ export const TalosClosingFooter: React.FC<TalosClosingFooterProps> = ({ onOpenMo
           <div className="pw-block-style talos-footer-brand-col" id="igl11n-4">
             <div className="pwb-flex-grid-wrap" id="i1lwz-2-3-2-4">
               <span id="i5gga9-3" className="talos-footer-brand-title">
-                Talos
+                Brandzy
               </span>
             </div>
             <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-footer-brand-desc" id="ispyh-2-3-3-4-desc">
-              Talos is an AI-powered business intelligence and growth platform connecting business understanding, marketing strategy, creative execution, performance analytics and regulatory oversight.
+              Brandzy is an AI-powered business intelligence and growth platform connecting business understanding, marketing strategy, creative execution, performance analytics and regulatory oversight.
             </p>
             <a
-              href="mailto:contact@talos.com"
+              href="mailto:contact@brandzy.com"
               className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-footer-email"
               id="ispyh-2-3-3-4"
             >
-              contact@talos.com
+              contact@brandzy.com
             </a>
           </div>
 
@@ -145,10 +145,10 @@ export const TalosClosingFooter: React.FC<TalosClosingFooterProps> = ({ onOpenMo
                 id="ispyh-2-3-3-2-5-company"
                 onClick={(e) => handleScrollTo(e, 'product-section')}
               >
-                About Talos
+                About Brandzy
               </a>
               <a
-                href="mailto:contact@talos.com"
+                href="mailto:contact@brandzy.com"
                 className="pw-user-text-style-db4943d4-453d-474d-b88a-07d9ad351c62 talos-footer-link"
                 id="ispyh-2-3-3-2-2-5-company"
               >
@@ -210,7 +210,7 @@ export const TalosClosingFooter: React.FC<TalosClosingFooterProps> = ({ onOpenMo
                 style={{ background: 'none', border: 'none', textAlign: 'left', padding: '4px 0', cursor: 'pointer' }}
                 onClick={() => onOpenLegalModal && onOpenLegalModal('data_handling')}
               >
-                How Talos Handles Data
+                How Brandzy Handles Data
               </button>
               <button
                 type="button"
@@ -279,7 +279,7 @@ export const TalosClosingFooter: React.FC<TalosClosingFooterProps> = ({ onOpenMo
         {/* Closing statement */}
         <div className="pwb-flex-grid-wrap talos-footer-closing" id="talos-footer-closing">
           <span>Built for businesses that think ahead.</span>
-          <span>© Talos. All rights reserved.</span>
+          <span>© Brandzy. All rights reserved.</span>
         </div>
       </div>
     </section>

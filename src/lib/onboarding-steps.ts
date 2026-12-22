@@ -106,7 +106,7 @@ export interface PersistedWizardProgress {
   existingResources: string[];
 }
 
-const STORAGE_KEY = 'talos_onboarding_progress_v1';
+const STORAGE_KEY = 'brandzy_onboarding_progress_v1';
 
 export function clampRestoredStep(step: unknown): 1 | 2 | 3 {
   return step === 2 || step === 3 ? step : 1;

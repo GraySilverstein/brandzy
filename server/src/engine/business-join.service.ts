@@ -4,7 +4,7 @@ import { getDatabase } from '../db/connection.js';
  * Cross-functional business join.
  *
  * A read-only, tenant-scoped join across the three canonical record systems
- * Talos already owns: products (catalogue), campaigns (execution) and
+ * Brandzy already owns: products (catalogue), campaigns (execution) and
  * analytics_observations (measured telemetry). No new store, no graph
  * database, no inferred relationships: every relationship below is a direct
  * consequence of stored keys (product_ids_json, campaign_id, metric sums).

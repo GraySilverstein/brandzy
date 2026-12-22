@@ -1,4 +1,4 @@
-# Talos Production Readiness Audit
+# Brandzy Production Readiness Audit
 
 **Date:** 2026-10-30 · **Branch:** `main` · **Scope:** full repository (frontend, backend, DB, payments, AI, jobs)
 **Method:** code inspection + automated tests. A requirement is VERIFIED only when implementation *and* passing tests/evidence exist.

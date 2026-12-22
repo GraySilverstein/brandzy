@@ -1,6 +1,6 @@
-# Talos Canonical Data Model
+# Brandzy Canonical Data Model
 
-Maps the logical model requested for Talos onto what actually exists in SQLite.
+Maps the logical model requested for Brandzy onto what actually exists in SQLite.
 Source of truth: `server/src/db/migrations/*.sql`. Migration 008 is the latest.
 
 **Conventions used throughout**

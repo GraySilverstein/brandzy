@@ -5,12 +5,12 @@
 -- which is the idempotency key the provider retries depend on. This migration
 -- adds the lineage and provenance columns the campaign feedback loop needs:
 --
---   dispatch_id     Talos's own dispatch handle from the `email.dispatched`
+--   dispatch_id     Brandzy's own dispatch handle from the `email.dispatched`
 --                   audit row, so a delivery event can be traced back to the
 --                   send that produced it (and therefore to its organization).
 --   provider_event  Brevo's raw event name (`hard_bounce`, `unique_opened`,
 --                   `proxy_open`, …). The `event` column keeps the canonical
---                   Talos value, so reporting never depends on provider naming.
+--                   Brandzy value, so reporting never depends on provider naming.
 --   event_at        The provider's event timestamp (not our receipt time), so
 --                   out-of-order retries can be ordered correctly.
 --

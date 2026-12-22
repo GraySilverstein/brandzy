@@ -72,7 +72,7 @@ A reachable URL is not tested, because reachability is not evidence of accuracy.
 Provisions are verified separately. A verified source does **not** make its
 provisions citable; each provision carries its own status, verifier and timestamp.
 A provision registered as a direct quotation without captured text is rejected,
-and text that is Talos's own reading cannot be recorded as a quotation.
+and text that is Brandzy's own reading cannot be recorded as a quotation.
 
 ## Permissions
 
@@ -140,7 +140,7 @@ never expose lifecycle writes.
    `flagCitations` marks the ledger rows. The stored report stays byte-for-byte as
    generated; the flag says the evidence is no longer current authority.
 
-Where the operating jurisdiction is not established, Talos cites nothing and says
+Where the operating jurisdiction is not established, Brandzy cites nothing and says
 so. It does not substitute Indian provisions for an unknown jurisdiction, and it
 does not guess an obligation.
 
@@ -192,7 +192,7 @@ the same views with write controls absent rather than failing on submit.
 
 - The library's coverage is Indian requirements. Other jurisdictions return
   `applicability: unknown`, not a best guess.
-- Verification is a human assertion that a document was reviewed at a URL. Talos
+- Verification is a human assertion that a document was reviewed at a URL. Brandzy
   stores the claim and the rationale; it does not cryptographically attest the
   document.
 - Freshness fetches are best-effort (timeouts, redirects, PDFs, CAPTCHAs and

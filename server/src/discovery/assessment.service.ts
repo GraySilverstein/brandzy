@@ -661,12 +661,12 @@ export class DiscoveryService {
     }
 
     // A target without a real starting measurement is not a measurable
-    // objective, and Talos will not invent the baseline to fill the gap.
+    // objective, and Brandzy will not invent the baseline to fill the gap.
     if (parsed.data.targetValue && !parsed.data.baselineValue) {
       throw new DiscoveryError(
         400,
         'BASELINE_REQUIRED',
-        'Record the baseline you are starting from before setting a target. Talos will not estimate it for you.'
+        'Record the baseline you are starting from before setting a target. Brandzy will not estimate it for you.'
       );
     }
     if (parsed.data.ownerUserId) {
@@ -724,7 +724,7 @@ export class DiscoveryService {
       throw new DiscoveryError(
         400,
         'BASELINE_REQUIRED',
-        'Record the baseline you are starting from before setting a target. Talos will not estimate it for you.'
+        'Record the baseline you are starting from before setting a target. Brandzy will not estimate it for you.'
       );
     }
     if (parsed.data.ownerUserId) {
@@ -910,7 +910,7 @@ export class DiscoveryService {
 
     // When the same section is cited by both reports but the stored evidence
     // differs (a new provision was verified, or the text changed after review),
-    // both records are kept and the difference is surfaced. Talos never quietly
+    // both records are kept and the difference is surfaced. Brandzy never quietly
     // picks one version as "the truth".
     const citationIndex = (report: DiscoveryReport) => {
       const index = new Map<string, GovernanceCitation>();

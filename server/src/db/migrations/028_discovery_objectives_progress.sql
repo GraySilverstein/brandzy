@@ -4,9 +4,9 @@
 -- Additive only. Existing objectives keep working: every new column is nullable
 -- except `progress`, which defaults to 0. `baseline_value` is deliberately not
 -- defaulted — an objective either records a real starting measurement or leaves
--- it empty. Talos never invents a baseline to make a chart look complete.
+-- it empty. Brandzy never invents a baseline to make a chart look complete.
 --
--- `pillars_json` records which of the four Talos pillars the objective draws on
+-- `pillars_json` records which of the four Brandzy pillars the objective draws on
 -- (business, marketing, performance, governance), so a recommendation can be
 -- traced from the gap it addresses to the work being tracked.
 

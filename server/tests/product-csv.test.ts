@@ -16,7 +16,7 @@ describe('Products & Catalogue Management (CSV Ingestion)', () => {
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: `product_tester_${Date.now()}@talos.ai`,
+        email: `product_tester_${Date.now()}@brandzy.ai`,
         password: 'Password123!',
         fullName: 'Catalog Manager',
         organizationName: 'Artisan Roasters',

@@ -1,7 +1,7 @@
 /**
  * Provisional per-token rates for cost telemetry. These are planning inputs for
  * internal simulation, not vendor invoices. Actual provider contracts govern
- * billing; this table only lets Talos estimate consumption until real invoices
+ * billing; this table only lets Brandzy estimate consumption until real invoices
  * are reconciled. Never exposed to customers.
  */
 export interface ModelRate {

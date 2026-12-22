@@ -11,12 +11,12 @@ are safe.
 India has exactly four standard tiers + Enterprise custom:
 
 - Marketing Starter ₹899, Business Brain Starter ₹1,999, Business Growth
-  ₹4,999, Talos Intelligence ₹9,999, Enterprise custom.
+  ₹4,999, Brandzy Intelligence ₹9,999, Enterprise custom.
 
 International has exactly five standard tiers + Enterprise custom:
 
 - Marketing Starter $19, Business Brain Starter $39, Marketing Premium $49,
-  Business Growth $89, Talos Intelligence $179, Enterprise custom.
+  Business Growth $89, Brandzy Intelligence $179, Enterprise custom.
 
 Marketing Premium exists ONLY in INTL. The code asserts these counts in
 `server/tests/governance-operations-pricing.test.ts`. No INR↔USD conversion
@@ -49,7 +49,7 @@ bounded by SQLite transactions at the write site; reads report honestly.
   so the gateway stops retrying. `POST /api/webhooks/paddle` mirrors the
   Razorpay ordering; queue types `paddle_webhook` and `governance_freshness`
   are registered in `server/src/index.ts`.
-- Talos stays source of truth for subscription status, tenant association, plan
+- Brandzy stays source of truth for subscription status, tenant association, plan
   identity, regional price, entitlements, billing period and payment status.
   Billing country comes from validated records, never IP.
 

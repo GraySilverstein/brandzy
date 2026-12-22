@@ -13,7 +13,7 @@ import {
 } from './tools.js';
 
 /**
- * The Talos tool gateway.
+ * The Brandzy tool gateway.
  *
  * The model never executes anything: it proposes a call, this gateway decides
  * whether that call is permitted, validates the arguments, executes the

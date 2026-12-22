@@ -26,14 +26,14 @@
 import crypto from 'node:crypto';
 import request from 'supertest';
 
-const DEV_PASSWORD = 'TalosDev123!';
+const DEV_PASSWORD = 'BrandzyDev123!';
 
 const TIERS = [
-  { tier: 'Free', email: 'free@talos.dev', plan: null as string | null },
-  { tier: 'Starter', email: 'starter@talos.dev', plan: 'starter' },
-  { tier: 'Pro', email: 'pro@talos.dev', plan: 'premium' },
-  { tier: 'Business', email: 'business@talos.dev', plan: 'enterprise' },
-  { tier: 'Enterprise', email: 'enterprise@talos.dev', plan: 'enterprise' },
+  { tier: 'Free', email: 'free@brandzy.dev', plan: null as string | null },
+  { tier: 'Starter', email: 'starter@brandzy.dev', plan: 'starter' },
+  { tier: 'Pro', email: 'pro@brandzy.dev', plan: 'premium' },
+  { tier: 'Business', email: 'business@brandzy.dev', plan: 'enterprise' },
+  { tier: 'Enterprise', email: 'enterprise@brandzy.dev', plan: 'enterprise' },
 ];
 
 const CONSENTS = ['ai_strategy_generation', 'marketing_planning'];

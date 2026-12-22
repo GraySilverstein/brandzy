@@ -156,7 +156,7 @@ router.get(
           status: 'unavailable',
           isConfigured: false,
           details:
-            'GA4 telemetry requires a Google Analytics OAuth client and property-level read grant; Talos reports it as unavailable until configured.',
+            'GA4 telemetry requires a Google Analytics OAuth client and property-level read grant; Brandzy reports it as unavailable until configured.',
         },
       ].filter((item): item is IntegrationStatusItem => Boolean(item));
 

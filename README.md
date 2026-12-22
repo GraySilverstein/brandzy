@@ -1,12 +1,12 @@
-# Talos: AI Marketing Operator Platform
+# Brandzy: AI Marketing Operator Platform
 
-Talos connects business understanding to autonomous marketing execution through governed, multi-specialist intelligence.
+Brandzy connects business understanding to autonomous marketing execution through governed, multi-specialist intelligence.
 
 ---
 
 ## 1. Architecture & Database Ownership
 
-Talos implements an explicit data ownership boundary between SQLite and Cloud Firestore:
+Brandzy implements an explicit data ownership boundary between SQLite and Cloud Firestore:
 
 | Domain Entity | Authoritative Store | Access Pattern & Purpose |
 | :--- | :--- | :--- |
@@ -28,7 +28,7 @@ Talos implements an explicit data ownership boundary between SQLite and Cloud Fi
 ### 2.1 Firebase Console Setup Steps
 1. **Create Project**:
    - Go to [Firebase Console](https://console.firebase.google.com/) and click **Add project**.
-   - Name your project (e.g. `talos-marketing-platform`).
+   - Name your project (e.g. `brandzy-marketing-platform`).
 2. **Enable Authentication**:
    - In the sidebar, navigate to **Build > Authentication > Sign-in method**.
    - Enable the **Email/Password** provider (email link optional).
@@ -61,9 +61,9 @@ cp .env.example .env
 ### 3.1 Client Variables (`src/lib/firebase.ts`)
 ```ini
 VITE_FIREBASE_API_KEY=AIzaSy...
-VITE_FIREBASE_AUTH_DOMAIN=talos-app.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=talos-app
-VITE_FIREBASE_STORAGE_BUCKET=talos-app.firebasestorage.app
+VITE_FIREBASE_AUTH_DOMAIN=brandzy-app.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=brandzy-app
+VITE_FIREBASE_STORAGE_BUCKET=brandzy-app.firebasestorage.app
 VITE_FIREBASE_MESSAGING_SENDER_ID=1234567890
 VITE_FIREBASE_APP_ID=1:1234567890:web:abcdef...
 ```
@@ -73,9 +73,9 @@ VITE_FIREBASE_APP_ID=1:1234567890:web:abcdef...
 NODE_ENV=development
 PORT=4000
 DATABASE_PATH=./data/talos.db
-JWT_SECRET=talos_dev_jwt_secret_key_change_in_production_32chars
-FIREBASE_PROJECT_ID=talos-app
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@talos-app.iam.gserviceaccount.com
+JWT_SECRET=brandzy_dev_jwt_secret_key_change_in_production_32chars
+FIREBASE_PROJECT_ID=brandzy-app
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxxxx@brandzy-app.iam.gserviceaccount.com
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
 ```
 
@@ -83,7 +83,7 @@ FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY----
 
 ## 4. Local Development Without Firebase Credentials
 
-Talos runs seamlessly without live Firebase credentials during local development and testing:
+Brandzy runs seamlessly without live Firebase credentials during local development and testing:
 - **Frontend**: `isFirebaseConfigured()` detects missing keys and informs components cleanly without throwing runtime exceptions.
 - **Backend**: `isFirebaseAdminConfigured()` detects missing credentials. The hybrid authentication middleware (`server/src/middleware/auth.ts`) transparently verifies local development sessions and test tokens.
 - **Lead Capture**: `POST /api/auth/early-access` saves leads to local SQLite development store and explicitly reports `store: 'sqlite_development'` rather than falsely claiming cloud persistence.

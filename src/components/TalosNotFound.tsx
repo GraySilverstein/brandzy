@@ -82,7 +82,7 @@ export const TalosNotFound: React.FC<TalosNotFoundProps> = ({
             margin: '0 0 32px 0',
           }}
         >
-          The path you requested does not exist within the governed Talos operating environment. Please verify the URL or return to your commercial overview.
+          The path you requested does not exist within the governed Brandzy operating environment. Please verify the URL or return to your commercial overview.
         </p>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>

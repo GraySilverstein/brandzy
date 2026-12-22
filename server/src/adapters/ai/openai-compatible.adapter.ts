@@ -165,7 +165,7 @@ export class OpenAICompatibleAIAdapter implements AIProviderAdapter {
     const { content } = await this.postChat({
       model: this.model,
       messages: [
-        { role: 'system', content: options?.systemPrompt || 'You are Talos AI marketing operator. Ground every claim in the provided business context. Never invent revenue, customers, or performance.' },
+        { role: 'system', content: options?.systemPrompt || 'You are Brandzy AI marketing operator. Ground every claim in the provided business context. Never invent revenue, customers, or performance.' },
         { role: 'user', content: prompt },
       ],
       temperature: options?.temperature ?? 0.7,
@@ -199,7 +199,7 @@ export class OpenAICompatibleAIAdapter implements AIProviderAdapter {
 
   /**
    * Multi-turn tool calling over the OpenAI-compatible wire format (used by
-   * OpenRouter). The model only proposes calls; `options.execute` is the Talos
+   * OpenRouter). The model only proposes calls; `options.execute` is the Brandzy
    * gateway, so nothing the model asks for runs by itself. Arguments that are
    * not valid JSON are dropped to `{}` and the gateway rejects them on schema
    * validation — never repaired into something plausible.
@@ -218,7 +218,7 @@ export class OpenAICompatibleAIAdapter implements AIProviderAdapter {
         role: 'system',
         content:
           options?.systemPrompt ||
-          'You are a constrained AI critic inside Talos. Use the provided tools to verify claims. Never invent identifiers, legal text or business evidence.',
+          'You are a constrained AI critic inside Brandzy. Use the provided tools to verify claims. Never invent identifiers, legal text or business evidence.',
       },
       { role: 'user', content: prompt },
     ];

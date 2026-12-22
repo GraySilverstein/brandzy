@@ -87,7 +87,7 @@ export interface NormalizedShopifyProduct {
 }
 
 const PRODUCTS_QUERY = `
-  query TalosProductsPage($first: Int!, $after: String) {
+  query BrandzyProductsPage($first: Int!, $after: String) {
     products(first: $first, after: $after, sortKey: UPDATED_AT) {
       pageInfo { hasNextPage endCursor }
       nodes {
@@ -116,13 +116,13 @@ const PRODUCTS_QUERY = `
 `;
 
 const SHOP_QUERY = `
-  query TalosShopIdentity {
+  query BrandzyShopIdentity {
     shop { name myshopifyDomain currencyCode }
   }
 `;
 
 const WEBHOOK_SUBSCRIPTIONS_QUERY = `
-  query TalosWebhookSubscriptions {
+  query BrandzyWebhookSubscriptions {
     webhookSubscriptions(first: 100) {
       nodes {
         id
@@ -137,7 +137,7 @@ const WEBHOOK_SUBSCRIPTIONS_QUERY = `
 `;
 
 const VARIANT_QUERY = `
-  query TalosVariantPrice($id: ID!) {
+  query BrandzyVariantPrice($id: ID!) {
     productVariant(id: $id) {
       id
       price
@@ -153,7 +153,7 @@ const VARIANT_QUERY = `
  * Requires the `write_products` scope.
  */
 const PRODUCT_VARIANTS_BULK_UPDATE = `
-  mutation TalosProductVariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
+  mutation BrandzyProductVariantsBulkUpdate($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
     productVariantsBulkUpdate(productId: $productId, variants: $variants) {
       product { id }
       productVariants { id price }
@@ -179,7 +179,7 @@ export interface ShopifyVariantPriceUpdateResult {
 }
 
 const WEBHOOK_SUBSCRIPTION_CREATE = `
-  mutation TalosWebhookSubscriptionCreate(
+  mutation BrandzyWebhookSubscriptionCreate(
     $topic: WebhookSubscriptionTopic!
     $webhookSubscription: WebhookSubscriptionInput!
   ) {
@@ -190,7 +190,7 @@ const WEBHOOK_SUBSCRIPTION_CREATE = `
   }
 `;
 
-/** Talos webhook topic slug → Shopify `WebhookSubscriptionTopic` enum value. */
+/** Brandzy webhook topic slug → Shopify `WebhookSubscriptionTopic` enum value. */
 export const SHOPIFY_WEBHOOK_TOPIC_ENUM: Record<ShopifyTopic, string> = {
   'products/create': 'PRODUCTS_CREATE',
   'products/update': 'PRODUCTS_UPDATE',
@@ -366,7 +366,7 @@ export class ShopifyAdminClient {
   }
 
   /**
-   * Registers Talos' standard topics for this shop.
+   * Registers Brandzy' standard topics for this shop.
    *
    * Idempotent: subscriptions already pointing at `callbackUrl` are reported as
    * `existing` and skipped. Per-topic failures are collected rather than

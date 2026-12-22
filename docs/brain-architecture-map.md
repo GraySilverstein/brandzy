@@ -1,4 +1,4 @@
-# Talos Brain — architecture map (verified against implementation, Nov 2026)
+# Brandzy Brain — architecture map (verified against implementation, Nov 2026)
 
 Scope: everything that directly or indirectly affects Brain output. No
 invented components; file paths are the reference.
@@ -10,7 +10,7 @@ User input (4000 chars, chat API)
   → authenticateUser + enforceTenantBoundary (server session = identity)
   → ChatService.sendMessage
       → canonical profile (BusinessIntelligenceService.getCanonicalProfile)
-      → historyText (Talos-owned SQLite, last 12 turns, 1500 chars each)
+      → historyText (Brandzy-owned SQLite, last 12 turns, 1500 chars each)
       → systemPrompt = role + grounding rules + profile JSON (3000 chars)
           + history + language directive
       → AIOrchestratorService.meteredCall (budget check, quota reservation,

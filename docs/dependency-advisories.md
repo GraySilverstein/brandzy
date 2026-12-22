@@ -37,7 +37,7 @@ lineage surfaced through each transitive exporter/SDK package.)
 
 ## Reachability analysis (why no emergency upgrade)
 
-Talos wires exactly one OTel path: `server/src/observability/langfuse.ts`
+Brandzy wires exactly one OTel path: `server/src/observability/langfuse.ts`
 constructs `NodeSDK({ spanProcessors: [LangfuseSpanProcessor], resourceDetectors: [] })`.
 Verified by grep (Nov 2026):
 
@@ -46,7 +46,7 @@ Verified by grep (Nov 2026):
   locally hosted `/metrics` server) does not exist in this process.
 - No `JaegerPropagator` import or configuration — GHSA-45rx requires the
   app to parse an attacker-supplied `uber-trace-id` header through that
-  propagator. Talos never does.
+  propagator. Brandzy never does.
 - No `@opentelemetry/instrumentation-http` auto-instrumentation and no
   manual `propagation.extract()` on inbound request headers, so the
   GHSA-8988 baggage allocation path (parsing a hostile `baggage` header

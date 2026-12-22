@@ -5,7 +5,7 @@ import path from 'path';
 import { setupTestEnvironment, cleanupTestDatabase } from './setup.js';
 import type { Express } from 'express';
 
-describe('Talos Onboarding Usability, Layout Scrolling & Budget Assumption Removal', () => {
+describe('Brandzy Onboarding Usability, Layout Scrolling & Budget Assumption Removal', () => {
   let app: Express;
 
   beforeAll(() => {
@@ -44,7 +44,7 @@ describe('Talos Onboarding Usability, Layout Scrolling & Budget Assumption Remov
       expect(modalCode).toContain('talos-onboarding-next-btn');
       expect(modalCode).toContain('Continue to Goals →');
       expect(modalCode).toContain('Continue to Integrations →');
-      expect(modalCode).toContain('Enter Talos Workspace →');
+      expect(modalCode).toContain('Enter Brandzy Workspace →');
     });
 
     it('uses viewport-relative dvh sizing, min-height: 0, and vertical scrolling in App.css', () => {

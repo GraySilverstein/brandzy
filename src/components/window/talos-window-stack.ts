@@ -1,5 +1,5 @@
 /**
- * Talos Floating Window System — layering logic.
+ * Brandzy Floating Window System — layering logic.
  *
  * Kept as plain data structures on purpose: window ordering, escape resolution,
  * focus restoration and scroll-lock accounting are the parts that go wrong, and

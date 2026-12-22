@@ -74,7 +74,7 @@ export interface AIProviderAdapter {
     options?: AIGenerationOptions & {
       maxRounds?: number;
       /**
-       * Server-side executor (the Talos Tool Gateway). The adapter proposes
+       * Server-side executor (the Brandzy Tool Gateway). The adapter proposes
        * calls and awaits results; the model never executes anything itself.
        */
       execute?: (call: ToolCallRequest) => Promise<unknown>;

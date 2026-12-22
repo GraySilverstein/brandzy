@@ -290,7 +290,7 @@ export class WooCommerceWebhookService {
           existing: [],
           failed: [],
           detail:
-            'The consumer key is read-only, so Talos could not register webhooks. Add the delivery URL manually or issue a read/write key.',
+            'The consumer key is read-only, so Brandzy could not register webhooks. Add the delivery URL manually or issue a read/write key.',
         };
       }
       if (listed.ok) {
@@ -320,7 +320,7 @@ export class WooCommerceWebhookService {
             accept: 'application/json',
           },
           body: JSON.stringify({
-            name: `Talos ${topic}`,
+            name: `Brandzy ${topic}`,
             topic,
             delivery_url: deliveryUrl,
             secret: config.WOOCOMMERCE_WEBHOOK_SECRET,

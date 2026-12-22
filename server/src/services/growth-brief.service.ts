@@ -145,7 +145,7 @@ export function buildBriefSections(input: BriefBuilderInput): {
   const business =
     factLines.length > 0
       ? `${input.businessName} (${input.industry}, ${input.businessModel}). Verified context: ${factLines.join(' ')}`
-      : `${input.businessName} (${input.industry}, ${input.businessModel}). No verified business facts are recorded yet — the Brief below is intentionally limited to what Talos can defend.`;
+      : `${input.businessName} (${input.industry}, ${input.businessModel}). No verified business facts are recorded yet — the Brief below is intentionally limited to what Brandzy can defend.`;
 
   const positioning =
     factLines.length > 0
@@ -173,7 +173,7 @@ export function buildBriefSections(input: BriefBuilderInput): {
   const competitorNotes =
     connected.length > 0
       ? `Competitor intelligence is not yet derived for this business. ${connected.length} platform connection(s) exist; a research run can ground competitor notes in cited sources. No competitors are named here because none are verified.`
-      : 'Competitor intelligence is unavailable: no verified competitor data and no connected platform data exist. Talos names no competitors rather than inventing them.';
+      : 'Competitor intelligence is unavailable: no verified competitor data and no connected platform data exist. Brandzy names no competitors rather than inventing them.';
   unknowns.push('Competitors: none verified. A cited research run is required before any competitor appears here.');
 
   for (const c of input.conflicts.slice(0, 5)) {

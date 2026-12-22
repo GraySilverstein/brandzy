@@ -21,9 +21,9 @@ import {
 import './TalosWindow.css';
 
 /**
- * Talos Floating Window System.
+ * Brandzy Floating Window System.
  *
- * One interaction language for every focused task in Talos: sign-in, language
+ * One interaction language for every focused task in Brandzy: sign-in, language
  * selection, business onboarding, plan comparison, approvals. The window is a
  * composition of slots, not a component with thirty boolean props:
  *
@@ -146,7 +146,7 @@ export const TalosWindowProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
 function useWindowContext(): WindowContextValue {
   const ctx = useContext(WindowContext);
-  if (!ctx) throw new Error('Talos floating windows must be rendered inside <TalosWindowProvider>.');
+  if (!ctx) throw new Error('Brandzy floating windows must be rendered inside <TalosWindowProvider>.');
   return ctx;
 }
 

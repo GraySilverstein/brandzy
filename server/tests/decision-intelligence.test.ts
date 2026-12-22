@@ -49,7 +49,7 @@ describe('Decision intelligence: dashboard section and decisions API', () => {
   }
 
   it('serves an empty intelligence section on a fresh workspace without inventing items', async () => {
-    const { orgId } = await register(`fresh_${Date.now()}@talos.ai`, 'Fresh Workspace');
+    const { orgId } = await register(`fresh_${Date.now()}@brandzy.ai`, 'Fresh Workspace');
     const summary = await DashboardService.getSummary(orgId);
     expect(summary.intelligence).toBeDefined();
     expect(summary.intelligence.insights).toEqual([]);
@@ -61,7 +61,7 @@ describe('Decision intelligence: dashboard section and decisions API', () => {
   });
 
   it('surfaces persisted insights and pending decisions on the dashboard', async () => {
-    const { orgId } = await register(`busy_${Date.now()}@talos.ai`, 'Busy Workspace');
+    const { orgId } = await register(`busy_${Date.now()}@brandzy.ai`, 'Busy Workspace');
     const db = getDb();
     const pid = 'prd_dashboard_1';
     db.prepare(
@@ -81,8 +81,8 @@ describe('Decision intelligence: dashboard section and decisions API', () => {
   });
 
   it('records decisions and outcomes through the API with tenant isolation', async () => {
-    const a = await register(`deca_${Date.now()}@talos.ai`, 'Decision Org A');
-    const b = await register(`decb_${Date.now()}@talos.ai`, 'Decision Org B');
+    const a = await register(`deca_${Date.now()}@brandzy.ai`, 'Decision Org A');
+    const b = await register(`decb_${Date.now()}@brandzy.ai`, 'Decision Org B');
     const authA = { Authorization: `Bearer ${a.token}`, 'X-Organization-Id': a.orgId };
 
     const created = await request(app).post('/api/decisions').set(authA).send({
@@ -118,7 +118,7 @@ describe('Decision intelligence: dashboard section and decisions API', () => {
   });
 
   it('exposes insight generation as an explicit action: reads never generate findings', async () => {
-    const { token, orgId } = await register(`insgen_${Date.now()}@talos.ai`, 'Insight Generation Org');
+    const { token, orgId } = await register(`insgen_${Date.now()}@brandzy.ai`, 'Insight Generation Org');
     const auth = { Authorization: `Bearer ${token}`, 'X-Organization-Id': orgId };
 
     const before = await request(app).get('/api/intelligence/insights').set(auth);
@@ -148,7 +148,7 @@ describe('Decision intelligence: dashboard section and decisions API', () => {
   });
 
   it('validates decision input and rejects bad slugs', async () => {
-    const { token, orgId } = await register(`decv_${Date.now()}@talos.ai`, 'Decision Validation Org');
+    const { token, orgId } = await register(`decv_${Date.now()}@brandzy.ai`, 'Decision Validation Org');
     const auth = { Authorization: `Bearer ${token}`, 'X-Organization-Id': orgId };
     expect((await request(app).post('/api/decisions').set(auth).send({
       key: 'not a slug!!', decision: 'Do something.',

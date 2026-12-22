@@ -8,7 +8,7 @@ import './TalosDiscovery.css';
  *
  * Two free assessments — validating a business idea, and understanding a
  * business that already runs — presented in the same surface language as the
- * rest of Talos. The backend owns every score and every claim; this component
+ * rest of Brandzy. The backend owns every score and every claim; this component
  * renders what it is given and never computes an assessment of its own.
  *
  * Anonymous visitors get a complete first report. Their answers, the report id
@@ -190,8 +190,8 @@ interface PendingAssessment {
   type: Journey;
 }
 
-const PENDING_KEY = 'talos_discovery_pending_v1';
-const DRAFT_KEY = 'talos_discovery_draft_v1';
+const PENDING_KEY = 'brandzy_discovery_pending_v1';
+const DRAFT_KEY = 'brandzy_discovery_draft_v1';
 
 const BASIS_LABEL: Record<Basis, string> = {
   user_input: 'Your input',
@@ -736,7 +736,7 @@ const ReportBody: React.FC<{
 
       {report.capabilities.length > 0 ? (
         <div className="talos-bd-block">
-          <h3 className="talos-bd-block-title">Talos capabilities that fit this assessment</h3>
+          <h3 className="talos-bd-block-title">Brandzy capabilities that fit this assessment</h3>
           <ul className="talos-bd-list">
             {report.capabilities.map((capability) => (
               <li key={capability.name}>
@@ -784,7 +784,7 @@ export const TalosDiscovery: React.FC<DiscoveryProps> = ({ onRequestSignup, onRe
   const organizationId = useMemo(() => {
     if (typeof window === 'undefined') return null;
     try {
-      return window.localStorage.getItem('talos_active_org_id');
+      return window.localStorage.getItem('brandzy_active_org_id');
     } catch {
       return null;
     }
@@ -1068,7 +1068,7 @@ export const TalosDiscovery: React.FC<DiscoveryProps> = ({ onRequestSignup, onRe
   const topBar = (
     <div className="talos-bd-topbar">
       <div className="talos-bd-brand">
-        Talos <small>Business Discovery</small>
+        Brandzy <small>Business Discovery</small>
       </div>
       <div className="talos-bd-topnav">
         {assessment && view !== 'report' ? (
@@ -1082,7 +1082,7 @@ export const TalosDiscovery: React.FC<DiscoveryProps> = ({ onRequestSignup, onRe
           </button>
         ) : null}
         <button type="button" className="talos-bd-link" onClick={onExit}>
-          Back to Talos
+          Back to Brandzy
         </button>
       </div>
     </div>
@@ -1532,7 +1532,7 @@ export const TalosDiscovery: React.FC<DiscoveryProps> = ({ onRequestSignup, onRe
                       maxLength={60}
                     />
                   </Field>
-                  <Field label="Baseline (what it is today)" hint="Use your own measured figure. Talos will not estimate one.">
+                  <Field label="Baseline (what it is today)" hint="Use your own measured figure. Brandzy will not estimate one.">
                     <input
                       className="talos-bd-input"
                       value={objectiveDraft.baselineValue}
@@ -1601,7 +1601,7 @@ export const TalosDiscovery: React.FC<DiscoveryProps> = ({ onRequestSignup, onRe
                         probability of success — label it as what it is. */}
                     <span className="talos-bd-badge">Input coverage: {report.score.confidence}</span>
                     <span className="talos-bd-badge">
-                      {report.provider.aiUsed ? `Analysis: ${report.provider.name}` : 'Analysis: Talos deterministic engine'}
+                      {report.provider.aiUsed ? `Analysis: ${report.provider.name}` : 'Analysis: Brandzy deterministic engine'}
                     </span>
                   </div>
                   <h1 className="talos-bd-headline">{report.headline}</h1>
@@ -1762,7 +1762,7 @@ export const TalosDiscovery: React.FC<DiscoveryProps> = ({ onRequestSignup, onRe
         <p className="talos-bd-eyebrow">Discovery</p>
         <h1 className="talos-bd-title">Understand your business before deciding what to do next.</h1>
         <p className="talos-bd-lede">
-          Talos helps you evaluate a business idea or understand the current state of an existing business using the
+          Brandzy helps you evaluate a business idea or understand the current state of an existing business using the
           information and evidence available. Unknowns remain unknown. Recommendations are not presented as facts.
         </p>
 

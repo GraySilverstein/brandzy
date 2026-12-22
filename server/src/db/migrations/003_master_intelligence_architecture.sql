@@ -1,5 +1,5 @@
 -- Migration: 003_master_intelligence_architecture.sql
--- Talos Master Intelligence Engine: Canonical Context, Evidence Ledger, Specialist Graph, Pricing Policy & Outcome Learning
+-- Brandzy Master Intelligence Engine: Canonical Context, Evidence Ledger, Specialist Graph, Pricing Policy & Outcome Learning
 
 -- 1. Canonical Versioned Business Context (Deep Tenant-Scoped Representation)
 CREATE TABLE IF NOT EXISTS canonical_business_contexts (

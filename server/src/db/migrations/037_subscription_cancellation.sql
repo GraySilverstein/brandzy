@@ -1,6 +1,6 @@
 -- 037. End-of-period subscription cancellation.
 --
--- Talos billing uses one-time Razorpay orders (no gateway recurring
+-- Brandzy billing uses one-time Razorpay orders (no gateway recurring
 -- subscription to cancel upstream), so cancellation is a local entitlement
 -- flag: the subscription keeps status 'active' and full paid access until
 -- current_period_end, then lapses naturally. resume clears the flag while

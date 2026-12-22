@@ -1,3 +1,5 @@
+> **Historical Archive Note:** This is a preserved snapshot from the upstream Talos repository (`2026-10-28`) prior to Brandzy's independence. Brandzy's canonical repository is `https://github.com/GraySilverstein/brandzy`.
+
 # Talos Session Handoff — Auth Hardening + Privacy Coverage
 
 Date: 2026-10-28 (UTC). Prior work on record: backend audit fixes, Shopify webhook pipeline, Razorpay webhook lifecycle, NL campaign planning + voice honesty (see `docs/backend-audit.md` §§13–15).

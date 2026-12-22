@@ -687,7 +687,7 @@ export const TalosModal: React.FC<TalosModalProps> = ({
     }
   };
 
-  // Primary path: Shopify OAuth. The merchant enters a domain, Talos returns
+  // Primary path: Shopify OAuth. The merchant enters a domain, Brandzy returns
   // a Shopify authorization URL, and the browser leaves for Shopify. No
   // access token ever touches this form.
   const handleConnectShopifyOAuth = async (e: React.FormEvent) => {
@@ -778,7 +778,7 @@ export const TalosModal: React.FC<TalosModalProps> = ({
       // Post-payment welcome: the workspace opens with the Business Brain,
       // which briefs from the profile just created and continues setup there.
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('talos:welcome-brain'));
+        window.dispatchEvent(new CustomEvent('brandzy:welcome-brain'));
       }
     } catch (err: any) {
       setErrorMessage(err?.message || 'Failed to finalize workspace setup. Please retry.');
@@ -808,7 +808,7 @@ export const TalosModal: React.FC<TalosModalProps> = ({
   return (
     <AnimatePresence>
       {/*
-        Signup, sign-in and recovery are Talos floating windows: the same
+        Signup, sign-in and recovery are Brandzy floating windows: the same
         interaction language as language selection, onboarding and approvals.
         The handlers above are unchanged — only the presentation moved — so
         validation, CSRF, session handling and the server's signup restrictions
@@ -1098,7 +1098,7 @@ export const TalosModal: React.FC<TalosModalProps> = ({
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                                   <span style={{ color: 'rgba(255,255,255,0.6)' }}>Selected Plan</span>
                                   <span style={{ fontWeight: 600, color: '#ffffff' }}>
-                                    Talos {selectedPlanId.toUpperCase()} ({currency})
+                                    Brandzy {selectedPlanId.toUpperCase()} ({currency})
                                   </span>
                                 </div>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -1320,7 +1320,7 @@ export const TalosModal: React.FC<TalosModalProps> = ({
                                     <span className="talos-label-optional">Optional</span>
                                   </div>
                                   <span className="talos-resources-subtext">
-                                    Select any assets you currently have so Talos can plan asset reuse.
+                                    Select any assets you currently have so Brandzy can plan asset reuse.
                                   </span>
                                 </div>
                                 <div className="talos-resources-list">
@@ -1646,7 +1646,7 @@ export const TalosModal: React.FC<TalosModalProps> = ({
                         onClick={handleCompleteOnboardingFlow}
                         disabled={isSubmitting}
                       >
-                        {isSubmitting ? 'Initializing Workspace...' : 'Enter Talos Workspace →'}
+                        {isSubmitting ? 'Initializing Workspace...' : 'Enter Brandzy Workspace →'}
                       </button>
                     )}
                   </div>

@@ -2,7 +2,7 @@ import type { Applicability, EvidenceQuality, FindingStatus } from '../types.js'
 import type { CRITIC_CATEGORIES, CRITIC_SEVERITIES } from './tools.js';
 
 /**
- * Talos reconciliation.
+ * Brandzy reconciliation.
  *
  * The critic is an input, not a verdict. This module is a pure function so the
  * outcome is reproducible from the recorded criticism, and it encodes the
@@ -77,7 +77,7 @@ function isSubstantive(item: ReconciliationItem): boolean {
 }
 
 /**
- * A claim may only lower a pass when it is anchored to something Talos can
+ * A claim may only lower a pass when it is anchored to something Brandzy can
  * check: a verified provision, or (for an evidence gap) the assessment's own
  * recorded missing information. `submit_criticism` already rejects
  * unreferenced missed-provision claims; this is the second gate.

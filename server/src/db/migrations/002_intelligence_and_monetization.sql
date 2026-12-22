@@ -1,5 +1,5 @@
 -- Migration: 002_intelligence_and_monetization.sql
--- Talos Shared Intelligence Architecture, Controlled Execution Lifecycle & Revenue Separation
+-- Brandzy Shared Intelligence Architecture, Controlled Execution Lifecycle & Revenue Separation
 
 -- 1. Shared Opportunities (Unified Marketing & Commerce Intelligence)
 CREATE TABLE IF NOT EXISTS opportunities (

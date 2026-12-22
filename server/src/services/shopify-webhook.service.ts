@@ -238,7 +238,7 @@ export class ShopifyWebhookService {
    *
    * Reference: https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance
    *
-   * Talos never stores customer names, emails, phones or addresses. An order
+   * Brandzy never stores customer names, emails, phones or addresses. An order
    * keeps only the pseudonymous `shopify_customer_<id>` reference plus the
    * merchant's own financial totals. Redaction therefore clears that reference
    * (and, for `shop/redact`, every shop-scoped credential and payload body)
@@ -292,7 +292,7 @@ export class ShopifyWebhookService {
             detail = 'Payload was not valid JSON; nothing to report.';
             break;
           }
-          // Read-only request. Talos holds no direct identifiers, so the answer
+          // Read-only request. Brandzy holds no direct identifiers, so the answer
           // to the data subject is that the merchant's own records are the only
           // place their personal data lives.
           status = 'received';
@@ -485,7 +485,7 @@ export class ShopifyWebhookService {
       if (!isSupportedShopifyTopic(event.topic) && event.topic !== SHOPIFY_APP_UNINSTALLED_TOPIC) {
         db.prepare(
           `UPDATE webhook_events SET status = 'ignored', last_error = ?, processed_at = datetime('now') WHERE id = ?`
-        ).run(`Topic '${event.topic}' is not processed by Talos.`, event.id);
+        ).run(`Topic '${event.topic}' is not processed by Brandzy.`, event.id);
         return { status: 'ignored', detail: { reason: 'unsupported_topic', topic: event.topic } };
       }
 
@@ -577,7 +577,7 @@ export class ShopifyWebhookService {
   }
 
   /**
-   * Handles `app/uninstalled`: the merchant removed Talos at Shopify, so the
+   * Handles `app/uninstalled`: the merchant removed Brandzy at Shopify, so the
    * stored credential is revoked immediately. Catalogue rows are retained but
    * no longer attributed as verified Shopify data. Out-of-order or duplicate
    * deliveries are safe: the update only touches `active` rows.
@@ -867,7 +867,7 @@ export class ShopifyWebhookService {
       .run(event.id, organizationId, externalId);
 
     if (Number(result.changes) === 0) {
-      // The product may have been created before Talos existed. Record the
+      // The product may have been created before Brandzy existed. Record the
       // observation rather than silently succeeding.
       return { action: 'not_found', externalId };
     }
@@ -901,7 +901,7 @@ export class ShopifyWebhookService {
       .get(organizationId, inventoryItemId) as { id: string; product_id: string } | undefined;
 
     if (!variant) {
-      // Honest partial support: the product was never synced through Talos, so
+      // Honest partial support: the product was never synced through Brandzy, so
       // there is nothing safe to update. The event is recorded, not guessed at.
       return { action: 'unmapped_inventory_item', inventoryItemId };
     }

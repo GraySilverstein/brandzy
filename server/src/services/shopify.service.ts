@@ -475,7 +475,7 @@ export class ShopifyService {
   }
 
   /**
-   * Registers Talos' standard webhook topics with Shopify for a connected store.
+   * Registers Brandzy' standard webhook topics with Shopify for a connected store.
    *
    * Registration needs a publicly reachable HTTPS callback URL, so it is only
    * attempted when `SHOPIFY_WEBHOOK_CALLBACK_URL` is configured; otherwise the
@@ -501,7 +501,7 @@ export class ShopifyService {
     if (!callbackUrl) {
       throw new ShopifyApiError(
         'SHOPIFY_NOT_CONFIGURED',
-        'SHOPIFY_WEBHOOK_CALLBACK_URL is not configured, so Talos cannot register webhook subscriptions. Configure the deliveries in the Shopify Dev Dashboard or set a public HTTPS callback URL.'
+        'SHOPIFY_WEBHOOK_CALLBACK_URL is not configured, so Brandzy cannot register webhook subscriptions. Configure the deliveries in the Shopify Dev Dashboard or set a public HTTPS callback URL.'
       );
     }
 
@@ -636,7 +636,7 @@ export class ShopifyService {
   }
 
   /**
-   * Reconciles Talos' belief about the shop's webhook subscriptions with what
+   * Reconciles Brandzy' belief about the shop's webhook subscriptions with what
    * Shopify actually reports, then queues a bounded retry when topics are
    * missing. Never mutates catalogue or credential state.
    */

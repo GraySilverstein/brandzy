@@ -9,12 +9,12 @@ import { regulatoryLibraryService } from '../src/governance/regulatory-library.s
  * These tests pin the properties that make a recurring, governance-aware
  * assessment honest:
  *
- *  - compliance comes from Talos's verified regulatory library, never from a
+ *  - compliance comes from Brandzy's verified regulatory library, never from a
  *    model, and an unverified source produces "evidence unavailable" instead of
  *    a plausible-looking citation;
  *  - every report states where its information came from, and a connected
  *    platform is never implied to have been read when it was not;
- *  - recommendations name the gap they address and the Talos pillars they use;
+ *  - recommendations name the gap they address and the Brandzy pillars they use;
  *  - objectives can record a real baseline and a target, and progress is
  *    appended as history rather than overwritten;
  *  - comparisons and trends are computed only from stored reports, and both
@@ -109,7 +109,7 @@ describe('Business Discovery — governance, provenance, objectives and comparis
     cleanupTestDatabase();
   });
 
-  it('puts compliance in Talos’s hands and says when evidence is unavailable', async () => {
+  it('puts compliance in Brandzy’s hands and says when evidence is unavailable', async () => {
     const res = await request(app)
       .get(`/api/discovery/assessments/${assessmentId}`)
       .set(bearer(orgA.token))
@@ -147,7 +147,7 @@ describe('Business Discovery — governance, provenance, objectives and comparis
     }
   });
 
-  it('maps every recommendation to a real gap and the four Talos pillars', async () => {
+  it('maps every recommendation to a real gap and the four Brandzy pillars', async () => {
     const res = await request(app)
       .get(`/api/discovery/assessments/${assessmentId}`)
       .set(bearer(orgA.token))
@@ -213,7 +213,7 @@ describe('Business Discovery — governance, provenance, objectives and comparis
     expect(citation.sectionRef).toBe('s.2(28)');
     expect(citation.isDirectQuotation).toBe(true);
     expect(citation.officialSourceUrl).toContain('indiacode.nic.in');
-    // Talos's own reading is never presented as the law.
+    // Brandzy's own reading is never presented as the law.
     expect(citation.excerpt).toContain('means an advertisement');
 
     // A platform policy in the same library is labelled differently.

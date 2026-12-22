@@ -26,9 +26,9 @@ function cookiesFrom(res: any): { session?: string; csrf?: string; raw: string[]
   let session: string | undefined;
   let csrf: string | undefined;
   for (const c of raw) {
-    const sessionMatch = c.match(/talos_session=([^;]*)/);
+    const sessionMatch = c.match(/brandzy_session=([^;]*)/);
     if (sessionMatch) session = decodeURIComponent(sessionMatch[1]);
-    const csrfMatch = c.match(/(?:^|; )talos_csrf=([^;]*)/) || c.match(/talos_csrf=([^;]*)/);
+    const csrfMatch = c.match(/(?:^|; )brandzy_csrf=([^;]*)/) || c.match(/brandzy_csrf=([^;]*)/);
     if (csrfMatch) csrf = decodeURIComponent(csrfMatch[1]);
   }
   return { session, csrf, raw };
@@ -36,8 +36,8 @@ function cookiesFrom(res: any): { session?: string; csrf?: string; raw: string[]
 
 function cookieHeader(session: string, csrf?: string): string {
   return csrf
-    ? `talos_session=${encodeURIComponent(session)}; talos_csrf=${encodeURIComponent(csrf)}`
-    : `talos_session=${encodeURIComponent(session)}`;
+    ? `brandzy_session=${encodeURIComponent(session)}; brandzy_csrf=${encodeURIComponent(csrf)}`
+    : `brandzy_session=${encodeURIComponent(session)}`;
 }
 
 describe('Cookie session authentication', () => {
@@ -63,7 +63,7 @@ describe('Cookie session authentication', () => {
     const { session, csrf, raw } = cookiesFrom(res);
     expect(session, 'session cookie missing').toBeTruthy();
     expect(csrf, 'csrf cookie missing').toBeTruthy();
-    const sessionCookie = raw.find((c) => c.startsWith('talos_session=')) || '';
+    const sessionCookie = raw.find((c) => c.startsWith('brandzy_session=')) || '';
     expect(sessionCookie).toContain('HttpOnly');
     expect(sessionCookie).toContain('SameSite=Lax');
     expect(sessionCookie).toContain('Path=/');
@@ -141,7 +141,7 @@ describe('Cookie session authentication', () => {
     expect(ok.status, JSON.stringify(ok.body)).toBe(200);
     const clearedRaw = ok.headers['set-cookie'] as unknown;
     const cleared = Array.isArray(clearedRaw) ? clearedRaw.join(';') : String(clearedRaw || '');
-    expect(cleared).toContain('talos_session=;');
+    expect(cleared).toContain('brandzy_session=;');
 
     // Revoked session no longer authenticates.
     const after = await request(app)

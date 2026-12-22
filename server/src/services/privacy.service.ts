@@ -413,7 +413,7 @@ export class PrivacyService {
     tx();
 
     // Firebase Authentication identity: delete best-effort when the Admin SDK
-    // is configured. A native Talos user id is never a Firebase uid, so this
+    // is configured. A native Brandzy user id is never a Firebase uid, so this
     // only fires when the erased account was provisioned through Firebase
     // (password_hash = 'FIREBASE_AUTH_MANAGED'). Outcome is recorded; failure
     // is retryable through the same background-job mechanism as below.

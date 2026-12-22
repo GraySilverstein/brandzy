@@ -188,7 +188,7 @@ export function createApp(): Express {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       status: 'ok',
-      service: 'Talos AI Marketing Operator Backend',
+      service: 'Brandzy AI Marketing Operator Backend',
       version: '1.0.0',
       timestamp: new Date().toISOString(),
     });
@@ -198,7 +198,7 @@ export function createApp(): Express {
   // Load balancers / hosts should gate traffic on this, not on liveness.
   // Returns 503 (not 500) when not ready; exposes no secrets or row data.
   // Orchestrator health probe (Stage 15). Unauthenticated by necessity — a load
-  // balancer or Kubernetes probe holds no Talos session — so it must prove
+  // balancer or Kubernetes probe holds no Brandzy session — so it must prove
   // liveness *and* database readability while revealing nothing worth scanning:
   // no paths, versions, table names or row counts, only a verdict.
   app.get('/healthz', (_req: Request, res: Response) => {

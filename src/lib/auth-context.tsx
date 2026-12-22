@@ -146,9 +146,9 @@ function mapFirebaseError(err: any): string {
 }
 
 /**
- * Establishes a Talos cookie session from a Firebase ID token.
+ * Establishes a Brandzy cookie session from a Firebase ID token.
  * The Firebase token is verified server-side; the browser keeps only the
- * HttpOnly Talos session cookie afterwards — never the Firebase token.
+ * HttpOnly Brandzy session cookie afterwards — never the Firebase token.
  * Returns the exchange payload, or null when the backend has no Admin SDK
  * (caller falls back to direct Bearer verification).
  */
@@ -210,7 +210,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
         setActiveOrganization(org);
         if (typeof window !== 'undefined') {
-          localStorage.setItem('talos_active_org_id', res.organizationId);
+          localStorage.setItem('brandzy_active_org_id', res.organizationId);
         }
       }
       return isDone;
@@ -249,7 +249,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 const userObj: TalosUser = {
                   id: exchanged.user.id,
                   email: exchanged.user.email || fbUser.email || '',
-                  fullName: exchanged.user.fullName || fbUser.displayName || fbUser.email?.split('@')[0] || 'Talos Operator',
+                  fullName: exchanged.user.fullName || fbUser.displayName || fbUser.email?.split('@')[0] || 'Brandzy Operator',
                   organizationId: exchanged.organization?.id,
                   organizationName: exchanged.organization?.name,
                   role: exchanged.organization?.role,
@@ -259,7 +259,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 if (exchanged.organization) {
                   setActiveOrganization(exchanged.organization);
                   if (typeof window !== 'undefined') {
-                    localStorage.setItem('talos_active_org_id', exchanged.organization.id);
+                    localStorage.setItem('brandzy_active_org_id', exchanged.organization.id);
                   }
                 }
                 await checkOnboardingStatus();
@@ -276,7 +276,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   const userObj: TalosUser = {
                     id: fbUser.uid,
                     email: fbUser.email || '',
-                    fullName: fbUser.displayName || profileRes?.user?.fullName || fbUser.email?.split('@')[0] || 'Talos Operator',
+                    fullName: fbUser.displayName || profileRes?.user?.fullName || fbUser.email?.split('@')[0] || 'Brandzy Operator',
                     organizationId: profileRes?.currentOrganization?.id,
                     organizationName: profileRes?.currentOrganization?.name,
                     role: profileRes?.currentRole,
@@ -287,7 +287,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   if (profileRes?.currentOrganization) {
                     setActiveOrganization(profileRes.currentOrganization);
                     if (typeof window !== 'undefined') {
-                      localStorage.setItem('talos_active_org_id', profileRes.currentOrganization.id);
+                      localStorage.setItem('brandzy_active_org_id', profileRes.currentOrganization.id);
                     }
                   }
 
@@ -295,7 +295,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 }
               }
             } catch (err) {
-              console.warn('[Talos Auth] Firebase session restoration warning:', err);
+              console.warn('[Brandzy Auth] Firebase session restoration warning:', err);
             }
           } else {
             // Check fallback native cookie session
@@ -334,7 +334,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           if (res.currentOrganization) {
             setActiveOrganization(res.currentOrganization);
             if (typeof window !== 'undefined') {
-              localStorage.setItem('talos_active_org_id', res.currentOrganization.id);
+              localStorage.setItem('brandzy_active_org_id', res.currentOrganization.id);
             }
           }
 
@@ -343,8 +343,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } catch {
         // Session expired or revoked — server cleared the cookie.
         if (typeof window !== 'undefined') {
-          localStorage.removeItem('talos_active_org_id');
-          localStorage.removeItem('talos_user');
+          localStorage.removeItem('brandzy_active_org_id');
+          localStorage.removeItem('brandzy_user');
         }
         if (isMounted) {
           setCurrentUser(null);
@@ -374,7 +374,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         setFirebaseUser(cred.user);
 
-        // Establish the Talos cookie session server-side.
+        // Establish the Brandzy cookie session server-side.
         const exchanged = await exchangeFirebaseIdToken(idToken).catch(() => null);
         let meRes: { user: any; currentOrganization?: OrganizationInfo; currentRole?: string } | null = null;
         if (!exchanged) {
@@ -400,7 +400,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (org) {
           setActiveOrganization(org as OrganizationInfo);
           if (typeof window !== 'undefined') {
-            localStorage.setItem('talos_active_org_id', org.id);
+            localStorage.setItem('brandzy_active_org_id', org.id);
           }
         }
 
@@ -409,7 +409,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       } catch (firebaseErr: any) {
         // Any Firebase-side failure falls through to native verification
-        // below, which checks the same email against the same Talos user
+        // below, which checks the same email against the same Brandzy user
         // records server-side with native bcrypt as the arbiter. This
         // covers a disabled Email/Password provider
         // (auth/operation-not-allowed) as well as Firebase's
@@ -419,7 +419,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // invalid-credentials outcome. The Firebase error is logged for
         // diagnostics but never shown, so users never see raw SDK codes.
         if (typeof console !== 'undefined' && console.debug) {
-          console.debug('[talos-auth] Firebase sign-in failed, trying native login:', firebaseErr?.code || firebaseErr?.message);
+          console.debug('[brandzy-auth] Firebase sign-in failed, trying native login:', firebaseErr?.code || firebaseErr?.message);
         }
       }
     }
@@ -427,7 +427,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // B. Native cookie-session authentication (server sets HttpOnly cookies).
     // Reached when Firebase is unconfigured, or when its Email/Password
     // provider is disabled for this project. Identity resolves to the same
-    // Talos user and organization records — there is one account system,
+    // Brandzy user and organization records — there is one account system,
     // not a separate development login.
     const result = await apiClient<{
       user: { id: string; email: string; fullName: string };
@@ -440,9 +440,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (result?.user) {
       if (typeof window !== 'undefined') {
         if (result.organization?.id) {
-          localStorage.setItem('talos_active_org_id', result.organization.id);
+          localStorage.setItem('brandzy_active_org_id', result.organization.id);
         }
-        localStorage.setItem('talos_user', JSON.stringify({ user: result.user, organization: result.organization }));
+        localStorage.setItem('brandzy_user', JSON.stringify({ user: result.user, organization: result.organization }));
       }
 
       setActiveOrganization(result.organization);
@@ -488,7 +488,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           await updateProfile(cred.user, { displayName: cleanName });
         }
         const idToken = await cred.user.getIdToken();
-        // Establish the Talos cookie session server-side (best-effort).
+        // Establish the Brandzy cookie session server-side (best-effort).
         await exchangeFirebaseIdToken(idToken).catch(() => null);
 
         const userObj: TalosUser = {
@@ -530,9 +530,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (result?.user) {
       if (typeof window !== 'undefined') {
         if (result.organization?.id) {
-          localStorage.setItem('talos_active_org_id', result.organization.id);
+          localStorage.setItem('brandzy_active_org_id', result.organization.id);
         }
-        localStorage.setItem('talos_user', JSON.stringify({ user: result.user, organization: result.organization }));
+        localStorage.setItem('brandzy_user', JSON.stringify({ user: result.user, organization: result.organization }));
       }
 
       setActiveOrganization(result.organization);
@@ -560,8 +560,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await apiClient('/api/auth/logout', { method: 'POST' }).catch(() => {});
     } finally {
       if (typeof window !== 'undefined') {
-        localStorage.removeItem('talos_active_org_id');
-        localStorage.removeItem('talos_user');
+        localStorage.removeItem('brandzy_active_org_id');
+        localStorage.removeItem('brandzy_user');
       }
       // Record the logout against the current identity, then sever the link
       // so the next anonymous session cannot inherit it.
@@ -620,7 +620,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setOnboardingCompleted(true);
       if (res.organizationId) {
         if (typeof window !== 'undefined') {
-          localStorage.setItem('talos_active_org_id', res.organizationId);
+          localStorage.setItem('brandzy_active_org_id', res.organizationId);
         }
         setActiveOrganization({
           id: res.organizationId,

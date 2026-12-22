@@ -1,5 +1,5 @@
 /**
- * Talos Master Intelligence Engine Core Types
+ * Brandzy Master Intelligence Engine Core Types
  * Defines data structures across the full operating loop:
  * Understand -> Investigate -> Discover -> Evaluate -> Prioritize -> Plan -> Approve -> Execute -> Verify -> Learn
  */

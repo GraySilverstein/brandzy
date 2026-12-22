@@ -1,7 +1,7 @@
 /**
  * Customer-centric pricing types.
  *
- * Talos Dynamic Pricing answers one question: which configuration does THIS
+ * Brandzy Dynamic Pricing answers one question: which configuration does THIS
  * customer's business actually need, and what does that cost? Internal cost to
  * serve and margin floors are deliberately absent from every customer-facing
  * field here — they exist only as internal safeguards in `pricing-calculator.ts`
@@ -15,7 +15,7 @@ export type Currency = 'INR' | 'USD';
 export const BUSINESS_STAGES = ['just_starting', 'early_stage', 'growing_brand', 'established', 'enterprise'] as const;
 export type BusinessStage = (typeof BUSINESS_STAGES)[number];
 
-/** Capabilities a merchant can ask for. Each maps to a real Talos feature. */
+/** Capabilities a merchant can ask for. Each maps to a real Brandzy feature. */
 export const AI_NEEDS = [
   'content_generation',
   'marketing_strategy',

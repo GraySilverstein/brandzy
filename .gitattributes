@@ -1,4 +1,4 @@
-# Talos line-ending policy.
+# Brandzy line-ending policy.
 #
 # Why: server/src/db/migrations.ts validates each migration by SHA-256 of its
 # raw bytes. A Windows checkout that converts a migration to CRLF changes those

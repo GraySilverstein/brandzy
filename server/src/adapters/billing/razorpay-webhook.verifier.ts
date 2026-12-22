@@ -26,7 +26,7 @@ export const RAZORPAY_SIGNATURE_HEADER = 'x-razorpay-signature';
 export const RAZORPAY_EVENT_ID_HEADER = 'x-razorpay-event-id';
 
 /**
- * Events Talos applies to billing state. Anything else is acknowledged,
+ * Events Brandzy applies to billing state. Anything else is acknowledged,
  * recorded, and left untouched rather than guessed at.
  *
  * The checkout model is order-based (billing_orders + verify-payment), not
@@ -89,7 +89,7 @@ export function verifyRazorpayWebhookSignature(
   return crypto.timingSafeEqual(Buffer.from(expectedHex, 'utf8'), Buffer.from(provided, 'utf8'));
 }
 
-/** Minimal shapes of the Razorpay entities Talos reads. Unknown fields pass through untouched. */
+/** Minimal shapes of the Razorpay entities Brandzy reads. Unknown fields pass through untouched. */
 export interface RazorpayPaymentEntity {
   id: string;
   order_id?: string | null;

@@ -229,7 +229,7 @@ export class AnalyticsService {
           `Spend: $${rawTelemetry.spend.toFixed(2)}, Revenue: $${rawTelemetry.revenue.toFixed(2)}.`,
           `Conversions: ${rawTelemetry.conversions}.`,
         ],
-        recommendation: 'Apply Talos Uplift recommendations to landing page before raising advertising spend further.',
+        recommendation: 'Apply Brandzy Uplift recommendations to landing page before raising advertising spend further.',
       });
     }
 

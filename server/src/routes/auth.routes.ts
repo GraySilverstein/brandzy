@@ -161,13 +161,13 @@ router.get('/csrf', (_req: Request, res: Response) => {
   const secure = config.NODE_ENV === 'production';
   const existing = res.getHeader('Set-Cookie');
   const cookies: string[] = Array.isArray(existing) ? existing.map(String) : existing ? [String(existing)] : [];
-  cookies.push(`talos_csrf=${encodeURIComponent(csrfToken)}; Path=/; SameSite=Lax;${secure ? ' Secure;' : ''} Max-Age=${7 * 24 * 60 * 60}`);
+  cookies.push(`brandzy_csrf=${encodeURIComponent(csrfToken)}; Path=/; SameSite=Lax;${secure ? ' Secure;' : ''} Max-Age=${7 * 24 * 60 * 60}`);
   res.setHeader('Set-Cookie', cookies);
   res.json({ csrfToken });
 });
 
 // POST /api/auth/firebase/exchange — verifies the Firebase ID token
-// server-side via the Admin SDK, then establishes a native Talos session
+// server-side via the Admin SDK, then establishes a native Brandzy session
 // cookie. The Firebase token is never stored as the application session.
 router.post('/firebase/exchange', loginIpLimiter, async (req: Request, res: Response) => {
   try {

@@ -40,7 +40,7 @@ describe('Cross-functional join and shared marketing context', () => {
     const orgId = `org_${crypto.randomUUID()}`;
     const userId = `usr_${crypto.randomUUID()}`;
     db.prepare('INSERT INTO organizations (id, name, slug) VALUES (?, ?, ?)').run(orgId, name, `slug-${orgId.slice(0, 8)}`);
-    db.prepare('INSERT INTO users (id, email, password_hash, full_name) VALUES (?, ?, ?, ?)').run(userId, `${orgId}@talos.ai`, 'hash', 'Tester');
+    db.prepare('INSERT INTO users (id, email, password_hash, full_name) VALUES (?, ?, ?, ?)').run(userId, `${orgId}@brandzy.ai`, 'hash', 'Tester');
     return { orgId, userId };
   }
 

@@ -9,7 +9,7 @@ import { config } from '../src/config.js';
 import { authService } from '../src/services/auth.service.js';
 import { establishPaidAccess, verifyTestPayment } from './helpers/paid-access.js';
 
-describe('Talos Authentication Repair, Firebase Verification & Integration Invariants', () => {
+describe('Brandzy Authentication Repair, Firebase Verification & Integration Invariants', () => {
   let app: any;
   let testUserToken: string;
   let testUserId: string;
@@ -37,10 +37,10 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
     });
 
     // Register a canonical test owner
-    const regResult = await authService.register({ email: 'owner@precisiontalos.com',
+    const regResult = await authService.register({ email: 'owner@precisionbrandzy.com',
       password: 'StrongPassword123!',
       fullName: 'Elena Vance',
-      organizationName: 'Precision Talos Lab',
+      organizationName: 'Precision Brandzy Lab',
       termsAccepted: true,
       termsVersion: 'v1.0-2026-10-30'
     });
@@ -85,8 +85,8 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
         {
           uid: 'fb_user_12345',
           email: 'fbuser@example.com',
-          iss: 'https://securetoken.google.com/talos-demo',
-          aud: 'talos-demo',
+          iss: 'https://securetoken.google.com/brandzy-demo',
+          aud: 'brandzy-demo',
           auth_time: Math.floor(Date.now() / 1000),
         },
         fakePrivateKey,
@@ -119,7 +119,7 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
 
       expect(res.status).toBe(200);
       expect(res.body.user).toBeDefined();
-      expect(res.body.user.email).toBe('owner@precisiontalos.com');
+      expect(res.body.user.email).toBe('owner@precisionbrandzy.com');
       expect(res.body.currentOrganization).toBeDefined();
       expect(res.body.currentOrganization.id).toBe(testOrgId);
       expect(res.body.currentRole).toBe('owner');
@@ -153,7 +153,7 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
       expect(statusRes.status).toBe(200);
       expect(statusRes.body.completed).toBe(false);
       expect(statusRes.body.organizationId).toBe(testOrgId);
-      expect(statusRes.body.organizationName).toBe('Precision Talos Lab');
+      expect(statusRes.body.organizationName).toBe('Precision Brandzy Lab');
       expect(statusRes.body.profile).toBeDefined();
     });
 
@@ -162,9 +162,9 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
         .post('/api/onboarding/complete')
         .set('Authorization', `Bearer ${testUserToken}`)
         .send({
-          businessName: 'Precision Talos Lab',
+          businessName: 'Precision Brandzy Lab',
           businessType: 'dtc_ecommerce',
-          websiteUrl: 'https://precisiontalos.com',
+          websiteUrl: 'https://precisionbrandzy.com',
           country: 'United States',
           goals: ['acquire_customers', 'improve_repeat_purchases'],
           connectedIntegrations: { shopify: false, metaAds: false },
@@ -190,7 +190,7 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
         .post('/api/onboarding/complete')
         .set('Authorization', `Bearer ${testUserToken}`)
         .send({
-          businessName: 'Precision Talos Lab',
+          businessName: 'Precision Brandzy Lab',
           businessType: 'dtc_ecommerce',
           goals: ['acquire_customers'],
         });
@@ -200,7 +200,7 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
         .post('/api/onboarding/complete')
         .set('Authorization', `Bearer ${testUserToken}`)
         .send({
-          businessName: 'Precision Talos Lab',
+          businessName: 'Precision Brandzy Lab',
           businessType: 'dtc_ecommerce',
           goals: ['acquire_customers', 'create_content'],
         });
@@ -256,7 +256,7 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
         .set('Authorization', `Bearer ${testUserToken}`)
         .set('X-Organization-Id', testOrgId)
         .send({
-          storeDomain: 'precision-talos.myshopify.com',
+          storeDomain: 'precision-brandzy.myshopify.com',
           accessToken: 'shpat_test_access_token_12345',
         });
 
@@ -279,7 +279,7 @@ describe('Talos Authentication Repair, Firebase Verification & Integration Invar
         .set('Authorization', `Bearer ${testUserToken}`)
         .set('X-Organization-Id', testOrgId)
         .send({
-          storeDomain: 'precision-talos.myshopify.com',
+          storeDomain: 'precision-brandzy.myshopify.com',
           accessToken: 'shpat_test_access_token_12345',
         });
 

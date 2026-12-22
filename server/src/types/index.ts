@@ -249,7 +249,7 @@ export interface CalendarEvent {
   created_at: string;
 }
 
-// --- TALOS UPLIFT ---
+// --- BRANDZY UPLIFT ---
 export type UpliftChangeType =
   | 'meta_description'
   | 'product_copy'

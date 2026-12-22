@@ -68,7 +68,7 @@ router.get('/catalog', (_req: Request, res: Response) => {
     international: {
       currency: 'USD',
       available: false,
-      note: 'International billing is quoted manually. Talos does not display an unapproved USD price as purchasable.',
+      note: 'International billing is quoted manually. Brandzy does not display an unapproved USD price as purchasable.',
     },
   });
 });

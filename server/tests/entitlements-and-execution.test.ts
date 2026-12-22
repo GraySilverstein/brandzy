@@ -28,7 +28,7 @@ describe('Operational Gate & Governed Execution Honesty', () => {
     app = env.app;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `gate_${Date.now()}@talos.ai`,
+      email: `gate_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Gate Operator',
       organizationName: 'Gate Test Co',

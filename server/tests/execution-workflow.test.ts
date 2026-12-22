@@ -153,7 +153,7 @@ describe('Stage 7 execution workflow: Shopify price adjustment routing', () => {
     app = env.app;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `exec_owner_${Date.now()}@talos.ai`,
+      email: `exec_owner_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Exec Owner',
       organizationName: 'Exec Goods Co',
@@ -166,7 +166,7 @@ describe('Stage 7 execution workflow: Shopify price adjustment routing', () => {
     userId = res.body.user.id;
 
     const other = await request(app).post('/api/auth/register').send({
-      email: `exec_other_${Date.now()}@talos.ai`,
+      email: `exec_other_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Exec Other',
       organizationName: 'Other Goods Co',

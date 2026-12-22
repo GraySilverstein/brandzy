@@ -15,7 +15,7 @@ describe('Business Intelligence & Canonical Profile', () => {
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: `bi_tester_${Date.now()}@talos.ai`,
+        email: `bi_tester_${Date.now()}@brandzy.ai`,
         password: 'Password123!',
         fullName: 'Dr. Jane Smith',
         organizationName: 'Equinox Botanicals',

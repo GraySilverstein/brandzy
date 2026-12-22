@@ -5,7 +5,7 @@ import { track } from '../lib/analytics';
 import './TalosPricingRecommendation.css';
 
 /**
- * Talos Dynamic Pricing recommendation experience.
+ * Brandzy Dynamic Pricing recommendation experience.
  *
  * Structure (deliberately, in this order):
  *   1. Business profile — the values the assessment actually used.
@@ -376,7 +376,7 @@ export const TalosPricingRecommendation: React.FC<Props> = ({
       </fieldset>
 
       <fieldset className="talos-dp-chips">
-        <legend>What should Talos handle?</legend>
+        <legend>What should Brandzy handle?</legend>
         {AI_NEED_OPTIONS.map((option) => (
           <button
             key={option.value}
@@ -401,7 +401,7 @@ export const TalosPricingRecommendation: React.FC<Props> = ({
           {loading ? 'Assessing your business…' : 'Get my recommendation'}
         </button>
         <p className="talos-dp-fineprint">
-          Talos prices only from the answers above and any sources you have connected. Nothing is charged here.
+          Brandzy prices only from the answers above and any sources you have connected. Nothing is charged here.
         </p>
       </div>
     </form>
@@ -525,7 +525,7 @@ export const TalosPricingRecommendation: React.FC<Props> = ({
         </ul>
         {recommendation.missingInformation.length > 0 && (
           <p className="talos-dp-missing">
-            Still missing: {recommendation.missingInformation.join(', ')}. Talos does not estimate these values.
+            Still missing: {recommendation.missingInformation.join(', ')}. Brandzy does not estimate these values.
           </p>
         )}
         {recommendation.assumptions.length > 0 && (

@@ -1,5 +1,5 @@
 /**
- * Talos multi-source connector contract.
+ * Brandzy multi-source connector contract.
  *
  * One interface, one lifecycle for every business data source. A connector is
  * responsible only for talking to its provider and returning NORMALIZED data;

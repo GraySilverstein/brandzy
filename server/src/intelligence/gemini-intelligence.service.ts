@@ -158,7 +158,7 @@ export class GeminiIntelligenceService {
         draft: null,
         validation: null,
         explanation:
-          'Talos has no recorded observations for this business yet. Recommendations would be guesses, so none are produced. Connect a data source or add business facts first.',
+          'Brandzy has no recorded observations for this business yet. Recommendations would be guesses, so none are produced. Connect a data source or add business facts first.',
         missingInformation: [
           'At least one recorded observation (catalogue sync, order event, ad metric or owner-confirmed fact).',
           ...(input.context.dataCompleteness?.missingSignals || []).map((s) => `Missing signal: ${s}`),
@@ -180,7 +180,7 @@ export class GeminiIntelligenceService {
             maxTokens: 4096,
             correlationId: input.correlationId,
             systemPrompt:
-              'You are Talos, a grounded business analyst for small merchants. You reason only from supplied data, cite observation ids for every claim, and say plainly when data is missing. You never invent metrics, prices, audience sizes or platform capabilities. Deterministic anomalies are supplied as fact: cite their anomaly ids when an opportunity or strategy responds to one, describe only the anomalies listed, and never invent business events, price changes, stockouts, or sales figures beyond the supplied context, evidence, and anomaly baseline.'
+              'You are Brandzy, a grounded business analyst for small merchants. You reason only from supplied data, cite observation ids for every claim, and say plainly when data is missing. You never invent metrics, prices, audience sizes or platform capabilities. Deterministic anomalies are supplied as fact: cite their anomaly ids when an opportunity or strategy responds to one, describe only the anomalies listed, and never invent business events, price changes, stockouts, or sales figures beyond the supplied context, evidence, and anomaly baseline.'
           }) as Promise<IntelligenceDraft>,
       });
 

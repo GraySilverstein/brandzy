@@ -41,7 +41,7 @@ export const TalosWhoItsFor: React.FC = () => {
 
         <div className="talos-who-closing">
           <p className="talos-who-closing__text">
-            Talos is being developed for businesses that want a more coherent marketing workflow while keeping ownership of their brand and decisions.
+            Brandzy is being developed for businesses that want a more coherent marketing workflow while keeping ownership of their brand and decisions.
           </p>
         </div>
       </div>

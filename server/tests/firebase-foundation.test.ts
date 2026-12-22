@@ -118,7 +118,7 @@ describe('Firebase Foundation & Tenant Security Architecture', () => {
     const fakePrivateKey = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey;
     const projectToken = jwt.sign(
       {
-        uid: 'talos_login_user_1',
+        uid: 'brandzy_login_user_1',
         email: 'projectuser@example.com',
         iss: 'https://securetoken.google.com/talos-login',
         aud: 'talos-login',

@@ -83,7 +83,7 @@ router.get('/library', authenticateUser, enforceTenantBoundary(), (req: Request,
       sources,
       readOnly: true,
       disclaimer:
-        'Sources marked pending_retrieval have not been retrieved or verified. Talos does not cite them until a platform operator records the official URL, retrieval date and verification rationale. Source and provision verification is a platform operation; it is not available inside a tenant workspace.',
+        'Sources marked pending_retrieval have not been retrieved or verified. Brandzy does not cite them until a platform operator records the official URL, retrieval date and verification rationale. Source and provision verification is a platform operation; it is not available inside a tenant workspace.',
     });
   } catch (err: any) {
     fail(res, req, err);
@@ -175,7 +175,7 @@ router.post(
 // Independent critic (Nemotron via OpenRouter).
 //
 // The critic is advisory. It never writes a finding: its output is an
-// append-only criticism record plus a Talos-calculated reconciliation that a
+// append-only criticism record plus a Brandzy-calculated reconciliation that a
 // human can act on. Running one spends AI credit, so it is restricted to
 // owner/admin members of the tenant and rate limited per organization.
 // ---------------------------------------------------------------------------

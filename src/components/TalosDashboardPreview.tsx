@@ -50,7 +50,7 @@ export const TalosDashboardPreview: React.FC<TalosDashboardPreviewProps> = ({ on
     <div
       className="talos-preview-surface"
       role="region"
-      aria-label="Talos Product Demonstration Preview"
+      aria-label="Brandzy Product Demonstration Preview"
     >
       {/* 1. Integrated Ambient Chrome: Business Context & Demonstration Badge */}
       <div className="talos-preview-ambient-bar" data-contract="BUSINESS UNDERSTANDING">

@@ -11,7 +11,7 @@ import type { AuthenticatedRequest, AuthenticatedUser } from '../types/index.js'
  * Express Authentication Middleware
  * Explicitly distinguishes and verifies:
  * 1. Firebase ID Tokens (RS256, securetoken.google.com) verified exclusively via Firebase Admin SDK
- * 2. Native Talos JWT Session Tokens (HS256) verified via secret and active SQLite session check
+ * 2. Native Brandzy JWT Session Tokens (HS256) verified via secret and active SQLite session check
  *
  * Invariants enforced:
  * - Never accept an unverified or merely decoded token
@@ -114,7 +114,7 @@ export async function authenticate(
       const db = getDb();
       const fbUid = decodedFirebase.uid;
       const fbEmail = (decodedFirebase.email || '').toLowerCase().trim();
-      const fbName = decodedFirebase.name || fbEmail.split('@')[0] || 'Talos Operator';
+      const fbName = decodedFirebase.name || fbEmail.split('@')[0] || 'Brandzy Operator';
 
       // Look up user strictly by unique ID
       let userRow = db
@@ -180,7 +180,7 @@ export async function authenticate(
   }
 
   // =========================================================================
-  // PATH B: NATIVE TALOS JWT SESSION VERIFICATION
+  // PATH B: NATIVE BRANDZY JWT SESSION VERIFICATION
   // =========================================================================
   try {
     const payload = jwt.verify(token, config.JWT_SECRET, { algorithms: ['HS256'] }) as {
@@ -267,7 +267,10 @@ export async function optionalAuthenticate(
   res: Response,
   next: NextFunction
 ): Promise<void> {
-  const hasCookie = Boolean(req?.headers?.cookie && req.headers.cookie.includes('talos_session='));
+  const hasCookie = Boolean(
+    req?.headers?.cookie &&
+      (req.headers.cookie.includes('brandzy_session=') || req.headers.cookie.includes('talos_session='))
+  );
   if (!req.header('authorization') && !hasCookie) {
     return next();
   }

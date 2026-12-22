@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 /**
  * useScrollReveal
- * High-performance IntersectionObserver scroll reveal system for Talos.
+ * High-performance IntersectionObserver scroll reveal system for Brandzy.
  * Synchronizes natural entrance motion while strictly preserving resting layout.
  * Respects prefers-reduced-motion.
  */

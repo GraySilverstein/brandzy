@@ -16,9 +16,9 @@ import { commandIntentService } from './command-intent.service.js';
 import type { ToolCallRequest, ToolDeclaration } from '../adapters/ai/ai-provider.interface.js';
 
 /**
- * Central Talos Tool Gateway (Gemini function-calling backend).
+ * Central Brandzy Tool Gateway (Gemini function-calling backend).
  *
- * Principle: Gemini reasons and proposes; Talos executes. The model NEVER
+ * Principle: Gemini reasons and proposes; Brandzy executes. The model NEVER
  * receives tenant IDs, user IDs, or permissions — identity comes exclusively
  * from the authenticated server-side session passed in `ctx`. Unknown tools
  * are rejected, arguments are Zod-validated, every execution is audit-logged,
@@ -434,7 +434,7 @@ export class ToolGatewayService {
         entityType: 'tool', entityId: String(call.name), correlationId: ctx.correlationId,
         details: { proposedArgs: Object.keys(call.args || {}) },
       });
-      throw new Error(`Unknown tool '${call.name}' rejected. The model may only use registered Talos tools.`);
+      throw new Error(`Unknown tool '${call.name}' rejected. The model may only use registered Brandzy tools.`);
     }
     if (!tool.requiredRole.includes(callerRole as any)) {
       throw new Error(`Role '${callerRole}' may not invoke '${call.name}'. Required: ${tool.requiredRole.join(', ')}.`);

@@ -1,5 +1,5 @@
 /**
- * Shared currency-aware money formatting for Talos.
+ * Shared currency-aware money formatting for Brandzy.
  *
  * - `formatMoney` uses Intl.NumberFormat with the explicit ISO 4217 code:
  *   correct symbols, grouping (Indian grouping for INR), and precision.

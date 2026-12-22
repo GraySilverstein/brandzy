@@ -25,7 +25,7 @@ const API_HOST = 'https://googleads.googleapis.com';
  *
  * Reads campaign structure and daily campaign metrics through the Google Ads
  * search API. Everything the API returns is in the customer account currency;
- * Talos never converts it and never invents conversions.
+ * Brandzy never converts it and never invents conversions.
  *
  * The connector is honest about the two independent gates Google imposes:
  *  - an OAuth grant for the authorized user, and
@@ -56,7 +56,7 @@ export class GoogleAdsConnector implements DataSourceConnector {
     docsUrl: 'https://developers.google.com/google-ads/api/docs/start',
     limitations: [
       'Google Ads API requires an approved developer token; without it every call is rejected by Google',
-      'Cost is reported in the customer account currency, never converted by Talos',
+      'Cost is reported in the customer account currency, never converted by Brandzy',
       'Only campaigns the authorized user can access are read; manager-account hierarchies may need GOOGLE_ADS_LOGIN_CUSTOMER_ID',
       'Read-only: campaign creation, edits and budget changes are not performed',
     ],

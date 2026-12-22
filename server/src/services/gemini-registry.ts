@@ -32,7 +32,7 @@ const REGISTRY: Record<GeminiTask, ModelEntry> = {
     task: 'primary',
     modelId: config.GEMINI_PRIMARY_MODEL,
     capabilities: ['generateContent text', 'structured output (responseJsonSchema)', 'function calling', 'usageMetadata incl. thoughts/cached tokens'],
-    limitations: ['No provider-side conversation memory when store=false — Talos reconstructs history'],
+    limitations: ['No provider-side conversation memory when store=false — Brandzy reconstructs history'],
     inputPerMTokUsd: 0.3,
     outputPerMTokUsd: 2.5,
     availability: 'operator-verified',

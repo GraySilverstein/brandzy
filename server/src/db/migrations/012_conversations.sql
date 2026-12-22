@@ -1,8 +1,8 @@
 -- Migration: 012_conversations.sql
--- Talos-owned conversation history (provider-independent memory).
--- Gemini is stateless from Talos's perspective (store=false posture):
+-- Brandzy-owned conversation history (provider-independent memory).
+-- Gemini is stateless from Brandzy's perspective (store=false posture):
 -- history is reconstructed from these rows for every turn. Deleting a
--- conversation removes Talos's copy; provider-side retention (if the
+-- conversation removes Brandzy's copy; provider-side retention (if the
 -- operator ever enables it) is governed by docs + provider controls.
 -- Additive and non-destructive.
 

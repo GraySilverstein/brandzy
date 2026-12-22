@@ -28,7 +28,7 @@ import {
  * WooCommerce connector (read-only store intelligence).
  *
  * The merchant creates a REST API key pair in WooCommerce → Settings →
- * Advanced → REST API (read permission is enough). Talos stores the consumer
+ * Advanced → REST API (read permission is enough). Brandzy stores the consumer
  * key sealed and the consumer secret in the same sealed credential payload
  * (`key:secret`), verifies it against the store before accepting it, and never
  * returns either value to the browser.

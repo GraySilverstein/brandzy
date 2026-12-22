@@ -70,7 +70,7 @@ interface TalosProductExplorerProps {
   onExitToLanding?: () => void;
 }
 
-const STORAGE_KEY_PREFIX = 'talos_workspace_v1_';
+const STORAGE_KEY_PREFIX = 'brandzy_workspace_v1_';
 
 /**
  * Phase 1 product shell: eight merchant-oriented destinations. Every legacy
@@ -148,8 +148,8 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
   // The Brain window closes itself; this only switches the workspace view.
   useEffect(() => {
     const openSources = () => setActiveView('sources');
-    window.addEventListener('talos:open-sources', openSources);
-    return () => window.removeEventListener('talos:open-sources', openSources);
+    window.addEventListener('brandzy:open-sources', openSources);
+    return () => window.removeEventListener('brandzy:open-sources', openSources);
   }, []);
   
   // Persistent workspace state
@@ -1286,10 +1286,10 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
   // in the dashboard hero — never the Aura Botanicals sample figures. Logged-out
   // visitors keep the labelled demonstration baseline.
   const showEmptyDashboard = Boolean(activeOrganization?.id) && !hasLiveBusinessData;
-  const openBrain = () => window.dispatchEvent(new Event('talos:welcome-brain'));
+  const openBrain = () => window.dispatchEvent(new Event('brandzy:welcome-brain'));
 
   return (
-    <div className="talos-explorer-container" role="region" aria-label="Talos Interactive Product Explorer">
+    <div className="talos-explorer-container" role="region" aria-label="Brandzy Interactive Product Explorer">
       {/* 1. Explorer Top Utility Toolbar (Quiet macOS-inspired Chrome) */}
       <div className="talos-explorer-chrome">
         <div className="talos-chrome-left">
@@ -1325,18 +1325,18 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
 
         <div className="talos-chrome-right">
           {showEmptyDashboard && (
-            <div className="talos-demo-badge talos-sample-badge" title="You are seeing a sample preview. Your business data will appear here once Talos has verified records.">
+            <div className="brandzy-demo-badge talos-sample-badge" title="You are seeing a sample preview. Your business data will appear here once Brandzy has verified records.">
               <span className="talos-pulse-dot" />
               <span>Sample preview — no business data yet</span>
             </div>
           )}
           {currentUser ? (
-            <div className="talos-demo-badge" style={{ background: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.14)' }}>
+            <div className="brandzy-demo-badge" style={{ background: 'rgba(255, 255, 255, 0.05)', borderColor: 'rgba(255, 255, 255, 0.14)' }}>
               <span className="talos-pulse-dot" style={{ background: '#86efac' }} />
               <span>Live: {currentUser.email}</span>
             </div>
           ) : (
-            <div className="talos-demo-badge">
+            <div className="brandzy-demo-badge">
               <span className="talos-pulse-dot" />
               <span>Demonstration Baseline</span>
             </div>
@@ -1381,7 +1381,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
       </div>
 
       {/* 2. Top Horizontal Navigation Bar (Reference 2 Spatial Architecture) */}
-      <header className="talos-horizontal-nav" role="navigation" aria-label="Talos Workspace Navigation">
+      <header className="talos-horizontal-nav" role="navigation" aria-label="Brandzy Workspace Navigation">
         <div className="talos-nav-left">
           <button
             type="button"
@@ -1494,14 +1494,14 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
               {showEmptyDashboard && (() => {
                 const primaryStep = firstActionableStep(setupState?.nextSteps);
                 const dest = nextStepDestination(primaryStep);
-                const goDiscovery = () => window.dispatchEvent(new Event('talos:open-discovery'));
+                const goDiscovery = () => window.dispatchEvent(new Event('brandzy:open-discovery'));
                 return (
                   <div className="talos-greeting" role="status">
                     <div className="talos-greeting-text">
                       <strong>{daypartGreeting(new Date())}. Let&apos;s find your next growth opportunity.</strong>
                       <span>
                         {setupState?.statement ??
-                          'Tell Talos about your business and it will build your first briefing from what you actually share — nothing is guessed.'}
+                          'Tell Brandzy about your business and it will build your first briefing from what you actually share — nothing is guessed.'}
                       </span>
                     </div>
                     <div className="talos-greeting-actions">
@@ -1521,7 +1521,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                         </button>
                       )}
                       <button type="button" className="talos-focus-evidence-toggle" onClick={() => setActiveView('intelligence')}>
-                        Ask Talos ↓
+                        Ask Brandzy ↓
                       </button>
                     </div>
                   </div>
@@ -1548,7 +1548,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                       Review Brief →
                     </button>
                     <button type="button" className="talos-focus-evidence-toggle" onClick={() => setActiveView('intelligence')}>
-                      Ask Talos ↓
+                      Ask Brandzy ↓
                     </button>
                   </div>
                 </div>
@@ -1584,7 +1584,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                               <span className="talos-progress-number talos-empty-number">—</span>
                               <span className="talos-progress-unit">No business data yet</span>
                             </div>
-                            <p className="talos-empty-caption">Activity appears here once Talos holds verified records. Nothing is estimated.</p>
+                            <p className="talos-empty-caption">Activity appears here once Brandzy holds verified records. Nothing is estimated.</p>
                           </div>
                           <div className="talos-segmented-bar talos-segmented-bar--empty" role="progressbar" aria-valuenow={0} aria-valuemin={0} aria-valuemax={100} aria-label="No activity yet">
                             <div className="talos-segment talos-seg-empty" style={{ width: '100%' }} title="No activity yet" />
@@ -1672,9 +1672,9 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                     <div className="talos-focus-tags-row">
                       <span className="talos-badge-pill">Getting started</span>
                     </div>
-                    <h4 className="talos-focus-title">Tell Talos about your business</h4>
+                    <h4 className="talos-focus-title">Tell Brandzy about your business</h4>
                     <p className="talos-focus-description">
-                      This workspace holds no verified business records yet, so there is no priority opportunity to show. Describe your business in one sentence and Talos will build your first briefing from what you actually tell it — nothing is guessed.
+                      This workspace holds no verified business records yet, so there is no priority opportunity to show. Describe your business in one sentence and Brandzy will build your first briefing from what you actually tell it — nothing is guessed.
                     </p>
                     <div className="talos-focus-actions">
                       <button type="button" className="talos-focus-cta-btn" onClick={openBrain}>
@@ -1709,7 +1709,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                         realOpportunities[0].description
                       ) : (
                         <>
-                          Nothing in your verified records currently calls for action. Ask Talos in Intelligence to scan for opportunities, or connect more sources so findings are grounded in live data — nothing here is guessed.
+                          Nothing in your verified records currently calls for action. Ask Brandzy in Intelligence to scan for opportunities, or connect more sources so findings are grounded in live data — nothing here is guessed.
                         </>
                       )}
                     </p>
@@ -1764,7 +1764,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                     ) : (
                     <div className="talos-focus-actions">
                       <button type="button" className="talos-focus-cta-btn" onClick={openBrain}>
-                        Ask Talos for opportunities →
+                        Ask Brandzy for opportunities →
                       </button>
                       <button
                         type="button"
@@ -2366,7 +2366,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
 
                       <div className="talos-plan-comp-box standard">
                         <div className="talos-comp-badge">STANDARD PLAN</div>
-                        <span className="talos-comp-name">Talos Starter</span>
+                        <span className="talos-comp-name">Brandzy Starter</span>
                         <span className="talos-comp-price">{formatMoney(intelCurrency === 'INR' ? 899 : 199, intelCurrency)}<small>/mo</small></span>
                         <p>Includes complete Starter capacity with pre-provisioned resource buffer.</p>
                       </div>
@@ -2404,7 +2404,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                   </div>
                   <div className="talos-evidence-answers-list">
                     <div className="talos-evidence-item">
-                      <strong>1. What did Talos observe?</strong>
+                      <strong>1. What did Brandzy observe?</strong>
                       <p>Warehouse inventory has 45 units available of Precision Ceramic Brewer with zero scheduled active campaign flights.</p>
                     </div>
                     <div className="talos-evidence-item">
@@ -2447,7 +2447,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                       </div>
                     </div>
                     <div className="talos-causation-note">
-                      <strong>Scientific Discipline Note:</strong> Talos discounts raw net lift by 18% to account for baseline seasonal demand. Correlation does not equal exclusive causation. Learnings update contextual opportunity weights for future iterations.
+                      <strong>Scientific Discipline Note:</strong> Brandzy discounts raw net lift by 18% to account for baseline seasonal demand. Correlation does not equal exclusive causation. Learnings update contextual opportunity weights for future iterations.
                     </div>
                   </div>
                 </div>
@@ -2749,7 +2749,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
             </div>
           )}
 
-          {/* SOURCES: connected business data, what Talos has learned, and
+          {/* SOURCES: connected business data, what Brandzy has learned, and
               evidence-backed recommendations awaiting the owner's decision. */}
           {activeView === 'sources' && (
             <div className="talos-stage-view talos-view-sources">
@@ -3513,7 +3513,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                       <div className="talos-callout-box">
                         <strong>Pre-Execution Verification:</strong>
                         <p>
-                          Immediately prior to delivery, Talos verifies that the exact asset content matches the owner's signed version. Any intervening edit blocks execution.
+                          Immediately prior to delivery, Brandzy verifies that the exact asset content matches the owner's signed version. Any intervening edit blocks execution.
                         </p>
                       </div>
                     </div>
@@ -3599,7 +3599,7 @@ export const TalosProductExplorer: React.FC<TalosProductExplorerProps> = ({
                 <div className="talos-disclaimer-banner">
                   <strong>Demonstration Baseline:</strong>
                   <span>
-                    The metrics below represent illustrative sample data for Aura Botanicals. Talos never fabricates unverified real-world conversion or ROI figures.
+                    The metrics below represent illustrative sample data for Aura Botanicals. Brandzy never fabricates unverified real-world conversion or ROI figures.
                   </span>
                 </div>
               ) : null}

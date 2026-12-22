@@ -12,7 +12,7 @@ import { merchantMemoryService } from '../memory/merchant-memory.service.js';
  * field is filled from the organization's verified profile, products, facts
  * and integrations — or explicitly marked as an assumption / open question.
  * The AI adapter is never asked to invent business facts: with the default
- * deterministic-mock provider it would return canned "Talos Sample
+ * deterministic-mock provider it would return canned "Brandzy Sample
  * Enterprise" facts unrelated to the merchant, so the planner does not call
  * it at all. Optional AI copy enrichment can be layered later behind an
  * explicit provider-availability check.
@@ -418,7 +418,7 @@ export class CampaignPlanningService {
       plan,
       questions,
       publishNote: intent.wantsPublish
-        ? 'Publish was requested, but Talos never publishes from a raw request. The draft is saved for owner review and approval first.'
+        ? 'Publish was requested, but Brandzy never publishes from a raw request. The draft is saved for owner review and approval first.'
         : null,
       deduplicated: false,
     };
@@ -551,7 +551,7 @@ export class CampaignPlanningService {
     const requiredPermissions = ['Campaign approval requires an owner or admin role.'];
     if (intent.unsupportedChannels.length > 0) {
       risks.push(
-        `Requested channel(s) ${intent.unsupportedChannels.join(', ')} are not supported by Talos publishing — the plan covers ${channelLabel} only.`
+        `Requested channel(s) ${intent.unsupportedChannels.join(', ')} are not supported by Brandzy publishing — the plan covers ${channelLabel} only.`
       );
     }
     const connectedProviders = new Set(ctx.integrations.filter((i) => i.status === 'active').map((i) => i.provider));

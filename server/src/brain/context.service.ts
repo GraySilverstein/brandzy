@@ -17,7 +17,7 @@ import type {
 /**
  * Business Brain context assembly.
  *
- * This is deliberately a *reader*. It composes services Talos already has —
+ * This is deliberately a *reader*. It composes services Brandzy already has —
  * canonical business context, Business Discovery reports, the objective ledger,
  * the regulatory library and the entitlement book — into one evidence-classified
  * view. It does not create a second store of business truth, and it never fills a
@@ -170,13 +170,13 @@ function governanceSummary(organizationId: string, report: DiscoveryReport | nul
   let note: string;
   if (verified.length === 0) {
     note =
-      'No regulatory source is verified in this deployment, so Talos has no authoritative legal evidence to cite. Nothing here is a compliance finding.';
+      'No regulatory source is verified in this deployment, so Brandzy has no authoritative legal evidence to cite. Nothing here is a compliance finding.';
   } else if (!block) {
     note = `The regulatory library holds ${verified.length} verified source${verified.length === 1 ? '' : 's'}, but no completed assessment has resolved citations for this workspace yet.`;
   } else {
     note =
       citations.length > 0
-        ? `Citations come only from the ${verified.length} verified source${verified.length === 1 ? '' : 's'} in the regulatory library. Legal obligations and Talos platform policies are labelled separately.`
+        ? `Citations come only from the ${verified.length} verified source${verified.length === 1 ? '' : 's'} in the regulatory library. Legal obligations and Brandzy platform policies are labelled separately.`
         : `The latest report resolved no citation from the ${verified.length} verified source${verified.length === 1 ? '' : 's'}. A missing citation means the evidence is unavailable — it is never a statement that the business complies or does not comply.`;
   }
 
@@ -251,7 +251,7 @@ interface DeclaredInput {
 
 /**
  * The owner's own answers to the most recent completed assessment. Read instead
- * of re-asked: an answer already given is not a question Talos may ask again.
+ * of re-asked: an answer already given is not a question Brandzy may ask again.
  */
 function declaredInput(organizationId: string): DeclaredInput | null {
   const db = getDatabase();
@@ -508,7 +508,7 @@ export function assembleBrainContext(organizationId: string, userId: string): Br
         statements: Array.from(distinct.values())
           .slice(0, 4)
           .map((f) => ({ value: f.value, evidenceClass: f.evidenceClass, provenance: f.provenance })),
-        note: 'Talos keeps every record rather than silently choosing a preferred value. Confirm which is current.',
+        note: 'Brandzy keeps every record rather than silently choosing a preferred value. Confirm which is current.',
       });
     }
   }
@@ -530,7 +530,7 @@ export function assembleBrainContext(organizationId: string, userId: string): Br
   // statement about what is unknown rather than a repeated disclaimer.
   const assumedDefaults = (canonical?.assumedDefaults ?? []).map(humanKey);
   if (assumedDefaults.length > 0) {
-    unknowns.push(`Talos is using unconfirmed defaults for ${joinList(assumedDefaults)}.`);
+    unknowns.push(`Brandzy is using unconfirmed defaults for ${joinList(assumedDefaults)}.`);
   }
   for (const unknown of report?.unknowns ?? []) unknowns.push(unknown);
   // Missing signals are stated once, in `completeness.statement`. Repeating each
@@ -555,7 +555,7 @@ export function assembleBrainContext(organizationId: string, userId: string): Br
           const present = canonical.dataCompleteness.observedSignals?.length ?? 0;
           const missing = canonical.dataCompleteness.missingSignals;
           if (missing.length === 0) {
-            return `Talos holds all ${total} core business signals for this workspace.`;
+            return `Brandzy holds all ${total} core business signals for this workspace.`;
           }
           return `${present} of ${total} core business signals are recorded. Still missing: ${missing
             .map(humanKey)
@@ -566,14 +566,14 @@ export function assembleBrainContext(organizationId: string, userId: string): Br
     : {
         score: report ? 40 : 0,
         statement: report
-          ? 'Talos has an assessment report but no canonical business context yet, so several dimensions remain unknown.'
-          : 'Talos has no business context yet. Describe your business to begin.',
+          ? 'Brandzy has an assessment report but no canonical business context yet, so several dimensions remain unknown.'
+          : 'Brandzy has no business context yet. Describe your business to begin.',
         missing: ['canonical_business_context', ...(report ? [] : ['assessment'])],
       };
 
   const resolved = (key: string): string | null => identity.find((i) => i.key === key)?.value ?? null;
   const region = resolved('region');
-  // Currency is only meaningful once a region is known; before that Talos shows
+  // Currency is only meaningful once a region is known; before that Brandzy shows
   // no currency at all rather than assuming rupees or dollars.
   const currency = region ? canonical?.currency ?? null : null;
 

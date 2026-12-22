@@ -12,7 +12,7 @@ import { TalosLanguageWindow } from './TalosLanguageWindow';
 /**
  * Business Brain window.
  *
- * A view over the same services the rest of Talos uses — Discovery reports,
+ * A view over the same services the rest of Brandzy uses — Discovery reports,
  * governance evidence, objectives, entitlements — with every claim carrying the
  * class of evidence behind it. The window never upgrades a hypothesis to a fact
  * and never executes a consequential action on its own: a suggested action opens
@@ -186,7 +186,7 @@ export const TalosBrainWindow: React.FC<TalosBrainWindowProps> = ({ onClose }) =
     setPendingAction(null);
     try {
       window.dispatchEvent(
-        new CustomEvent('talos:open-sources', { detail: { connectorId: connectorId ?? 'shopify' } })
+        new CustomEvent('brandzy:open-sources', { detail: { connectorId: connectorId ?? 'shopify' } })
       );
     } catch {
       /* the explorer may not be mounted; Sources stays reachable from the nav */
@@ -267,7 +267,7 @@ export const TalosBrainWindow: React.FC<TalosBrainWindowProps> = ({ onClose }) =
                 </div>
                 <p className="talos-window-note">
                   Ask about your business — growth, margin, marketing, governance or a specific
-                  objective. Talos answers from the records it holds and says plainly when it does
+                  objective. Brandzy answers from the records it holds and says plainly when it does
                   not know.
                 </p>
                 {setup && (
@@ -342,7 +342,7 @@ export const TalosBrainWindow: React.FC<TalosBrainWindowProps> = ({ onClose }) =
                 {context.conflicts.length > 0 && (
                   <p className="talos-window-note talos-window-note--warning">
                     {context.conflicts.length} conflicting record
-                    {context.conflicts.length === 1 ? '' : 's'} — Talos keeps both and will ask which is
+                    {context.conflicts.length === 1 ? '' : 's'} — Brandzy keeps both and will ask which is
                     current.
                   </p>
                 )}
@@ -449,7 +449,7 @@ export const TalosBrainWindow: React.FC<TalosBrainWindowProps> = ({ onClose }) =
       {pendingAction && pendingAction.kind === 'connect_data' ? (
         <TalosConfirmWindow
           title={pendingAction.label}
-          description={`${pendingAction.description} This opens Sources with the provider's form. Talos reads only what you authorize, and nothing is connected until you confirm there.`}
+          description={`${pendingAction.description} This opens Sources with the provider's form. Brandzy reads only what you authorize, and nothing is connected until you confirm there.`}
           confirmLabel="Open Sources"
           cancelLabel="Stay here"
           onCancel={() => setPendingAction(null)}
@@ -458,7 +458,7 @@ export const TalosBrainWindow: React.FC<TalosBrainWindowProps> = ({ onClose }) =
       ) : pendingAction && pendingAction.kind === 'create_objective' ? (
         <TalosConfirmWindow
           title="Record the starting value"
-          description={`${pendingAction.description} Talos will not estimate it, and nothing is written until you confirm.`}
+          description={`${pendingAction.description} Brandzy will not estimate it, and nothing is written until you confirm.`}
           confirmLabel="Record baseline"
           busy={actionBusy}
           onCancel={() => setPendingAction(null)}
@@ -483,7 +483,7 @@ export const TalosBrainWindow: React.FC<TalosBrainWindowProps> = ({ onClose }) =
       ) : pendingAction ? (
         <TalosConfirmWindow
           title={pendingAction.label}
-          description={`${pendingAction.description} This opens the relevant part of Talos; nothing is executed from here.`}
+          description={`${pendingAction.description} This opens the relevant part of Brandzy; nothing is executed from here.`}
           confirmLabel="Close"
           cancelLabel="Back"
           onCancel={() => setPendingAction(null)}

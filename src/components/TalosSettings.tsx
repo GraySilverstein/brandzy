@@ -4,7 +4,7 @@ import { apiClient, ApiError } from '../lib/api';
 import { TalosProviderConnections, type ProviderConnector } from './TalosProviderConnections';
 
 /**
- * Talos Settings — Account, Workspace, Integrations, Subscription & Billing,
+ * Brandzy Settings — Account, Workspace, Integrations, Subscription & Billing,
  * Privacy & Data. Every action maps to a real backend operation; destructive
  * actions sit behind separate typed confirmations.
  *
@@ -893,7 +893,7 @@ function PrivacySection() {
           <h3 className="talos-panel-title">Connected-service permissions</h3>
         </div>
         <div className="talos-panel-body">
-          <p style={sectionNoteStyle}>What Talos may do with your data. Withdrawing a consent suspends the corresponding background operations immediately; the withdrawal itself is kept as proof.</p>
+          <p style={sectionNoteStyle}>What Brandzy may do with your data. Withdrawing a consent suspends the corresponding background operations immediately; the withdrawal itself is kept as proof.</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {CONSENT_ITEMS.map((item) => {
               const rec = consents.find((c) => c.purpose === item.purpose);

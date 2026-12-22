@@ -166,7 +166,7 @@ describe('POST /api/webhooks/brevo — ingestion and lineage', () => {
       const res = await request(app)
         .post('/api/webhooks/brevo')
         .set('X-Brevo-Webhook-Secret', SECRET)
-        .send({ event: 'delivered', email, 'message-id': messageId, ts_epoch: 1764744251, subject: 'Talos Dispatch Drill' });
+        .send({ event: 'delivered', email, 'message-id': messageId, ts_epoch: 1764744251, subject: 'Brandzy Dispatch Drill' });
       expect(res.status).toBe(200);
       expect(res.body.status).toBe('recorded');
       expect(res.body.recorded).toBe(1);
@@ -189,12 +189,12 @@ describe('POST /api/webhooks/brevo — ingestion and lineage', () => {
     expect(row.payload_json.toLowerCase()).not.toContain('archivist@example.com');
   });
 
-  it('maps provider event names onto the Talos vocabulary', async () => {
+  it('maps provider event names onto the Brandzy vocabulary', async () => {
     const cases: Array<[string, string, Record<string, unknown>]> = [
       ['hard_bounce', 'bounced', { reason: 'mailbox does not exist' }],
       ['unique_opened', 'opened', {}],
       ['spam', 'complaint', {}],
-      ['click', 'clicked', { link: 'https://talos.test/archive' }],
+      ['click', 'clicked', { link: 'https://brandzy.test/archive' }],
       ['unsubscribed', 'unsubscribed', {}],
     ];
 

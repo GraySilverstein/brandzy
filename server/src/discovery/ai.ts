@@ -12,13 +12,13 @@ import {
  * This is the *only* place an AI provider touches a discovery report, and its
  * authority is deliberately narrow:
  *
- *  - It can rewrite prose that Talos already produced (headline, summary,
+ *  - It can rewrite prose that Brandzy already produced (headline, summary,
  *    section narrative) and suggest up to five experiments.
  *  - It cannot change the score, dimensions, evidence labels, roadmap or facts.
  *  - Its output is schema-validated. Any field containing a numeric claim
  *    (percentage, currency, market size) is discarded, because the assessment
  *    has no data source for those and must not appear to have researched them.
- *  - It runs through the existing Talos provider registry, so provider
+ *  - It runs through the existing Brandzy provider registry, so provider
  *    selection, timeouts and retries stay in one place. No second orchestrator.
  *  - Failure is silent to the user and visible to operators: the deterministic
  *    report is returned unchanged.
@@ -101,7 +101,7 @@ export async function enrichReportNarrative(
   }
 
   const prompt = [
-    'You are assisting a business assessment that Talos has already scored deterministically.',
+    'You are assisting a business assessment that Brandzy has already scored deterministically.',
     'Rewrite ONLY the narrative fields requested, in plain, specific, calm language.',
     'Rules:',
     '- Never invent numbers, percentages, currency amounts, market sizes, competitor names or financial projections.',

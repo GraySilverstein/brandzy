@@ -20,7 +20,7 @@ describe('Campaign Lifecycle State Machine & Asset Approval Invalidation', () =>
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: `campaign_tester_${Date.now()}@talos.ai`,
+        email: `campaign_tester_${Date.now()}@brandzy.ai`,
         password: 'Password123!',
         fullName: 'Campaign Director',
         organizationName: 'Veloce Cycling Goods',

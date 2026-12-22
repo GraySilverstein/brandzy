@@ -1,4 +1,4 @@
-# Talos Operations Runbook
+# Brandzy Operations Runbook
 
 ## 1. Backups
 
@@ -8,7 +8,7 @@
   `PRAGMA integrity_check`. `--verify` also reports row counts and the
   migration count.
 - **Schedule (single host):** daily cron/systemd timer, e.g.
-  `0 2 * * * cd /srv/talos && DATABASE_PATH=./data/talos.db BACKUP_DIR=./backups RETENTION_DAYS=30 node scripts/backup-sqlite.mjs --verify >> ./backups/backup.log 2>&1`
+  `0 2 * * * cd /srv/brandzy && DATABASE_PATH=./data/talos.db BACKUP_DIR=./backups RETENTION_DAYS=30 node scripts/backup-sqlite.mjs --verify >> ./backups/backup.log 2>&1`
 - **Retention:** 30 days (env `RETENTION_DAYS`). `backups/` is git-ignored and
   must have host-level access restrictions; encrypt at rest if the volume is shared.
 - **Failure notification:** the script exits non-zero and prints
@@ -85,7 +85,7 @@ Every metered AI call is traced with the official Langfuse JS/TS SDK v6
 (`@langfuse/tracing` + `@langfuse/otel`). One trace per AI task:
 
 ```
-ai-generateStructured        span        root, tagged `talos` + `ai-<kind>`
+ai-generateStructured        span        root, tagged `brandzy` + `ai-<kind>`
   └─ generateStructured      generation  model, tokens, cost, latency, provider
 ```
 
@@ -124,7 +124,7 @@ constrained tools (`search_official_law`, `fetch_legal_document`,
 `inspect_rule_assessment`, `submit_criticism`, `check_source_status`). It is
 advisory only: criticism is stored append-only beside the assessment, the
 original finding is never rewritten, and the reconciled status is calculated by
-Talos (`server/src/governance/critic/reconciliation.ts`), never copied from
+Brandzy (`server/src/governance/critic/reconciliation.ts`), never copied from
 the model's recommendation.
 
 **Enabling.** Set `NEMOTRON_ENABLED=true` plus `OPENROUTER_API_KEY` (and

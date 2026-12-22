@@ -141,7 +141,7 @@ export const TalosPlatformConsole: React.FC<{ onExit: () => void }> = ({ onExit 
               <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
             </svg>
           </span>
-          <span className="talos-platform__brand-name">Talos</span>
+          <span className="talos-platform__brand-name">Brandzy</span>
           <span className="talos-platform__brand-divider" aria-hidden="true" />
           <span className="talos-platform__brand-suffix">Platform Administration</span>
         </div>
@@ -173,7 +173,7 @@ export const TalosPlatformConsole: React.FC<{ onExit: () => void }> = ({ onExit 
             </p>
             {meError && <p className="talos-platform__fineprint">Response: {meError}</p>}
             <button type="button" className="talos-platform__ghost-btn" onClick={onExit}>
-              Return to Talos
+              Return to Brandzy
             </button>
           </div>
         </div>

@@ -35,7 +35,7 @@ export function approvedAmounts(recommendation: PricingRecommendation): number[]
 }
 
 /**
- * Rejects copy that states a currency amount Talos did not quote. This is the
+ * Rejects copy that states a currency amount Brandzy did not quote. This is the
  * guard against a plausible-sounding but fabricated price.
  */
 export function findUnapprovedAmounts(text: string, recommendation: PricingRecommendation): string[] {
@@ -89,12 +89,12 @@ export function deterministicExplanation(recommendation: PricingRecommendation):
     case 'custom_quote':
       headline = 'International pricing is quoted individually.';
       summary =
-        'Talos does not display an unapproved international price. Your requirements are recorded and the team will send a written quote.';
+        'Brandzy does not display an unapproved international price. Your requirements are recorded and the team will send a written quote.';
       break;
     default:
       headline = 'A few details are still missing.';
       summary =
-        'Talos can price a configuration once it knows your campaign volume and the channels you publish to. No estimate is shown in the meantime.';
+        'Brandzy can price a configuration once it knows your campaign volume and the channels you publish to. No estimate is shown in the meantime.';
   }
 
   return {
@@ -169,7 +169,7 @@ export class PricingExplanationService {
         : `${formatMinorUnits(configuration.monthlyPriceMinorUnits, configuration.currency)} per month (${configuration.currency})`;
 
     return [
-      'Recommendation decided by the Talos pricing engine:',
+      'Recommendation decided by the Brandzy pricing engine:',
       `- Configuration: ${configuration.name} (${configuration.kind})`,
       `- Monthly price: ${price}`,
       `- Included allowances: ${configuration.campaignsIncluded ?? 'n/a'} campaigns, ${configuration.channelsIncluded ?? 'n/a'} channels, ${configuration.aiActionsIncluded ?? 'n/a'} AI actions`,

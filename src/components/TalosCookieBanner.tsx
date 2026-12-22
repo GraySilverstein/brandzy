@@ -8,7 +8,7 @@ interface CookiePreferences {
   marketing: boolean;
 }
 
-const STORAGE_KEY = 'talos_cookie_consent_v1';
+const STORAGE_KEY = 'brandzy_cookie_consent_v1';
 
 export const TalosCookieBanner: React.FC<{
   onOpenPrivacyNotice: () => void;
@@ -36,9 +36,9 @@ export const TalosCookieBanner: React.FC<{
   }, []);
 
   const applyCookieRestrictions = (prefs: CookiePreferences) => {
-    (window as any).__TALOS_COOKIE_PREFS__ = prefs;
+    (window as any).__BRANDZY_COOKIE_PREFS__ = prefs;
     // Dispatch event so any telemetry or third party knows whether marketing/analytics are allowed
-    window.dispatchEvent(new CustomEvent('talos_cookie_consent_updated', { detail: prefs }));
+    window.dispatchEvent(new CustomEvent('brandzy_cookie_consent_updated', { detail: prefs }));
   };
 
   const saveConsent = (prefs: CookiePreferences) => {
@@ -123,7 +123,7 @@ export const TalosCookieBanner: React.FC<{
               </span>
             </div>
             <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.55, color: 'rgba(255, 255, 255, 0.78)' }}>
-              Talos uses strictly necessary technical cookies to maintain secure sessions and tenant boundaries. We do
+              Brandzy uses strictly necessary technical cookies to maintain secure sessions and tenant boundaries. We do
               not track operational business records across third parties without explicit authorization.{' '}
               <button
                 type="button"
@@ -138,7 +138,7 @@ export const TalosCookieBanner: React.FC<{
                   cursor: 'pointer',
                 }}
               >
-                How Talos handles your data
+                How Brandzy handles your data
               </button>
             </p>
           </div>

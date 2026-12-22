@@ -1,7 +1,7 @@
 /**
  * Deterministic web-research evidence intelligence.
  *
- * Tavily is a retrieval source, never the authority on what Talos believes.
+ * Tavily is a retrieval source, never the authority on what Brandzy believes.
  * Every material claim keeps provenance (claim id, source URL, canonical URL,
  * timestamps, passages, independence group, confidence, temporal validity)
  * from retrieval through synthesis, and synthesis never upgrades weak
@@ -49,7 +49,7 @@ export interface NormalizedDocument {
   independenceGroup: string;
 }
 
-/** A material claim Talos may assert, with full provenance. */
+/** A material claim Brandzy may assert, with full provenance. */
 export interface EvidenceClaim {
   id: string;
   topicKey: string;

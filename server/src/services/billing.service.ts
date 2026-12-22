@@ -117,7 +117,7 @@ export class BillingService {
   }
 
   /**
-   * Customer-centric package recommendation (Talos Dynamic Pricing).
+   * Customer-centric package recommendation (Brandzy Dynamic Pricing).
    *
    * The recommendation follows the merchant's stated requirements and is priced
    * by the deterministic pricing engine. Internal cost-to-serve and margin
@@ -406,7 +406,7 @@ export class BillingService {
     }
 
     // Execute atomic state transition
-    const receiptNumber = `TALOS-${Date.now().toString().slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const receiptNumber = `BRANDZY-${Date.now().toString().slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const transactionId = `txn_${crypto.randomUUID()}`;
 
     runTransaction(db, () => {
@@ -514,7 +514,7 @@ export class BillingService {
   /**
    * Cancels the active subscription at the end of the paid period.
    * Access is preserved until current_period_end; there is no gateway
-   * recurring subscription to cancel because Talos bills one-time
+   * recurring subscription to cancel because Brandzy bills one-time
    * Razorpay orders per plan period. Idempotent.
    */
   public cancelSubscription(organizationId: string, userId: string, correlationId?: string) {

@@ -24,22 +24,22 @@ export const TalosFooter: React.FC<TalosFooterProps> = ({ onOpenModal }) => {
         {/* Top Colophon Line */}
         <div className="talos-footer-top">
           <div className="talos-footer-brand-wrap">
-            <a href="#hero" className="talos-logo" onClick={handleScrollToTop} aria-label="Talos Home">
+            <a href="#hero" className="talos-logo" onClick={handleScrollToTop} aria-label="Brandzy Home">
               <span className="talos-logo__slash">/</span>
-              <span className="talos-logo__text">talos</span>
+              <span className="talos-logo__text">brandzy</span>
             </a>
             <span className="talos-footer-tagline">Marketing with context.</span>
           </div>
 
           <p className="talos-footer-brandline">
-            You build the business. Talos helps it grow.
+            You build the business. Brandzy helps it grow.
           </p>
         </div>
 
         {/* Bottom Colophon Line */}
         <div className="talos-footer-bottom">
           <p className="talos-footer-copy">
-            &copy; {new Date().getFullYear()} Talos. All rights reserved.
+            &copy; {new Date().getFullYear()} Brandzy. All rights reserved.
           </p>
 
           <nav className="talos-footer-nav" aria-label="Footer Navigation">
@@ -50,7 +50,7 @@ export const TalosFooter: React.FC<TalosFooterProps> = ({ onOpenModal }) => {
               Capabilities
             </a>
             <a href="#about" onClick={(e) => handleScrollToSection(e, 'about')}>
-              About Talos
+              About Brandzy
             </a>
             <a
               href="#contact"
@@ -65,7 +65,7 @@ export const TalosFooter: React.FC<TalosFooterProps> = ({ onOpenModal }) => {
               href="#privacy"
               onClick={(e) => {
                 e.preventDefault();
-                alert('Talos respects your privacy. Business data ingested is used solely for your marketing strategy and never shared.');
+                alert('Brandzy respects your privacy. Business data ingested is used solely for your marketing strategy and never shared.');
               }}
             >
               Privacy Policy
@@ -74,7 +74,7 @@ export const TalosFooter: React.FC<TalosFooterProps> = ({ onOpenModal }) => {
               href="#terms"
               onClick={(e) => {
                 e.preventDefault();
-                alert('Talos Terms of Service: Platform operations subject to customer agreement and governed operator terms.');
+                alert('Brandzy Terms of Service: Platform operations subject to customer agreement and governed operator terms.');
               }}
             >
               Terms of Service

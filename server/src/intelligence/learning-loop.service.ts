@@ -12,7 +12,7 @@ import { merchantMemoryService } from '../memory/merchant-memory.service.js';
  *  1. Nothing is graded without a measured value. If the merchant (or a
  *     connector) has not supplied a measurement, the outcome is 'inconclusive'
  *     rather than being guessed from correlation.
- *  2. Every stored outcome carries a correlation note. Talos never claims that
+ *  2. Every stored outcome carries a correlation note. Brandzy never claims that
  *     a campaign caused a result when the data only shows it followed one.
  *
  * Verified outcomes are written to merchant memory as historical observations,
@@ -229,8 +229,8 @@ export class LearningLoopService {
       inconclusive,
       statement:
         graded === 0
-          ? 'No campaign outcome has been measured yet, so Talos has nothing to learn from this account beyond its evidence ledger.'
-          : `${graded} of ${total} recommendation outcome(s) have been measured: ${achieved} met the stated criterion, ${notAchieved} did not. These are observed results, not causal effects of Talos's advice.`,
+          ? 'No campaign outcome has been measured yet, so Brandzy has nothing to learn from this account beyond its evidence ledger.'
+          : `${graded} of ${total} recommendation outcome(s) have been measured: ${achieved} met the stated criterion, ${notAchieved} did not. These are observed results, not causal effects of Brandzy's advice.`,
     };
   }
 

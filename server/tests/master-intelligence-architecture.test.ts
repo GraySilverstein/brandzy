@@ -5,7 +5,7 @@ import { masterIntelligenceEngine } from '../src/engine/master-intelligence-engi
 import { getDatabase } from '../src/db/connection.js';
 import { establishPaidAccess } from './helpers/paid-access.js';
 
-describe('Talos Master Intelligence Engine & System Architecture', () => {
+describe('Brandzy Master Intelligence Engine & System Architecture', () => {
   let app: any;
   let testOrgId: string;
   let authToken: string;

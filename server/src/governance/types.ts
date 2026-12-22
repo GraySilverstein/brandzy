@@ -1,7 +1,7 @@
 /**
  * Governance & Compliance — shared types.
  *
- * Talos does not certify legal compliance and does not give legal advice.
+ * Brandzy does not certify legal compliance and does not give legal advice.
  * Every finding must point at (a) a stored regulatory source record with a
  * provision reference and (b) the business content that was examined, or the
  * assessment must say plainly that evidence is insufficient.
@@ -104,7 +104,7 @@ export interface RegulatoryProvision {
   excerpt: string | null;
   /** True only when `excerpt` is a direct quotation of the official text. */
   isDirectQuotation: boolean;
-  /** Talos's own reading of the provision — never presented as a quotation. */
+  /** Brandzy's own reading of the provision — never presented as a quotation. */
   interpretation: string | null;
   pageRef: string | null;
   verificationStatus: VerificationStatus;

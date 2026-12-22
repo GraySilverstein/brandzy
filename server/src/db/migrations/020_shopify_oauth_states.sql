@@ -1,7 +1,7 @@
 -- 020: Shopify OAuth authorization states (CSRF + replay protection).
 --
 -- One row per installation attempt. The state token is a 256-bit random
--- value (hex) that binds the Shopify authorization round-trip to the Talos
+-- value (hex) that binds the Shopify authorization round-trip to the Brandzy
 -- organization and user that initiated it. Rows are single-use
 -- (consumed_at) and short-lived (expires_at); the callback rejects anything
 -- missing, expired, shop-mismatched or already consumed.

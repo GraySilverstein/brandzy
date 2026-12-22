@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Talos ambient atmosphere — three large light fields drifting slowly
+ * Brandzy ambient atmosphere — three large light fields drifting slowly
  * behind the interface ("obsidian glass above a distant, shifting
  * celestial atmosphere").
  *

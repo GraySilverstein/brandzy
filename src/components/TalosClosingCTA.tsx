@@ -16,7 +16,7 @@ export const TalosClosingCTA: React.FC<TalosClosingCTAProps> = ({ onPrimaryActio
         </h2>
 
         <p className="talos-closing-cta-body">
-          Talos is working toward a more connected way to understand a business, plan its marketing, and turn ideas into practical creative work.
+          Brandzy is working toward a more connected way to understand a business, plan its marketing, and turn ideas into practical creative work.
         </p>
 
         <div className="talos-closing-cta-action">
@@ -35,7 +35,7 @@ export const TalosClosingCTA: React.FC<TalosClosingCTAProps> = ({ onPrimaryActio
         </div>
 
         <p className="talos-closing-cta-support">
-          Follow the development of Talos and explore whether its approach fits your business.
+          Follow the development of Brandzy and explore whether its approach fits your business.
         </p>
       </div>
     </section>

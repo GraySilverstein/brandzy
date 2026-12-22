@@ -16,7 +16,7 @@ import type {
 import { AIProviderError } from './openai-compatible.adapter.js';
 
 /**
- * Real Gemini provider adapter (primary Talos provider).
+ * Real Gemini provider adapter (primary Brandzy provider).
  *
  * Uses the official @google/genai SDK with generateContent:
  *  - text, structured output (responseJsonSchema from Zod), function calling
@@ -226,7 +226,7 @@ export class GeminiAIAdapter implements AIProviderAdapter {
       description: t.description,
       parameters: t.parameters as any,
     }));
-    // Conversation state is Talos-owned: we rebuild `contents` each round
+    // Conversation state is Brandzy-owned: we rebuild `contents` each round
     // from our own history (works with store=false by design).
     const contents: any[] = [{ role: 'user', parts: [{ text: prompt }] }];
     const allCalls: ToolCallRequest[] = [];

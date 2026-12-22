@@ -1,4 +1,4 @@
-# Talos Privacy Retention Schedule (engineering policy draft)
+# Brandzy Privacy Retention Schedule (engineering policy draft)
 
 > Not a legal compliance claim. Periods marked *(needs owner/legal approval)*
 > require business-owner or legal sign-off under India's DPDP Act or any other

@@ -26,7 +26,7 @@ describe('Motion Studio, Website Capture & Shopify OAuth stubs', () => {
     const env = setupTestEnvironment();
     app = env.app;
     const res = await request(app).post('/api/auth/register').send({
-      email: `motion_${Date.now()}@talos.ai`,
+      email: `motion_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Motion Operator',
       organizationName: 'Motion Test Co',

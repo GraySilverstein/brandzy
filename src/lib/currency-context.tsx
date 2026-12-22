@@ -22,7 +22,7 @@ interface CurrencyContextType {
   loading: boolean;
 }
 
-const LOCAL_KEY = 'talos-display-currency';
+const LOCAL_KEY = 'brandzy-display-currency';
 
 const CurrencyContext = createContext<CurrencyContextType>({
   displayCurrency: 'INR',

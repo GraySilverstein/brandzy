@@ -263,7 +263,7 @@ export function trackEvent(event: TalosAnalyticsEvent, properties: AnalyticsProp
   try {
     if (!EVENTS.has(event)) return false;
     if (!captureAllowed()) return false;
-    posthog.capture(event, { ...sanitizeProperties(properties), $lib: 'talos-web' });
+    posthog.capture(event, { ...sanitizeProperties(properties), $lib: 'brandzy-web' });
     return true;
   } catch {
     return false;
@@ -314,7 +314,7 @@ export function resetAnalytics(): void {
 }
 
 /**
- * Manual page-view tracking for Talos's state-driven navigation (there is no
+ * Manual page-view tracking for Brandzy's state-driven navigation (there is no
  * URL router for landing/workspace). Only the view name and origin are sent;
  * query strings and hashes are never captured.
  */
@@ -331,7 +331,7 @@ export function trackPageView(view: string, properties: AnalyticsProperties = {}
     }
     posthog.capture('$pageview', {
       ...sanitizeProperties(properties),
-      $lib: 'talos-web',
+      $lib: 'brandzy-web',
       view: name,
       ...(url ? { $current_url: url } : {}),
     });

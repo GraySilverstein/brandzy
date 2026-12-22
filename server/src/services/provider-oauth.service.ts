@@ -260,7 +260,7 @@ function graphBase(version: string): string {
 }
 
 /**
- * Meta OAuth. Read-only: only `ads_read` is requested, so Talos can never
+ * Meta OAuth. Read-only: only `ads_read` is requested, so Brandzy can never
  * modify a campaign even if a token leaks.
  */
 export class MetaOAuthService {
@@ -846,7 +846,7 @@ export function oauthResultPage(input: {
 }): string {
   const appOrigin = config.APP_ORIGIN || '';
   const payload = JSON.stringify({
-    type: 'talos-oauth-complete',
+    type: 'brandzy-oauth-complete',
     ok: input.ok,
     provider: input.provider,
     ticket: input.ticket,
@@ -855,9 +855,9 @@ export function oauthResultPage(input: {
   }).replace(/</g, '\\u003c');
   const safeMessage = escapeHtml(input.message || (input.ok ? 'Authorization complete.' : 'Authorization failed.'));
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Talos · authorization</title>
+<html lang="en"><head><meta charset="utf-8"><title>Brandzy · authorization</title>
 <style>body{background:#060606;color:#f5f1e8;font:15px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}div{max-width:32rem;padding:2rem;text-align:center}p{color:#b8b3a8}</style>
-</head><body><div><h1>Talos</h1><p id="msg">${safeMessage}</p><p>You can close this window.</p></div>
+</head><body><div><h1>Brandzy</h1><p id="msg">${safeMessage}</p><p>You can close this window.</p></div>
 <script>
 (function(){var p=${payload};var origin=${JSON.stringify(appOrigin)}||window.location.origin;
 try{if(window.opener&&!window.opener.closed){window.opener.postMessage(p,origin);setTimeout(function(){window.close();},60);}}catch(e){}

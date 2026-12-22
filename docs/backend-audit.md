@@ -1,4 +1,4 @@
-# Talos Backend Audit
+# Brandzy Backend Audit
 
 Audit date: 2026-10-28
 Scope: `server/` (Express + TypeScript + SQLite), Firebase Auth/Admin integration, Firestore mirror, `src/lib/api.ts` client contract.
@@ -161,7 +161,7 @@ Also mounted: `GET /api/health`, plus a JSON `ROUTE_NOT_FOUND` catch-all under `
 | W2 | Signature verification was **optional**: `if (apiSecret && hmacHeader)` meant that with no secret configured, verification was silently skipped and the payload applied. | Optional-chaining style guard on a security control. |
 | W3 | HMAC was computed over `JSON.stringify(req.body)` — a **re-serialization** — not the raw bytes Shopify signed. `req.rawBody` was captured in `app.ts` and never used. | Convenience over correctness. |
 | W4 | No receipt table, no deduplication (`X-Shopify-Webhook-Id` ignored), no status, no retry/recovery. Everything ran inline; acknowledgement meant "processed", and a signature failure returned 401 for all causes. | No durable pipeline. |
-| W5 | `syncCatalogue()` **inserted two hardcoded fake coffee products** ("Talos Precision Ceramic Coffee Brewer", "Ethiopian Yirgacheffe…") into the real catalogue and reported `success: true, syncedCount: 2`. It never called the Shopify API. | Mock-first implementation left in as the production path. |
+| W5 | `syncCatalogue()` **inserted two hardcoded fake coffee products** ("Brandzy Precision Ceramic Coffee Brewer", "Ethiopian Yirgacheffe…") into the real catalogue and reported `success: true, syncedCount: 2`. It never called the Shopify API. | Mock-first implementation left in as the production path. |
 | W6 | `POST /api/commerce/shopify/sync` accepted `sampleProducts` **from the request body**, letting a client inject arbitrary rows labelled `external_provider = 'shopify'`. | Test fixture plumbed through the public HTTP contract. |
 | W7 | `access_token_encrypted` stored the token in **plaintext**; there was no encryption helper and no key configuration. | Column named aspirationally. |
 | W8 | A stored token was reported as `connected`. No credential verification, no scope check, no distinction between unverified/expired/revoked. | Status derived from row existence. |

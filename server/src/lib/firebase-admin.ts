@@ -94,7 +94,7 @@ export function getFirebaseAdminApp(): App | null {
 
     return appInstance;
   } catch (error) {
-    console.warn('[Talos Firebase Admin] Failed to initialize Firebase Admin SDK:', error);
+    console.warn('[Brandzy Firebase Admin] Failed to initialize Firebase Admin SDK:', error);
     return null;
   }
 }
@@ -116,11 +116,11 @@ export function getAdminFirestore(): Firestore | null {
 }
 
 /**
- * Canonical Firebase project Talos operates against. The web client
+ * Canonical Firebase project Brandzy operates against. The web client
  * (`VITE_FIREBASE_PROJECT_ID`) and the Admin SDK (`FIREBASE_PROJECT_ID`)
  * must agree; a skew fails closed (Firebase token paths answer 503/401)
  * and the app stays on native sessions. Never silently fall back to another
- * project. Email/Password is NOT required: Talos authenticates via native
+ * project. Email/Password is NOT required: Brandzy authenticates via native
  * sessions + Firebase ID tokens where configured. Enable it in the Firebase
  * console only if the product needs password login through Firebase.
  */
@@ -138,7 +138,7 @@ export function firebaseProjectAlignmentProblems(webProjectId?: string): string[
   if (!serverProject || isPlaceholderCredentialValue(serverProject)) return problems;
   if (serverProject !== CANONICAL_FIREBASE_PROJECT_ID) {
     problems.push(
-      `FIREBASE_PROJECT_ID '${serverProject}' does not match the intended Talos project '${CANONICAL_FIREBASE_PROJECT_ID}'. Fix the value from Firebase Console > Project Settings; no silent fallback is applied.`
+      `FIREBASE_PROJECT_ID '${serverProject}' does not match the intended Brandzy project '${CANONICAL_FIREBASE_PROJECT_ID}'. Fix the value from Firebase Console > Project Settings; no silent fallback is applied.`
     );
   }
   if (webProjectId && webProjectId.trim() && webProjectId.trim() !== serverProject) {

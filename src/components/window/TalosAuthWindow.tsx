@@ -7,7 +7,7 @@ import {
 } from './TalosWindow';
 
 /**
- * Signup, sign-in and password recovery, presented as Talos floating windows.
+ * Signup, sign-in and password recovery, presented as Brandzy floating windows.
  *
  * This file is presentation only. Every rule that protects an account — password
  * length, confirmation matching, terms acknowledgement, CSRF, session handling,
@@ -43,12 +43,12 @@ export interface TalosAuthWindowProps {
 
 const COPY: Record<AuthPaneMode, { eyebrow: string; title: string; description: string }> = {
   signup: {
-    eyebrow: 'Talos access',
+    eyebrow: 'Brandzy access',
     title: 'Create your account',
-    description: 'Your business, understood. Start with an account, then tell Talos about the business.',
+    description: 'Your business, understood. Start with an account, then tell Brandzy about the business.',
   },
   login: {
-    eyebrow: 'Talos access',
+    eyebrow: 'Brandzy access',
     title: 'Sign in',
     description: 'Return to your business picture, assessments and objectives.',
   },
@@ -293,7 +293,7 @@ export const TalosAuthWindow: React.FC<TalosAuthWindowProps> = ({
                 </>
               ) : mode === 'login' ? (
                 <>
-                  <span>New to Talos?</span>
+                  <span>New to Brandzy?</span>
                   <button
                     type="button"
                     className="talos-window-link"

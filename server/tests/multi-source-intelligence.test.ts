@@ -321,7 +321,7 @@ describe('Multi-source business intelligence', () => {
         }),
       });
 
-      // A channel Talos cannot execute is dropped; a real channel whose source
+      // A channel Brandzy cannot execute is dropped; a real channel whose source
       // is not connected is kept but flagged, so the merchant sees the gap.
       expect(result.removedChannels).toContain('TV sponsorship');
       expect(result.validatedDraft.strategies[0].channels).not.toContain('TV sponsorship');

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * Versioned Talos intelligence schemas (Gemini structured-output contracts).
+ * Versioned Brandzy intelligence schemas (Gemini structured-output contracts).
  *
  * Every schema carries a literal schemaVersion so stored records stay
  * parseable across prompt/model upgrades. Zod validation is the final

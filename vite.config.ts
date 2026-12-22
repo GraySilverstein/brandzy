@@ -33,11 +33,11 @@ export default defineConfig({
     port: 3000,
     open: false,
     proxy: {
-      // Default matches the API's documented port. TALOS_API_PORT is set by
-      // scripts/dev.mjs so the proxy can never point at a different port than
-      // the server it just started.
+      // Default matches the API's documented port. BRANDZY_API_PORT (or legacy
+      // TALOS_API_PORT) is set by scripts/dev.mjs so the proxy can never point
+      // at a different port than the server it just started.
       '/api': {
-        target: `http://127.0.0.1:${process.env.TALOS_API_PORT || 4000}`,
+        target: `http://127.0.0.1:${process.env.BRANDZY_API_PORT || process.env.TALOS_API_PORT || 4000}`,
         changeOrigin: true,
       },
     },

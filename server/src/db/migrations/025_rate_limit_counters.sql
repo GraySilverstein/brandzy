@@ -5,7 +5,7 @@
 -- than one: each instance would allow the full quota, so the effective limit
 -- multiplied by the replica count.
 --
--- Talos's only shared substrate is its SQLite database (file-backed, WAL). Every
+-- Brandzy's only shared substrate is its SQLite database (file-backed, WAL). Every
 -- instance that serves the same database therefore shares these counters, which
 -- gives real cross-instance enforcement without introducing a new dependency
 -- (Redis) that the current architecture does not run. The table is a cache of

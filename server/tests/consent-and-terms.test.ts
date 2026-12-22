@@ -27,7 +27,7 @@ describe('Terms, marketing consent, email verification, account deletion', () =>
 
   it('rejects registration without terms acceptance', async () => {
     const res = await request(app).post('/api/auth/register').send({
-      email: `no_terms_${Date.now()}@talos.ai`,
+      email: `no_terms_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'No Terms',
       organizationName: 'No Terms Org',
@@ -36,19 +36,19 @@ describe('Terms, marketing consent, email verification, account deletion', () =>
   });
 
   it('rejects registration with stale terms version', async () => {
-    const res = await register(`stale_${Date.now()}@talos.ai`, { termsVersion: 'v0.0-old' });
+    const res = await register(`stale_${Date.now()}@brandzy.ai`, { termsVersion: 'v0.0-old' });
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('TERMS_VERSION_MISMATCH');
   });
 
   it('records terms acceptance server-side', async () => {
-    const email = `terms_ok_${Date.now()}@talos.ai`;
+    const email = `terms_ok_${Date.now()}@brandzy.ai`;
     const res = await register(email);
     expect(res.status).toBe(201);
   });
 
   it('blocks scheduling without marketing consent, allows with consent, blocks after withdrawal', async () => {
-    const email = `consent_${Date.now()}@talos.ai`;
+    const email = `consent_${Date.now()}@brandzy.ai`;
     const reg = await register(email);
     const token = reg.body.token;
     const orgId = reg.body.organization.id;
@@ -80,8 +80,8 @@ describe('Terms, marketing consent, email verification, account deletion', () =>
   });
 
   it('cross-tenant consent does not leak: other org still blocked', async () => {
-    const a = await register(`xa_${Date.now()}@talos.ai`);
-    const b = await register(`xb_${Date.now()}@talos.ai`);
+    const a = await register(`xa_${Date.now()}@brandzy.ai`);
+    const b = await register(`xb_${Date.now()}@brandzy.ai`);
     const tokenA = a.body.token; const orgA = a.body.organization.id;
     const tokenB = b.body.token; const orgB = b.body.organization.id;
     await request(app).post('/api/privacy/consent').set('Authorization', `Bearer ${tokenA}`).set('X-Organization-Id', orgA).send({ purpose: 'marketing_planning', consentNoticeVersion: 'test-v1' });
@@ -99,7 +99,7 @@ describe('Terms, marketing consent, email verification, account deletion', () =>
   });
 
   it('email verification request is throttled and verify rejects bad token', async () => {
-    const email = `verify_${Date.now()}@talos.ai`;
+    const email = `verify_${Date.now()}@brandzy.ai`;
     await register(email);
     const r1 = await request(app).post('/api/auth/request-verification').send({ email });
     expect([200, 429]).toContain(r1.status);
@@ -108,7 +108,7 @@ describe('Terms, marketing consent, email verification, account deletion', () =>
   });
 
   it('account deletion requires password and confirmation', async () => {
-    const email = `del_${Date.now()}@talos.ai`;
+    const email = `del_${Date.now()}@brandzy.ai`;
     const reg = await register(email);
     const token = reg.body.token;
     const noConfirm = await request(app).delete('/api/auth/account').set('Authorization', `Bearer ${token}`).send({ password: 'Password123!', confirmation: 'NOPE' });

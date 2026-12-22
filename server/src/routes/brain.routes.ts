@@ -118,7 +118,7 @@ router.post(
         note:
           req.body.evidenceClass === 'verified_external'
             ? 'Stored as verified external evidence. Only the regulatory library may create verified sources; this records your confirmation of an already-verified source.'
-            : 'Stored with the evidence class you supplied. Talos will not upgrade it to a verified fact.',
+            : 'Stored with the evidence class you supplied. Brandzy will not upgrade it to a verified fact.',
       });
     } catch (err: any) {
       fail(res, req, err);

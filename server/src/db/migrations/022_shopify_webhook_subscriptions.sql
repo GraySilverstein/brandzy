@@ -3,13 +3,13 @@
 -- Registration itself is idempotent (see ShopifyAdminClient.registerWebhookSubscriptions),
 -- but a successful call is not proof that the subscriptions still exist later:
 -- a merchant can delete them, an app reinstall can drop them, or a single topic
--- can be rejected while the others succeed. This table records what Talos
+-- can be rejected while the others succeed. This table records what Brandzy
 -- believes it registered, when it last verified it against Shopify, and what is
 -- still missing, so operators can see drift instead of discovering it when an
 -- order never arrives.
 --
 -- States:
---   registered -> Talos created the subscription
+--   registered -> Brandzy created the subscription
 --   existing   -> Shopify already had an identical subscription
 --   failed     -> Shopify rejected that topic (last_error holds the reason)
 --   missing    -> required topic was not present at the last reconciliation

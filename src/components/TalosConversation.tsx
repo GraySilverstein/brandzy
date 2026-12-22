@@ -52,23 +52,33 @@ export const TalosConversation: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const authHeaders = useCallback((): Record<string, string> => {
-    // Cookie session: the HttpOnly talos_session cookie is sent automatically
+    // Cookie session: the HttpOnly brandzy_session cookie is sent automatically
     // (same-origin fetch includes cookies; credentials is set explicitly at
-    // each call site). The readable talos_csrf cookie must be echoed back or
+    // each call site). The readable brandzy_csrf cookie must be echoed back or
     // cookie-authenticated mutations fail CSRF validation — this was the
     // root cause of the Intelligence-screen CSRF failures.
-    const org = window.localStorage.getItem('talos_active_org_id') || '';
+    const org = window.localStorage.getItem('brandzy_active_org_id') || '';
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (org) headers['X-Organization-Id'] = org;
     try {
       const parts = document.cookie ? document.cookie.split(';') : [];
+      let legacyToken = '';
       for (const part of parts) {
         const idx = part.indexOf('=');
-        if (idx > 0 && part.slice(0, idx).trim() === 'talos_csrf') {
+        if (idx <= 0) continue;
+        const name = part.slice(0, idx).trim();
+        if (name === 'brandzy_csrf') {
           const token = decodeURIComponent(part.slice(idx + 1).trim());
           if (token) headers['X-CSRF-Token'] = token;
+          legacyToken = '';
           break;
         }
+        if (name === 'talos_csrf') {
+          legacyToken = decodeURIComponent(part.slice(idx + 1).trim());
+        }
+      }
+      if (!headers['X-CSRF-Token'] && legacyToken) {
+        headers['X-CSRF-Token'] = legacyToken;
       }
     } catch {
       // No CSRF token available; the server reports the failure explicitly.
@@ -293,7 +303,7 @@ export const TalosConversation: React.FC = () => {
   }, [prefs, send]);
 
   return (
-    <div className="talos-conversation" aria-label="Talk to Talos">
+    <div className="talos-conversation" aria-label="Talk to Brandzy">
       <div className="talos-conversation__main">
         <form
           className="talos-conversation__composer"
@@ -306,8 +316,8 @@ export const TalosConversation: React.FC = () => {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={prefs ? `Message Talos (${prefs.responseLanguage})…` : 'Message Talos…'}
-            aria-label="Message Talos"
+            placeholder={prefs ? `Message Brandzy (${prefs.responseLanguage})…` : 'Message Brandzy…'}
+            aria-label="Message Brandzy"
             disabled={busy}
           />
           <VoiceComposer
@@ -380,7 +390,7 @@ export const TalosConversation: React.FC = () => {
           {messages.length === 0 && !liveText && (
             <>
               <p className="talos-conversation__empty">
-                Ask anything — Talos reads your verified business context and answers with evidence. Speak or type in
+                Ask anything — Brandzy reads your verified business context and answers with evidence. Speak or type in
                 English, Hindi, Telugu, Tamil and more; the language is detected automatically.
               </p>
               <div className="talos-conversation__suggestions" role="group" aria-label="Suggested questions">

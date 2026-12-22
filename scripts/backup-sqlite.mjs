@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Talos SQLite backup — WAL-safe, verified, with retention.
+// Brandzy SQLite backup — WAL-safe, verified, with retention.
 //
 // Uses node:sqlite's online backup API, which produces a consistent snapshot
 // even while the server holds WAL frames (never copy the raw .db/.db-wal

@@ -35,7 +35,7 @@ export const CREATIVE_FORMAT_GUIDANCE: Record<CreativeFormat, string> = {
 };
 
 const SYSTEM_PROMPT =
-  'You are Talos, a senior direct-response copywriter for small e-commerce brands. ' +
+  'You are Brandzy, a senior direct-response copywriter for small e-commerce brands. ' +
   'Write specific, concrete copy in the requested format and tone. Never invent prices, discounts, ' +
   'statistics, reviews, certifications or guarantees that were not supplied. If the brief is thin, ' +
   'write copy that is compelling without fabricating facts. Return only the copy itself — no preamble, ' +
@@ -68,10 +68,10 @@ export function buildCreativeAdapter(): AIProviderAdapter {
     throw new AppError(
       503,
       'CREATIVE_UNAVAILABLE',
-      'Creative drafting is not configured (OPENROUTER_API_KEY unset). Add the key on the server; Talos will not fabricate copy.'
+      'Creative drafting is not configured (OPENROUTER_API_KEY unset). Add the key on the server; Brandzy will not fabricate copy.'
     );
   }
-  const headers: Record<string, string> = { 'X-Title': config.OPENROUTER_APP_NAME || 'Talos' };
+  const headers: Record<string, string> = { 'X-Title': config.OPENROUTER_APP_NAME || 'Brandzy' };
   if (config.OPENROUTER_SITE_URL) headers['HTTP-Referer'] = config.OPENROUTER_SITE_URL;
   return new OpenRouterCreativeAdapter(
     config.OPENROUTER_API_KEY,

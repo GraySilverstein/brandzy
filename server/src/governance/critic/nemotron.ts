@@ -53,14 +53,14 @@ export function criticDisabledReason(): { code: string; message: string } | null
     return {
       code: 'critic_disabled',
       message:
-        'The Governance critic is disabled on this server (NEMOTRON_ENABLED is not true). Enable it explicitly to run a review; Talos will not simulate one.',
+        'The Governance critic is disabled on this server (NEMOTRON_ENABLED is not true). Enable it explicitly to run a review; Brandzy will not simulate one.',
     };
   }
   if (!config.OPENROUTER_API_KEY) {
     return {
       code: 'critic_unavailable',
       message:
-        'The Governance critic is enabled but OPENROUTER_API_KEY is not set. Set the OpenRouter key (and optionally OPENROUTER_NEMOTRON_MODEL) on the server, then retry; Talos will not simulate a review.',
+        'The Governance critic is enabled but OPENROUTER_API_KEY is not set. Set the OpenRouter key (and optionally OPENROUTER_NEMOTRON_MODEL) on the server, then retry; Brandzy will not simulate a review.',
     };
   }
   if (!config.NEMOTRON_TOOL_CALLING_ENABLED) {
@@ -81,12 +81,12 @@ export function nemotronConfigWarnings(): string[] {
   const warnings: string[] = [];
   if (config.NEMOTRON_ENABLED && !config.OPENROUTER_API_KEY) {
     warnings.push(
-      '[TALOS_CONFIG] NEMOTRON_ENABLED=true but OPENROUTER_API_KEY is not set: critic endpoints will answer 503 until the key is configured. No review will be simulated.'
+      '[BRANDZY_CONFIG] NEMOTRON_ENABLED=true but OPENROUTER_API_KEY is not set: critic endpoints will answer 503 until the key is configured. No review will be simulated.'
     );
   }
   if (config.NEMOTRON_ENABLED && !config.NEMOTRON_TOOL_CALLING_ENABLED) {
     warnings.push(
-      '[TALOS_CONFIG] NEMOTRON_ENABLED=true but NEMOTRON_TOOL_CALLING_ENABLED=false: critic endpoints will answer 503 because the eight-tool workflow cannot run without tool calling.'
+      '[BRANDZY_CONFIG] NEMOTRON_ENABLED=true but NEMOTRON_TOOL_CALLING_ENABLED=false: critic endpoints will answer 503 because the eight-tool workflow cannot run without tool calling.'
     );
   }
   return warnings;
@@ -122,7 +122,7 @@ export function buildNemotronAdapter(): AIProviderAdapter {
     throw Object.assign(new Error(reason.message), { statusCode: 503, code: reason.code });
   }
   const headers: Record<string, string> = {
-    'X-Title': config.OPENROUTER_APP_NAME || 'Talos',
+    'X-Title': config.OPENROUTER_APP_NAME || 'Brandzy',
   };
   if (config.OPENROUTER_SITE_URL) {
     headers['HTTP-Referer'] = config.OPENROUTER_SITE_URL;

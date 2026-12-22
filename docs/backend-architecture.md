@@ -1,4 +1,4 @@
-# Talos Backend Architecture
+# Brandzy Backend Architecture
 
 Target: a **modular monolith** in the existing Express + TypeScript + SQLite codebase.
 No microservices, broker, or vector database has been introduced, because the audit did not demonstrate a need for any of them.

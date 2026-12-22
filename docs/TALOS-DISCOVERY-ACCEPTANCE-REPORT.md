@@ -1,3 +1,5 @@
+> **Historical Archive Note:** This is a preserved QA acceptance report from the upstream Talos repository (`2026-11-21`) prior to Brandzy's independence. Brandzy's canonical repository is `https://github.com/GraySilverstein/brandzy`.
+
 # TALOS — Discovery Interaction QA & Complete Assessment Flow Validation
 ## Acceptance Report
 

@@ -124,7 +124,7 @@ export const TalosClients: React.FC = () => {
             Connected across your storefront, ad networks, and channels.
           </h2>
           <p className="talos-clients-subtext" style={{ fontSize: '16px', color: 'rgba(255, 255, 255, 0.55)', maxWidth: '640px', lineHeight: 1.5, marginTop: '4px' }}>
-            Talos connects to your core platforms to ground strategy and execution in verified business truth.
+            Brandzy connects to your core platforms to ground strategy and execution in verified business truth.
           </p>
         </div>
       </div>

@@ -9,7 +9,7 @@
 -- ---------------------------------------------------------------------------
 -- 1. Gateway subscription link.
 --    Razorpay subscription.* events carry a gateway subscription id (sub_*).
---    Talos checkouts are order-based, so a subscription event only applies when
+--    Brandzy checkouts are order-based, so a subscription event only applies when
 --    this id was previously linked server-side (or the delivery embeds a
 --    payment whose order_id resolves to a local order). Unlinked subscription
 --    events are recorded in webhook_events and ignored.

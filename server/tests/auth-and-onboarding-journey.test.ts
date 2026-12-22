@@ -5,7 +5,7 @@ import path from 'node:path';
 import { setupTestEnvironment, cleanupTestDatabase } from './setup.js';
 import type { Express } from 'express';
 
-describe('Talos Real Authentication, First-Run Onboarding & Tenant Governance Journey', () => {
+describe('Brandzy Real Authentication, First-Run Onboarding & Tenant Governance Journey', () => {
   let app: Express;
 
   beforeAll(() => {
@@ -49,7 +49,7 @@ describe('Talos Real Authentication, First-Run Onboarding & Tenant Governance Jo
       expect(content).toContain('Tell us about your business.');
       expect(content).toContain('What are your primary goals?');
       expect(content).toContain('Connect integrations (optional).');
-      expect(content).toContain('Enter Talos Workspace');
+      expect(content).toContain('Enter Brandzy Workspace');
     });
 
     it('2. Navigation and Landing Page CTAs are migrated to real Sign Up and Log In', () => {

@@ -102,7 +102,7 @@ export class UpliftService {
         title: 'Implement Sticky Mobile Add-To-Cart bar with Guarantee micro-copy',
         reasoning: 'Eliminates scroll friction on mobile devices; reduces bounce with 30-day risk-free guarantee badge.',
         beforeState: '<button class="btn-primary">Add to Bag</button>',
-        afterState: '<div class="sticky-mobile-bar"><button class="btn-talos-primary">Add to Bag - Fast 2-Day Shipping</button><span class="trust-badge">30-Day Money-Back Guarantee</span></div>',
+        afterState: '<div class="sticky-mobile-bar"><button class="btn-brandzy-primary">Add to Bag - Fast 2-Day Shipping</button><span class="trust-badge">30-Day Money-Back Guarantee</span></div>',
         prerequisiteIds: [p2Id], // Depends on updated copy
       },
     ];

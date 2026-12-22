@@ -9,7 +9,7 @@ import { isCriticEnabled, criticDisabledReason } from '../src/governance/critic/
 /**
  * Multilingual honesty (Phase 11) and governance degradation (Phase 10).
  *
- * Talos stores every script verbatim (tested in business-memory), defaults to
+ * Brandzy stores every script verbatim (tested in business-memory), defaults to
  * English, labels unverified languages as unverified, and keeps the optional
  * Nemotron critic honestly disabled unless explicitly enabled — deterministic
  * governance continues regardless.

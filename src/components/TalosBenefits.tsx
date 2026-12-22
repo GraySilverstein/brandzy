@@ -15,13 +15,13 @@ export const TalosBenefits: React.FC = () => {
       <div className="pwb-flex-grid-wrap talos-benefits-inner" id="i1lwz-5-2-3-2">
         <div className="pwb-flex-grid-wrap talos-benefits-header talos-reveal" id="i1lwz-2-6-2-3-2">
           <h4 className="pw-user-text-style-47248e95-3515-4423-8189-0bbe15d8728f talos-eyebrow" id="ispyh-2-3-2-3-2-2-2-3-2-2-4-2">
-            THE TALOS ADVANTAGE
+            THE BRANDZY ADVANTAGE
           </h4>
           <h2 className="pw-user-text-style-9711fa5c-ea00-4752-8af0-945c28ef776e talos-section-headline" id="ispyh-2-2-2-3-2-3-2">
             Clarity across every stage of growth.
           </h2>
           <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-section-subtext" id="ispyh-2-3-5-2-3-3">
-            Better decisions begin with better context. Talos helps businesses connect information, intelligence and execution without losing sight of what matters.
+            Better decisions begin with better context. Brandzy helps businesses connect information, intelligence and execution without losing sight of what matters.
           </p>
         </div>
 

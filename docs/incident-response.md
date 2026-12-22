@@ -37,7 +37,7 @@ Sentry transmission.
 ### 2. Compromised account
 
 1. Identify `user_id` + `organization_id` from audit logs.
-2. Revoke sessions: Talos sessions are DB-backed — delete the user's
+2. Revoke sessions: Brandzy sessions are DB-backed — delete the user's
    rows in `sessions` (and `fb_sessions` for Firebase-linked rows) so
    revoked tokens fail closed on next `authenticateUser` check; revoked
    or expired sessions never regain access via cached state.

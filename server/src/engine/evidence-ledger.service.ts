@@ -145,7 +145,7 @@ export class EvidenceLedgerService {
         sources: [],
         freshnessAndReliability: 'No evidence linked to this decision.',
         reasoningBridge:
-          'This decision is not linked to any recorded observation, so Talos cannot state an evidence-based reason for it.',
+          'This decision is not linked to any recorded observation, so Brandzy cannot state an evidence-based reason for it.',
         assumptionsRemaining: ['The recommendation rests on unstated assumptions rather than recorded evidence.'],
         whatIsUncertain: 'Everything about this recommendation that depends on observed business facts.',
         additionalDataNeeded:

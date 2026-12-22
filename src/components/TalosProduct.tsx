@@ -14,7 +14,7 @@ export const TalosProduct: React.FC<TalosProductProps> = ({ onOpenModal }) => {
           <div className="pw-block-style talos-product-header-row talos-reveal" id="iklwi7">
             <div className="pw-block-style talos-product-title-block" id="iyg80u">
               <h4 className="pw-user-text-style-47248e95-3515-4423-8189-0bbe15d8728f talos-eyebrow" id="ispyh-2-3-2-3-2-2-2-3">
-                INTRODUCING TALOS
+                INTRODUCING BRANDZY
               </h4>
               <h2 className="pw-user-text-style-9711fa5c-ea00-4752-8af0-945c28ef776e talos-product-heading" id="ispyh-2-2-2">
                 Your business has a bigger picture. See it clearly.
@@ -53,7 +53,7 @@ export const TalosProduct: React.FC<TalosProductProps> = ({ onOpenModal }) => {
 
             <div className="pw-block-style talos-product-desc-block" id="iyg80u-2">
               <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-product-desc" id="ispyh-2-3-5">
-                Business decisions rarely exist in isolation. Understanding your customers influences your strategy. Your strategy shapes your marketing. Your performance reveals what needs to change. Talos brings these moving parts together, helping businesses move from fragmented information to connected intelligence. One platform. Connected intelligence. Better-informed decisions.
+                Business decisions rarely exist in isolation. Understanding your customers influences your strategy. Your strategy shapes your marketing. Your performance reveals what needs to change. Brandzy brings these moving parts together, helping businesses move from fragmented information to connected intelligence. One platform. Connected intelligence. Better-informed decisions.
               </p>
             </div>
           </div>

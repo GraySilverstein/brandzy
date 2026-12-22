@@ -67,7 +67,7 @@ router.get(
   }
 );
 
-// DELETE /api/conversations/:id — Talos-side deletion
+// DELETE /api/conversations/:id — Brandzy-side deletion
 router.delete(
   '/:id',
   authenticateUser,

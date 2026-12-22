@@ -33,7 +33,7 @@ Defaults, deliberately conservative for a public surface:
   unauthenticated visitor cannot spend provider credits. Enable only with a
   configured budget.
 - No provider is ever switched silently; the registry resolves the provider
-  from configuration exactly as the rest of Talos does.
+  from configuration exactly as the rest of Brandzy does.
 
 ## Abuse protection
 
@@ -76,7 +76,7 @@ provider, model and `ai_used`.
 ## Governance integration
 
 Reports include a `governance` block built by `server/src/discovery/context.ts`
-from Talos's existing regulatory library — not by a model, and not by a second
+from Brandzy's existing regulatory library — not by a model, and not by a second
 compliance engine.
 
 - Which checks appear is decided deterministically from the business description
@@ -124,7 +124,7 @@ Objectives (`discovery_objectives`) support a baseline, target, unit, deadline,
 responsible user, evidence note and pillar list. Two rules are enforced
 server-side:
 
-- A target without a recorded baseline is rejected (`BASELINE_REQUIRED`). Talos
+- A target without a recorded baseline is rejected (`BASELINE_REQUIRED`). Brandzy
   does not estimate a starting measurement.
 - The responsible user must be an active member of the same organization.
 

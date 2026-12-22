@@ -16,7 +16,7 @@ describe('Privacy & Indian DPDP Act Compliance', () => {
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: `dpdp_subject_${Date.now()}@talos.ai`,
+        email: `dpdp_subject_${Date.now()}@brandzy.ai`,
         password: 'Password123!',
         fullName: 'Rajesh Sharma',
         organizationName: 'Kaveri Handicrafts',
@@ -136,7 +136,7 @@ describe('Privacy & Indian DPDP Act Compliance', () => {
     const loginAttempt = await request(app)
       .post('/api/auth/login')
       .send({
-        email: `dpdp_subject_${userId}@talos.ai`,
+        email: `dpdp_subject_${userId}@brandzy.ai`,
         password: 'Password123!',
       });
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { setupTestEnvironment, cleanupTestDatabase } from './setup.js';
 import type { Express } from 'express';
 
-describe('Talos Signup Repair, Responsive Layout & Design System Invariants', () => {
+describe('Brandzy Signup Repair, Responsive Layout & Design System Invariants', () => {
   let app: Express;
 
   beforeAll(() => {

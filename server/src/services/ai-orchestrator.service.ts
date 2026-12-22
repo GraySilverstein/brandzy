@@ -731,7 +731,7 @@ Strict rules: use ONLY the context above. Do not invent products, prices, review
 
     const headline = `${options.campaignName} - Experience Excellence`;
     const callToAction = options.channel === 'email' ? 'Claim Your Offer' : 'Shop Now';
-    const hashtags = options.channel === 'instagram' ? ['#Talos', '#Premium', '#QualityCraft'] : [];
+    const hashtags = options.channel === 'instagram' ? ['#Brandzy', '#Premium', '#QualityCraft'] : [];
 
     return {
       primaryCopy: generated,

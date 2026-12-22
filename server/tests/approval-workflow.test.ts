@@ -38,7 +38,7 @@ describe('Approval workflow: governed campaign execution', () => {
     app = env.app;
 
     const owner = await request(app).post('/api/auth/register').send({
-      email: `approval_owner_${Date.now()}@talos.ai`,
+      email: `approval_owner_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Approval Owner',
       organizationName: 'Governance Goods',
@@ -57,7 +57,7 @@ describe('Approval workflow: governed campaign execution', () => {
     // A marketer in the SAME org: separate registration (own org), then a
     // direct membership row. This exercises requireRole(['owner','admin']).
     const marketer = await request(app).post('/api/auth/register').send({
-      email: `approval_marketer_${Date.now()}@talos.ai`,
+      email: `approval_marketer_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Approval Marketer',
       organizationName: 'Governance Onlookers',

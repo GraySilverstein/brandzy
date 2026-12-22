@@ -1,4 +1,4 @@
-# Talos invite-only Alpha readiness checklist (November 2026)
+# Brandzy invite-only Alpha readiness checklist (November 2026)
 
 Status as of the latest verification pass. Each item names its evidence;
 nothing here is claimed without it.

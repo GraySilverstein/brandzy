@@ -195,7 +195,7 @@ export class AffiliateService {
       clicked: count('clicked'),
       revenueStream: 'affiliate',
       statement:
-        'Referral activity is tracked separately from subscription revenue. Commission is only earned if the merchant signs up through a configured programme link; Talos never infers a conversion from a click.',
+        'Referral activity is tracked separately from subscription revenue. Commission is only earned if the merchant signs up through a configured programme link; Brandzy never infers a conversion from a click.',
     };
   }
 

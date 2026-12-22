@@ -121,9 +121,9 @@ describe('Provider failure-mode contracts', () => {
     ).rejects.toMatchObject({ retryable: false });
   });
 
-  it('Sarvam: Talos language codes normalise to provider BCP-47 (live-verified 2026-11-10)', () => {
+  it('Sarvam: Brandzy language codes normalise to provider BCP-47 (live-verified 2026-11-10)', () => {
     // Bare `hi` is rejected by Sarvam with provider HTTP 400; `hi-IN` succeeds.
-    // The adapter translates so the voice route can keep accepting Talos codes.
+    // The adapter translates so the voice route can keep accepting Brandzy codes.
     expect(toSarvamLanguageCode('hi')).toBe('hi-IN');
     expect(toSarvamLanguageCode('te')).toBe('te-IN');
     expect(toSarvamLanguageCode('en')).toBe('en-IN');

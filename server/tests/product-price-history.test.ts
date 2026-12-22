@@ -18,7 +18,7 @@ import { establishPaidAccess } from './helpers/paid-access.js';
  * Every assertion reads the ledger table directly.
  */
 
-const SHOP_DOMAIN = 'talos-price-test.myshopify.com';
+const SHOP_DOMAIN = 'brandzy-price-test.myshopify.com';
 const SIGNING_SECRET = 'test_price_history_signing_secret';
 
 function sign(rawBody: string): string {
@@ -73,7 +73,7 @@ describe('Product price history ledger (append-only)', () => {
     (config as any).SHOPIFY_WEBHOOK_SECRET = SIGNING_SECRET;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `priceledger_${Date.now()}@talos.ai`,
+      email: `priceledger_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Price Ledger',
       organizationName: 'Price Ledger Co',

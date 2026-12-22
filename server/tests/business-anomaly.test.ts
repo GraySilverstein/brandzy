@@ -110,7 +110,7 @@ describe('BusinessAnomalyService (deterministic)', () => {
     app = env.app;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `anomaly_${Date.now()}@talos.ai`,
+      email: `anomaly_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Anomaly Scanner',
       organizationName: 'Anomaly Scan Co',

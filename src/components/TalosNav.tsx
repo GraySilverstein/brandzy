@@ -214,9 +214,9 @@ export const TalosNav: React.FC<TalosNavProps> = ({
                 id="ispyh-2-3-2-3-3-2"
                 className="talos-nav-brand"
                 onClick={(e) => handleScrollTo(e, 'anchor-hero')}
-                aria-label="Talos Home"
+                aria-label="Brandzy Home"
               >
-                Talos
+                Brandzy
               </a>
             </div>
 
@@ -344,7 +344,7 @@ export const TalosNav: React.FC<TalosNavProps> = ({
                   <div className="pwb-flex-grid-wrap" id="i1lwz-3-2">
                     <div className="pwb-flex-grid-wrap" id="i1lwz-2-3-2">
                       <div id="ispyh-2-3-2-3-3-2-2" className="talos-nav-brand">
-                        Talos
+                        Brandzy
                       </div>
                     </div>
                     <button

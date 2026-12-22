@@ -147,7 +147,7 @@ export const TalosSourcesPanel: React.FC = () => {
       });
       if (res.status !== 'stored') {
         setNotice({
-          text: res.explanation || 'Talos could not produce an evidence-backed recommendation yet.',
+          text: res.explanation || 'Brandzy could not produce an evidence-backed recommendation yet.',
           kind: 'warn',
         });
         trackAnalytics('ai_generation_completed', { feature: 'recommendation_analysis', status: res.status });
@@ -256,7 +256,7 @@ export const TalosSourcesPanel: React.FC = () => {
         <div>
           <h2 className="talos-view-title">Business Sources &amp; Intelligence</h2>
           <p className="talos-view-desc">
-            Talos only reasons over data you have connected or confirmed. Where something is missing, it says so
+            Brandzy only reasons over data you have connected or confirmed. Where something is missing, it says so
             instead of guessing.
           </p>
         </div>
@@ -321,9 +321,9 @@ export const TalosSourcesPanel: React.FC = () => {
             </ul>
           </section>
 
-          <section className="talos-sources-card" aria-label="What Talos has learned">
+          <section className="talos-sources-card" aria-label="What Brandzy has learned">
             <div className="talos-sources-card-head">
-              <h3>What Talos knows about this business</h3>
+              <h3>What Brandzy knows about this business</h3>
             </div>
             <p className="talos-sources-muted">{digest?.statement}</p>
             <div className="talos-sources-counts">

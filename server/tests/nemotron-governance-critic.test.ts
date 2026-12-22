@@ -115,7 +115,7 @@ describe('Governance critic — provider integration', () => {
         config.NEMOTRON_MODEL,
         5000,
         0,
-        { 'X-Title': 'Talos Governance Critic' }
+        { 'X-Title': 'Brandzy Governance Critic' }
       );
       const executed: any[] = [];
       const result = await adapter.generateWithTools(
@@ -138,7 +138,7 @@ describe('Governance critic — provider integration', () => {
       const first = provider.calls[0];
       expect(first.url).toBe('https://openrouter.ai/api/v1/chat/completions');
       expect(first.headers.Authorization).toBe('Bearer test-key');
-      expect(first.headers['X-Title']).toBe('Talos Governance Critic');
+      expect(first.headers['X-Title']).toBe('Brandzy Governance Critic');
       expect(first.body.model).toBe(config.NEMOTRON_MODEL);
       expect(first.body.tools[0].function.name).toBe('inspect_rule_assessment');
       expect(first.body.tool_choice).toBe('auto');

@@ -47,7 +47,7 @@ describe('Privacy coverage: export/erasure + retention', () => {
   }
 
   it('export includes campaign plans, evidence, intelligence and mirrors without secrets', async () => {
-    const { token, orgId } = await registerOrg(`export_${Date.now()}@talos.ai`, 'Export Lab');
+    const { token, orgId } = await registerOrg(`export_${Date.now()}@brandzy.ai`, 'Export Lab');
     const db = getDb();
     db.prepare(`INSERT INTO evidence_records (id, organization_id, entity_type, entity_id, source, observation_text) VALUES ('evi_t1', ?, 'product', 'p1', 'test', 'observed')`).run(orgId);
     db.prepare(`INSERT INTO intelligence_traces (id, organization_id, correlation_id, user_request, intent_objective, context_version) VALUES ('tr_t1', ?, 'corr1', 'q', 'objective', 1)`).run(orgId);
@@ -79,7 +79,7 @@ describe('Privacy coverage: export/erasure + retention', () => {
   });
 
   it('erasure deletes plans/evidence/intelligence/mirrors for a sole member, retains finance/audit, and is idempotent', async () => {
-    const { token, orgId } = await registerOrg(`erase_${Date.now()}@talos.ai`, 'Erase Lab');
+    const { token, orgId } = await registerOrg(`erase_${Date.now()}@brandzy.ai`, 'Erase Lab');
     const db = getDb();
     db.prepare(`INSERT INTO evidence_records (id, organization_id, entity_type, entity_id, source, observation_text) VALUES ('evi_e1', ?, 'product', 'p1', 'test', 'observed')`).run(orgId);
     db.prepare(`INSERT INTO commerce_orders (id, organization_id, provider, external_id, customer_ref, line_items_json) VALUES ('co_e1', ?, 'shopify', 'ext9', 'shopify_customer_9', '[]')`).run(orgId);
@@ -110,13 +110,13 @@ describe('Privacy coverage: export/erasure + retention', () => {
   });
 
   it('shared organizations retain operational data and cross-tenant data is excluded', async () => {
-    const a = await registerOrg(`shared_a_${Date.now()}@talos.ai`, 'Shared Lab');
+    const a = await registerOrg(`shared_a_${Date.now()}@brandzy.ai`, 'Shared Lab');
     resetRateLimiters();
     // Second member in the same org.
     const db = getDb();
     const { randomUUID } = await import('node:crypto');
     const userB = randomUUID();
-    db.prepare(`INSERT INTO users (id, email, password_hash, full_name) VALUES (?, ?, 'x', 'B')`).run(userB, `shared_b_${Date.now()}@talos.ai`);
+    db.prepare(`INSERT INTO users (id, email, password_hash, full_name) VALUES (?, ?, 'x', 'B')`).run(userB, `shared_b_${Date.now()}@brandzy.ai`);
     db.prepare(`INSERT INTO memberships (id, organization_id, user_id, role, status) VALUES (?, ?, ?, 'marketer', 'active')`).run(randomUUID(), a.orgId, userB);
     db.prepare(`INSERT INTO evidence_records (id, organization_id, entity_type, entity_id, source, observation_text) VALUES ('evi_s1', ?, 'product', 'p1', 'test', 'observed')`).run(a.orgId);
 
@@ -131,16 +131,16 @@ describe('Privacy coverage: export/erasure + retention', () => {
 
     // Other tenant's data never appears in this export scope.
     resetRateLimiters();
-    const other = await registerOrg(`other_${Date.now()}@talos.ai`, 'Other Lab');
+    const other = await registerOrg(`other_${Date.now()}@brandzy.ai`, 'Other Lab');
     const exp = await request(app).get('/api/privacy/dsr/export')
       .set('Authorization', `Bearer ${other.token}`).set('X-Organization-Id', other.orgId);
     expect(JSON.stringify(exp.body)).not.toContain('Shared Lab');
   });
 
   it('unauthorized users cannot execute another subject erasure', async () => {
-    const victim = await registerOrg(`victim_${Date.now()}@talos.ai`, 'Victim Lab');
+    const victim = await registerOrg(`victim_${Date.now()}@brandzy.ai`, 'Victim Lab');
     resetRateLimiters();
-    const attacker = await registerOrg(`attacker_${Date.now()}@talos.ai`, 'Attacker Lab');
+    const attacker = await registerOrg(`attacker_${Date.now()}@brandzy.ai`, 'Attacker Lab');
     const sub = await request(app).post('/api/privacy/dsr')
       .set('Authorization', `Bearer ${victim.token}`).set('X-Organization-Id', victim.orgId)
       .send({ requestType: 'erasure' });

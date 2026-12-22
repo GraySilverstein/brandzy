@@ -1,4 +1,4 @@
--- Talos Marketing Platform Core Schema
+-- Brandzy Marketing Platform Core Schema
 -- Migration: 001_initial_schema.sql
 
 -- 1. Organizations & Tenancy
@@ -276,7 +276,7 @@ CREATE TABLE IF NOT EXISTS integrations (
   UNIQUE(organization_id, provider, store_domain)
 );
 
--- 8. Talos Uplift (Store Audits & Dependency-Aware Proposals)
+-- 8. Brandzy Uplift (Store Audits & Dependency-Aware Proposals)
 CREATE TABLE IF NOT EXISTS store_audits (
   id TEXT PRIMARY KEY,
   organization_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,

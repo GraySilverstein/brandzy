@@ -6,7 +6,7 @@ import { recordCost } from '../economics/cost-telemetry.service.js';
 import { estimateCostMinorUnits } from '../economics/model-pricing.js';
 
 /**
- * AI observability for Talos' Gemini calls, built on the official Langfuse
+ * AI observability for Brandzy' Gemini calls, built on the official Langfuse
  * JS/TS SDK (v6) instead of hand-rolled ingestion posts.
  *
  * Trace shape for one AI task:
@@ -21,7 +21,7 @@ import { estimateCostMinorUnits } from '../economics/model-pricing.js';
  * What is sent: task kind, provider, model, prompt size, token counts, estimated
  * cost, latency, success/error message, organization id and correlation id.
  * What is never sent: prompts, completions, catalogues, customer records or any
- * personal data. Merchant context stays inside Talos.
+ * personal data. Merchant context stays inside Brandzy.
  */
 
 export interface AiTraceContext {
@@ -198,16 +198,16 @@ class AiObservabilityService {
 
     // Trace-level attributes go through propagateAttributes so every span in
     // the task inherits them: the Users view can then attribute AI spend to a
-    // merchant (the tenant is the cost unit here — Talos has no end-user
+    // merchant (the tenant is the cost unit here — Brandzy has no end-user
     // account inside an organization), tags make per-feature dashboards
-    // filterable (`talos` + the task kind) without relying on span names, and
+    // filterable (`brandzy` + the task kind) without relying on span names, and
     // the correlation id becomes the session so the several AI tasks belonging
     // to one request (context build, reasoning, validation) replay in order.
     const outcome = await propagateAttributes(
       {
         userId: ctx.organizationId,
         sessionId: ctx.correlationId ?? undefined,
-        tags: ['talos', `ai-${ctx.kind}`],
+        tags: ['brandzy', `ai-${ctx.kind}`],
         traceName: `ai-${ctx.kind}`,
       },
       () =>

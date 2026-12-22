@@ -5,7 +5,7 @@ import { redactForTelemetry } from '../../services/error-reporter.service.js';
 /**
  * Business evidence catalogue for one assessment.
  *
- * The critic must reason about the content Talos actually examined — not about
+ * The critic must reason about the content Brandzy actually examined — not about
  * a tenant's whole database. Everything here is scoped to a single
  * organization, and the assessment's own supplied text is surfaced as the
  * primary item so the critic can check whether the finding matches what was

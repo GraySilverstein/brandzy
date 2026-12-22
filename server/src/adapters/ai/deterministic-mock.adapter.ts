@@ -17,12 +17,12 @@ export class DeterministicMockAIAdapter implements AIProviderAdapter {
 
   public async generateText(prompt: string, _options?: AIGenerationOptions): Promise<string> {
     if (prompt.includes('caption') || prompt.includes('Instagram')) {
-      return 'Scale your marketing operations with clarity. Talos empowers growing businesses to turn context into measurable growth. Link in bio to learn more. #MarketingAutomation #Growth';
+      return 'Scale your marketing operations with clarity. Brandzy empowers growing businesses to turn context into measurable growth. Link in bio to learn more. #MarketingAutomation #Growth';
     }
     if (prompt.includes('ad copy') || prompt.includes('Facebook')) {
-      return 'Tired of disconnected marketing tools? Talos unifies strategy, campaign creation, and performance in one place. Start scaling with confidence.';
+      return 'Tired of disconnected marketing tools? Brandzy unifies strategy, campaign creation, and performance in one place. Start scaling with confidence.';
     }
-    return `[Talos AI Operator]: Analysis grounded in provided business context. Strategy execution ready for owner approval.`;
+    return `[Brandzy AI Operator]: Analysis grounded in provided business context. Strategy execution ready for owner approval.`;
   }
 
   public async generateStructured<T>(
@@ -33,7 +33,7 @@ export class DeterministicMockAIAdapter implements AIProviderAdapter {
     // If prompt asks for Fact Extraction from conversational text
     if (prompt.includes('extract_facts') || prompt.includes('facts and assumptions')) {
       const mockResult = {
-        business_name: 'Talos Sample Enterprise',
+        business_name: 'Brandzy Sample Enterprise',
         facts: [
           {
             category: 'identity',
@@ -121,14 +121,14 @@ export class DeterministicMockAIAdapter implements AIProviderAdapter {
             asset_type: 'ad_copy',
             channel: 'facebook',
             title: 'Direct Response Feed Ad - Headline & Body',
-            content: 'Scale your marketing without scaling your stress. Talos connects your business context directly into practical campaigns and approved execution. See the interactive walkthrough today.',
+            content: 'Scale your marketing without scaling your stress. Brandzy connects your business context directly into practical campaigns and approved execution. See the interactive walkthrough today.',
             metadata: { cta: 'Sign Up', target_segment: 'ecommerce_founders' },
           },
           {
             asset_type: 'email_copy',
             channel: 'email',
             title: 'Welcome Campaign - Email 1',
-            content: 'Subject: Welcome to Talos — Where business context becomes marketing action\n\nHi {{first_name}},\n\nMost marketing tools give you blank canvases or generic copy. Talos is built differently: it learns your products, constraints, and goals, then constructs actionable campaigns for your review.',
+            content: 'Subject: Welcome to Brandzy — Where business context becomes marketing action\n\nHi {{first_name}},\n\nMost marketing tools give you blank canvases or generic copy. Brandzy is built differently: it learns your products, constraints, and goals, then constructs actionable campaigns for your review.',
             metadata: { email_type: 'onboarding_sequence', step: 1 },
           },
         ],
@@ -163,7 +163,7 @@ export class DeterministicMockAIAdapter implements AIProviderAdapter {
     // under mock exercise the gateway path with zero calls, honestly labeled.
     void prompt;
     return {
-      text: '[Talos AI Operator]: Analysis grounded in provided business context. Strategy execution ready for owner approval.',
+      text: '[Brandzy AI Operator]: Analysis grounded in provided business context. Strategy execution ready for owner approval.',
       toolCalls: [],
     };
   }

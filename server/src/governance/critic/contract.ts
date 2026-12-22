@@ -5,7 +5,7 @@ import { CRITIC_CATEGORIES, CRITIC_RECOMMENDATIONS, CRITIC_SEVERITIES } from './
  * The critic's final response contract.
  *
  * This describes what the model is asked to return — it is NOT a source of
- * authority. Talos validates it with Zod, and the fields that matter for the
+ * authority. Brandzy validates it with Zod, and the fields that matter for the
  * decision (`critic_status`, `overall_recommendation`) are recorded as *claims*
  * and then checked against what actually happened during execution. A model
  * cannot make a source verified, or an assessment compliant, by saying so.

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { LiquidChromeCanvas } from './LiquidChromeCanvas';
 
 /**
- * Living liquid-chrome background for the Talos landing page.
+ * Living liquid-chrome background for the Brandzy landing page.
  *
  * - Supplied silver liquid-metal texture as the visual foundation.
  * - Primary motion is genuine UV deformation in a lightweight fullscreen

@@ -17,7 +17,7 @@
  *
  * Usage:
  *   node node_modules/tsx/dist/cli.mjs server/scripts/grant-dev-credits.ts \
- *     --email business@talos.dev --amount 500 [--kind ai_call]
+ *     --email business@brandzy.dev --amount 500 [--kind ai_call]
  */
 import { assertSeedAllowed } from './seed-guard.js';
 

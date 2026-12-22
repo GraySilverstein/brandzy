@@ -163,7 +163,7 @@ export function peekBucket(prefix: string, key: string): Bucket | undefined {
 export const rateLimitStores = { memory: memoryStore, sqlite: sqliteStore };
 
 function clientIp(req: Request): string {
-  // Express `req.ip` respects `trust proxy`. Talos does NOT enable trust proxy
+  // Express `req.ip` respects `trust proxy`. Brandzy does NOT enable trust proxy
   // by default, so this is the direct socket address — safe against
   // X-Forwarded-For spoofing unless the deployment explicitly trusts a proxy.
   const raw = (req.ip || (req.socket as any)?.remoteAddress || 'unknown').toString();

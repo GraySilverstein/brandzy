@@ -1,5 +1,5 @@
 /**
- * Talos AI provider catalog — verified model identifiers and observed rates.
+ * Brandzy AI provider catalog — verified model identifiers and observed rates.
  *
  * Verification date: 2026-11-07 (web-verified against provider docs and
  * OpenRouter listings; source URLs in the phase report).

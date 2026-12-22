@@ -10,7 +10,7 @@ const router = Router();
 
 /**
  * Contextual Shopify affiliate referral — optional, merchant-controlled and
- * deliberately separate from Talos's subscription revenue.
+ * deliberately separate from Brandzy's subscription revenue.
  *
  * These routes never invent eligibility, a commission or a link: without an
  * operator-configured programme the offer reports `programme_not_configured`

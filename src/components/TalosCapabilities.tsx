@@ -62,7 +62,7 @@ export const TalosCapabilities: React.FC = () => {
     <section id="capabilities" className="talos-capabilities-section" aria-labelledby="capabilities-title">
       <div className="talos-capabilities-container">
         <div className="talos-capabilities-header">
-          <p className="talos-eyebrow talos-eyebrow--dark">WHAT TALOS IS DESIGNED TO HELP WITH</p>
+          <p className="talos-eyebrow talos-eyebrow--dark">WHAT BRANDZY IS DESIGNED TO HELP WITH</p>
           <h2 id="capabilities-title" className="talos-capabilities-headline">
             Capabilities grounded in your actual business.
           </h2>

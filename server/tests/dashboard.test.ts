@@ -16,14 +16,14 @@ describe('dashboard service (tenant-isolated aggregation)', () => {
     const env = setupTestEnvironment();
     app = env.app;
     const res = await request(app).post('/api/auth/register').send({
-      email: `dash_${Date.now()}@talos.ai`, password: 'Password123!', fullName: 'Dash Owner', organizationName: 'Dash Org',
+      email: `dash_${Date.now()}@brandzy.ai`, password: 'Password123!', fullName: 'Dash Owner', organizationName: 'Dash Org',
         termsAccepted: true,
         termsVersion: 'v1.0-2026-10-30'
     });
     expect(res.status).toBe(201);
     token = res.body.token; orgId = res.body.organization.id;
     const res2 = await request(app).post('/api/auth/register').send({
-      email: `dash2_${Date.now()}@talos.ai`, password: 'Password123!', fullName: 'Dash Two', organizationName: 'Dash Org Two',
+      email: `dash2_${Date.now()}@brandzy.ai`, password: 'Password123!', fullName: 'Dash Two', organizationName: 'Dash Org Two',
         termsAccepted: true,
         termsVersion: 'v1.0-2026-10-30'
     });
@@ -77,7 +77,7 @@ describe('dashboard service (tenant-isolated aggregation)', () => {
 
   async function freshOrg(name: string) {
     const res = await request(app2).post('/api/auth/register').send({
-      email: name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '@talos.ai',
+      email: name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '@brandzy.ai',
       password: 'Password123!', fullName: 'Dash Tester', organizationName: name,
         termsAccepted: true,
         termsVersion: 'v1.0-2026-10-30'

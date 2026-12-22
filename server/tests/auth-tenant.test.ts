@@ -23,7 +23,7 @@ describe('Authentication & Multi-Tenant Isolation', () => {
     const res = await request(app)
       .post('/api/auth/register')
       .send({
-        email: `founder_${timestamp}@talosmerchants.com`,
+        email: `founder_${timestamp}@brandzymerchants.com`,
         password: 'SecurePassword123!',
         fullName: 'Alexander Hamilton',
         organizationName: `Hamilton Goods ${timestamp}`,
@@ -33,7 +33,7 @@ describe('Authentication & Multi-Tenant Isolation', () => {
 
     expect(res.status).toBe(201);
     expect(res.body).toHaveProperty('token');
-    expect(res.body.user).toHaveProperty('email', `founder_${timestamp}@talosmerchants.com`);
+    expect(res.body.user).toHaveProperty('email', `founder_${timestamp}@brandzymerchants.com`);
     expect(res.body.organization).toHaveProperty('role', 'owner');
 
     testUserToken = res.body.token;
@@ -43,7 +43,7 @@ describe('Authentication & Multi-Tenant Isolation', () => {
 
   it('should reject registration with duplicate email with 409 Conflict', async () => {
     const timestamp = Date.now();
-    const email = `unique_${timestamp}@talosmerchants.com`;
+    const email = `unique_${timestamp}@brandzymerchants.com`;
 
     // First registration
     await request(app)
@@ -75,7 +75,7 @@ describe('Authentication & Multi-Tenant Isolation', () => {
 
   it('should authenticate valid credentials and issue JWT session', async () => {
     const timestamp = Date.now();
-    const email = `login_test_${timestamp}@talosmerchants.com`;
+    const email = `login_test_${timestamp}@brandzymerchants.com`;
     const password = 'CorrectPassword456!';
 
     await request(app)
@@ -101,7 +101,7 @@ describe('Authentication & Multi-Tenant Isolation', () => {
   it('should reject invalid credentials with 401 Unauthorized', async () => {
     const res = await request(app)
       .post('/api/auth/login')
-      .send({ email: 'nonexistent@talosmerchants.com', password: 'WrongPassword!' });
+      .send({ email: 'nonexistent@brandzymerchants.com', password: 'WrongPassword!' });
 
     expect(res.status).toBe(401);
   });
@@ -134,7 +134,7 @@ describe('Authentication & Multi-Tenant Isolation', () => {
 
   it('should revoke session on logout and invalidate future requests', async () => {
     const timestamp = Date.now();
-    const email = `logout_test_${timestamp}@talosmerchants.com`;
+    const email = `logout_test_${timestamp}@brandzymerchants.com`;
 
     const registerRes = await request(app)
       .post('/api/auth/register')

@@ -5,7 +5,7 @@ import { getDb, runTransaction } from '../src/db/connection.js';
 import { runMigrations } from '../src/db/migrations.js';
 import { authService } from '../src/services/auth.service.js';
 
-describe('Talos Billing, Deterministic Packaging & Server-Side Payment Verification', () => {
+describe('Brandzy Billing, Deterministic Packaging & Server-Side Payment Verification', () => {
   let app: any;
   let testUserToken: string;
   let testUserId: string;
@@ -171,7 +171,7 @@ describe('Talos Billing, Deterministic Packaging & Server-Side Payment Verificat
       expect(verifyRes.body.success).toBe(true);
       expect(verifyRes.body.verified).toBe(true);
       expect(verifyRes.body.order.status).toBe('completed');
-      expect(verifyRes.body.receiptNumber).toMatch(/^TALOS-/);
+      expect(verifyRes.body.receiptNumber).toMatch(/^BRANDZY-/);
       expect(verifyRes.body.subscription.status).toBe('active');
       expect(verifyRes.body.subscription.active_campaign_limit).toBe(3);
 

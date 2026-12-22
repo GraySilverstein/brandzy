@@ -24,7 +24,7 @@ export class MockPublishingAdapter implements PublishingAdapter {
         ? `https://instagram.com/p/${postId}`
         : this.providerName === 'facebook'
         ? `https://facebook.com/posts/${postId}`
-        : `https://app.talosmarketing.ai/emails/${postId}`;
+        : `https://app.brandzymarketing.ai/emails/${postId}`;
 
     return {
       success: true,

@@ -22,7 +22,7 @@ const envSchema = z.object({
   ),
   HOST: z.string().default('0.0.0.0'),
   DATABASE_PATH: z.string().default(path.resolve(process.cwd(), 'data', 'talos.db')),
-  JWT_SECRET: z.string().min(16).default('talos_dev_jwt_secret_key_change_in_production_32chars'),
+  JWT_SECRET: z.string().min(16).default('brandzy_dev_jwt_secret_key_change_in_production_32chars'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   // 'auto' resolves to gemini when GEMINI_API_KEY is set, else openai when
   // AI_API_KEY is set, else mock. Explicit values force that provider (and
@@ -59,7 +59,7 @@ const envSchema = z.object({
   GEMINI_MAX_TOOL_ROUNDS: z.coerce.number().default(8),
   GEMINI_MAX_OUTPUT_TOKENS: z.coerce.number().default(8192),
   // Interaction storage/retention posture for provider-side state.
-  // Talos always keeps its own conversation history; provider storage stays
+  // Brandzy always keeps its own conversation history; provider storage stays
   // off unless the operator explicitly enables it for debugging.
   GEMINI_STORE_INTERACTIONS: z
     .preprocess((v) => {
@@ -71,7 +71,7 @@ const envSchema = z.object({
   // service reports unconfigured and queues nothing — no silent drops.
   BREVO_API_KEY: z.string().optional(),
   BREVO_SENDER_EMAIL: z.string().optional(),
-  BREVO_SENDER_NAME: z.string().default('Talos'),
+  BREVO_SENDER_NAME: z.string().default('Brandzy'),
   // Shared secret expected on inbound Brevo webhook calls (fail closed).
   BREVO_WEBHOOK_SECRET: z.string().optional(),
   // Provider OAuth apps for the landing-page integrations. Missing values make
@@ -96,7 +96,7 @@ const envSchema = z.object({
   // Klaviyo API revision is pinned by header, as Klaviyo requires.
   KLAVIYO_API_REVISION: z.string().default('2024-10-15'),
   // WooCommerce webhooks are configured per delivery with a secret. When the
-  // secret and a public callback URL are configured, Talos registers its order
+  // secret and a public callback URL are configured, Brandzy registers its order
   // topics after connection; otherwise webhook setup is reported as manual.
   WOOCOMMERCE_WEBHOOK_SECRET: z.string().optional(),
   WOOCOMMERCE_WEBHOOK_CALLBACK_URL: z.string().optional(),
@@ -111,12 +111,12 @@ const envSchema = z.object({
   SHOPIFY_CLIENT_ID: z.string().optional(),
   SHOPIFY_CLIENT_SECRET: z.string().optional(),
   SHOPIFY_OAUTH_REDIRECT_URL: z.string().optional(),
-  // Public HTTPS URL Shopify delivers webhooks to. When set, Talos registers
+  // Public HTTPS URL Shopify delivers webhooks to. When set, Brandzy registers
   // its standard topics through the GraphQL Admin API after installation;
   // when unset, nothing is registered and the deliveries must be configured in
   // the Shopify Dev Dashboard instead (reported, never silently skipped).
   SHOPIFY_WEBHOOK_CALLBACK_URL: z.string().optional(),
-  // Contextual Shopify affiliate programme. Disabled by default: Talos only
+  // Contextual Shopify affiliate programme. Disabled by default: Brandzy only
   // surfaces ecosystem referrals when the merchant has an approved tracking
   // link, and always with the disclosure text below. No eligibility or
   // commission is assumed anywhere in the codebase.
@@ -129,7 +129,7 @@ const envSchema = z.object({
   SHOPIFY_AFFILIATE_PROGRAM_URL: z.string().optional(),
   SHOPIFY_AFFILIATE_DISCLOSURE: z
     .string()
-    .default('Talos may earn a commission if you sign up through this link. It does not affect what we recommend.'),
+    .default('Brandzy may earn a commission if you sign up through this link. It does not affect what we recommend.'),
   SHOPIFY_AFFILIATE_TRACKING_URL: z.string().optional(),
   // Motion Studio (Phase 6) video provider selection. 'none' (default)
   // keeps rendering unavailable; storyboard planning still works.
@@ -280,7 +280,7 @@ const envSchema = z.object({
   ),
   CREATIVE_MAX_OUTPUT_TOKENS: z.coerce.number().default(900),
   CREATIVE_TIMEOUT_MS: z.coerce.number().default(45000),
-  OPENROUTER_APP_NAME: z.string().default('Talos'),
+  OPENROUTER_APP_NAME: z.string().default('Brandzy'),
   OPENROUTER_SITE_URL: z.preprocess((v) => {
     if (typeof v === 'string' && v.trim() === '') return undefined;
     return v;
@@ -313,7 +313,7 @@ const envSchema = z.object({
     .string()
     .trim()
     .refine((value) => value === '' || /^https?:\/\/[^\s/]+/i.test(value), {
-      message: 'APP_ORIGIN must be an absolute http(s) origin, e.g. https://app.talos.example',
+      message: 'APP_ORIGIN must be an absolute http(s) origin, e.g. https://app.brandzy.example',
     })
     .default(''),
   // Counter backend for every rate limiter. 'sqlite' keeps counters in the
@@ -339,7 +339,7 @@ const envSchema = z.object({
   // upstream call (AI generation uses AI_TIMEOUT_MS) so normal work is never
   // cut off by the transport guard.
   API_REQUEST_TIMEOUT_MS: z.coerce.number().int().default(120000),
-  // JSON body ceiling for every non-webhook API route. Talos accepts documents
+  // JSON body ceiling for every non-webhook API route. Brandzy accepts documents
   // as text, not binary blobs, so 1 MB is generous; larger bodies are refused
   // with 413 before any handler runs.
   API_JSON_BODY_LIMIT: z.string().default('1mb'),
@@ -424,7 +424,7 @@ export type Config = z.infer<typeof envSchema>;
  * Development fallback shipped in source. It is public knowledge, so accepting
  * it in production would let anyone mint a valid session token.
  */
-export const DEVELOPMENT_JWT_SECRET = 'talos_dev_jwt_secret_key_change_in_production_32chars';
+export const DEVELOPMENT_JWT_SECRET = 'brandzy_dev_jwt_secret_key_change_in_production_32chars';
 
 export type SecretSafetyInput = Pick<Config, 'NODE_ENV' | 'JWT_SECRET' | 'INTEGRATION_ENCRYPTION_KEY'>;
 
@@ -453,6 +453,6 @@ export function productionSecretProblems(env: SecretSafetyInput): string[] {
 if (config.NODE_ENV === 'production') {
   const problems = productionSecretProblems(config);
   if (problems.length > 0) {
-    throw new Error(`[TALOS_CONFIG] Refusing to start in production:\n- ${problems.join('\n- ')}`);
+    throw new Error(`[BRANDZY_CONFIG] Refusing to start in production:\n- ${problems.join('\n- ')}`);
   }
 }

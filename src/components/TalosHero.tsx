@@ -31,7 +31,7 @@ export const TalosHero: React.FC<TalosHeroProps> = ({ onOpenModal }) => {
           {/* Right Column: Platform Description and Actions */}
           <div className="pwb-flex-grid-wrap talos-hero-right" id="i1lwz-2-2">
             <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-hero-desc talos-reveal talos-delay-1" id="ispyh-2-3">
-              Good decisions need connected context. Talos links business intelligence, strategy and marketing execution in one place.
+              Good decisions need connected context. Brandzy links business intelligence, strategy and marketing execution in one place.
             </p>
 
             <div className="pw-block-style talos-hero-actions talos-reveal talos-delay-2" id="i81y03">
@@ -61,7 +61,7 @@ export const TalosHero: React.FC<TalosHeroProps> = ({ onOpenModal }) => {
                 onClick={handleScrollToProduct}
               >
                 <span className="pw-user-text-style-db4943d4-453d-474d-b88a-07d9ad351c62" id="ispyh-2-3-2-6">
-                  Explore Talos
+                  Explore Brandzy
                 </span>
               </button>
             </div>

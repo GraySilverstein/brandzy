@@ -91,7 +91,7 @@ class ScrollNavController {
   }
 }
 
-describe('Talos Header: Scroll-Aware Navigation Logic', () => {
+describe('Brandzy Header: Scroll-Aware Navigation Logic', () => {
   it('1. Marketing navigation is visible on initial load', () => {
     const nav = new ScrollNavController(0);
     expect(nav.isHidden).toBe(false);

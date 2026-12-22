@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Talos development launcher.
+ * Brandzy development launcher.
  *
  * `npm run dev` used to start only Vite, so http://localhost:3000 accepted a
  * connection while every /api call failed (or, when nothing was running at
@@ -15,8 +15,8 @@
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 
-const API_PORT = String(Number(process.env.TALOS_API_PORT || process.env.API_PORT || 4000));
-const WEB_PORT = String(Number(process.env.TALOS_WEB_PORT || 3000));
+const API_PORT = String(Number(process.env.BRANDZY_API_PORT || process.env.TALOS_API_PORT || process.env.API_PORT || 4000));
+const WEB_PORT = String(Number(process.env.BRANDZY_WEB_PORT || process.env.TALOS_WEB_PORT || 3000));
 const children = [];
 let shuttingDown = false;
 
@@ -84,7 +84,7 @@ process.on('SIGTERM', () => shutdown(0));
 run('api', 'npx', ['tsx', 'watch', 'server/src/index.ts'], { PORT: API_PORT, NODE_ENV: 'development' }, '36');
 
 try {
-  await waitFor(`http://127.0.0.1:${API_PORT}/api/health`, 'Talos API');
+  await waitFor(`http://127.0.0.1:${API_PORT}/api/health`, 'Brandzy API');
 } catch (err) {
   console.error(`\n[dev] ${err.message}`);
   console.error('[dev] The API did not start. Check the [api] output above for the first error.');
@@ -95,10 +95,10 @@ try {
 // which resolves to IPv6 ::1 on some machines — while the readiness check below
 // (and the documented http://localhost:3000) uses 127.0.0.1. That mismatch made
 // the check time out and this script kill a perfectly healthy pair of servers.
-run('web', 'npx', ['vite', '--port', WEB_PORT, '--strictPort', '--host', '127.0.0.1'], { TALOS_API_PORT: API_PORT }, '35');
+run('web', 'npx', ['vite', '--port', WEB_PORT, '--strictPort', '--host', '127.0.0.1'], { BRANDZY_API_PORT: API_PORT }, '35');
 
 try {
-  await waitFor(`http://127.0.0.1:${WEB_PORT}/`, 'Talos web app');
+  await waitFor(`http://127.0.0.1:${WEB_PORT}/`, 'Brandzy web app');
 } catch (err) {
   console.error(`\n[dev] ${err.message}`);
   shutdown(1);
@@ -109,7 +109,7 @@ try {
 // the processes disappeared, which is exactly how a real failure got mistaken
 // for a working server.
 if (!shuttingDown) {
-  console.log(`\n[dev] Talos is running:`);
+  console.log(`\n[dev] Brandzy is running:`);
   console.log(`[dev]   app  http://localhost:${WEB_PORT}`);
   console.log(`[dev]   api  http://localhost:${API_PORT}/api/health\n`);
 }

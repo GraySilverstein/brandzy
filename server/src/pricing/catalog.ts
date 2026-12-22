@@ -115,7 +115,7 @@ export function planDefinition(planId: 'starter' | 'premium' | 'enterprise', cur
 }
 
 /**
- * Currency symbols for every store currency Talos can mirror. A shop's
+ * Currency symbols for every store currency Brandzy can mirror. A shop's
  * currency is whatever Shopify reports (`getShopCurrency`), so formatting
  * cannot assume INR/USD; an unknown but valid ISO code renders as
  * `CODE 1,234.56` rather than being silently symbolised as dollars.

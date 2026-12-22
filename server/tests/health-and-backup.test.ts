@@ -39,7 +39,7 @@ afterAll(() => {
 });
 
 function tempDir(label: string): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `talos-${label}-`));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `brandzy-${label}-`));
   tempDirs.push(dir);
   return dir;
 }

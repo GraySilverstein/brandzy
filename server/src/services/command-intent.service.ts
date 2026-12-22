@@ -15,7 +15,7 @@ import { masterIntelligenceEngine } from '../engine/master-intelligence-engine.j
  * the product, its GIDs and its current price come from the tenant's own
  * mirrored Shopify catalogue, and the price is applied later by the
  * governed executor after a human authorizes the action. The model can
- * therefore never name a product Talos does not have, nor execute anything.
+ * therefore never name a product Brandzy does not have, nor execute anything.
  *
  * Nothing is fabricated when interpretation fails: an unusable provider, an
  * unknown product, an unsupported command or low confidence are explicit
@@ -165,7 +165,7 @@ export function matchCatalogueProduct(
 }
 
 const SYSTEM_PROMPT =
-  'You convert an operator\'s spoken command into exactly one structured intent for Talos, an e-commerce operator. ' +
+  'You convert an operator\'s spoken command into exactly one structured intent for Brandzy, an e-commerce operator. ' +
   'Allowed intents: set_product_price (change the price of one product in the supplied catalogue) and unsupported. ' +
   'You must copy productQuery from a catalogue title verbatim; never invent a product or a price. ' +
   'If the command is not a single product price change, answer unsupported with null productQuery and null newPrice. ' +

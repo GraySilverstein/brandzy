@@ -139,7 +139,7 @@ router.post(
 /**
  * POST /api/billing/subscription/cancel — owner only.
  * Schedules end-of-period cancellation; paid access continues until
- * current_period_end. Never fabricates gateway operations: Talos bills
+ * current_period_end. Never fabricates gateway operations: Brandzy bills
  * one-time Razorpay orders, so there is no upstream recurring
  * subscription to cancel.
  */

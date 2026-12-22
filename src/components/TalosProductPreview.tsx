@@ -14,7 +14,7 @@ export const TalosProductPreview: React.FC = () => {
             From business understanding to a plan you can act on.
           </h2>
           <p className="talos-preview-subtext">
-            Talos is being developed around a workflow that connects business context with marketing priorities and creative execution.
+            Brandzy is being developed around a workflow that connects business context with marketing priorities and creative execution.
           </p>
         </div>
 
@@ -31,7 +31,7 @@ export const TalosProductPreview: React.FC = () => {
               <span>Concept Prototype / Design Preview</span>
             </div>
             <div className="talos-prototype-meta">
-              <span>Talos Operating Environment</span>
+              <span>Brandzy Operating Environment</span>
             </div>
           </div>
 
@@ -221,7 +221,7 @@ export const TalosProductPreview: React.FC = () => {
                   <div className="talos-approval-details">
                     <h3>Owner Governance & Review Protocol</h3>
                     <p>
-                      Talos structures the strategy and prepares the drafts. You evaluate the direction, adjust the words, and make the final call before anything goes out into the world.
+                      Brandzy structures the strategy and prepares the drafts. You evaluate the direction, adjust the words, and make the final call before anything goes out into the world.
                     </p>
                     <div className="talos-approval-checklist">
                       <div className="check-item checked">

@@ -202,7 +202,7 @@ describe('Shopify compliance webhooks and request-abuse guards', () => {
 
   it('shop/redact revokes the credential, purges payload bodies and clears health state', async () => {
     // Seed health rows so their removal is observable.
-    shopifyWebhookHealthService.recordRegistration(orgId, SHOP, 'https://talos.example/api/webhooks/shopify', {
+    shopifyWebhookHealthService.recordRegistration(orgId, SHOP, 'https://brandzy.example/api/webhooks/shopify', {
       registered: ['products/create'],
       existing: [],
       failed: [],
@@ -295,7 +295,7 @@ describe('Shopify compliance webhooks and request-abuse guards', () => {
   });
 
   it('never exposes a sealed credential through the health summary', () => {
-    shopifyWebhookHealthService.recordRegistration(otherOrgId, 'health-shape.myshopify.com', 'https://talos.example/api/webhooks/shopify', {
+    shopifyWebhookHealthService.recordRegistration(otherOrgId, 'health-shape.myshopify.com', 'https://brandzy.example/api/webhooks/shopify', {
       registered: ['products/create'],
       existing: [],
       failed: [{topic: 'orders/create', error: 'Shopify rejected the topic.'}],

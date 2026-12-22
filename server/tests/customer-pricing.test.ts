@@ -141,7 +141,7 @@ describe('Dynamic pricing: deterministic assessment engine', () => {
 });
 
 describe('Dynamic pricing: explanation guardrails', () => {
-  it('flags model copy that states an amount Talos did not quote', () => {
+  it('flags model copy that states an amount Brandzy did not quote', () => {
     const recommendation = customerPricingEngine.assess(growingBrand);
     expect(findUnapprovedAmounts('Yours for ₹1,499 per month.', recommendation)).toEqual(['₹1,499']);
     const issues = validateExplanation(

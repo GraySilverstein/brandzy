@@ -23,7 +23,7 @@ export const SHOPIFY_TRIGGERED_AT_HEADER = 'x-shopify-triggered-at';
 export const SHOPIFY_API_VERSION_HEADER = 'x-shopify-api-version';
 
 /**
- * Topics Talos actually processes. Anything else is acknowledged and recorded
+ * Topics Brandzy actually processes. Anything else is acknowledged and recorded
  * as ignored rather than guessed at or silently coerced into another topic.
  */
 export const SUPPORTED_SHOPIFY_TOPICS = [
@@ -58,7 +58,7 @@ export const SHOPIFY_APP_UNINSTALLED_TOPIC = 'app/uninstalled';
  * Contract enforced by this codebase:
  *  - invalid HMAC -> 401 (Shopify explicitly requires this);
  *  - valid request -> 2xx acknowledgement and a durable local record;
- *  - redaction is applied to whatever pseudonymous references Talos holds.
+ *  - redaction is applied to whatever pseudonymous references Brandzy holds.
  */
 export const SHOPIFY_COMPLIANCE_TOPICS = [
   'customers/data_request',
@@ -86,7 +86,7 @@ export interface ShopifyCompliancePayload {
 export const SUPPORTED_SHOPIFY_SCOPES = ['read_products', 'read_inventory', 'read_orders'] as const;
 
 /**
- * Shop-scoped webhook topics Talos registers after installation. Compliance
+ * Shop-scoped webhook topics Brandzy registers after installation. Compliance
  * topics are deliberately excluded: Shopify accepts those only through the app
  * configuration (`compliance_topics`), not the Admin API.
  */

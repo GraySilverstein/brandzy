@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
  *
  * Flow: operator taps the mic → browser asks for microphone permission →
  * `MediaRecorder` captures webm (or a browser-supported container) →
- * the blob is POSTed to `POST /api/voice/transcribe` on the Talos backend
+ * the blob is POSTed to `POST /api/voice/transcribe` on the Brandzy backend
  * (the SARVAM_API_KEY never leaves the server) → the transcript is handed
  * back via `onTranscript` and populates the command input upstream.
  *

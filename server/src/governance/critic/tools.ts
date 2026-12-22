@@ -89,7 +89,7 @@ export const TOOL_PERMISSIONS: Record<ToolName, ToolPermission> = {
     readsData: true,
     creates: 'criticism_record',
     modifiesAuthoritativeAssessment: false,
-    purpose: 'Append immutable criticism for Talos reconciliation.',
+    purpose: 'Append immutable criticism for Brandzy reconciliation.',
   },
   check_source_status: {
     readsData: true,
@@ -443,7 +443,7 @@ export const TOOL_DECLARATIONS = [
   {
     name: 'submit_criticism',
     description:
-      'Append-only. Your ONLY write tool. Submit structured criticism with the provision and evidence identifiers you actually verified. Invalid identifiers are rejected and cannot support a finding. Talos reconciles; you do not decide the verdict.',
+      'Append-only. Your ONLY write tool. Submit structured criticism with the provision and evidence identifiers you actually verified. Invalid identifiers are rejected and cannot support a finding. Brandzy reconciles; you do not decide the verdict.',
     parameters: {
       type: 'object',
       properties: {

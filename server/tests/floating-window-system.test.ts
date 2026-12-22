@@ -11,7 +11,7 @@ import {
 import { SUPPORTED_LANGUAGES } from '../src/brain/languages.js';
 
 /**
- * Talos Floating Window System.
+ * Brandzy Floating Window System.
  *
  * The window's presentation is React, but the behaviour that actually breaks —
  * which window owns Escape, what focus returns to, how scroll locking nests —

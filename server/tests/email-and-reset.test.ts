@@ -270,7 +270,7 @@ describe('Email service and password reset', () => {
     const prevOrigin = (config as any).APP_ORIGIN;
     (config as any).BREVO_API_KEY = 'test-key';
     (config as any).BREVO_SENDER_EMAIL = 'ops@example.com';
-    (config as any).APP_ORIGIN = 'https://app.talos.test/';
+    (config as any).APP_ORIGIN = 'https://app.brandzy.test/';
     try {
       const res = await request(app).post('/api/auth/forgot-password').send({ email });
       expect(res.status).toBe(200);
@@ -289,7 +289,7 @@ describe('Email service and password reset', () => {
       const payload = JSON.parse(row.payload_json);
       expect(payload.template).toBe('password_reset');
       // Trailing slash on APP_ORIGIN must not double up in the path.
-      expect(payload.vars.resetUrl).toMatch(/^https:\/\/app\.talos\.test\/reset-password\?token=[a-f0-9]{64}$/);
+      expect(payload.vars.resetUrl).toMatch(/^https:\/\/app\.brandzy\.test\/reset-password\?token=[a-f0-9]{64}$/);
     } finally {
       (config as any).BREVO_API_KEY = prevKey;
       (config as any).BREVO_SENDER_EMAIL = prevSender;

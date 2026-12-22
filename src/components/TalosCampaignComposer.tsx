@@ -169,8 +169,10 @@ export const TalosCampaignComposer: React.FC<ComposerProps> = ({ onDraftSaved, o
       let orgId: string | null = null;
       let csrf: string | null = null;
       try {
-        orgId = localStorage.getItem('talos_active_org_id');
-        const m = document.cookie.match(/(?:^|; )talos_csrf=([^;]*)/);
+        orgId = localStorage.getItem('brandzy_active_org_id');
+        const m =
+          document.cookie.match(/(?:^|; )brandzy_csrf=([^;]*)/) ||
+          document.cookie.match(/(?:^|; )talos_csrf=([^;]*)/);
         csrf = m ? decodeURIComponent(m[1]) : null;
       } catch {
         /* storage unavailable */

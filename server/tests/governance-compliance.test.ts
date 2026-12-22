@@ -215,7 +215,7 @@ describe('Governance & Compliance — evidence-backed assessments', () => {
           excerpt: 'Stored verbatim text captured from the official document.',
           isDirectQuotation: true,
           pageRef: 'p. 4',
-          interpretation: 'Talos reading of the provision, clearly separated from the quoted text.',
+          interpretation: 'Brandzy reading of the provision, clearly separated from the quoted text.',
         });
       expect(provision.status, JSON.stringify(provision.body)).toBe(201);
       expect(provision.body.provision.verificationStatus).toBe('pending_verification');
@@ -247,7 +247,7 @@ describe('Governance & Compliance — evidence-backed assessments', () => {
       expect(citation.pageRef).toBe('p. 4');
       expect(citation.isDirectQuotation).toBe(true);
       expect(citation.officialSourceUrl).toBe('https://www.indiacode.nic.in/handle/123456789/16936');
-      expect(citation.interpretation).toMatch(/Talos reading/);
+      expect(citation.interpretation).toMatch(/Brandzy reading/);
 
       // Business evidence and regulatory evidence never blur together.
       expect(res.body.businessEvidence.examinedText).toBe('Guaranteed 100% results for every customer.');

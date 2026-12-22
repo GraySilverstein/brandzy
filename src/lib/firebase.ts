@@ -64,7 +64,7 @@ if (isFirebaseConfigured()) {
     auth = getAuth(app);
     db = getFirestore(app);
   } catch (error) {
-    console.warn('[Talos Firebase] Failed to initialize Firebase client SDK:', error);
+    console.warn('[Brandzy Firebase] Failed to initialize Firebase client SDK:', error);
   }
 }
 

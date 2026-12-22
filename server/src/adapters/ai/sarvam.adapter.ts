@@ -13,7 +13,7 @@ import { AIProviderError } from './openai-compatible.adapter.js';
  *
  * Model id `saaras:v4` (REST, batch, WebSocket) verified 2026-11-07; the
  * realtime partial-transcript stream is a separate beta route and is NOT
- * claimed here. Talos-internal language codes (hi, te, ...) are normalised
+ * claimed here. Brandzy-internal language codes (hi, te, ...) are normalised
  * to the BCP-47 codes Sarvam requires (hi-IN, te-IN, ...) — verified live
  * 2026-11-10: bare `hi` is rejected with provider HTTP 400 while `hi-IN`,
  * `te-IN`, `en-IN` succeed and auto-detect (no hint) succeeds. Codes already
@@ -27,7 +27,7 @@ import { AIProviderError } from './openai-compatible.adapter.js';
 
 const STT_URL = 'https://api.sarvam.ai/speech-to-text';
 
-/** Talos-internal code → Sarvam `language_code`. Live-verified 2026-11-10. */
+/** Brandzy-internal code → Sarvam `language_code`. Live-verified 2026-11-10. */
 const SARVAM_LANGUAGE_CODES: Record<string, string> = {
   'en-IN': 'en-IN',
   en: 'en-IN',

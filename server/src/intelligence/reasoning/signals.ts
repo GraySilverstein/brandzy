@@ -1060,7 +1060,7 @@ export function collectSignals(organizationId: string, options: SignalOptions = 
         derivation: "historical_observation rows keyed 'decision:*' whose valid_from falls in the window",
         scope: 'window',
       },
-      limitations: ['Counts what the owner recorded in Talos; decisions taken elsewhere are invisible.'],
+      limitations: ['Counts what the owner recorded in Brandzy; decisions taken elsewhere are invisible.'],
       unavailableReason: decisionActivity ? null : 'Decision memory could not be read.',
     })
   );

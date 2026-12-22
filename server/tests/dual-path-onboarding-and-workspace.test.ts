@@ -4,7 +4,7 @@ import { setupTestEnvironment, cleanupTestDatabase } from './setup.js';
 import { config } from '../src/config.js';
 import type { Express } from 'express';
 
-describe('Talos Dual-Path Onboarding & Governed Workspace Integration', () => {
+describe('Brandzy Dual-Path Onboarding & Governed Workspace Integration', () => {
   let app: Express;
 
   beforeAll(() => {
@@ -24,7 +24,7 @@ describe('Talos Dual-Path Onboarding & Governed Workspace Integration', () => {
       const reg = await request(app)
         .post('/api/auth/register')
         .send({
-          email: `discovery_tester_${Date.now()}@talos.ai`,
+          email: `discovery_tester_${Date.now()}@brandzy.ai`,
           password: 'Password123!',
           fullName: 'Discovery Specialist',
           organizationName: 'Inspection Corp',
@@ -150,7 +150,7 @@ describe('Talos Dual-Path Onboarding & Governed Workspace Integration', () => {
     });
   });
 
-  describe('Path B: Bring an Existing Business into Talos', () => {
+  describe('Path B: Bring an Existing Business into Brandzy', () => {
     let token = '';
     let orgId = '';
 

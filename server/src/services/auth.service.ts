@@ -151,8 +151,8 @@ export class AuthService {
 
   /**
    * Firebase exchange: verify the Firebase ID token server-side (Admin SDK),
-   * provision the Talos user row without ever trusting the browser's claims,
-   * ensure an active organization membership, then issue a native Talos
+   * provision the Brandzy user row without ever trusting the browser's claims,
+   * ensure an active organization membership, then issue a native Brandzy
    * session. The browser receives the session via HttpOnly cookie; the
    * Firebase token itself is never stored as the application session.
    */
@@ -163,7 +163,7 @@ export class AuthService {
       throw new AppError(401, 'INVALID_FIREBASE_TOKEN', 'Firebase token payload did not contain a valid user identity (uid)');
     }
     const fbEmail = (decoded.email || '').toLowerCase().trim();
-    const fbName = decoded.name || fbEmail.split('@')[0] || 'Talos Operator';
+    const fbName = decoded.name || fbEmail.split('@')[0] || 'Brandzy Operator';
 
     let userRow = db
       .prepare('SELECT id, email, full_name FROM users WHERE id = ?')
@@ -533,7 +533,7 @@ export class AuthService {
     }
     if (!membership) return { delivered: false };
     const verifyUrl = `${config.APP_ORIGIN.replace(/\/$/, '')}/verify-email?token=${rawToken}`;
-    EmailService.queueEmail(membership.organization_id, { to: user.email, template: 'welcome', vars: { businessName: 'Talos', verifyUrl } } as any, { userId: user.id, correlationId });
+    EmailService.queueEmail(membership.organization_id, { to: user.email, template: 'welcome', vars: { businessName: 'Brandzy', verifyUrl } } as any, { userId: user.id, correlationId });
     return { delivered: true };
   }
 

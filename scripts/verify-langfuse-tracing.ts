@@ -126,7 +126,7 @@ async function main() {
     ['generation span name generateStructured', all.includes('generateStructured')],
     ['model attribute', all.includes('gemini-2.5-flash')],
     ['token usage details exported', all.includes('usage_details') && all.includes('111') && all.includes('133')],
-    ['tag talos', all.includes('talos')],
+    ['tag brandzy', all.includes('brandzy')],
     ['tag ai-generateStructured', all.includes('ai-generateStructured')],
     ['user id (tenant)', all.includes('org_verify_123')],
     ['correlation id metadata', all.includes('corr-abc')],

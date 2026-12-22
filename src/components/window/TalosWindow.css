@@ -1,5 +1,5 @@
 /* =========================================================
-   TALOS FLOATING WINDOW SYSTEM
+   BRANDZY FLOATING WINDOW SYSTEM
    One interaction language for every focused task: sign-in,
    language selection, onboarding, plan comparison, approvals.
 
@@ -696,7 +696,7 @@
   color: #fff;
 }
 
-/* ---- Evidence facts (what Talos knows, and how it knows it) ---- */
+/* ---- Evidence facts (what Brandzy knows, and how it knows it) ---- */
 
 .talos-window-facts {
   display: grid;
@@ -1033,7 +1033,7 @@
   }
 }
 
-/* ---- Setup Intelligence strip (what Talos knows, and what unlocks next) ---- */
+/* ---- Setup Intelligence strip (what Brandzy knows, and what unlocks next) ---- */
 
 .talos-window-setup {
   display: flex;

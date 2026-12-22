@@ -19,7 +19,7 @@ async function bootstrap() {
   const { firebaseProductionProblems } = await import('./lib/firebase-admin.js');
   const firebaseProblems = firebaseProductionProblems();
   if (firebaseProblems.length > 0) {
-    throw new Error(`[TALOS_CONFIG] Refusing to start in production:\n- ${firebaseProblems.join('\n- ')}`);
+    throw new Error(`[BRANDZY_CONFIG] Refusing to start in production:\n- ${firebaseProblems.join('\n- ')}`);
   }
   // Start tracing before any request or background job runs so no span is
   // dropped. No keys means this is a no-op.
@@ -32,14 +32,14 @@ async function bootstrap() {
     console.warn(warning);
   }
 
-  console.log('[TALOS_BOOT] Initializing database migrations...');
+  console.log('[BRANDZY_BOOT] Initializing database migrations...');
   runMigrations();
-  console.log('[TALOS_BOOT] Migrations applied successfully.');
+  console.log('[BRANDZY_BOOT] Migrations applied successfully.');
   try {
     const seeded = seedRegionalPriceBooks();
-    if (seeded.plans > 0 || seeded.budgets > 0) console.log(`[TALOS_BOOT] Seeded regional price books: ${seeded.plans} plans, ${seeded.budgets} budgets.`);
+    if (seeded.plans > 0 || seeded.budgets > 0) console.log(`[BRANDZY_BOOT] Seeded regional price books: ${seeded.plans} plans, ${seeded.budgets} budgets.`);
   } catch (err: any) {
-    console.warn('[TALOS_BOOT] Regional price book seed skipped:', err?.message);
+    console.warn('[BRANDZY_BOOT] Regional price book seed skipped:', err?.message);
   }
 
   // Register background job handlers
@@ -154,7 +154,7 @@ async function bootstrap() {
 
   // Start background queue worker
   QueueService.startWorker(`worker-${process.pid}`, 3000);
-  console.log('[TALOS_BOOT] Background job worker started.');
+  console.log('[BRANDZY_BOOT] Background job worker started.');
 
   // Disaster recovery: WAL-safe dumps on a periodic timer. Opt-in via
   // ENABLE_AUTO_BACKUP so no environment starts writing dumps by surprise.
@@ -162,30 +162,30 @@ async function bootstrap() {
   if (config.ENABLE_AUTO_BACKUP) {
     backupScheduler = startBackupScheduler();
     console.log(
-      `[TALOS_BOOT] Automatic backups enabled every ${config.BACKUP_INTERVAL_HOURS}h → ${config.BACKUP_DIRECTORY}`
+      `[BRANDZY_BOOT] Automatic backups enabled every ${config.BACKUP_INTERVAL_HOURS}h → ${config.BACKUP_DIRECTORY}`
     );
   } else {
-    console.log('[TALOS_BOOT] Automatic backups disabled (set ENABLE_AUTO_BACKUP=true to enable).');
+    console.log('[BRANDZY_BOOT] Automatic backups disabled (set ENABLE_AUTO_BACKUP=true to enable).');
   }
 
   const app = createApp();
   const server = app.listen(config.PORT, () => {
     console.log(`=======================================================`);
-    console.log(`🚀 Talos AI Marketing Operator Backend running on port ${config.PORT}`);
+    console.log(`🚀 Brandzy AI Marketing Operator Backend running on port ${config.PORT}`);
     console.log(`   Health: http://localhost:${config.PORT}/api/health`);
     console.log(`   Environment: ${config.NODE_ENV}`);
     console.log(`=======================================================`);
   });
 
   const shutdown = async () => {
-    console.log('\n[TALOS_SHUTDOWN] Stopping services gracefully...');
+    console.log('\n[BRANDZY_SHUTDOWN] Stopping services gracefully...');
     backupScheduler?.stop();
     QueueService.stopWorker();
     // Flush queued Langfuse spans before the process exits.
     await flushLangfuseTracing();
     await shutdownLangfuseTracing();
     server.close(() => {
-      console.log('[TALOS_SHUTDOWN] HTTP server closed.');
+      console.log('[BRANDZY_SHUTDOWN] HTTP server closed.');
       process.exit(0);
     });
   };
@@ -195,6 +195,6 @@ async function bootstrap() {
 }
 
 bootstrap().catch((err) => {
-  console.error('[TALOS_FATAL] Failed to start server:', err);
+  console.error('[BRANDZY_FATAL] Failed to start server:', err);
   process.exit(1);
 });

@@ -29,14 +29,14 @@ export const TalosFeaturesOverview: React.FC = () => {
       <div className="pwb-flex-grid-wrap talos-feat-overview-header talos-reveal" id="i1lwz-5-2">
         <div className="pwb-flex-grid-wrap talos-feat-title-group" id="i1lwz-2-6-2">
           <h4 className="pw-user-text-style-47248e95-3515-4423-8189-0bbe15d8728f talos-eyebrow" id="ispyh-2-3-2-3-2-2-2-3-2-2">
-            THE TALOS ECOSYSTEM
+            THE BRANDZY ECOSYSTEM
           </h4>
           <div className="pwb-flex-grid-wrap" id="i1lwz-2-6-2-6">
             <h2 className="pw-user-text-style-9711fa5c-ea00-4752-8af0-945c28ef776e talos-section-headline" id="ispyh-2-2-2-3-2-6">
               Four dimensions of connected intelligence.
             </h2>
             <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-section-subtext" id="ispyh-2-3-5-2-4">
-              Talos brings together the intelligence needed to understand your business, make informed decisions, execute with purpose and maintain responsible oversight.
+              Brandzy brings together the intelligence needed to understand your business, make informed decisions, execute with purpose and maintain responsible oversight.
             </p>
           </div>
         </div>

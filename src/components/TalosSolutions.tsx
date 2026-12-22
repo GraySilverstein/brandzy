@@ -94,7 +94,7 @@ export const TalosSolutions: React.FC = () => {
               Different businesses. Different ambitions. One intelligent platform.
             </h2>
             <p className="pw-user-text-style-3045d4e5-cceb-462e-a2d3-aff6a744df83 talos-section-subtext" id="ispyh-2-3-5-2-3-2">
-              Whether you're building something new, expanding an established brand or managing a growing team, Talos helps you understand your business and make your next move with clarity.
+              Whether you're building something new, expanding an established brand or managing a growing team, Brandzy helps you understand your business and make your next move with clarity.
             </p>
           </div>
         </div>

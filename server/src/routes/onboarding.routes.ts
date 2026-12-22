@@ -114,7 +114,7 @@ router.post(
           parsedUrl.toString(),
           {
             headers: {
-              'User-Agent': 'TalosBusinessDiscoveryBot/1.0 (+https://talos.ai)',
+              'User-Agent': 'BrandzyBusinessDiscoveryBot/1.0 (+https://brandzy.ai)',
               Accept: 'text/html,application/xhtml+xml',
             },
             timeout: 4000,
@@ -216,7 +216,7 @@ router.post(
  * POST /api/onboarding/complete
  * Fully transactional business setup supporting both:
  * Path A: Start a new business
- * Path B: Bring an existing business into Talos
+ * Path B: Bring an existing business into Brandzy
  */
 router.post(
   '/complete',

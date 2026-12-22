@@ -18,7 +18,7 @@ export const TalosProblem: React.FC = () => {
             The result is more coordination, repeated work, and marketing activity that doesn't always connect to a clear direction.
           </p>
           <p className="talos-problem-highlight">
-            Talos is being built to bring that process into one more coherent workflow.
+            Brandzy is being built to bring that process into one more coherent workflow.
           </p>
         </div>
       </div>

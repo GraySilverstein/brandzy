@@ -5,7 +5,7 @@ import { apiClient } from '../lib/api';
  * Growth Brief viewer (Phase 3).
  *
  * Renders the persistent, versioned, evidence-backed Brief for this
- * workspace: what Talos knows, believes, cannot verify, recommends, and
+ * workspace: what Brandzy knows, believes, cannot verify, recommends, and
  * why — plus the unknowns that keep it honest. Generation is asynchronous:
  * request → generating (polled) → ready. History is immutable; a
  * regeneration supersedes but never rewrites a prior version.
@@ -312,7 +312,7 @@ export const TalosGrowthBrief: React.FC<{ onDiscuss: () => void }> = ({ onDiscus
             </>
           )}
 
-          <div className="talos-section-subhead">UNKNOWNS — WHAT TALOS CANNOT VERIFY YET</div>
+          <div className="talos-section-subhead">UNKNOWNS — WHAT BRANDZY CANNOT VERIFY YET</div>
           {(brief.unknowns ?? []).length === 0 ? (
             <p className="talos-brief-muted">Nothing outstanding.</p>
           ) : (

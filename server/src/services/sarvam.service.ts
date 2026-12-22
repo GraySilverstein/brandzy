@@ -11,7 +11,7 @@ import { isSupportedLanguage } from './voice.service.js';
  * - `POST /api/voice/transcribe` (canonical surface)
  *
  * Guarantees:
- * - The Sarvam key never leaves the server: callers send audio to Talos,
+ * - The Sarvam key never leaves the server: callers send audio to Brandzy,
  *   this service makes the authenticated provider call.
  * - Audio is handled in memory only (multer memory storage upstream); no
  *   buffer is ever written to disk, and rejected uploads never reach the
@@ -151,7 +151,7 @@ export interface TranscribeResult {
 }
 
 /**
- * Transcribe a voice upload via Sarvam with all Talos guards applied.
+ * Transcribe a voice upload via Sarvam with all Brandzy guards applied.
  * Throws SarvamServiceError for every refusal (400/403/413/415/501/502/504);
  * on success returns the provider transcript. The caller drops the buffer.
  */

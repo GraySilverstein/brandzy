@@ -301,7 +301,7 @@ export const TalosLegalWindows: React.FC<TalosLegalWindowsProps> = ({
                             <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
                           </svg>
                         </span>
-                        <span className="talos-win-brand-name">Talos</span>
+                        <span className="talos-win-brand-name">Brandzy</span>
                       </div>
                       <span className="talos-win-titlebar-separator" aria-hidden="true">/</span>
                       <span className="talos-win-titlebar-doc">{doc.shortTitle}</span>
@@ -492,7 +492,7 @@ export const TalosLegalWindows: React.FC<TalosLegalWindowsProps> = ({
                       {/* Bottom Status / Footer */}
                       <div className="talos-win-content-footer">
                         <span className="talos-win-footer-note">
-                          Grounded in Talos Security &amp; Data Principles &bull; DPDP Act 2023 Compliant
+                          Grounded in Brandzy Security &amp; Data Principles &bull; DPDP Act 2023 Compliant
                         </span>
                         <button
                           type="button"
@@ -679,19 +679,19 @@ const renderSectionIcon = (iconType: string) => {
 
 const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
   // --------------------------------------------------------------------------
-  // 1. HOW TALOS HANDLES YOUR DATA
+  // 1. HOW BRANDZY HANDLES YOUR DATA
   // --------------------------------------------------------------------------
   {
     id: 'data_handling',
     shortTitle: 'Data Handling',
-    fullTitle: 'How Talos Handles Your Data',
+    fullTitle: 'How Brandzy Handles Your Data',
     eyebrow: 'TRANSPARENCY',
     lastUpdated: 'Last updated: October 2026',
-    routePath: '/how-talos-handles-your-data',
+    routePath: '/how-brandzy-handles-your-data',
     callout: {
       icon: 'document',
       title: 'At a Glance',
-      text: 'This page explains, in plain language, how data flows through Talos, what happens to it, and how you retain complete ownership and control.',
+      text: 'This page explains, in plain language, how data flows through Brandzy, what happens to it, and how you retain complete ownership and control.',
     },
     defaultOffset: { x: -60, y: 24 },
     sections: [
@@ -703,7 +703,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos is an AI-powered business operator designed specifically for e-commerce brands and online sellers.
+              Brandzy is an AI-powered business operator designed specifically for e-commerce brands and online sellers.
               We treat your store catalog, customer segments, sales margins, and creative assets as confidential property
               belonging exclusively to your organization.
             </p>
@@ -736,7 +736,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
             </p>
             <ul>
               <li>
-                <strong>Data Fiduciary Role:</strong> Talos acts as a Data Fiduciary, processing merchant and customer
+                <strong>Data Fiduciary Role:</strong> Brandzy acts as a Data Fiduciary, processing merchant and customer
                 information solely for specified business operator capabilities authorized by the account owner.
               </li>
               <li>
@@ -749,7 +749,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
                 or lodge grievances.
               </li>
               <li>
-                <strong>Strict Pre-Payment Minimization:</strong> Prior to confirmed payment, Talos collects only minimal
+                <strong>Strict Pre-Payment Minimization:</strong> Prior to confirmed payment, Brandzy collects only minimal
                 parameters needed for package selection. Operational store scraping, product imports, and historical analytics
                 synchronization are strictly deferred until confirmed payment and explicit authorization.
               </li>
@@ -765,7 +765,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos coordinates specialist reasoning engines to analyze opportunities and draft marketing campaigns:
+              Brandzy coordinates specialist reasoning engines to analyze opportunities and draft marketing campaigns:
             </p>
             <div className="talos-win-feature-grid">
               <div className="talos-win-feature-card">
@@ -815,7 +815,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos operates with strict human governance. Consequential actions remain in a <code>proposed</code> state
+              Brandzy operates with strict human governance. Consequential actions remain in a <code>proposed</code> state
               until explicitly authorized by an authenticated owner:
             </p>
             <div className="talos-win-loop-banner">
@@ -857,7 +857,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
     callout: {
       icon: 'info',
       title: 'Summary',
-      text: 'This Privacy Policy explains what data Talos collects, why we collect it, how we use it, and your rights under applicable laws, including the Digital Personal Data Protection Act, 2023 (DPDP Act).',
+      text: 'This Privacy Policy explains what data Brandzy collects, why we collect it, how we use it, and your rights under applicable laws, including the Digital Personal Data Protection Act, 2023 (DPDP Act).',
     },
     defaultOffset: { x: 0, y: 0 },
     sections: [
@@ -869,7 +869,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) provides an AI-powered business marketing operator
+              Brandzy (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) provides an AI-powered business marketing operator
               for e-commerce merchants and online sellers. This Privacy Policy describes how we collect, process, store,
               and safeguard information when you use our website, application, and related services.
             </p>
@@ -935,7 +935,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
             <div className="talos-win-feature-grid">
               <div className="talos-win-feature-card">
                 <span className="talos-win-feature-title">Right to Access</span>
-                <span className="talos-win-feature-desc">Download a full machine-readable summary of personal and operational data held by Talos.</span>
+                <span className="talos-win-feature-desc">Download a full machine-readable summary of personal and operational data held by Brandzy.</span>
               </div>
               <div className="talos-win-feature-card">
                 <span className="talos-win-feature-title">Right to Correction</span>
@@ -947,7 +947,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
               </div>
               <div className="talos-win-feature-card">
                 <span className="talos-win-feature-title">Grievance Redressal</span>
-                <span className="talos-win-feature-desc">Direct escalation to our designated Grievance Officer at <code>contact@talos.ai</code>.</span>
+                <span className="talos-win-feature-desc">Direct escalation to our designated Grievance Officer at <code>contact@brandzy.ai</code>.</span>
               </div>
             </div>
           </>
@@ -980,7 +980,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
             <p>
               For privacy inquiries, Data Subject Requests (DSR), or grievance redressal, contact our Privacy &amp; Trust Team at:
               <br />
-              <strong>Email:</strong> <a href="mailto:contact@talos.ai" style={{ color: '#ffffff', textDecoration: 'underline' }}>contact@talos.ai</a>
+              <strong>Email:</strong> <a href="mailto:contact@brandzy.ai" style={{ color: '#ffffff', textDecoration: 'underline' }}>contact@brandzy.ai</a>
             </p>
           </>
         ),
@@ -1001,7 +1001,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
     callout: {
       icon: 'document',
       title: 'Key Points',
-      text: 'These Terms of Service govern your use of Talos and describe rights and responsibilities as a user and subscriber.',
+      text: 'These Terms of Service govern your use of Brandzy and describe rights and responsibilities as a user and subscriber.',
     },
     defaultOffset: { x: -40, y: -24 },
     sections: [
@@ -1013,7 +1013,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              By accessing, registering for, or using Talos, you agree to be bound by these Terms of Service and all related
+              By accessing, registering for, or using Brandzy, you agree to be bound by these Terms of Service and all related
               policies referenced herein. If you do not agree, please do not use the services.
             </p>
           </>
@@ -1042,7 +1042,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos is an augmented operator. All consequential marketing actions—including ad publishing, budget allocation,
+              Brandzy is an augmented operator. All consequential marketing actions—including ad publishing, budget allocation,
               and storefront copy modifications—require explicit human approval.
             </p>
             <ul>
@@ -1051,7 +1051,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
                 and regulatory truthfulness of all published marketing assets.
               </li>
               <li>
-                <strong>Prohibited Use:</strong> You may not use Talos to promote counterfeit merchandise, engage in deceptive
+                <strong>Prohibited Use:</strong> You may not use Brandzy to promote counterfeit merchandise, engage in deceptive
                 advertising, or violate applicable consumer protection regulations.
               </li>
             </ul>
@@ -1066,7 +1066,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos operates on a transparent subscription model with centrally enforced deterministic pricing:
+              Brandzy operates on a transparent subscription model with centrally enforced deterministic pricing:
             </p>
             <div className="talos-win-feature-grid">
               <div className="talos-win-feature-card">
@@ -1094,7 +1094,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
           <>
             <p>
               Third-party connector functionality (Shopify, Meta Ads, Google Analytics) depends on third-party API availability.
-              Talos is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. In no event shall Talos liability
+              Brandzy is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. In no event shall Brandzy liability
               exceed the total amount paid by the customer during the twelve (12) months preceding the incident.
             </p>
           </>
@@ -1116,7 +1116,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
     callout: {
       icon: 'cookie',
       title: 'About Cookies',
-      text: 'We use cookies and similar technologies to make Talos work properly, improve your experience, and protect authenticated sessions.',
+      text: 'We use cookies and similar technologies to make Brandzy work properly, improve your experience, and protect authenticated sessions.',
     },
     defaultOffset: { x: 50, y: -20 },
     sections: [
@@ -1142,20 +1142,20 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              These tokens are essential to the core functionality of Talos and cannot be disabled:
+              These tokens are essential to the core functionality of Brandzy and cannot be disabled:
             </p>
             <ul>
               <li>
-                <code>talos_session</code>: HttpOnly, SameSite=Lax session cookie securing your active session. It is never readable by JavaScript.
+                <code>brandzy_session</code>: HttpOnly, SameSite=Lax session cookie securing your active session. It is never readable by JavaScript.
               </li>
               <li>
-                <code>talos_csrf</code>: CSRF protection cookie paired with session mutations.
+                <code>brandzy_csrf</code>: CSRF protection cookie paired with session mutations.
               </li>
               <li>
-                <code>talos_active_org_id</code>: Tenant boundary identifier preventing cross-tenant leakage.
+                <code>brandzy_active_org_id</code>: Tenant boundary identifier preventing cross-tenant leakage.
               </li>
               <li>
-                <code>talos_cookie_consent_v1</code>: Locally recorded timestamp of your verified consent choices.
+                <code>brandzy_cookie_consent_v1</code>: Locally recorded timestamp of your verified consent choices.
               </li>
             </ul>
           </>
@@ -1183,7 +1183,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos strictly respects user privacy. We do not deploy cross-site advertising tracker beacons, sell browsing history
+              Brandzy strictly respects user privacy. We do not deploy cross-site advertising tracker beacons, sell browsing history
               to data brokers, or participate in invasive third-party ad retargeting networks.
             </p>
           </>
@@ -1193,19 +1193,19 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
   },
 
   // --------------------------------------------------------------------------
-  // 5. TALOS TRUST & GOVERNANCE CENTER
+  // 5. BRANDZY TRUST & GOVERNANCE CENTER
   // --------------------------------------------------------------------------
   {
     id: 'trust_center',
     shortTitle: 'Trust & Governance',
-    fullTitle: 'Talos Trust & Governance Center',
+    fullTitle: 'Brandzy Trust & Governance Center',
     eyebrow: 'TRUST',
     lastUpdated: 'Last updated: October 2026',
     routePath: '/trust',
     callout: {
       icon: 'shield',
       title: 'Our Commitment',
-      text: 'Talos is built with privacy, security, and responsible AI at the core. This center provides full visibility into our governance, compliance, and security practices.',
+      text: 'Brandzy is built with privacy, security, and responsible AI at the core. This center provides full visibility into our governance, compliance, and security practices.',
     },
     defaultOffset: { x: 40, y: 30 },
     sections: [
@@ -1217,7 +1217,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
         content: (
           <>
             <p>
-              Talos operates on a principled, governed lifecycle:
+              Brandzy operates on a principled, governed lifecycle:
             </p>
             <div className="talos-win-loop-banner">
               <span className="talos-win-loop-step">Understand</span>
@@ -1237,7 +1237,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
               <span className="talos-win-loop-step">Learn</span>
             </div>
             <p>
-              Unlike autonomous black-box bots, Talos enforces continuous human oversight. Consequential actions require
+              Unlike autonomous black-box bots, Brandzy enforces continuous human oversight. Consequential actions require
               explicit owner authorization before any campaign change or ad spend occurs.
             </p>
           </>
@@ -1303,7 +1303,7 @@ const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
           <>
             <p>
               We maintain a rigorous security response process. If you discover a potential vulnerability or security concern,
-              please notify our Security &amp; Trust Team immediately at <code>security@talos.ai</code> or <code>contact@talos.ai</code>.
+              please notify our Security &amp; Trust Team immediately at <code>security@brandzy.ai</code> or <code>contact@brandzy.ai</code>.
               Reports are acknowledged within 24 hours.
             </p>
           </>

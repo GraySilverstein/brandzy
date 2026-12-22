@@ -2,7 +2,7 @@ import { getDatabase } from '../db/connection.js';
 import { auditService } from './audit.service.js';
 
 /**
- * Multilingual voice preferences (Talos-owned, organization-wide).
+ * Multilingual voice preferences (Brandzy-owned, organization-wide).
  *
  * Stored in organization_settings (no new table). A user speaks in Telugu,
  * gets an English explanation, and generates a Hindi campaign by combining

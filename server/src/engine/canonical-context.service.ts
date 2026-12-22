@@ -83,7 +83,7 @@ export class CanonicalContextService {
     const profile = db
       .prepare(`SELECT business_name FROM business_profiles WHERE organization_id = ? ORDER BY version DESC LIMIT 1`)
       .get(organizationId) as any;
-    return profile?.business_name || 'Talos Partner Brand';
+    return profile?.business_name || 'Brandzy Partner Brand';
   }
 
   /**

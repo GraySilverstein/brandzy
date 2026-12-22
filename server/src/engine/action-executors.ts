@@ -10,7 +10,7 @@ import type { GovernedExecutionService } from './governed-execution.service.js';
  * prove the intended post-condition holds. Verification is therefore evidence,
  * not an assertion: an action is only 'verified' when the read-back matched.
  *
- * Only actions whose effect Talos can genuinely apply and observe are
+ * Only actions whose effect Brandzy can genuinely apply and observe are
  * registered. External provider writes exist for exactly one connector so
  * far: `shopify.product_variant_price_update`, which fires the Shopify Admin
  * GraphQL mutation only when LIVE_EXECUTION_ENABLED is on and otherwise
@@ -205,7 +205,7 @@ export function registerDefaultActionExecutors(service: GovernedExecutionService
    * Stage 7 — Shopify variant price write.
    *
    * Payload: {productGid, variantGid, newPrice, productId?, storeDomain?}
-   * where `productId` is the local Talos product mirrored for read-back.
+   * where `productId` is the local Brandzy product mirrored for read-back.
    *
    * Routing (kill-switch):
    *  - LIVE_EXECUTION_ENABLED=false -> ShopifyExecutionService runs its
@@ -562,7 +562,7 @@ export function registerDefaultActionExecutors(service: GovernedExecutionService
       if (mode === 'live') {
         if (!shopifyExecutionService.liveExecutionEnabled()) {
           throw new Error(
-            'The original execution was applied live, but LIVE_EXECUTION_ENABLED is now off. Talos cannot send or verify the Shopify revert, so the store price is unchanged.'
+            'The original execution was applied live, but LIVE_EXECUTION_ENABLED is now off. Brandzy cannot send or verify the Shopify revert, so the store price is unchanged.'
           );
         }
 

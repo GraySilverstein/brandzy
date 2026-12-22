@@ -16,7 +16,7 @@ import { establishPaidAccess } from './helpers/paid-access.js';
  * These are fixtures only: no Shopify account is contacted.
  */
 
-const SHOP_DOMAIN = 'talos-webhook-test.myshopify.com';
+const SHOP_DOMAIN = 'brandzy-webhook-test.myshopify.com';
 const SIGNING_SECRET = 'test_webhook_signing_secret_value';
 
 function sign(rawBody: string, secret = SIGNING_SECRET): string {
@@ -54,7 +54,7 @@ describe('Shopify Webhook Pipeline (HMAC, tenancy, dedupe, idempotency)', () => 
     (config as any).SHOPIFY_WEBHOOK_SECRET = SIGNING_SECRET;
 
     const res = await request(app).post('/api/auth/register').send({
-      email: `webhook_${Date.now()}@talos.ai`,
+      email: `webhook_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Webhook Operator',
       organizationName: 'Webhook Test Co',

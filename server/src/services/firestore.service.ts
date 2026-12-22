@@ -34,7 +34,7 @@ export class FirestoreService {
       });
       return { recorded: true, id: data.id };
     } catch (err: any) {
-      console.warn('[Talos Firestore] Lead persistence error:', err.message);
+      console.warn('[Brandzy Firestore] Lead persistence error:', err.message);
       return { recorded: false, id: data.id };
     }
   }
@@ -84,7 +84,7 @@ export class FirestoreService {
 
       return true;
     } catch (err: any) {
-      console.warn('[Talos Firestore] Profile persistence error:', err.message);
+      console.warn('[Brandzy Firestore] Profile persistence error:', err.message);
       return false;
     }
   }
@@ -124,7 +124,7 @@ export class FirestoreService {
 
       return snap.exists ? snap.data() : null;
     } catch (err: any) {
-      console.warn('[Talos Firestore] Profile retrieval error:', err.message);
+      console.warn('[Brandzy Firestore] Profile retrieval error:', err.message);
       return null;
     }
   }
@@ -161,7 +161,7 @@ export class FirestoreService {
         });
       return true;
     } catch (err: any) {
-      console.warn('[Talos Firestore] Opportunity persistence error:', err.message);
+      console.warn('[Brandzy Firestore] Opportunity persistence error:', err.message);
       return false;
     }
   }
@@ -184,7 +184,7 @@ export class FirestoreService {
 
       return snap.docs.map((doc: any) => doc.data());
     } catch (err: any) {
-      console.warn('[Talos Firestore] Opportunities retrieval error:', err.message);
+      console.warn('[Brandzy Firestore] Opportunities retrieval error:', err.message);
       return [];
     }
   }
@@ -244,7 +244,7 @@ export class FirestoreService {
         });
       return true;
     } catch (err: any) {
-      console.warn('[Talos Firestore] Audit log write error:', err.message);
+      console.warn('[Brandzy Firestore] Audit log write error:', err.message);
       return false;
     }
   }

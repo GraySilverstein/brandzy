@@ -9,9 +9,9 @@ import type { DecisionTrace } from '../engine/intelligence-schemas.js';
 import { SCHEMA_VERSION } from '../engine/intelligence-schemas.js';
 
 /**
- * Talos conversational intelligence (Gemini reasons, Talos owns everything).
+ * Brandzy conversational intelligence (Gemini reasons, Brandzy owns everything).
  *
- * - History is Talos-owned (conversations tables), reconstructed per turn —
+ * - History is Brandzy-owned (conversations tables), reconstructed per turn —
  *   the provider is treated as stateless (store=false posture).
  * - Identity/tenant come from the server session; the model never supplies
  *   organizationId, userId, or roles.
@@ -45,7 +45,7 @@ function historyText(organizationId: string, conversationId: string): string {
     .all(organizationId, conversationId, HISTORY_LIMIT) as Array<{ role: string; content: string }>;
   return rows
     .reverse()
-    .map((r) => `${r.role === 'user' ? 'User' : 'Talos'}: ${r.content.slice(0, 1500)}`)
+    .map((r) => `${r.role === 'user' ? 'User' : 'Brandzy'}: ${r.content.slice(0, 1500)}`)
     .join('\n');
 }
 
@@ -85,7 +85,7 @@ export class ChatService {
       .prepare(`SELECT id FROM conversations WHERE organization_id = ? AND user_id = ? AND id = ?`)
       .get(organizationId, userId, conversationId) as { id: string } | undefined;
     if (!conv) return false;
-    // Explicit Talos-side deletion. If the operator enabled provider-side
+    // Explicit Brandzy-side deletion. If the operator enabled provider-side
     // interaction storage, provider retention is governed separately —
     // default posture is store=false, so nothing persists provider-side.
     db.prepare(`DELETE FROM conversation_messages WHERE conversation_id = ?`).run(conversationId);
@@ -122,7 +122,7 @@ export class ChatService {
     // chat text never writes memory here.
     const memory = merchantMemoryService.buildContextBlock(organizationId, message);
     const systemPrompt =
-      'You are Talos, a knowledgeable marketing operator for small e-commerce brands. ' +
+      'You are Brandzy, a knowledgeable marketing operator for small e-commerce brands. ' +
       'Speak naturally like texting a smart colleague — never mention tools, models, or function names. ' +
       'Use the provided business context and tool results; ground every factual claim; mark unknowns as unknown. ' +
       'Never claim to publish, spend, or change billing — those need explicit owner approval in the app. ' +

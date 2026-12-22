@@ -17,9 +17,9 @@ describe('Website SEO and crawlability baseline', () => {
   it('ships a descriptive title, description, canonical, and social metadata', () => {
     const html = read('index.html');
     expect(html).toMatch(/<title>[^<]{20,}<\/title>/);
-    expect(html).not.toMatch(/<title>talos<\/title>/);
+    expect(html).not.toMatch(/<title>brandzy<\/title>/);
     expect(html).toMatch(/name="description"[^>]{80,}/);
-    expect(html).toContain('rel="canonical" href="https://talos.ai/"');
+    expect(html).toContain('rel="canonical" href="https://brandzy.ai/"');
     for (const tag of ['og:type', 'og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']) {
       expect(html, tag).toContain(tag);
     }
@@ -30,11 +30,11 @@ describe('Website SEO and crawlability baseline', () => {
 
   it('references a sitemap that exists and lists the client-side routes', () => {
     const robots = read('public/robots.txt');
-    expect(robots).toContain('Sitemap: https://talos.ai/sitemap.xml');
+    expect(robots).toContain('Sitemap: https://brandzy.ai/sitemap.xml');
     expect(robots).toContain('Disallow: /api/');
     expect(robots).toContain('Disallow: /workspace');
     const sitemap = read('public/sitemap.xml');
-    for (const route of ['https://talos.ai/', '/privacy', '/terms', '/cookies', '/how-talos-handles-your-data']) {
+    for (const route of ['https://brandzy.ai/', '/privacy', '/terms', '/cookies', '/how-brandzy-handles-your-data']) {
       expect(sitemap, route).toContain(route);
     }
   });
@@ -43,7 +43,7 @@ describe('Website SEO and crawlability baseline', () => {
     const llms = read('public/llms.txt');
     expect(llms.length).toBeGreaterThan(500);
     expect(llms).toContain('owner approval');
-    expect(llms).toContain('https://talos.ai/');
+    expect(llms).toContain('https://brandzy.ai/');
     // Never promise autonomy the product does not have. (The file states
     // "No automatic publishing" as a restriction — match capability claims.)
     expect(llms).not.toMatch(/offers auto-publish|provides automatic publishing|guaranteed ROI|guaranteed revenue/i);

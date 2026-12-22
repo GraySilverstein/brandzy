@@ -217,7 +217,7 @@ export const TalosPricing: React.FC<TalosPricingProps> = ({ onOpenModal }) => {
             The right intelligence for your stage of growth.
           </h2>
           <p className="talos-section-subtext talos-pricing-hero-sub">
-            No two businesses operate in exactly the same way. Talos considers your business scale, marketing activity, intelligence requirements and integrations to recommend a configuration that fits your needs.
+            No two businesses operate in exactly the same way. Brandzy considers your business scale, marketing activity, intelligence requirements and integrations to recommend a configuration that fits your needs.
           </p>
         </div>
 
@@ -242,7 +242,7 @@ export const TalosPricing: React.FC<TalosPricingProps> = ({ onOpenModal }) => {
         <div className="talos-dyn-pricing__intro">
           <h3 className="talos-dyn-pricing__headline">A plan that fits your business, not the other way around.</h3>
           <p className="talos-dyn-pricing__desc">
-            Every business has different intelligence needs. Talos evaluates your business scale, marketing activity,
+            Every business has different intelligence needs. Brandzy evaluates your business scale, marketing activity,
             intelligence requirements and connected platforms to recommend a configuration that fits.
           </p>
         </div>
@@ -271,7 +271,7 @@ export const TalosPricing: React.FC<TalosPricingProps> = ({ onOpenModal }) => {
             <img className="pw-image-style" src="/assets/peach/arow-white.svg" alt="" aria-hidden="true" loading="lazy" />
           </button>
           <p className="talos-dyn-pricing__note">
-            Answers are priced by Talos&apos;s deterministic pricing rules. Nothing is charged and no plan changes until
+            Answers are priced by Brandzy&apos;s deterministic pricing rules. Nothing is charged and no plan changes until
             you approve it.
           </p>
         </div>
@@ -408,7 +408,7 @@ export const TalosPricing: React.FC<TalosPricingProps> = ({ onOpenModal }) => {
           <div className="talos-dp-overlay__panel">
             <div className="talos-dp-overlay__bar">
               <div>
-                <p className="talos-dp-overlay__eyebrow">TALOS DYNAMIC PRICING</p>
+                <p className="talos-dp-overlay__eyebrow">BRANDZY DYNAMIC PRICING</p>
                 <h3 id="talos-dp-overlay-title" className="talos-dp-overlay__title">
                   A configuration built around your business.
                 </h3>

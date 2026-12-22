@@ -23,7 +23,7 @@ describe('Gemini Intelligence, Tool Gateway, Conversations & FluxLines', () => {
     const env = setupTestEnvironment();
     app = env.app;
     const res = await request(app).post('/api/auth/register').send({
-      email: `gemini_${Date.now()}@talos.ai`,
+      email: `gemini_${Date.now()}@brandzy.ai`,
       password: 'Password123!',
       fullName: 'Gemini Operator',
       organizationId: undefined,

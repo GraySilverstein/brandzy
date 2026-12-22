@@ -131,7 +131,7 @@ export const PROVENANCE: Record<ClaimBasis, { label: string; detail: string }> =
   },
   connected_data: {
     label: 'Connected platform data',
-    detail: 'Read from a business platform you authorised Talos to connect.',
+    detail: 'Read from a business platform you authorised Brandzy to connect.',
   },
   verified_external: {
     label: 'Verified external',
@@ -139,7 +139,7 @@ export const PROVENANCE: Record<ClaimBasis, { label: string; detail: string }> =
   },
   model_reasoning: {
     label: 'AI / expert hypothesis',
-    detail: 'Derived by Talos from what you supplied. Not a verified fact.',
+    detail: 'Derived by Brandzy from what you supplied. Not a verified fact.',
   },
   estimate: {
     label: 'AI / expert hypothesis',
@@ -151,7 +151,7 @@ export const PROVENANCE: Record<ClaimBasis, { label: string; detail: string }> =
   },
 };
 
-/** The four Talos pillars a recommendation can draw on. */
+/** The four Brandzy pillars a recommendation can draw on. */
 export const PILLARS = [
   'business_intelligence',
   'marketing_intelligence',
@@ -210,7 +210,7 @@ export const ReportSectionSchema = z.object({
 });
 
 /**
- * Governance block. Produced from Talos's stored regulatory library, never from
+ * Governance block. Produced from Brandzy's stored regulatory library, never from
  * a model: a citation exists only when an operator verified the source and the
  * provision. An empty list is the honest answer, not a placeholder for one.
  */
@@ -450,7 +450,7 @@ export const ObjectiveUpdateSchema = z
 /**
  * One reading of an objective. `progress` is completion percentage; `value` is
  * whatever the objective actually measures (orders, revenue, interviews), and
- * both are supplied by the user — Talos reads no metric on its own.
+ * both are supplied by the user — Brandzy reads no metric on its own.
  */
 export const ObjectiveProgressInputSchema = z
   .object({

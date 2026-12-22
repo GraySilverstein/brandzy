@@ -4,7 +4,7 @@ import { getDatabase } from '../db/connection.js';
  * Campaign delivery analytics (Stage 14).
  *
  * Reads the telemetry Stage 13 records in `email_events` and aggregates it per
- * Talos dispatch, scoped to one organization. Read-only: nothing here writes,
+ * Brandzy dispatch, scoped to one organization. Read-only: nothing here writes,
  * estimates, or fills gaps. A campaign with no recorded events simply has no
  * row — the UI shows an honest empty state rather than zeros dressed as data.
  *

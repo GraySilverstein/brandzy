@@ -699,7 +699,7 @@ function buildSetupInstructions(definition: ConnectorDefinition): string[] {
   if (definition.requiredScopes.length > 0) {
     steps.push(`Merchant grants: ${definition.requiredScopes.join(', ')}`);
   }
-  steps.push('Talos verifies the credential against the provider before storing it.');
+  steps.push('Brandzy verifies the credential against the provider before storing it.');
   return steps;
 }
 
