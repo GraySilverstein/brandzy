@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+/* ─── Brandzy Obsidian Glass Design System ─────────────────────────────────────────────
+   Aligned with Brandzy's visual identity (#050407 ground, #EDE5D8 warm ivory foreground,
+   #D5D0C8 muted ivory surfaces, #987654 warm bronze accent, translucent obsidian glass).
+   Zero external template branding. High contrast (>= 4.5:1) enforced across surfaces. */
+@theme {
+  --color-background: #050407;
+  --color-foreground: #EDE5D8;
+  --color-primary: #EDE5D8;
+  --color-primary-foreground: #0B0A0D;
+  --color-secondary: #151418;
+  --color-secondary-foreground: #EDE5D8;
+  --color-muted-foreground: #A6A096;
+  --color-border: rgba(237, 229, 216, 0.14);
+  --color-destructive: #E57373;
+  --color-accent: #987654;
+  --color-accent-soft: #C6A47E;
+  --color-ivory-surface: #D5D0C8;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --radius-control: 9999px;
+
+  --font-display: 'Libre Bodoni', 'Bodoni 72', Didot, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --brandzy-black: #050407;
+  --brandzy-charcoal: #11100E;
+  --brandzy-ivory: #EDE5D8;
+  --brandzy-surface-light: #D5D0C8;
+  --brandzy-bronze: #987654;
+  --brandzy-line: rgba(237, 229, 216, 0.14);
+  --brandzy-line-strong: rgba(237, 229, 216, 0.28);
+  --glass-bg: rgba(14, 14, 18, 0.82);
+  --glass-bg-soft: rgba(18, 18, 23, 0.68);
+  --glass-blur: blur(22px) saturate(1.3);
+  --glass-border: rgba(237, 229, 216, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 28px 64px rgba(0, 0, 0, 0.58);
+}
+
+@layer base {
+  html {
+    background-color: var(--brandzy-black);
+    color: var(--brandzy-ivory);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--brandzy-black);
+    color: var(--brandzy-ivory);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+/* Obsidian ambient atmosphere — strictly behind content, GPU transforms only */
+.brandzy-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.brandzy-ambient__orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  will-change: transform, opacity;
+}
+
+.brandzy-ambient__orb--bronze {
+  top: -12%;
+  right: -8%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: radial-gradient(circle, rgba(152, 118, 84, 0.18) 0%, rgba(152, 118, 84, 0) 68%);
+  animation: brandzy-drift-a 38s ease-in-out infinite alternate;
+}
+
+.brandzy-ambient__orb--cool {
+  bottom: -18%;
+  left: -10%;
+  width: 56vw;
+  height: 56vw;
+  max-width: 780px;
+  max-height: 780px;
+  background: radial-gradient(circle, rgba(74, 104, 182, 0.12) 0%, rgba(74, 104, 182, 0) 70%);
+  animation: brandzy-drift-b 46s ease-in-out infinite alternate;
+}
+
+.brandzy-ambient__orb--violet {
+  top: 38%;
+  left: 30%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: radial-gradient(circle, rgba(96, 78, 168, 0.08) 0%, rgba(96, 78, 168, 0) 70%);
+  animation: brandzy-drift-a 54s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes brandzy-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-4%, 6%, 0) scale(1.06); }
+}
+
+@keyframes brandzy-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(5%, -5%, 0) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandzy-ambient__orb {
+    animation: none;
+  }
+}
+
+.brandzy-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.brandzy-glass-soft {
+  background: var(--glass-bg-soft);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+.brandzy-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--brandzy-ivory);
+  color: #0B0A0D;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.72rem 1.45rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brandzy-btn-primary:hover {
+  background-color: #D5D0C8;
+  transform: translateY(-1px);
+}
+
+.brandzy-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(237, 229, 216, 0.06);
+  color: var(--brandzy-ivory);
+  border: 1px solid var(--brandzy-line-strong);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 0.72rem 1.45rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brandzy-btn-secondary:hover {
+  background-color: rgba(237, 229, 216, 0.12);
+  border-color: rgba(237, 229, 216, 0.42);
+  transform: translateY(-1px);
+}
+
+.brandzy-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(237, 229, 216, 0.16);
+  background: rgba(5, 4, 7, 0.65);
+  color: var(--brandzy-ivory);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9375rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.brandzy-input:focus {
+  outline: none;
+  border-color: rgba(198, 164, 126, 0.72);
+  box-shadow: 0 0 0 3px rgba(152, 118, 84, 0.22);
+}
+
+.brandzy-input::placeholder {
+  color: rgba(166, 160, 150, 0.7);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C6A47E;
+}
+
+.prose-brandzy p {
+  margin-bottom: 1rem;
+  color: #D9D3C7;
+  line-height: 1.7;
+}
+
+.prose-brandzy code {
+  background: rgba(237, 229, 216, 0.08);
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.875em;
+  color: #EDE5D8;
+}
+
+.prose-brandzy strong {
+  color: #EDE5D8;
+  font-weight: 600;
+}

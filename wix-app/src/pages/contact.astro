@@ -1,0 +1,23 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ContactForm from "../components/brandzy/ContactForm";
+---
+
+<SiteLayout
+  title="Contact & Early Access — Brandzy"
+  description="Connect with the Brandzy team for onboarding, enterprise governance, or migration support."
+>
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-8">
+      <p class="eyebrow">Early Access &amp; Onboarding</p>
+      <h1 class="mt-3 text-4xl font-normal text-[#EDE5D8] sm:text-5xl">
+        Talk to Brandzy
+      </h1>
+      <p class="mt-3 text-base text-[#A6A096]">
+        Share your store details and growth objectives. Requests save directly to Wix Data CMS (<code>BrandzyLeads</code>).
+      </p>
+    </div>
+
+    <ContactForm client:load />
+  </div>
+</SiteLayout>
