@@ -1,0 +1,1088 @@
+/* Business Discovery
+ *
+ * Same surface language as the workspace and the signup window: near-black
+ * ground, ivory type, hairline borders, no accent colour beyond the ivory
+ * used for emphasis. Nothing here introduces a new visual system.
+ *
+ * The `talos-bd-` prefix is deliberate: the workspace already owns a
+ * `talos-discovery-*` panel, and reusing that prefix restyled the dashboard.
+ */
+
+.talos-bd-loading {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--talos-grey);
+  padding: 48px;
+}
+
+.talos-bd {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--talos-ivory);
+  font-family: var(--talos-font-body);
+  padding: clamp(28px, 5vw, 72px) clamp(18px, 5vw, 64px) 96px;
+}
+
+.talos-bd-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.talos-bd-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(32px, 6vw, 64px);
+}
+
+.talos-bd-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--talos-font-display);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--talos-ivory);
+}
+
+.talos-bd-brand small {
+  font-family: var(--talos-font-body);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--talos-grey);
+}
+
+.talos-bd-topnav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.talos-bd-link {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: var(--talos-grey);
+  font-family: var(--talos-font-body);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.talos-bd-link:hover,
+.talos-bd-link:focus-visible {
+  color: var(--talos-ivory);
+  border-color: var(--talos-line);
+}
+
+.talos-bd-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--talos-grey);
+  margin: 0 0 18px;
+}
+
+.talos-bd-title {
+  font-family: var(--talos-font-body);
+  font-weight: 600;
+  font-size: var(--talos-text-display);
+  line-height: var(--talos-leading-snug);
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
+  max-width: 32ch;
+  color: var(--talos-ivory);
+}
+
+.talos-bd-display-serif {
+  font-family: var(--talos-font-display);
+  font-weight: 400;
+}
+
+.talos-bd-lede {
+  max-width: 60ch;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.65;
+  color: rgba(237, 229, 216, 0.72);
+  margin: 0 0 48px;
+}
+
+/* ---------- Entry: two journeys ---------- */
+
+.talos-bd-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  background: transparent;
+  border: 0;
+}
+
+.talos-bd-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--obsidian-panel);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+  color: inherit;
+  text-align: left;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.talos-bd-choice:hover {
+  background: rgba(20, 20, 26, 0.66);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-2px);
+}
+
+.talos-bd-choice:focus-visible {
+  outline: none;
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-focus-ring), var(--glass-shadow);
+}
+
+.talos-bd-choice-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.talos-bd-choice-list li {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.72);
+}
+
+.talos-bd-choice-list li::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(237, 229, 216, 0.4);
+  transform: translateY(-1px);
+}
+
+.talos-bd-choice-index {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--talos-grey);
+}
+
+.talos-bd-choice-title {
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-title);
+  line-height: var(--talos-leading-snug);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.talos-bd-choice-copy {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.66);
+  margin: 0;
+  max-width: 36ch;
+}
+
+.talos-bd-choice-foot {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--talos-grey);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.talos-bd-choice-foot::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--talos-line-strong);
+}
+
+.talos-bd-note {
+  margin-top: 26px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--talos-grey);
+  max-width: 66ch;
+}
+
+.talos-bd-continue {
+  margin-top: 40px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--talos-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--talos-grey);
+}
+
+/* ---------- Forms ---------- */
+
+.talos-bd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: transparent;
+  border: 0;
+}
+
+.talos-bd-fieldset {
+  background: var(--obsidian-panel);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.talos-bd-fieldset-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.talos-bd-fieldset-title {
+  font-family: var(--talos-font-display);
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.talos-bd-fieldset-copy {
+  font-size: 12.5px;
+  color: var(--talos-grey);
+  margin: 0;
+  max-width: 70ch;
+  line-height: 1.55;
+}
+
+.talos-bd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.talos-bd-grid--tight {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.talos-bd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.talos-bd-field--wide {
+  grid-column: 1 / -1;
+}
+
+.talos-bd-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.68);
+}
+
+.talos-bd-input,
+.talos-bd-select,
+.talos-bd-textarea {
+  width: 100%;
+  background: #0B0A08;
+  border: 1px solid var(--talos-line);
+  border-radius: 2px;
+  color: var(--talos-ivory);
+  font-family: var(--talos-font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 12px 14px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.talos-bd-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.talos-bd-input::placeholder,
+.talos-bd-textarea::placeholder {
+  color: rgba(156, 156, 156, 0.65);
+}
+
+.talos-bd-input:focus,
+.talos-bd-select:focus,
+.talos-bd-textarea:focus {
+  outline: none;
+  border-color: var(--talos-line-strong);
+  background: #100F0C;
+}
+
+.talos-bd-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, rgba(237, 229, 216, 0.5) 50%),
+    linear-gradient(135deg, rgba(237, 229, 216, 0.5) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+.talos-bd-option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.talos-bd-chip {
+  border: 1px solid var(--talos-line);
+  background: transparent;
+  color: rgba(237, 229, 216, 0.75);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-family: var(--talos-font-body);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.talos-bd-chip:hover,
+.talos-bd-chip:focus-visible {
+  color: var(--talos-ivory);
+  border-color: var(--talos-line-strong);
+  outline: none;
+}
+
+.talos-bd-chip[aria-pressed='true'] {
+  background: var(--talos-ivory);
+  border-color: var(--talos-ivory);
+  color: var(--talos-black);
+}
+
+.talos-bd-consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.68);
+}
+
+.talos-bd-consent input {
+  margin-top: 3px;
+  accent-color: var(--talos-ivory);
+}
+
+.talos-bd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.talos-bd-btn {
+  font-family: var(--talos-font-body);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: 2px;
+  border: 1px solid var(--talos-line-strong);
+  background: transparent;
+  color: var(--talos-ivory);
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.talos-bd-btn:hover:not(:disabled),
+.talos-bd-btn:focus-visible:not(:disabled) {
+  background: rgba(237, 229, 216, 0.08);
+  outline: none;
+}
+
+.talos-bd-btn--primary {
+  background: var(--talos-surface-light);
+  border-color: transparent;
+  color: #1b1a17;
+}
+
+.talos-bd-btn--primary:hover:not(:disabled),
+.talos-bd-btn--primary:focus-visible:not(:disabled) {
+  background: var(--talos-surface-light-hover);
+  border-color: transparent;
+  color: #1b1a17;
+}
+
+.talos-bd-btn--quiet {
+  border-color: transparent;
+  color: var(--talos-grey);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.talos-bd-btn--quiet:hover:not(:disabled) {
+  background: none;
+  color: var(--talos-ivory);
+}
+
+.talos-bd-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.talos-bd-error {
+  border: 1px solid rgba(214, 138, 120, 0.4);
+  background: rgba(214, 138, 120, 0.07);
+  color: #E7C9C1;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 2px;
+}
+
+/* ---------- Report ---------- */
+
+.talos-bd-report {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: transparent;
+  border: 0;
+}
+
+.talos-bd-report-head {
+  background: var(--obsidian-panel);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: clamp(26px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.talos-bd-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.talos-bd-badge {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border: 1px solid var(--talos-line);
+  color: var(--talos-grey);
+  border-radius: 2px;
+}
+
+.talos-bd-badge--strong {
+  color: var(--talos-ivory);
+  border-color: var(--talos-line-strong);
+}
+
+.talos-bd-headline {
+  font-family: var(--talos-font-display);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0;
+  max-width: 24ch;
+}
+
+.talos-bd-summary {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: rgba(237, 229, 216, 0.76);
+  margin: 0;
+  max-width: 78ch;
+}
+
+.talos-bd-scorebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  align-items: baseline;
+  padding-top: 8px;
+  border-top: 1px solid var(--talos-line);
+}
+
+.talos-bd-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.talos-bd-score strong {
+  font-family: var(--talos-font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.talos-bd-score span {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--talos-grey);
+}
+
+.talos-bd-body {
+  background: var(--obsidian-panel);
+  -webkit-backdrop-filter: var(--glass-blur-soft);
+  backdrop-filter: var(--glass-blur-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: clamp(24px, 3.2vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.talos-bd-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.talos-bd-block-title {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--talos-grey);
+  margin: 0;
+}
+
+.talos-bd-block-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(237, 229, 216, 0.78);
+  margin: 0;
+  max-width: 82ch;
+}
+
+.talos-bd-dims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--talos-line);
+  border: 1px solid var(--talos-line);
+}
+
+.talos-bd-dim {
+  background: #0E0D0B;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.talos-bd-dim-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.talos-bd-dim-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(237, 229, 216, 0.84);
+}
+
+.talos-bd-dim-score {
+  font-family: var(--talos-font-display);
+  font-size: 20px;
+  color: var(--talos-ivory);
+}
+
+.talos-bd-meter {
+  height: 2px;
+  background: rgba(237, 229, 216, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.talos-bd-meter i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(237, 229, 216, 0.72);
+}
+
+.talos-bd-dim-why {
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.58);
+  margin: 0;
+}
+
+.talos-bd-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: rgba(237, 229, 216, 0.78);
+  max-width: 82ch;
+}
+
+.talos-bd-list--plain {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Sections are a stack of ruled rows rather than a grid of cards: narrative
+ * lengths vary a lot, and a fixed column count left empty panels behind. */
+.talos-bd-sections {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--talos-line);
+}
+
+.talos-bd-section {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 6px 30px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--talos-line);
+}
+
+.talos-bd-section:last-child {
+  border-bottom: 0;
+}
+
+.talos-bd-section h4 {
+  font-family: var(--talos-font-display);
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.talos-bd-section p {
+  grid-column: 2;
+  font-size: 13.5px;
+  line-height: 1.66;
+  color: rgba(237, 229, 216, 0.74);
+  margin: 0;
+}
+
+.talos-bd-evidence {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--talos-line);
+  list-style: none;
+  font-size: 12px;
+  color: rgba(237, 229, 216, 0.58);
+}
+
+.talos-bd-evidence li {
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.talos-bd-evidence b {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--talos-grey);
+  min-width: 82px;
+  padding-top: 2px;
+}
+
+.talos-bd-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--talos-line);
+  border: 1px solid var(--talos-line);
+}
+
+.talos-bd-column {
+  background: #0E0D0B;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.talos-bd-roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.talos-bd-report-foot {
+  background: #0B0A08;
+  padding: 20px clamp(24px, 3.2vw, 40px);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--talos-grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+}
+
+.talos-bd-save-cta {
+  background: var(--talos-charcoal);
+  border-top: 1px solid var(--talos-line);
+  padding: clamp(24px, 3.2vw, 38px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.talos-bd-save-cta h3 {
+  font-family: var(--talos-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.talos-bd-save-cta p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--talos-grey);
+  max-width: 58ch;
+}
+
+/* ---------- Saved assessments & objectives ---------- */
+
+.talos-bd-split {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--talos-line);
+  border: 1px solid var(--talos-line);
+}
+
+.talos-bd-sidebar {
+  background: var(--talos-charcoal);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.talos-bd-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--talos-line);
+}
+
+.talos-bd-saved-item {
+  background: var(--talos-charcoal);
+  border: 0;
+  padding: 14px 16px;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 150ms ease;
+}
+
+.talos-bd-saved-item:hover,
+.talos-bd-saved-item:focus-visible {
+  background: #16150F;
+  outline: none;
+}
+
+.talos-bd-saved-item[aria-current='true'] {
+  background: #1A1915;
+  box-shadow: inset 2px 0 0 var(--talos-ivory);
+}
+
+.talos-bd-saved-title {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--talos-ivory);
+}
+
+.talos-bd-saved-meta {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--talos-grey);
+}
+
+.talos-bd-versions {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--talos-line);
+  border: 1px solid var(--talos-line);
+}
+
+.talos-bd-version {
+  background: #0E0D0B;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: baseline;
+  font-size: 12px;
+  color: rgba(237, 229, 216, 0.72);
+}
+
+.talos-bd-version b {
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: var(--talos-grey);
+}
+
+.talos-bd-objectives {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--talos-line);
+  border: 1px solid var(--talos-line);
+}
+
+.talos-bd-objective {
+  background: #0E0D0B;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.talos-bd-objective-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.talos-bd-objective-title {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--talos-ivory);
+}
+
+.talos-bd-objective-meta {
+  font-size: 11.5px;
+  color: var(--talos-grey);
+  letter-spacing: 0.04em;
+}
+
+.talos-bd-empty {
+  background: var(--talos-charcoal);
+  border: 1px solid var(--talos-line);
+  padding: 32px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--talos-grey);
+  max-width: 72ch;
+}
+
+.talos-bd-loading {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--talos-grey);
+}
+
+@media (max-width: 900px) {
+  .talos-bd-choices,
+  .talos-bd-grid,
+  .talos-bd-grid--tight,
+  .talos-bd-columns,
+  .talos-bd-roadmap,
+  .talos-bd-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .talos-bd-sidebar {
+    order: -1;
+  }
+
+  .talos-bd-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .talos-bd-section p,
+  .talos-bd-evidence {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .talos-bd {
+    padding: 22px 16px 72px;
+  }
+
+  .talos-bd-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .talos-bd-title {
+    max-width: none;
+  }
+
+  .talos-bd-headline {
+    max-width: none;
+  }
+
+  .talos-bd-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .talos-bd-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .talos-bd-btn--quiet {
+    text-align: left;
+  }
+
+  .talos-bd-save-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Continuous intelligence: measurable objectives, recommendations, governance. */
+.talos-bd-objective-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 210px;
+}
+
+.talos-bd-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.talos-bd-input--tiny {
+  width: 68px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+
+.talos-bd-history {
+  font-size: 11.5px;
+}
+
+.talos-bd-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.talos-bd-pillar {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--talos-line);
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.62);
+}
+
+.talos-bd-recommendation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.talos-bd-governance {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--talos-line);
+  border: 1px solid var(--talos-line);
+}
+
+.talos-bd-governance-check {
+  background: #0E0D0B;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.talos-bd-governance-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.talos-bd-citation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--talos-line-strong);
+}
+
+.talos-bd-citation blockquote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  font-style: italic;
+  color: rgba(237, 229, 216, 0.84);
+}

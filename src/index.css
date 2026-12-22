@@ -1,0 +1,423 @@
+:root {
+  /* Shared page ground — near-black, matches --pw-black in App.css so html,
+     body and the app wrap never differ by a visible seam. */
+  --talos-black: #050407;
+  --talos-charcoal: #11100E;
+  --talos-grey: #9C9C9C;
+  --talos-brown: #987654;
+  --talos-ivory: #EDE5D8;
+
+  /* Standard light UI surface — the muted warm ivory of the pricing cards.
+     Use this for light cards/panels, filled buttons, selected states and
+     light accents. Pure white stays reserved for branding, headings and
+     Flux Lines, so nothing here should ever be #fff. */
+  --talos-surface-light: #D5D0C8;
+  --talos-surface-light-hover: #DFDAD2;
+
+  --talos-line: rgba(237, 229, 216, 0.14);
+  --talos-line-strong: rgba(237, 229, 216, 0.28);
+
+  --talos-font-display: "Libre Bodoni", "Bodoni 72", Didot, "Bodoni MT", "Times New Roman", serif;
+  --talos-font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Talos type scale (single source for the floating-window system and
+     product surfaces; components reference these instead of hard-coding
+     sizes, so hierarchy cannot drift per screen) ---- */
+  --talos-text-display: clamp(24px, 2.4vw, 29px);
+  --talos-text-title: 20px;
+  --talos-text-body: 15px;
+  --talos-text-small: 14px;
+  --talos-text-meta: 13px;
+  --talos-text-caption: 12px;
+  --talos-text-micro: 11px;
+  --talos-leading-body: 1.55;
+  --talos-leading-snug: 1.16;
+  --talos-tracking-eyebrow: 0.22em;
+  --talos-tracking-label: 0.06em;
+
+  --talos-nav-w: 76px;
+  --talos-header-h: 0px;
+  --talos-pad: clamp(1.25rem, 4.5vw, 4.5rem);
+  --talos-gap: clamp(1rem, 2.5vw, 2.5rem);
+
+  /* Light source shared by the hero visual and the ripple */
+  --talos-ox: 70%;
+  --talos-oy: 42%;
+
+  /* ---- Translucent glass system (shared by modals, windows, panels) ---- */
+  --glass-bg: rgba(14, 14, 17, 0.86);
+  --glass-bg-soft: rgba(17, 18, 22, 0.78);
+  --glass-bg-faint: rgba(255, 255, 255, 0.03);
+  --glass-blur: blur(22px) saturate(1.35);
+  --glass-blur-soft: blur(14px) saturate(1.25);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-strong: rgba(255, 255, 255, 0.22);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 32px 72px rgba(0, 0, 0, 0.6);
+  --glass-shadow-cool: 0 24px 64px rgba(80, 120, 200, 0.08), 0 32px 72px rgba(0, 0, 0, 0.6);
+  --glass-accent-cool: rgba(140, 170, 255, 0.14);
+  --glass-accent-violet: rgba(178, 132, 255, 0.1);
+  --glass-focus-ring: 0 0 0 2px rgba(140, 170, 255, 0.55);
+  --glass-scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --glass-scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
+
+  /* ---- Obsidian surface levels (coordinated window hierarchy) ----
+     One gradient operations phase — windows float above the ambient field.
+     window > chrome/panel > inset, all translucent over the dark canvas. */
+  --obsidian-window: rgba(10, 10, 13, 0.88);
+  --obsidian-nav: rgba(11, 11, 15, 0.72);
+  --obsidian-panel: rgba(14, 14, 18, 0.55);
+  --obsidian-inset: rgba(5, 5, 8, 0.5);
+  --glass-blur-faint: blur(8px) saturate(1.1);
+
+  color-scheme: dark;
+}
+
+/* =========================================================
+   AMBIENT LIGHT FIELD — "obsidian glass above a distant
+   shifting atmosphere". App-level fixed layer, behind all
+   content, pointer-transparent, GPU transform animation only.
+   Static under prefers-reduced-motion.
+   ========================================================= */
+.talos-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.talos-ambient__field {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170vmax;
+  height: 170vmax;
+  margin: -85vmax 0 0 -85vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    var(--ambient-color, rgba(76, 105, 182, 0.06)) 0%,
+    rgba(0, 0, 0, 0) 58%
+  );
+  will-change: transform, opacity;
+  animation: talos-ambient-drift var(--ambient-dur, 90s) linear infinite;
+  transition: opacity 1.2s ease;
+}
+
+.talos-ambient__field--a {
+  --ambient-color: rgba(74, 104, 182, 0.07);
+  --ambient-dur: 95s;
+  animation-name: talos-ambient-drift-a;
+}
+
+.talos-ambient__field--b {
+  --ambient-color: rgba(96, 78, 168, 0.055);
+  --ambient-dur: 150s;
+  animation-name: talos-ambient-drift-b;
+}
+
+.talos-ambient__field--c {
+  --ambient-color: rgba(150, 168, 214, 0.04);
+  --ambient-dur: 120s;
+  animation-name: talos-ambient-drift-c;
+}
+
+.talos-ambient__field--d {
+  --ambient-color: rgba(130, 100, 196, 0.04);
+  --ambient-dur: 180s;
+  animation-name: talos-ambient-drift-d;
+}
+
+@keyframes talos-ambient-drift-a {
+  0%   { transform: translate3d(-7%, 3%, 0) scale(1); opacity: 0.85; }
+  29%  { transform: translate3d(5%, -4%, 0) scale(1.1); opacity: 1; }
+  63%  { transform: translate3d(-3%, 6%, 0) scale(0.94); opacity: 0.7; }
+  100% { transform: translate3d(-7%, 3%, 0) scale(1); opacity: 0.85; }
+}
+
+@keyframes talos-ambient-drift-b {
+  0%   { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 0.8; }
+  38%  { transform: translate3d(-5%, -2%, 0) scale(0.95); opacity: 1; }
+  70%  { transform: translate3d(3%, -6%, 0) scale(1.08); opacity: 0.72; }
+  100% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 0.8; }
+}
+
+@keyframes talos-ambient-drift-c {
+  0%   { transform: translate3d(2%, -6%, 0) scale(0.92); opacity: 0.75; }
+  45%  { transform: translate3d(-6%, 4%, 0) scale(1.12); opacity: 1; }
+  80%  { transform: translate3d(4%, 2%, 0) scale(1); opacity: 0.75; }
+  100% { transform: translate3d(2%, -6%, 0) scale(0.92); opacity: 0.75; }
+}
+
+@keyframes talos-ambient-drift-d {
+  0%   { transform: translate3d(-4%, -5%, 0) scale(1); opacity: 0.7; }
+  52%  { transform: translate3d(6%, 5%, 0) scale(1.14); opacity: 0.95; }
+  100% { transform: translate3d(-4%, -5%, 0) scale(1); opacity: 0.7; }
+}
+
+/* Smaller, calmer atmosphere on compact devices; barely-there by design */
+@media (max-width: 720px) {
+  .talos-ambient__field {
+    width: 220vmax;
+    height: 220vmax;
+    margin: -110vmax 0 0 -110vmax;
+  }
+  .talos-ambient__field--a { --ambient-dur: 140s; }
+  .talos-ambient__field--b { --ambient-dur: 200s; }
+  .talos-ambient__field--c { --ambient-dur: 170s; }
+  .talos-ambient__field--d { --ambient-dur: 240s; }
+}
+
+/* Reduced motion: keep the atmosphere, freeze the drift */
+@media (prefers-reduced-motion: reduce) {
+  .talos-ambient__field {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   LIVING LIQUID CHROME — supplied silver liquid-metal texture,
+   full-bleed behind the landing scene. Two aligned layers drift
+   against each other (~28s broad cycle + slower counter-drift),
+   GPU transforms only. A dark vignette + bottom shade preserve
+   hero readability without any opaque rectangle. Static texture
+   under prefers-reduced-motion. Never intercepts pointer events.
+   ========================================================= */
+.talos-liquid-chrome {
+  position: fixed;
+  inset: -4vmax;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050506;
+}
+
+.talos-liquid-chrome__layer {
+  position: absolute;
+  inset: -6vmax;
+  background-image: url('/assets/chrome/liquid-chrome.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.talos-liquid-chrome__layer--base {
+  opacity: 0.92;
+  animation: talos-chrome-breathe 26s ease-in-out infinite;
+}
+
+.talos-liquid-chrome__layer--flow {
+  opacity: 0.35;
+  transform: scale(1.08);
+  mix-blend-mode: screen;
+  animation: talos-chrome-counter 32s ease-in-out infinite;
+}
+
+/* Travelling soft highlight: light drifting along the metal's contours.
+   Wide feathered gradients only — no visible shapes, no flashes. */
+.talos-liquid-chrome__glow {
+  position: absolute;
+  inset: -10vmax;
+  background:
+    radial-gradient(38vmax 26vmax at 30% 42%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(30vmax 30vmax at 72% 62%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(46vmax 30vmax at 55% 80%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0) 70%);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  animation: talos-chrome-glow 30s ease-in-out infinite;
+}
+
+/* Genuine deformation layer: fullscreen shader quad deforming the same
+   texture via animated UV warp. Hidden until the first frame renders
+   (CSS drift shows meanwhile) and under reduced motion (static texture). */
+.talos-liquid-chrome__webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.talos-liquid-chrome--webgl .talos-liquid-chrome__webgl {
+  display: block;
+}
+
+/* One atmosphere animates at a time: freeze the CSS drift once the shader
+   is live. The static texture remains underneath as instant cover. */
+.talos-liquid-chrome--webgl .talos-liquid-chrome__layer--base,
+.talos-liquid-chrome--webgl .talos-liquid-chrome__layer--flow,
+.talos-liquid-chrome--webgl .talos-liquid-chrome__glow {
+  animation: none !important;
+}
+
+.talos-liquid-chrome__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 38%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.52) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.12) 26%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+@keyframes talos-chrome-breathe {
+  0%   { transform: translate3d(-1.2%, -0.8%, 0) scale(1.02); }
+  28%  { transform: translate3d(1%, 0.7%, 0) scale(1.055) skewX(0.4deg); }
+  55%  { transform: translate3d(0.3%, -0.7%, 0) scale(1.03) skewX(-0.3deg); }
+  80%  { transform: translate3d(-0.7%, 0.5%, 0) scale(1.06) skewX(0.2deg); }
+  100% { transform: translate3d(-1.2%, -0.8%, 0) scale(1.02); }
+}
+
+@keyframes talos-chrome-counter {
+  0%   { transform: translate3d(1.2%, 0.9%, 0) scale(1.1) rotate(0.5deg); opacity: 0.3; }
+  36%  { transform: translate3d(-0.9%, -0.5%, 0) scale(1.13) rotate(-0.4deg); opacity: 0.37; }
+  68%  { transform: translate3d(0.5%, 0.8%, 0) scale(1.11) rotate(0.2deg); opacity: 0.33; }
+  100% { transform: translate3d(1.2%, 0.9%, 0) scale(1.1) rotate(0.5deg); opacity: 0.3; }
+}
+
+@keyframes talos-chrome-glow {
+  0%   { transform: translate3d(-4%, -1%, 0); opacity: 0.75; }
+  35%  { transform: translate3d(4%, 2%, 0); opacity: 1; }
+  70%  { transform: translate3d(0%, -2%, 0); opacity: 0.85; }
+  100% { transform: translate3d(-4%, -1%, 0); opacity: 0.75; }
+}
+
+@media (max-width: 720px) {
+  .talos-liquid-chrome__layer--base { animation-duration: 40s; }
+  .talos-liquid-chrome__layer--flow { animation-duration: 52s; opacity: 0.28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talos-liquid-chrome__webgl {
+    display: none !important;
+  }
+  .talos-liquid-chrome__layer--base,
+  .talos-liquid-chrome__layer--flow,
+  .talos-liquid-chrome__glow {
+    animation: none !important;
+  }
+  .talos-liquid-chrome__layer--flow { opacity: 0.3; }
+  .talos-liquid-chrome__glow { opacity: 0.8; }
+}
+
+/* Diagnostic override (?talos-motion=on): force the animated canvas visible
+   even when the OS requests reduced motion. Higher specificity than the
+   reduced-motion rule above, so it wins; the JS loop is forced on in tandem. */
+.talos-motion-force .talos-liquid-chrome__webgl {
+  display: block !important;
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  /* Without backdrop blur the glass still reads; deepen surfaces so text
+     contrast never depends on the missing blur. */
+  .talos-explorer-container,
+  .talos-explorer-chrome,
+  .talos-horizontal-nav,
+  .talos-explorer-sidebar,
+  .talos-spatial-panel,
+  .talos-panel-card {
+    background: #101013 !important;
+  }
+  .talos-detail-modal,
+  .talos-copy-preview-box,
+  .talos-input,
+  .talos-textarea,
+  .talos-select {
+    background: #0a0a0c !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--talos-header-h);
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--talos-black);
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--talos-black);
+  color: var(--talos-ivory);
+  font-family: var(--talos-font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--talos-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 229, 216, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 229, 216, 0.34);
+}
+
+/* Glass scroll regions: thin translucent thumbs, no layout shift */
+.talos-glass-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-scrollbar-thumb) transparent;
+}
+
+.talos-glass-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.talos-glass-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.talos-glass-scroll::-webkit-scrollbar-thumb {
+  background: var(--glass-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+.talos-glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--glass-scrollbar-thumb-hover);
+}
+
+/* Visible keyboard focus on glass surfaces */
+.talos-glass-focus:focus-visible {
+  outline: none;
+  box-shadow: var(--glass-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .talos-win-main-content {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,286 @@
+/* Marketing Composer — Quiet Institutional Luxury.
+   Obsidian ground, platinum type, hairline rules, letter-spaced labels.
+   Only the composer's own layout lives here; inputs and buttons reuse the
+   workspace primitives (.talos-input / .talos-textarea / .talos-btn-primary-sm)
+   so the surface cannot drift from the rest of the product. */
+
+.marketing-composer {
+  --mc-ground: #100708;
+  --mc-ground-deep: #050505;
+  --mc-platinum: #f1f0cc;
+  --mc-platinum-muted: #e8e8e8;
+  --mc-rule: rgba(241, 240, 204, 0.14);
+
+  position: relative;
+  margin: 22px 0 26px;
+  padding: 26px 28px 22px;
+  border: 1px solid var(--mc-rule);
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 140% at 12% -20%, rgba(241, 240, 204, 0.06) 0%, transparent 58%),
+    linear-gradient(180deg, var(--mc-ground) 0%, var(--mc-ground-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(241, 240, 204, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
+  color: var(--mc-platinum-muted);
+}
+
+.marketing-composer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mc-rule);
+}
+
+.marketing-composer-eyebrow {
+  display: block;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  font-weight: 600;
+  letter-spacing: var(--talos-tracking-eyebrow);
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.55);
+  margin-bottom: 8px;
+}
+
+.marketing-composer-title {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", var(--talos-font-display);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--mc-platinum);
+}
+
+.marketing-composer-subtitle {
+  margin: 0;
+  max-width: 62ch;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-small);
+  line-height: var(--talos-leading-body);
+  color: rgba(232, 232, 232, 0.66);
+}
+
+.marketing-composer-seal {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 5px 12px;
+  border: 1px solid var(--mc-rule);
+  border-radius: 9999px;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  letter-spacing: var(--talos-tracking-label);
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.72);
+  white-space: nowrap;
+}
+
+.marketing-composer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding: 22px 0 18px;
+}
+
+.marketing-composer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+.marketing-composer-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(241, 240, 204, 0.08);
+}
+
+.marketing-composer-panel-head h4 {
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--talos-font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mc-platinum);
+}
+
+.marketing-composer-panel-head span {
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  letter-spacing: var(--talos-tracking-label);
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.42);
+}
+
+.marketing-composer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--talos-font-body);
+}
+
+.marketing-composer-field > span {
+  font-family: "Inter", var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.6);
+}
+
+.marketing-composer-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Inputs inherit the workspace primitives; the composer only softens the
+   obsidian inset so platinum text sits on a quiet ground. */
+.marketing-composer .talos-input,
+.marketing-composer .talos-textarea,
+.marketing-composer .talos-select {
+  background: rgba(5, 5, 5, 0.72);
+  border-color: rgba(241, 240, 204, 0.12);
+  color: var(--mc-platinum-muted);
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-small);
+}
+
+.marketing-composer .talos-input:focus,
+.marketing-composer .talos-textarea:focus,
+.marketing-composer .talos-select:focus {
+  border-color: rgba(241, 240, 204, 0.55);
+  box-shadow: 0 0 0 1px rgba(241, 240, 204, 0.14);
+}
+
+.marketing-composer .talos-input::placeholder,
+.marketing-composer .talos-textarea::placeholder {
+  color: rgba(232, 232, 232, 0.34);
+}
+
+.marketing-composer-topic {
+  min-height: 78px;
+}
+
+.marketing-composer-body {
+  min-height: 210px;
+}
+
+.marketing-composer-recipients {
+  min-height: 58px;
+  font-variant-ligatures: none;
+}
+
+.marketing-composer-meta {
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: rgba(232, 232, 232, 0.45);
+}
+
+.marketing-composer-generate,
+.marketing-composer-send {
+  align-self: flex-start;
+  background: var(--mc-platinum);
+  color: #100708;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: var(--talos-text-micro);
+}
+
+.marketing-composer-generate:disabled,
+.marketing-composer-send:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.marketing-composer-hint {
+  margin: 0;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  line-height: 1.5;
+  color: rgba(232, 232, 232, 0.42);
+}
+
+.marketing-composer-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  border-left-width: 2px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-meta);
+  color: rgba(232, 232, 232, 0.68);
+}
+
+.marketing-composer-notice strong {
+  font-size: var(--talos-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.marketing-composer-notice.success {
+  border-left-color: #f1f0cc;
+  color: var(--mc-platinum);
+}
+
+.marketing-composer-notice.success strong {
+  color: var(--mc-platinum);
+}
+
+.marketing-composer-notice.error {
+  border-left-color: #b4534a;
+}
+
+.marketing-composer-notice.error strong {
+  color: #e0a9a2;
+}
+
+.marketing-composer-notice.info {
+  border-left-color: rgba(241, 240, 204, 0.5);
+}
+
+.marketing-composer-notice.info strong {
+  color: rgba(241, 240, 204, 0.85);
+}
+
+@media (max-width: 1080px) {
+  .marketing-composer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .marketing-composer-body {
+    min-height: 170px;
+  }
+}
+
+@media (max-width: 640px) {
+  .marketing-composer {
+    padding: 20px 16px 18px;
+  }
+
+  .marketing-composer-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .marketing-composer-seal {
+    align-self: flex-start;
+  }
+
+  .marketing-composer-row {
+    grid-template-columns: 1fr;
+  }
+}

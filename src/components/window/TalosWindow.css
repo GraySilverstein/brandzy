@@ -1,0 +1,1155 @@
+/* =========================================================
+   TALOS FLOATING WINDOW SYSTEM
+   One interaction language for every focused task: sign-in,
+   language selection, onboarding, plan comparison, approvals.
+
+   Layering contract (kept in one place so it cannot drift):
+     page background        →  auto
+     Flux Lines / ambient   →  0
+     fixed header / drawer  →  999999 / 1000000 (below every window)
+     legacy modal overlay   →  2000000 (below every window)
+     backdrop dim + blur    →  window base − 1  (3000000 − 1)
+     floating window        →  window base + n × step
+     nested window/popover  →  above its parent (depth="popover")
+     legal modals           →  3100000 (a window can open one)
+     skip link              →  9999999 (always topmost)
+
+   The numeric base lives in talos-window-stack.ts (WINDOW_Z_BASE); this
+   file only documents it. A blocking window always dims the landing page
+   behind it — no navigation element paints through it.
+
+   Colour: obsidian surfaces, ivory type, restrained warm-neutral
+   focus. No purple, no gold, no glow.
+   ========================================================= */
+
+.talos-window-backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 38%, rgba(237, 229, 216, 0.07), transparent 72%),
+    rgba(4, 4, 6, 0.76);
+  -webkit-backdrop-filter: blur(14px) saturate(0.92);
+  backdrop-filter: blur(14px) saturate(0.92);
+  animation: talos-window-backdrop-in 220ms ease-out both;
+}
+
+.talos-window-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  /* `safe` keeps a window that is taller than the viewport anchored to its top
+     edge (and therefore scrollable) instead of being clipped above it. */
+  align-items: safe center;
+  justify-content: center;
+  padding: clamp(16px, 5vh, 48px) clamp(14px, 4vw, 40px);
+  /* Dynamic viewport units so a mobile URL bar never pushes the window off
+     screen; the vh line is the fallback where dvh is unsupported. */
+  padding: clamp(16px, 5vh, 48px) clamp(14px, 4vw, 40px);
+  padding: clamp(16px, 5dvh, 48px) clamp(14px, 4vw, 40px);
+  padding-left: max(clamp(14px, 4vw, 40px), env(safe-area-inset-left));
+  padding-right: max(clamp(14px, 4vw, 40px), env(safe-area-inset-right));
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.talos-window {
+  position: relative;
+  width: 100%;
+  /* A window is never taller than the space its layer offers; scrollable
+     content inside it takes the remainder. dvh first, vh fallback. */
+  max-height: calc(100vh - 2 * clamp(16px, 5vh, 48px));
+  max-height: calc(100dvh - 2 * clamp(16px, 5dvh, 48px));
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(237, 229, 216, 0.055), transparent 68%),
+    var(--obsidian-window, rgba(10, 10, 13, 0.94));
+  color: var(--talos-ivory, #ede5d8);
+  border: 1px solid rgba(237, 229, 216, 0.16);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 40px 90px rgba(0, 0, 0, 0.62),
+    0 8px 24px rgba(0, 0, 0, 0.4);
+  outline: none;
+  /* The window is a flex column that never scrolls itself: header and footer
+     stay pinned while .talos-window-content is the single scroll container.
+     (An earlier revision scrolled both the window and its content, so the
+     primary action could scroll out of view on short viewports.) */
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.talos-window::-webkit-scrollbar {
+  width: 8px;
+}
+
+.talos-window::-webkit-scrollbar-thumb {
+  background: rgba(237, 229, 216, 0.2);
+  border-radius: 999px;
+}
+
+.talos-window::after {
+  /* A single hairline of light along the top edge — depth, not glow. */
+  content: '';
+  position: absolute;
+  inset: 0 18% auto 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(237, 229, 216, 0.4), transparent);
+  pointer-events: none;
+}
+
+.talos-window--compact {
+  max-width: 440px;
+}
+
+.talos-window--standard {
+  max-width: 520px;
+}
+
+.talos-window--wide {
+  max-width: 760px;
+}
+
+.talos-window--conversation {
+  max-width: 880px;
+  height: min(78vh, 760px);
+}
+
+.talos-window--nested {
+  /* A nested surface covers its parent, so it cannot inherit the parent's text
+     through a translucent fill. Opaque base, same material, no bleed. */
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(237, 229, 216, 0.06), transparent 68%),
+    #0a0a0d;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 30px 70px rgba(0, 0, 0, 0.7);
+}
+
+/* The popover layer is not a second dimming pass — just enough separation that
+   the parent reads as context rather than as competition. */
+.talos-window-layer[data-depth='popover'] {
+  background: rgba(4, 4, 6, 0.55);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* ---- Header ---- */
+
+.talos-window-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 30px 32px 0;
+}
+
+.talos-window-heading {
+  min-width: 0;
+}
+
+.talos-window-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--talos-font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--talos-tracking-eyebrow);
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+.talos-window-title {
+  margin: 0;
+  font-family: var(--talos-font-display);
+  font-size: var(--talos-text-display);
+  font-weight: 500;
+  line-height: var(--talos-leading-snug);
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.talos-window-description {
+  margin: 10px 0 0;
+  max-width: 52ch;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-small);
+  line-height: var(--talos-leading-body);
+  color: rgba(237, 229, 216, 0.66);
+}
+
+.talos-window-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 229, 216, 0.14);
+  background: rgba(237, 229, 216, 0.04);
+  color: rgba(237, 229, 216, 0.7);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.talos-window-close:hover {
+  background: rgba(237, 229, 216, 0.1);
+  border-color: rgba(237, 229, 216, 0.28);
+  color: #fff;
+}
+
+/* ---- Content ---- */
+
+/* Content always scrolls inside the window. The panel is capped to the viewport,
+   so content that is taller than the space left has to move within its own box —
+   otherwise a short viewport clips the primary action and nothing can reach it,
+   because the page underneath is scroll-locked while a window is open. */
+.talos-window-content {
+  padding: 24px 32px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(237, 229, 216, 0.24) transparent;
+}
+
+/* Kept as an explicit declaration at call sites that opt into a scrolling body;
+   the base rule above already scrolls. */
+.talos-window-content--scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.talos-window-content--scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.talos-window-content--scroll::-webkit-scrollbar-thumb {
+  background: rgba(237, 229, 216, 0.2);
+  border-radius: 999px;
+}
+
+/* The conversation surface has a fixed height, so the thread takes the slack and
+   the composer stays on the bottom edge instead of floating mid-window. */
+.talos-window--conversation .talos-window-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+/* A form that fills a window (auth, recovery) is a flex column that yields
+   to the viewport cap: fields scroll inside .talos-window-content while the
+   footer — and therefore the primary action — stays pinned. */
+.talos-window > form,
+.talos-window-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---- Footer ---- */
+
+.talos-window-footer {
+  padding: 20px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(237, 229, 216, 0.08);
+  margin-top: 16px;
+}
+
+.talos-window-footer--split {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* ---- Controls ---- */
+
+.talos-window-button {
+  appearance: none;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 13px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.talos-window-button:focus-visible,
+.talos-window-input:focus-visible,
+.talos-window-close:focus-visible,
+.talos-window-link:focus-visible {
+  outline: 2px solid rgba(237, 229, 216, 0.72);
+  outline-offset: 2px;
+}
+
+.talos-window-button--primary {
+  background: var(--talos-surface-light, #d5d0c8);
+  color: #0b0a0e;
+  width: 100%;
+}
+
+.talos-window-button--primary:hover:not(:disabled) {
+  background: var(--talos-surface-light-hover, #dfdad2);
+}
+
+.talos-window-button--primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.talos-window-button--ghost {
+  background: transparent;
+  border-color: rgba(237, 229, 216, 0.18);
+  color: rgba(237, 229, 216, 0.78);
+}
+
+.talos-window-button--ghost:hover:not(:disabled) {
+  border-color: rgba(237, 229, 216, 0.34);
+  color: #fff;
+}
+
+.talos-window-button--danger {
+  background: rgba(214, 96, 84, 0.16);
+  border-color: rgba(214, 96, 84, 0.42);
+  color: #f2c9c3;
+}
+
+.talos-window-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: rgba(237, 229, 216, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.talos-window-link:hover {
+  color: #fff;
+}
+
+/* ---- Fields ---- */
+
+.talos-window-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.talos-window-label {
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-caption);
+  font-weight: 600;
+  letter-spacing: var(--talos-tracking-label);
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.62);
+}
+
+.talos-window-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.talos-window-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-body);
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(237, 229, 216, 0.14);
+  background: rgba(5, 5, 8, 0.62);
+  color: #fff;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.talos-window-input::placeholder {
+  color: rgba(237, 229, 216, 0.34);
+}
+
+.talos-window-input:focus {
+  border-color: rgba(237, 229, 216, 0.34);
+  background: rgba(5, 5, 8, 0.8);
+  outline: none;
+}
+
+.talos-window-input--password {
+  padding-right: 76px;
+}
+
+.talos-window-pw-toggle {
+  position: absolute;
+  right: 8px;
+  padding: 6px 8px;
+  font-family: var(--talos-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.6);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.talos-window-pw-toggle:hover {
+  color: #fff;
+  background: rgba(237, 229, 216, 0.08);
+}
+
+.talos-window-hint {
+  margin: 0;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-caption);
+  line-height: 1.5;
+  color: rgba(237, 229, 216, 0.45);
+}
+
+/* ---- Messages ---- */
+
+.talos-window-error,
+.talos-window-success {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-meta);
+  line-height: 1.5;
+}
+
+.talos-window-error {
+  background: rgba(214, 96, 84, 0.1);
+  border: 1px solid rgba(214, 96, 84, 0.3);
+  color: #f2c9c3;
+}
+
+.talos-window-success {
+  background: rgba(148, 176, 138, 0.12);
+  border: 1px solid rgba(148, 176, 138, 0.32);
+  color: #d8e6cf;
+}
+
+.talos-window-note {
+  margin: 0;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-caption);
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+.talos-window-note--warning {
+  color: rgba(232, 200, 152, 0.86);
+}
+
+/* ---- Consent row ---- */
+
+.talos-window-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-caption);
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.64);
+}
+
+.talos-window-consent input[type='checkbox'] {
+  margin-top: 2px;
+  accent-color: var(--talos-surface-light, #d5d0c8);
+}
+
+/* ---- Switch between panes ---- */
+
+.talos-window-switch {
+  margin: 14px 0 0;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-meta);
+  color: rgba(237, 229, 216, 0.6);
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+/* ---- State block ---- */
+
+.talos-window-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 0;
+}
+
+.talos-window-state-title {
+  margin: 0;
+  font-family: var(--talos-font-body);
+  font-size: 14px;
+  color: rgba(237, 229, 216, 0.86);
+}
+
+.talos-window-state-description {
+  margin: 0;
+  font-family: var(--talos-font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+/* ---- Language grid ---- */
+
+.talos-window-language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 8px;
+}
+
+.talos-window-language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(237, 229, 216, 0.12);
+  background: rgba(5, 5, 8, 0.45);
+  color: rgba(237, 229, 216, 0.82);
+  font-family: var(--talos-font-body);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.talos-window-language[aria-pressed='true'] {
+  border-color: rgba(237, 229, 216, 0.5);
+  background: rgba(237, 229, 216, 0.1);
+  color: #fff;
+}
+
+.talos-window-language-native {
+  font-size: 12px;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+.talos-window-select {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--talos-font-body);
+  font-size: 14px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(237, 229, 216, 0.14);
+  background: rgba(5, 5, 8, 0.62);
+  color: #fff;
+}
+
+/* ---- Conversation window ---- */
+
+.talos-window-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+
+.talos-window-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 92%;
+}
+
+.talos-window-turn--owner {
+  align-self: flex-end;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.talos-window-bubble {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-family: var(--talos-font-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.talos-window-turn--owner .talos-window-bubble {
+  background: rgba(237, 229, 216, 0.1);
+  border: 1px solid rgba(237, 229, 216, 0.16);
+  color: #fff;
+}
+
+.talos-window-turn--brain .talos-window-bubble {
+  background: rgba(5, 5, 8, 0.55);
+  border: 1px solid rgba(237, 229, 216, 0.1);
+  color: rgba(237, 229, 216, 0.9);
+}
+
+.talos-window-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.talos-window-chip {
+  font-family: var(--talos-font-body);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 229, 216, 0.16);
+  color: rgba(237, 229, 216, 0.62);
+}
+
+.talos-window-chip--measured {
+  border-color: rgba(148, 176, 138, 0.42);
+  color: #cfe0c5;
+}
+
+.talos-window-chip--hypothesis {
+  border-color: rgba(197, 168, 120, 0.42);
+  color: #e2cfab;
+}
+
+.talos-window-chip--unknown {
+  border-color: rgba(214, 96, 84, 0.38);
+  color: #edbcb5;
+}
+
+.talos-window-question {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(237, 229, 216, 0.24);
+  background: rgba(237, 229, 216, 0.03);
+  font-family: var(--talos-font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.86);
+}
+
+.talos-window-question-why {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(237, 229, 216, 0.46);
+}
+
+.talos-window-compose {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.talos-window-compose .talos-window-input {
+  flex: 1;
+}
+
+.talos-window-compose .talos-window-button {
+  width: auto;
+  white-space: nowrap;
+}
+
+.talos-window-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.talos-window-action {
+  appearance: none;
+  font-family: var(--talos-font-body);
+  font-size: 12.5px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 229, 216, 0.18);
+  background: transparent;
+  color: rgba(237, 229, 216, 0.8);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.talos-window-action:hover {
+  border-color: rgba(237, 229, 216, 0.4);
+  color: #fff;
+}
+
+/* ---- Evidence facts (what Talos knows, and how it knows it) ---- */
+
+.talos-window-facts {
+  display: grid;
+  gap: 1px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 1px solid rgba(237, 229, 216, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(237, 229, 216, 0.06);
+}
+
+.talos-window-fact {
+  padding: 10px 13px;
+  background: rgba(8, 8, 11, 0.72);
+}
+
+.talos-window-fact dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+
+.talos-window-fact-label {
+  font-family: var(--talos-font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.55);
+}
+
+.talos-window-fact dd {
+  margin: 4px 0 0;
+  font-family: var(--talos-font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(237, 229, 216, 0.92);
+}
+
+.talos-window-fact-provenance {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: rgba(237, 229, 216, 0.42);
+}
+
+/* ---- Launcher (opens the Brain from the workspace) ---- */
+
+.talos-window-launcher {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 229, 216, 0.18);
+  background: rgba(10, 10, 13, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: rgba(237, 229, 216, 0.9);
+  font-family: var(--talos-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  transition: border-color 160ms ease, transform 160ms ease, color 160ms ease;
+}
+
+.talos-window-launcher:hover {
+  border-color: rgba(237, 229, 216, 0.4);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+@keyframes talos-window-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Auth density (signup / sign-in / recovery fit one desktop viewport) ----
+   Auth panes carry four fields plus consent and a footer. The base rhythm
+   would push signup past short viewports into an internal scrollbar, so the
+   auth modifier tightens vertical spacing and control height. Text sizes stay
+   at readable values — density comes from spacing, never from tiny type. */
+
+.talos-window--auth .talos-window-header {
+  padding: 22px 26px 0;
+}
+
+.talos-window--auth .talos-window-eyebrow {
+  margin-bottom: 8px;
+}
+
+.talos-window--auth .talos-window-description {
+  margin-top: 8px;
+}
+
+.talos-window--auth .talos-window-content {
+  padding: 18px 26px 4px;
+  gap: 12px;
+}
+
+.talos-window--auth .talos-window-input {
+  padding: 11px 13px;
+  font-size: 14px;
+}
+
+.talos-window--auth .talos-window-input--password {
+  padding-right: 68px;
+}
+
+.talos-window--auth .talos-window-footer {
+  padding: 16px 26px 22px;
+  margin-top: 12px;
+}
+
+.talos-window--auth .talos-window-button {
+  padding: 12px 18px;
+}
+
+.talos-window--auth .talos-window-switch {
+  margin-top: 10px;
+}
+
+/* ---- Auth glass (Dark Glassmorphism, Quiet Institutional Luxury) ----
+   The auth windows are the one surface allowed to go fully translucent:
+   a frosted obsidian pane over the dimmed, blurred landing backdrop.
+   Other windows (conversation, approvals) keep the opaque treatment —
+   only auth and the voice composer share this material. */
+
+.talos-window--auth {
+  /* Translucent obsidian; the backdrop heavy-blurs whatever is behind. */
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(241, 240, 204, 0.06), transparent 68%),
+    rgba(16, 7, 8, 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  /* Ultra-subtle platinum edge defines the pane without a hard line. */
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  box-shadow:
+    0 1px 0 rgba(241, 240, 204, 0.06) inset,
+    0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  /* Platinum primary text. */
+  color: #f1f0cc;
+}
+
+.talos-window--auth .talos-window-title {
+  /* Cormorant Garamond carries the auth headings (loaded in index.html). */
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #f1f0cc;
+}
+
+.talos-window--auth .talos-window-description,
+.talos-window--auth .talos-window-switch,
+.talos-window--auth .talos-window-consent,
+.talos-window--auth .talos-window-hint,
+.talos-window--auth .talos-window-note {
+  color: rgba(241, 240, 204, 0.66);
+}
+
+.talos-window--auth .talos-window-eyebrow {
+  color: rgba(241, 240, 204, 0.48);
+}
+
+.talos-window--auth .talos-window-label {
+  color: rgba(241, 240, 204, 0.6);
+}
+
+.talos-window--auth .talos-window-input {
+  /* Frosted field: near-clear glass with a platinum hairline. */
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  color: #f1f0cc;
+}
+
+.talos-window--auth .talos-window-input::placeholder {
+  color: rgba(241, 240, 204, 0.34);
+}
+
+.talos-window--auth .talos-window-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(241, 240, 204, 0.28);
+}
+
+.talos-window--auth .talos-window-close {
+  border-color: rgba(241, 240, 204, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(241, 240, 204, 0.66);
+}
+
+.talos-window--auth .talos-window-close:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(241, 240, 204, 0.24);
+  color: #f1f0cc;
+}
+
+.talos-window--auth .talos-window-button--primary {
+  /* Solid platinum action on glass; obsidian type. */
+  background: #f1f0cc;
+  color: #100708;
+}
+
+.talos-window--auth .talos-window-button--primary:hover:not(:disabled) {
+  background: #faf9e6;
+}
+
+.talos-window--auth .talos-window-link {
+  color: rgba(241, 240, 204, 0.82);
+}
+
+.talos-window--auth .talos-window-link:hover {
+  color: #f1f0cc;
+}
+
+.talos-window--auth .talos-window-footer {
+  border-top-color: rgba(241, 240, 204, 0.08);
+}
+
+/* ---- Voice composer (same glass material, inside the chat surface) ---- */
+
+.voice-composer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.voice-composer__button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 240, 204, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  color: rgba(241, 240, 204, 0.85);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.voice-composer__button:hover:not(:disabled) {
+  border-color: rgba(241, 240, 204, 0.3);
+  color: #f1f0cc;
+}
+
+.voice-composer__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.voice-composer__button:focus-visible {
+  outline: 2px solid rgba(241, 240, 204, 0.72);
+  outline-offset: 2px;
+}
+
+.voice-composer__button--recording {
+  border-color: rgba(214, 96, 84, 0.55);
+  color: #f2c9c3;
+  animation: voice-composer-pulse 1.6s ease-in-out infinite;
+}
+
+.voice-composer__stop {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.voice-composer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--talos-font-body);
+  font-size: 12.5px;
+  color: rgba(241, 240, 204, 0.72);
+  white-space: nowrap;
+}
+
+.voice-composer__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d66054;
+  flex: 0 0 auto;
+}
+
+@keyframes voice-composer-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 96, 84, 0.28); }
+  50% { box-shadow: 0 0 0 6px rgba(214, 96, 84, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-composer__button--recording {
+    animation: none;
+  }
+}
+
+/* Short viewports (small phones, short desktop windows): tighten the auth
+   rhythm a little more so the full form still fits with header and footer
+   pinned. Spacing only — type sizes and controls are unchanged, and content
+   remains the single scroll container if space ever runs out. */
+@media (max-height: 720px) {
+  .talos-window--auth .talos-window-header {
+    padding-top: 18px;
+  }
+
+  .talos-window--auth .talos-window-content {
+    padding-top: 14px;
+    gap: 10px;
+  }
+
+  .talos-window--auth .talos-window-input {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .talos-window--auth .talos-window-footer {
+    padding-top: 14px;
+    margin-top: 10px;
+  }
+}
+
+/* ---- Setup Intelligence strip (what Talos knows, and what unlocks next) ---- */
+
+.talos-window-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(237, 229, 216, 0.12);
+  background: rgba(237, 229, 216, 0.03);
+}
+
+.talos-window-setup-statement {
+  margin: 0;
+  font-family: var(--talos-font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.78);
+}
+
+.talos-window-chip--setup-ready {
+  border-color: rgba(148, 176, 138, 0.42);
+  color: #cfe0c5;
+}
+
+.talos-window-chip--setup-limited {
+  border-color: rgba(237, 229, 216, 0.28);
+  color: rgba(237, 229, 216, 0.72);
+}
+
+.talos-window-chip--setup-needs_info {
+  border-color: rgba(197, 168, 120, 0.42);
+  color: #e2cfab;
+}
+
+.talos-window-chip--setup-needs_auth,
+.talos-window-chip--setup-unavailable {
+  border-color: rgba(214, 96, 84, 0.38);
+  color: #edbcb5;
+}
+
+.talos-window-setup-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.talos-window-setup-step {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--talos-font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(237, 229, 216, 0.82);
+}
+
+.talos-window-setup-step .talos-sources-link {
+  flex: 0 0 auto;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 560px) {
+  .talos-window-layer {
+    align-items: flex-end;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .talos-window {
+    border-radius: 16px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px));
+  }
+
+  .talos-window--conversation {
+    height: calc(100dvh - 24px);
+  }
+
+  .talos-window-header {
+    padding: 24px 20px 0;
+  }
+
+  .talos-window-content {
+    padding: 20px 20px 6px;
+  }
+
+  .talos-window-footer {
+    padding: 16px 20px 22px;
+  }
+
+  .talos-window-footer--split {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .talos-window-language-grid {
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  }
+}
+
+/* ---- Reduced motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .talos-window-backdrop {
+    animation: none;
+  }
+
+  .talos-window,
+  .talos-window-close,
+  .talos-window-button,
+  .talos-window-launcher {
+    transition: none;
+  }
+}

@@ -1,0 +1,524 @@
+/* =========================================================
+   TALOS DYNAMIC PRICING — RECOMMENDATION EXPERIENCE
+   Dark charcoal surfaces, ivory type, warm-muted-ivory selected states.
+   No metallic accents: selected states use the standard light surface.
+   Deliberately spacious: this replaces the cramped two-card
+   checkout-style recommendation.
+   ========================================================= */
+
+.talos-dp {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  color: var(--pw-white);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.talos-dp--compact {
+  gap: 24px;
+  max-width: 100%;
+}
+
+/* ---------- Assessment form ---------- */
+
+.talos-dp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.talos-dp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.talos-dp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pw-text-subtle);
+}
+
+.talos-dp-field select,
+.talos-dp-field input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--pw-glass-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--pw-white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+  color-scheme: dark;
+}
+
+/* Open-menu appearance: dark charcoal menu, ivory text. Without this the
+   native popup renders white while the closed control is dark. */
+.talos-dp-field select option {
+  background-color: #141311;
+  color: #ede5d8;
+}
+
+.talos-dp-field select:focus,
+.talos-dp-field input:focus {
+  outline: 2px solid rgba(237, 229, 216, 0.5);
+  outline-offset: 1px;
+}
+
+.talos-dp-chips {
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.talos-dp-chips legend {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pw-text-subtle);
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.talos-dp-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--pw-glass-border);
+  border-radius: 999px;
+  color: var(--pw-text-muted);
+  padding: 9px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.talos-dp-chip:hover {
+  border-color: rgba(237, 229, 216, 0.28);
+  color: var(--pw-white);
+}
+
+.talos-dp-chip.is-selected {
+  background: rgba(213, 208, 200, 0.16);
+  border-color: rgba(213, 208, 200, 0.55);
+  color: #ede5d8;
+}
+
+/* ---------- Sections ---------- */
+
+.talos-dp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.talos-dp-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.talos-dp-section-title,
+.talos-dp-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pw-text-subtle);
+  margin: 0;
+}
+
+.talos-dp-evidence {
+  display: flex;
+}
+
+.talos-dp-badge {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--pw-glass-border);
+  color: var(--pw-text-muted);
+}
+
+.talos-dp-badge--verified {
+  border-color: rgba(213, 208, 200, 0.5);
+  color: #ede5d8;
+}
+
+.talos-dp-badge--insufficient {
+  border-color: rgba(255, 170, 0, 0.35);
+  color: #ffbb33;
+}
+
+/* Business profile list */
+
+.talos-dp-profile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
+  margin: 0;
+}
+
+.talos-dp-profile > div {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 10px;
+}
+
+.talos-dp-profile dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pw-text-subtle);
+  margin-bottom: 6px;
+}
+
+.talos-dp-profile dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--pw-white);
+  text-transform: capitalize;
+}
+
+.talos-dp-source {
+  display: block;
+  font-size: 11px;
+  color: var(--pw-text-subtle);
+  text-transform: none;
+  margin-top: 2px;
+}
+
+/* Recommendation hero */
+
+.talos-dp-hero {
+  align-items: flex-start;
+}
+
+.talos-dp-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--pw-white);
+  margin: 0;
+  text-transform: none;
+}
+
+.talos-dp-price {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 600;
+  color: var(--pw-white);
+  margin: 0;
+}
+
+.talos-dp-price--none {
+  font-size: clamp(20px, 2.4vw, 26px);
+  color: var(--pw-text-muted);
+}
+
+.talos-dp-period {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--pw-text-subtle);
+  margin-left: 6px;
+}
+
+.talos-dp-summary {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--pw-text-muted);
+  max-width: 72ch;
+  margin: 0;
+}
+
+/* Reasons */
+
+.talos-dp-reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.talos-dp-reasons li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--pw-text-muted);
+}
+
+.talos-dp-reasons li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(237, 229, 216, 0.8);
+}
+
+.talos-dp-missing {
+  font-size: 13px;
+  color: #ffbb33;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.talos-dp-assumptions,
+.talos-dp-note {
+  font-size: 13px;
+  color: var(--pw-text-subtle);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Included capabilities */
+
+.talos-dp-included {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.talos-dp-features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+.talos-dp-features li {
+  font-size: 14px;
+  color: var(--pw-text-muted);
+  line-height: 1.45;
+  padding-left: 18px;
+  position: relative;
+}
+
+.talos-dp-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: rgba(237, 229, 216, 0.85);
+  font-size: 12px;
+  top: 2px;
+}
+
+.talos-dp-limits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--pw-glass-border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.talos-dp-limit-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--pw-white);
+}
+
+.talos-dp-limit-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--pw-text-subtle);
+  margin-top: 4px;
+}
+
+.talos-dp-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.talos-dp-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+  color: var(--pw-text-muted);
+}
+
+/* Decision */
+
+.talos-dp-compare {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pw-glass-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.talos-dp-compare-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.talos-dp-compare-row:last-child {
+  border-bottom: none;
+}
+
+.talos-dp-compare-row.is-current {
+  background: rgba(213, 208, 200, 0.1);
+}
+
+.talos-dp-compare-name {
+  color: var(--pw-white);
+}
+
+.talos-dp-compare-price {
+  color: var(--pw-text-muted);
+}
+
+.talos-dp-compare-tag {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ede5d8;
+}
+
+.talos-dp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.talos-dp-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--pw-glass-border);
+  border-radius: 999px;
+  color: var(--pw-white);
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.talos-dp-btn:hover {
+  border-color: rgba(237, 229, 216, 0.3);
+  transform: translateY(-1px);
+}
+
+.talos-dp-btn--primary {
+  background: var(--talos-surface-light);
+  border-color: transparent;
+  color: #1b1a17;
+}
+
+.talos-dp-btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pw-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.talos-dp-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.talos-dp-fineprint {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pw-text-subtle);
+  margin: 0;
+  max-width: 78ch;
+}
+
+.talos-dp-error {
+  font-size: 13px;
+  color: #ff9b9b;
+  margin: 0;
+}
+
+.talos-dp-loading {
+  font-size: 15px;
+  color: var(--pw-text-muted);
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .talos-dp-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .talos-dp-included {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .talos-dp {
+    gap: 28px;
+  }
+
+  .talos-dp-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .talos-dp-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .talos-dp-features {
+    grid-template-columns: 1fr;
+  }
+
+  .talos-dp-limits {
+    grid-template-columns: 1fr;
+  }
+
+  .talos-dp-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .talos-dp-compare-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

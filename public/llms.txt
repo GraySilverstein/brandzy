@@ -1,0 +1,38 @@
+# Talos
+
+> Talos is an AI-powered marketing and business intelligence platform for
+> small e-commerce brands. It turns connected store, ad, and lifecycle data
+> into evidence-backed strategy, campaign plans, and measurable outcomes.
+
+## What Talos does
+
+- Connects storefront and marketing sources (Shopify, Meta, Klaviyo, and others
+  where configured) and builds a canonical business profile from them.
+- Investigates business changes across functions (acquisition, conversion,
+  fulfilment, retention) with deterministic calculations; AI narrates but
+  never alters figures, confidence, or evidence.
+- Plans campaigns and storyboards; every publish, budget change, or
+  externally visible action requires explicit owner approval.
+- Records decisions in a ledger and measures expected vs actual outcomes.
+
+## Governance (verified product behavior)
+
+- Tenant isolation on every API; role-based access (owner, admin, marketer).
+- No automatic publishing, spending, or budget changes — ever.
+- AI provider status is reported honestly; unavailable providers fail closed.
+
+## Links
+
+- Home: https://talos.ai/
+- Privacy: https://talos.ai/privacy
+- Terms: https://talos.ai/terms
+- Cookies: https://talos.ai/cookies
+- Data handling: https://talos.ai/how-talos-handles-your-data
+- Sitemap: https://talos.ai/sitemap.xml
+
+## Scope notes for crawlers
+
+- /api/, /workspace, and /onboarding are intentionally disallowed in robots.txt.
+- This file describes the marketing site only, not the authenticated product.
+- Last reviewed: 2026-11-07. If a claim here disagrees with the product UI,
+  the UI governs.

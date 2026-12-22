@@ -1,0 +1,14 @@
+# Talos Production Crawler Policy
+# Note: robots.txt is a discovery advisory directive for compliant web spiders and search engines, not an access control or security mechanism.
+
+User-agent: *
+Allow: /
+Allow: /privacy
+Allow: /terms
+Allow: /cookies
+Allow: /how-talos-handles-your-data
+Disallow: /api/
+Disallow: /workspace
+Disallow: /onboarding
+
+Sitemap: https://talos.ai/sitemap.xml

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c"></canvas>
+<script>
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = '/live-peach-hero.png';
+  img.onload = () => {
+    const c = document.getElementById('c');
+    const ctx = c.getContext('2d');
+    // Crop bounding box around 3D object: x: 380 to 1100 (width 720), y: 110 to 830 (height 720)
+    const sx = 370, sy = 110, sw = 740, sh = 720;
+    c.width = sw;
+    c.height = sh;
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    const imgData = ctx.getImageData(0, 0, sw, sh);
+    const d = imgData.data;
+
+    // The background is around rgb(236, 239, 241)
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i+1], b = d[i+2];
+      const bgR = 236, bgG = 239, bgB = 241;
+      const diff = Math.sqrt((r - bgR)**2 + (g - bgG)**2 + (b - bgB)**2);
+
+      if (diff < 8) {
+        d[i+3] = 0; // Transparent background
+      } else if (diff < 24) {
+        d[i+3] = Math.round(((diff - 8) / 16) * 255); // Smooth feathered alpha
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    window.__RESULT_DATA = c.toDataURL('image/png');
+    window.__DONE = true;
+  };
+  img.onerror = (e) => {
+    window.__ERROR = e.toString();
+  };
+</script>
+</body>
+</html>

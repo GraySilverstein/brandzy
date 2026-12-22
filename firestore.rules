@@ -1,0 +1,873 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: userId (matches auth.uid)
+// Fields:
+//   - uid / id: string (optional, matches auth.uid, max 128 chars)
+//   - email: string (required, valid email, max 255 chars)
+//   - displayName / full_name: string (optional, 1..100 chars)
+//   - avatarUrl / avatar_url / photoURL: string (optional, max 500 chars)
+//   - businessId / organizationId: string (optional, max 128 chars)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses
+// Document ID: businessId (tenant ID)
+// Fields:
+//   - id: string (optional, max 128 chars)
+//   - name: string (required, 1..100 chars)
+//   - slug: string (optional, max 100 chars)
+//   - industry: string (optional, max 100 chars)
+//   - tier: string (optional, 'starter' | 'professional' | 'enterprise')
+//   - ownerId: string (optional, max 128 chars, immutable)
+//   - tagline: string (optional, max 250 chars)
+//   - positioning: string (optional, max 2000 chars)
+//   - brandVoice: string (optional, max 2000 chars)
+//   - targetAudience: string (optional, max 2000 chars)
+//   - monthlyBudget: string (optional, max 150 chars)
+//   - channels: list of strings (optional, max 20 items)
+//   - settings: map (optional, max 50 keys)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/memberships
+// Document ID: membershipId (userId of member)
+// Fields:
+//   - id: string (optional, max 128 chars)
+//   - businessId / organization_id: string (optional, max 128 chars)
+//   - userId / user_id: string (optional, max 128 chars, immutable)
+//   - role: string (required, 'owner' | 'admin' | 'marketer' | 'viewer')
+//   - status: string (optional, 'active' | 'invited' | 'suspended')
+//   - email: string (optional, valid email, max 255 chars)
+//   - full_name / displayName: string (optional, max 100 chars)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/context
+// Document ID: contextId
+// Fields:
+//   - id, businessId, organization_id: string (optional, max 128 chars)
+//   - version: int (optional, >= 0)
+//   - business_name / name: string (optional, max 200 chars)
+//   - industry, mission, brand_voice, brandVoice, positioning, target_audience, targetAudience: string (optional, max 2000 chars)
+//   - budget_constraints, monthlyBudget: string (optional, max 200 chars)
+//   - raw_context: string (optional, max 25000 chars)
+//   - channels / preferred_channels: list (optional, max 50 items)
+//   - facts, products: list (optional, max 100 items)
+//   - statement: string (optional, max 2000 chars)
+//   - category: string (optional, max 100 chars)
+//   - fact_type, type: string (optional, max 50 chars)
+//   - source: string (optional, max 100 chars)
+//   - confidence: number (optional, 0.0 .. 1.0)
+//   - is_active: bool (optional)
+//   - updated_by: string (optional, max 128 chars)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/strategies
+// Document ID: strategyId
+// Fields:
+//   - id, businessId, organization_id: string (optional, max 128 chars)
+//   - title: string (required, 1..200 chars)
+//   - status: string (required, 'draft' | 'review' | 'approved' | 'active' | 'archived')
+//   - version, profile_version, profileVersion: int (optional, >= 0)
+//   - objectives, target_audiences, targetAudiences, messaging_pillars, messagingPillars: list (optional, max 50 items)
+//   - channel_recommendations, channelRecommendations, content_themes: list (optional, max 50 items)
+//   - proposed_cadence, rationale: string (optional, max 5000 chars)
+//   - success_metrics, successMetrics, assumptions: list (optional, max 50 items)
+//   - created_by / createdBy: string (optional, max 128 chars, immutable)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/campaigns
+// Document ID: campaignId
+// Fields:
+//   - id, businessId, organization_id, strategy_id, strategyId: string (optional, max 128 chars)
+//   - name: string (required, 1..200 chars)
+//   - objective, target_audience, targetAudience, description, rejection_reason: string (optional, max 5000 chars)
+//   - status / lifecycle_status: string (optional, 'draft' | 'review' | 'approved' | 'scheduled' | 'publishing' | 'published' | 'rejected' | 'cancelled' | 'failed')
+//   - channels / target_channels: list (optional, max 20 items)
+//   - product_ids / products: list (optional, max 50 items)
+//   - currency: string (optional, max 10 chars)
+//   - dateRange, start_date, end_date: string (optional, max 50 chars)
+//   - assetCount: int (optional, >= 0)
+//   - featuredProduct: string (optional, max 200 chars)
+//   - created_by / createdBy: string (optional, max 128 chars, immutable)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/campaigns/{campaignId}/assets
+// Document ID: assetId
+// Fields:
+//   - id, businessId, organization_id, campaign_id, campaignId: string (optional, max 128 chars, immutable)
+//   - campaignName: string (optional, max 200 chars)
+//   - title: string (required, 1..200 chars)
+//   - channel: string (optional, 'instagram' | 'facebook' | 'email' | 'meta_ads' | 'general')
+//   - asset_type / assetType: string (optional, 'caption' | 'ad_copy' | 'email_copy' | 'email_broadcast' | 'graphic_prompt' | 'story_concept')
+//   - current_version / version: int (optional, >= 0)
+//   - is_approved / isApproved: bool (optional)
+//   - approved_version / approvedVersion: int (optional, >= 0)
+//   - approved_by, approved_at, approvedAt: string (optional, max 128 chars)
+//   - headline: string (optional, max 500 chars)
+//   - content: string (optional, max 25000 chars)
+//   - callToAction: string (optional, max 250 chars)
+//   - hashtags: list of strings (optional, max 50 items)
+//   - previewUrl, storage_url: string (optional, max 1000 chars)
+//   - notes: string (optional, max 3000 chars)
+//   - metadata: map (optional, max 50 keys)
+//   - created_by / createdBy: string (optional, max 128 chars, immutable)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/calendar
+// Document ID: eventId
+// Fields:
+//   - id, businessId, organization_id, campaign_id, campaignId, assetId, asset_id, publishing_job_id: string (optional, max 128 chars)
+//   - campaignName: string (optional, max 200 chars)
+//   - title: string (required, 1..200 chars)
+//   - channel: string (optional, 'instagram' | 'facebook' | 'email' | 'meta_ads' | 'general')
+//   - date, time, event_time: string (optional, max 50 chars)
+//   - status: string (optional, 'scheduled' | 'review' | 'draft' | 'published' | 'executing' | 'cancelled' | 'failed')
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/opportunities
+// Document ID: opportunityId
+// Fields:
+//   - id, businessId, organization_id: string (optional, max 128 chars)
+//   - title: string (required, 1..200 chars)
+//   - description, category, target_resource, reasoning, before_state, after_state: string (optional, max 5000 chars)
+//   - impact: string (optional, 'high' | 'medium' | 'low')
+//   - confidence: string or number (optional, 'high' | 'medium' | 'early_signal' or 0.0 .. 1.0)
+//   - status: string (optional, 'proposed' | 'review' | 'approved' | 'dismissed' | 'executed' | 'active')
+//   - created_by / createdBy: string (optional, max 128 chars, immutable)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/actions
+// Document ID: actionId
+// Fields:
+//   - id, businessId, organization_id: string (optional, max 128 chars)
+//   - title: string (required, 1..200 chars)
+//   - action_type / type: string (optional, max 100 chars)
+//   - description, target, target_resource, error: string (optional, max 5000 chars)
+//   - status: string (required, 'draft' | 'proposed' | 'pending_approval' | 'authorized' | 'executing' | 'completed' | 'failed' | 'rejected' | 'cancelled' | 'rolled_back')
+//   - rollback_supported: bool (optional)
+//   - authorized_by, authorized_at, executed_at: string (optional, max 128 chars)
+//   - payload, parameters, result: map (optional, max 50 keys)
+//   - created_by / createdBy: string (optional, max 128 chars, immutable)
+//   - createdAt / created_at: timestamp or ISO string (immutable)
+//   - updatedAt / updated_at: timestamp or ISO string
+//
+// Collection: businesses/{businessId}/audit_logs
+// Document ID: logId
+// Fields:
+//   - id, businessId, organization_id: string (optional, max 128 chars)
+//   - user_id / userId: string (optional, max 128 chars)
+//   - action: string (required, 1..100 chars)
+//   - entity_type: string (optional, max 100 chars)
+//   - entity_id: string (optional, max 128 chars)
+//   - correlation_id: string (optional, max 128 chars)
+//   - ip_address: string (optional, max 64 chars)
+//   - details: map (optional, max 50 keys)
+//   - timestamp, createdAt, created_at: timestamp or ISO string
+//
+// Collection: early_access_leads
+// Document ID: leadId
+// Fields:
+//   - email: string (required, size > 3 && size <= 255, valid email format)
+//   - company / businessName: string (optional, 1..150 chars)
+//   - name: string (optional, 1..100 chars)
+//   - source: string (optional, 1..50 chars)
+//   - createdAt / created_at: timestamp or ISO string
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (for user-owned documents)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is owner based on document's uid/userId field
+    function isDocOwner() {
+      return isAuthenticated() && (
+        ('userId' in resource.data && request.auth.uid == resource.data.userId) ||
+        ('user_id' in resource.data && request.auth.uid == resource.data.user_id) ||
+        ('uid' in resource.data && request.auth.uid == resource.data.uid)
+      );
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid) &&
+             (!('userId' in request.resource.data) || request.resource.data.userId == request.auth.uid) &&
+             (!('user_id' in request.resource.data) || request.resource.data.user_id == request.auth.uid);
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return (!('uid' in request.resource.data) || request.resource.data.uid == resource.data.uid) &&
+             (!('userId' in request.resource.data) || request.resource.data.userId == resource.data.userId) &&
+             (!('user_id' in request.resource.data) || request.resource.data.user_id == resource.data.user_id);
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that the document hasn't changed in the fields that are not allowed to be changed
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string length
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate optional string (if present, must be string and within length)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 255 &&
+        email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$');
+    }
+
+    // Validate URL format
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 1000 &&
+        (url.matches('^https://.*') || url.matches('^http://.*'));
+    }
+
+    // Validate list bounds
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    // Validate optional list bounds
+    function isValidOptionalList(field, maxSize) {
+      return !(field in request.resource.data) ||
+        isValidList(request.resource.data[field], maxSize);
+    }
+
+    // Validate map bounds
+    function isValidMap(mapVal, maxSize) {
+      return mapVal is map && mapVal.keys().size() <= maxSize;
+    }
+
+    // Validate optional map bounds
+    function isValidOptionalMap(field, maxSize) {
+      return !(field in request.resource.data) ||
+        isValidMap(request.resource.data[field], maxSize);
+    }
+
+    // Validate timestamp or date string field
+    function isValidTimestampOrString(field) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] is timestamp ||
+        (request.resource.data[field] is string && request.resource.data[field].size() <= 50);
+    }
+
+    // ===============================================================
+    // Multi-Tenant RBAC Helpers
+    // ===============================================================
+
+    function membershipPath(businessId, uid) {
+      return /databases/$(database)/documents/businesses/$(businessId)/memberships/$(uid);
+    }
+
+    // Check if the current user is an authenticated member of the specified business
+    function isMember(businessId) {
+      return isAuthenticated() &&
+        exists(membershipPath(businessId, request.auth.uid));
+    }
+
+    // Retrieve role ('owner', 'admin', 'marketer', 'viewer')
+    function getRole(businessId) {
+      return get(membershipPath(businessId, request.auth.uid)).data.role;
+    }
+
+    // Check if current user is owner or admin of the business
+    function isOwnerOrAdmin(businessId) {
+      return isMember(businessId) &&
+        (getRole(businessId) == 'owner' || getRole(businessId) == 'admin');
+    }
+
+    // Check if current user has content authoring rights (owner, admin, or marketer)
+    function canWriteBusinessContent(businessId) {
+      return isMember(businessId) &&
+        (getRole(businessId) in ['owner', 'admin', 'marketer']);
+    }
+
+    // ===============================================================
+    // Domain Validators (Applied to BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields([
+        'uid', 'id', 'email', 'displayName', 'full_name', 'avatarUrl', 'avatar_url',
+        'photoURL', 'businessId', 'organizationId', 'createdAt', 'created_at',
+        'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['email']) &&
+      isValidEmail(data.email) &&
+      isValidOptionalString('uid', 1, 128) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('displayName', 1, 100) &&
+      isValidOptionalString('full_name', 1, 100) &&
+      isValidOptionalString('avatarUrl', 1, 500) &&
+      isValidOptionalString('avatar_url', 1, 500) &&
+      isValidOptionalString('photoURL', 1, 500) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('organizationId', 1, 128) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidBusiness(data) {
+      return hasOnlyAllowedFields([
+        'id', 'name', 'slug', 'industry', 'tier', 'ownerId', 'tagline',
+        'positioning', 'brandVoice', 'targetAudience', 'monthlyBudget',
+        'channels', 'settings', 'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['name']) &&
+      validStringLength('name', 1, 100) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('slug', 1, 100) &&
+      isValidOptionalString('industry', 1, 100) &&
+      (!('tier' in data) || data.tier in ['starter', 'professional', 'enterprise']) &&
+      isValidOptionalString('ownerId', 1, 128) &&
+      isValidOptionalString('tagline', 1, 250) &&
+      isValidOptionalString('positioning', 1, 2000) &&
+      isValidOptionalString('brandVoice', 1, 2000) &&
+      isValidOptionalString('targetAudience', 1, 2000) &&
+      isValidOptionalString('monthlyBudget', 1, 150) &&
+      isValidOptionalList('channels', 20) &&
+      isValidOptionalMap('settings', 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidMembership(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'userId', 'user_id',
+        'role', 'status', 'email', 'full_name', 'displayName',
+        'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['role']) &&
+      data.role in ['owner', 'admin', 'marketer', 'viewer'] &&
+      (!('status' in data) || data.status in ['active', 'invited', 'suspended']) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('userId', 1, 128) &&
+      isValidOptionalString('user_id', 1, 128) &&
+      (!('email' in data) || isValidEmail(data.email)) &&
+      isValidOptionalString('full_name', 1, 100) &&
+      isValidOptionalString('displayName', 1, 100) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidContext(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'version', 'business_name', 'name',
+        'industry', 'mission', 'brand_voice', 'brandVoice', 'positioning',
+        'target_audience', 'targetAudience', 'budget_constraints', 'monthlyBudget',
+        'preferred_channels', 'channels', 'raw_context', 'facts', 'products',
+        'statement', 'category', 'fact_type', 'type', 'confidence', 'is_active',
+        'source', 'updated_by', 'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      (!('version' in data) || (data.version is int && data.version >= 0)) &&
+      (!('confidence' in data) || (data.confidence is number && data.confidence >= 0 && data.confidence <= 1.0)) &&
+      (!('is_active' in data) || data.is_active is bool) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('business_name', 1, 200) &&
+      isValidOptionalString('name', 1, 200) &&
+      isValidOptionalString('industry', 1, 200) &&
+      isValidOptionalString('mission', 1, 2000) &&
+      isValidOptionalString('brand_voice', 1, 2000) &&
+      isValidOptionalString('brandVoice', 1, 2000) &&
+      isValidOptionalString('positioning', 1, 2000) &&
+      isValidOptionalString('target_audience', 1, 2000) &&
+      isValidOptionalString('targetAudience', 1, 2000) &&
+      isValidOptionalString('budget_constraints', 1, 200) &&
+      isValidOptionalString('monthlyBudget', 1, 200) &&
+      isValidOptionalString('raw_context', 1, 25000) &&
+      isValidOptionalString('statement', 1, 2000) &&
+      isValidOptionalString('category', 1, 100) &&
+      isValidOptionalString('fact_type', 1, 50) &&
+      isValidOptionalString('type', 1, 50) &&
+      isValidOptionalString('source', 1, 100) &&
+      isValidOptionalString('updated_by', 1, 128) &&
+      isValidOptionalList('channels', 50) &&
+      isValidOptionalList('facts', 100) &&
+      isValidOptionalList('products', 100) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidStrategy(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'title', 'status', 'version',
+        'profile_version', 'profileVersion', 'objectives', 'target_audiences',
+        'targetAudiences', 'messaging_pillars', 'messagingPillars',
+        'channel_recommendations', 'channelRecommendations', 'content_themes',
+        'proposed_cadence', 'success_metrics', 'successMetrics', 'assumptions',
+        'rationale', 'created_by', 'createdBy', 'createdAt', 'created_at',
+        'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['title', 'status']) &&
+      validStringLength('title', 1, 200) &&
+      data.status in ['draft', 'review', 'approved', 'active', 'archived'] &&
+      (!('version' in data) || (data.version is int && data.version >= 0)) &&
+      (!('profile_version' in data) || (data.profile_version is int && data.profile_version >= 0)) &&
+      (!('profileVersion' in data) || (data.profileVersion is int && data.profileVersion >= 0)) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('proposed_cadence', 1, 500) &&
+      isValidOptionalString('rationale', 1, 5000) &&
+      isValidOptionalString('created_by', 1, 128) &&
+      isValidOptionalString('createdBy', 1, 128) &&
+      isValidOptionalList('objectives', 50) &&
+      isValidOptionalList('target_audiences', 50) &&
+      isValidOptionalList('targetAudiences', 50) &&
+      isValidOptionalList('messaging_pillars', 50) &&
+      isValidOptionalList('messagingPillars', 50) &&
+      isValidOptionalList('channel_recommendations', 50) &&
+      isValidOptionalList('channelRecommendations', 50) &&
+      isValidOptionalList('content_themes', 50) &&
+      isValidOptionalList('success_metrics', 50) &&
+      isValidOptionalList('successMetrics', 50) &&
+      isValidOptionalList('assumptions', 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidCampaign(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'strategy_id', 'strategyId',
+        'name', 'objective', 'target_audience', 'targetAudience',
+        'target_channels', 'channels', 'product_ids', 'products', 'budget',
+        'budget_allocated', 'currency', 'dateRange', 'start_date', 'end_date',
+        'status', 'lifecycle_status', 'assetCount', 'featuredProduct',
+        'description', 'rejection_reason', 'created_by', 'createdBy',
+        'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['name']) &&
+      validStringLength('name', 1, 200) &&
+      (!('status' in data) || data.status in ['draft', 'review', 'approved', 'scheduled', 'publishing', 'published', 'rejected', 'cancelled', 'failed']) &&
+      (!('lifecycle_status' in data) || data.lifecycle_status in ['draft', 'review', 'approved', 'scheduled', 'publishing', 'published', 'rejected', 'cancelled', 'failed']) &&
+      (!('assetCount' in data) || (data.assetCount is int && data.assetCount >= 0)) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('strategy_id', 1, 128) &&
+      isValidOptionalString('strategyId', 1, 128) &&
+      isValidOptionalString('objective', 1, 2000) &&
+      isValidOptionalString('target_audience', 1, 2000) &&
+      isValidOptionalString('targetAudience', 1, 2000) &&
+      isValidOptionalString('currency', 1, 10) &&
+      isValidOptionalString('dateRange', 1, 100) &&
+      isValidOptionalString('start_date', 1, 50) &&
+      isValidOptionalString('end_date', 1, 50) &&
+      isValidOptionalString('featuredProduct', 1, 200) &&
+      isValidOptionalString('description', 1, 5000) &&
+      isValidOptionalString('rejection_reason', 1, 1000) &&
+      isValidOptionalString('created_by', 1, 128) &&
+      isValidOptionalString('createdBy', 1, 128) &&
+      isValidOptionalList('target_channels', 20) &&
+      isValidOptionalList('channels', 20) &&
+      isValidOptionalList('product_ids', 50) &&
+      isValidOptionalList('products', 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidAsset(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'campaign_id', 'campaignId',
+        'campaignName', 'title', 'channel', 'asset_type', 'assetType',
+        'current_version', 'version', 'is_approved', 'isApproved',
+        'approved_version', 'approvedVersion', 'approved_by', 'approved_at',
+        'approvedAt', 'headline', 'content', 'callToAction', 'hashtags',
+        'previewUrl', 'storage_url', 'notes', 'metadata', 'created_by',
+        'createdBy', 'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['title']) &&
+      validStringLength('title', 1, 200) &&
+      (!('channel' in data) || data.channel in ['instagram', 'facebook', 'email', 'meta_ads', 'general']) &&
+      (!('asset_type' in data) || data.asset_type in ['caption', 'ad_copy', 'email_copy', 'email_broadcast', 'graphic_prompt', 'story_concept']) &&
+      (!('assetType' in data) || data.assetType in ['caption', 'ad_copy', 'email_copy', 'email_broadcast', 'graphic_prompt', 'story_concept']) &&
+      (!('is_approved' in data) || data.is_approved is bool) &&
+      (!('isApproved' in data) || data.isApproved is bool) &&
+      (!('version' in data) || (data.version is int && data.version >= 0)) &&
+      (!('current_version' in data) || (data.current_version is int && data.current_version >= 0)) &&
+      (!('approved_version' in data) || (data.approved_version is int && data.approved_version >= 0)) &&
+      (!('approvedVersion' in data) || (data.approvedVersion is int && data.approvedVersion >= 0)) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('campaign_id', 1, 128) &&
+      isValidOptionalString('campaignId', 1, 128) &&
+      isValidOptionalString('campaignName', 1, 200) &&
+      isValidOptionalString('headline', 1, 500) &&
+      isValidOptionalString('content', 1, 25000) &&
+      isValidOptionalString('callToAction', 1, 250) &&
+      isValidOptionalString('previewUrl', 1, 1000) &&
+      isValidOptionalString('storage_url', 1, 1000) &&
+      isValidOptionalString('notes', 1, 3000) &&
+      isValidOptionalString('approved_by', 1, 128) &&
+      isValidOptionalString('approved_at', 1, 50) &&
+      isValidOptionalString('approvedAt', 1, 50) &&
+      isValidOptionalString('created_by', 1, 128) &&
+      isValidOptionalString('createdBy', 1, 128) &&
+      isValidOptionalList('hashtags', 50) &&
+      isValidOptionalMap('metadata', 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidCalendarEvent(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'campaign_id', 'campaignId',
+        'campaignName', 'title', 'channel', 'date', 'time', 'event_time',
+        'status', 'assetId', 'asset_id', 'publishing_job_id',
+        'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['title']) &&
+      validStringLength('title', 1, 200) &&
+      (!('channel' in data) || data.channel in ['instagram', 'facebook', 'email', 'meta_ads', 'general']) &&
+      (!('status' in data) || data.status in ['scheduled', 'review', 'draft', 'published', 'executing', 'cancelled', 'failed']) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('campaign_id', 1, 128) &&
+      isValidOptionalString('campaignId', 1, 128) &&
+      isValidOptionalString('campaignName', 1, 200) &&
+      isValidOptionalString('assetId', 1, 128) &&
+      isValidOptionalString('asset_id', 1, 128) &&
+      isValidOptionalString('publishing_job_id', 1, 128) &&
+      isValidOptionalString('date', 1, 50) &&
+      isValidOptionalString('time', 1, 50) &&
+      isValidOptionalString('event_time', 1, 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidOpportunity(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'title', 'description',
+        'category', 'impact', 'confidence', 'status', 'target_resource',
+        'reasoning', 'before_state', 'after_state', 'estimated_uplift',
+        'created_by', 'createdBy', 'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['title']) &&
+      validStringLength('title', 1, 200) &&
+      (!('impact' in data) || data.impact in ['high', 'medium', 'low']) &&
+      (!('status' in data) || data.status in ['proposed', 'review', 'approved', 'dismissed', 'executed', 'active']) &&
+      (!('confidence' in data) ||
+        data.confidence in ['high', 'medium', 'early_signal'] ||
+        (data.confidence is number && data.confidence >= 0 && data.confidence <= 1.0)) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('description', 1, 5000) &&
+      isValidOptionalString('category', 1, 100) &&
+      isValidOptionalString('target_resource', 1, 500) &&
+      isValidOptionalString('reasoning', 1, 5000) &&
+      isValidOptionalString('before_state', 1, 5000) &&
+      isValidOptionalString('after_state', 1, 5000) &&
+      isValidOptionalString('created_by', 1, 128) &&
+      isValidOptionalString('createdBy', 1, 128) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidAction(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'title', 'action_type', 'type',
+        'description', 'status', 'target', 'target_resource', 'payload',
+        'parameters', 'result', 'error', 'rollback_supported', 'authorized_by',
+        'authorized_at', 'executed_at', 'created_by', 'createdBy',
+        'createdAt', 'created_at', 'updatedAt', 'updated_at'
+      ]) &&
+      hasRequiredFields(['title', 'status']) &&
+      validStringLength('title', 1, 200) &&
+      data.status in ['draft', 'proposed', 'pending_approval', 'authorized', 'executing', 'completed', 'failed', 'rejected', 'cancelled', 'rolled_back'] &&
+      (!('rollback_supported' in data) || data.rollback_supported is bool) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('action_type', 1, 100) &&
+      isValidOptionalString('type', 1, 100) &&
+      isValidOptionalString('description', 1, 5000) &&
+      isValidOptionalString('target', 1, 500) &&
+      isValidOptionalString('target_resource', 1, 500) &&
+      isValidOptionalString('error', 1, 5000) &&
+      isValidOptionalString('authorized_by', 1, 128) &&
+      isValidOptionalString('authorized_at', 1, 50) &&
+      isValidOptionalString('executed_at', 1, 50) &&
+      isValidOptionalString('created_by', 1, 128) &&
+      isValidOptionalString('createdBy', 1, 128) &&
+      isValidOptionalMap('payload', 50) &&
+      isValidOptionalMap('parameters', 50) &&
+      isValidOptionalMap('result', 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at') &&
+      isValidTimestampOrString('updatedAt') &&
+      isValidTimestampOrString('updated_at');
+    }
+
+    function isValidAuditLog(data) {
+      return hasOnlyAllowedFields([
+        'id', 'organization_id', 'businessId', 'user_id', 'userId',
+        'action', 'entity_type', 'entity_id', 'correlation_id',
+        'ip_address', 'details', 'timestamp', 'createdAt', 'created_at'
+      ]) &&
+      hasRequiredFields(['action']) &&
+      validStringLength('action', 1, 100) &&
+      isValidOptionalString('id', 1, 128) &&
+      isValidOptionalString('organization_id', 1, 128) &&
+      isValidOptionalString('businessId', 1, 128) &&
+      isValidOptionalString('user_id', 1, 128) &&
+      isValidOptionalString('userId', 1, 128) &&
+      isValidOptionalString('entity_type', 1, 100) &&
+      isValidOptionalString('entity_id', 1, 128) &&
+      isValidOptionalString('correlation_id', 1, 128) &&
+      isValidOptionalString('ip_address', 1, 64) &&
+      isValidOptionalMap('details', 50) &&
+      isValidTimestampOrString('timestamp') &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at');
+    }
+
+    function isValidLead(data) {
+      return hasOnlyAllowedFields([
+        'email', 'company', 'businessName', 'name', 'source',
+        'createdAt', 'created_at'
+      ]) &&
+      hasRequiredFields(['email']) &&
+      data.email is string &&
+      data.email.size() > 3 &&
+      data.email.size() <= 255 &&
+      isValidEmail(data.email) &&
+      isValidOptionalString('company', 1, 150) &&
+      isValidOptionalString('businessName', 1, 150) &&
+      isValidOptionalString('name', 1, 100) &&
+      isValidOptionalString('source', 1, 50) &&
+      isValidTimestampOrString('createdAt') &&
+      isValidTimestampOrString('created_at');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. User Profiles
+    match /users/{userId} {
+      // User profile is strictly private to the user themselves (PII protection)
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'uid', 'email', 'createdAt', 'created_at']);
+      allow delete: if false;
+    }
+
+    // 2. Businesses and Subcollections
+    match /businesses/{businessId} {
+      // Tenant root document: readable by any business member
+      allow read: if isMember(businessId);
+      // Create allowed for authenticated users bootstrapping their business as owner, or existing owner/admin
+      allow create: if isAuthenticated() && isValidBusiness(request.resource.data) && (
+        isOwnerOrAdmin(businessId) ||
+        ((!('ownerId' in request.resource.data) || request.resource.data.ownerId == request.auth.uid) &&
+         getAfter(membershipPath(businessId, request.auth.uid)).data.role == 'owner')
+      );
+      // Updates and deletions restricted to owner and admin
+      allow update: if isOwnerOrAdmin(businessId) && isValidBusiness(request.resource.data) &&
+        areImmutableFieldsUnchanged(['id', 'ownerId', 'createdAt', 'created_at']);
+      allow delete: if isOwnerOrAdmin(businessId);
+
+      // 3. Memberships
+      match /memberships/{membershipId} {
+        // Any member of the business can view the membership roster
+        allow read: if isMember(businessId);
+        // Create allowed for owner/admin, or the creator bootstrapping the initial owner membership
+        allow create: if isValidMembership(request.resource.data) && (
+          isOwnerOrAdmin(businessId) ||
+          (!exists(/databases/$(database)/documents/businesses/$(businessId)) &&
+           isAuthenticated() &&
+           request.auth.uid == membershipId &&
+           request.resource.data.role == 'owner')
+        );
+        // Update and delete restricted to owner and admin
+        allow update: if isOwnerOrAdmin(businessId) && isValidMembership(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'userId', 'user_id', 'createdAt', 'created_at']);
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // 4. Context & Facts
+      match /context/{contextId} {
+        // Business context and facts: readable by all business members
+        allow read: if isMember(businessId);
+        // Writable by owner, admin, and marketer
+        allow create: if canWriteBusinessContent(businessId) && isValidContext(request.resource.data);
+        allow update: if canWriteBusinessContent(businessId) && isValidContext(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt', 'created_at']);
+        allow delete: if canWriteBusinessContent(businessId);
+      }
+
+      // 5. Marketing Strategies
+      match /strategies/{strategyId} {
+        // Marketing strategies: readable by all business members
+        allow read: if isMember(businessId);
+        // Writable by owner, admin, and marketer
+        allow create: if canWriteBusinessContent(businessId) && isValidStrategy(request.resource.data);
+        allow update: if canWriteBusinessContent(businessId) && isValidStrategy(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt', 'created_at', 'createdBy', 'created_by']);
+        allow delete: if canWriteBusinessContent(businessId);
+      }
+
+      // 6. Campaigns
+      match /campaigns/{campaignId} {
+        // Campaigns: readable by all business members
+        allow read: if isMember(businessId);
+        // Writable by owner, admin, and marketer
+        allow create: if canWriteBusinessContent(businessId) && isValidCampaign(request.resource.data);
+        allow update: if canWriteBusinessContent(businessId) && isValidCampaign(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt', 'created_at', 'createdBy', 'created_by']);
+        allow delete: if canWriteBusinessContent(businessId);
+
+        // 7. Campaign Creative Assets
+        match /assets/{assetId} {
+          // Creative assets: readable by all business members
+          allow read: if isMember(businessId);
+          // Writable by owner, admin, and marketer
+          allow create: if canWriteBusinessContent(businessId) && isValidAsset(request.resource.data);
+          allow update: if canWriteBusinessContent(businessId) && isValidAsset(request.resource.data) &&
+            areImmutableFieldsUnchanged(['id', 'campaignId', 'campaign_id', 'createdAt', 'created_at', 'createdBy', 'created_by']);
+          allow delete: if canWriteBusinessContent(businessId);
+        }
+      }
+
+      // 8. Calendar Events
+      match /calendar/{eventId} {
+        // Scheduled calendar events: readable by all business members
+        allow read: if isMember(businessId);
+        // Writable by owner, admin, and marketer
+        allow create: if canWriteBusinessContent(businessId) && isValidCalendarEvent(request.resource.data);
+        allow update: if canWriteBusinessContent(businessId) && isValidCalendarEvent(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt', 'created_at']);
+        allow delete: if canWriteBusinessContent(businessId);
+      }
+
+      // 9. Growth & Marketing Opportunities
+      match /opportunities/{opportunityId} {
+        // Opportunities: readable by all business members
+        allow read: if isMember(businessId);
+        // Writable by owner, admin, and marketer
+        allow create: if canWriteBusinessContent(businessId) && isValidOpportunity(request.resource.data);
+        allow update: if canWriteBusinessContent(businessId) && isValidOpportunity(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt', 'created_at', 'createdBy', 'created_by']);
+        allow delete: if canWriteBusinessContent(businessId);
+      }
+
+      // 10. Controlled Actions
+      match /actions/{actionId} {
+        // Controlled actions: readable by all business members
+        allow read: if isMember(businessId);
+        // Can be created by owner, admin, marketer; but status 'authorized'/'executing' requires owner/admin
+        allow create: if canWriteBusinessContent(businessId) &&
+          isValidAction(request.resource.data) &&
+          (!(request.resource.data.status in ['authorized', 'executing']) || isOwnerOrAdmin(businessId));
+        // Status transitions to 'authorized' or 'executing' strictly restricted to owner and admin
+        allow update: if canWriteBusinessContent(businessId) &&
+          isValidAction(request.resource.data) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt', 'created_at', 'createdBy', 'created_by']) &&
+          (!(request.resource.data.status in ['authorized', 'executing']) ||
+           (resource.data.status == request.resource.data.status) ||
+           isOwnerOrAdmin(businessId));
+        // Deletion restricted to owner and admin
+        allow delete: if isOwnerOrAdmin(businessId);
+      }
+
+      // 11. Immutable Audit Logs
+      match /audit_logs/{logId} {
+        // Audit logs: readable only by owner and admin
+        allow read: if isOwnerOrAdmin(businessId);
+        // Any authenticated member can append an audit entry
+        allow create: if isMember(businessId) && isValidAuditLog(request.resource.data);
+        // Immutable audit trail: modification and deletion strictly denied
+        allow update, delete: if false;
+      }
+    }
+
+    // 12. Early Access Leads
+    match /early_access_leads/{leadId} {
+      // Public lead submission: write-only capture for prospective leads
+      allow create: if isValidLead(request.resource.data);
+      // Read, update, and delete are strictly denied to all client SDKs
+      allow read, update, delete: if false;
+    }
+
+    // 13. Default Deny Catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

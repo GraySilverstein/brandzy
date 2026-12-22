@@ -1,0 +1,256 @@
+/* Campaign Analytics — Quiet Institutional Luxury.
+   Obsidian ground, platinum numerals, hairline rules. No charting: the data is
+   presented as stat cards plus one restrained table. */
+
+.campaign-analytics {
+  --ca-ground: #100708;
+  --ca-ground-deep: #050505;
+  --ca-platinum: #f1f0cc;
+  --ca-platinum-muted: #e8e8e8;
+  --ca-rule: rgba(241, 240, 204, 0.14);
+
+  margin: 0 0 26px;
+  padding: 24px 26px 20px;
+  border: 1px solid var(--ca-rule);
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 140% at 88% -20%, rgba(241, 240, 204, 0.05) 0%, transparent 60%),
+    linear-gradient(180deg, var(--ca-ground) 0%, var(--ca-ground-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(241, 240, 204, 0.07), 0 16px 36px rgba(0, 0, 0, 0.4);
+  color: var(--ca-platinum-muted);
+}
+
+.campaign-analytics-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ca-rule);
+}
+
+.campaign-analytics-eyebrow {
+  display: block;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  font-weight: 600;
+  letter-spacing: var(--talos-tracking-eyebrow);
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.55);
+  margin-bottom: 8px;
+}
+
+.campaign-analytics-title {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", var(--talos-font-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--ca-platinum);
+}
+
+.campaign-analytics-subtitle {
+  margin: 0;
+  max-width: 66ch;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-small);
+  line-height: var(--talos-leading-body);
+  color: rgba(232, 232, 232, 0.64);
+}
+
+.campaign-analytics-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.campaign-analytics-seal {
+  padding: 5px 12px;
+  border: 1px solid var(--ca-rule);
+  border-radius: 9999px;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  letter-spacing: var(--talos-tracking-label);
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.7);
+  white-space: nowrap;
+}
+
+.campaign-analytics-refresh {
+  height: 30px;
+  border-color: rgba(241, 240, 204, 0.22);
+  color: var(--ca-platinum-muted);
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.campaign-analytics-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.campaign-analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  padding: 20px 0 18px;
+}
+
+.campaign-analytics-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+.campaign-analytics-card-label {
+  font-family: "Inter", var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.58);
+}
+
+.campaign-analytics-card-value {
+  font-family: "Cormorant Garamond", var(--talos-font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ca-platinum);
+  font-variant-numeric: tabular-nums;
+}
+
+.campaign-analytics-card-hint {
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-micro);
+  color: rgba(232, 232, 232, 0.42);
+}
+
+.campaign-analytics-empty,
+.campaign-analytics-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  border-left-width: 2px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-meta);
+  color: rgba(232, 232, 232, 0.66);
+  margin-bottom: 16px;
+}
+
+.campaign-analytics-empty strong,
+.campaign-analytics-notice strong {
+  font-size: var(--talos-text-caption);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.85);
+}
+
+.campaign-analytics-empty code,
+.campaign-analytics-notice code {
+  font-size: var(--talos-text-micro);
+  color: rgba(241, 240, 204, 0.8);
+}
+
+.campaign-analytics-notice.error {
+  border-left-color: #b4534a;
+}
+
+.campaign-analytics-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(241, 240, 204, 0.1);
+  border-radius: 8px;
+}
+
+.campaign-analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--talos-font-body);
+  font-size: var(--talos-text-meta);
+}
+
+.campaign-analytics-caption {
+  caption-side: top;
+  padding: 12px 14px 10px;
+  text-align: left;
+  font-size: var(--talos-text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(232, 232, 232, 0.42);
+  border-bottom: 1px solid rgba(241, 240, 204, 0.08);
+}
+
+.campaign-analytics-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: var(--talos-text-micro);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(241, 240, 204, 0.5);
+  border-bottom: 1px solid rgba(241, 240, 204, 0.1);
+  white-space: nowrap;
+}
+
+.campaign-analytics-table td {
+  padding: 11px 14px;
+  color: rgba(232, 232, 232, 0.82);
+  border-bottom: 1px solid rgba(241, 240, 204, 0.06);
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+
+.campaign-analytics-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.campaign-analytics-table tbody tr:hover td {
+  background: rgba(241, 240, 204, 0.03);
+}
+
+.campaign-analytics-subject {
+  display: block;
+  color: var(--ca-platinum-muted);
+}
+
+.campaign-analytics-id {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--talos-text-micro);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.36);
+}
+
+@media (max-width: 1180px) {
+  .campaign-analytics-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .campaign-analytics {
+    padding: 20px 16px 16px;
+  }
+
+  .campaign-analytics-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .campaign-analytics-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

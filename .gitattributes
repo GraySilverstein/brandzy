@@ -1,0 +1,8 @@
+# Talos line-ending policy.
+#
+# Why: server/src/db/migrations.ts validates each migration by SHA-256 of its
+# raw bytes. A Windows checkout that converts a migration to CRLF changes those
+# bytes, so the API refuses to boot with a "checksum mismatch" even though the
+# SQL is identical (observed with 039_research_evidence.sql). SQL migrations
+# must always check out with LF so committed checksums verify on every OS.
+*.sql text eol=lf

@@ -1,0 +1,61 @@
+node_modules
+dist
+dist-ssr
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+reference-tandjung-sari.html
+
+# Secrets: never commit real environment files or service-account keys
+.env
+.env.*
+!.env.example
+*.pem
+serviceAccountKey.json
+
+# Local databases contain users, sessions and credentials
+*.db
+*.db-wal
+*.db-shm
+data/
+backups/
+
+# One-off local repair scripts and scratch output
+scratch/
+
+# Agent workspace and local chat attachments (never commit)
+.opencode/
+.agent/
+
+# Additional secrets and credentials
+*service-account*.json
+*firebase-adminsdk*.json
+*.key
+*.p12
+*.pfx
+
+# SQLite variants and backups
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.bak
+
+# Test and generated artifacts
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+# Local run artifacts: process ids, dev-server output, ad-hoc probe scripts
+tsconfig.tsbuildinfo
+logs/
+# Agent/chat attachment cache
+.cloud-attachments/

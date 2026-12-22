@@ -1,0 +1,440 @@
+/* =========================================================
+   GOVERNANCE & COMPLIANCE WORKSPACE VIEW
+   Uses the Talos design tokens and existing panel/button
+   classes; adds only layout and status-chip styling.
+   ========================================================= */
+
+.talos-gov-jurisdiction {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--talos-surface-light);
+  border: 1px solid rgba(213, 208, 200, 0.28);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+
+.talos-gov-banner {
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: rgba(213, 208, 200, 0.1);
+  border: 1px solid rgba(213, 208, 200, 0.35);
+  color: var(--talos-ivory);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.talos-gov-banner--error {
+  background: rgba(255, 157, 157, 0.08);
+  border-color: rgba(255, 157, 157, 0.35);
+  color: #ff9d9d;
+}
+
+.talos-gov-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.talos-gov-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid rgba(237, 229, 216, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.talos-gov-stat__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.55);
+}
+
+.talos-gov-stat__value {
+  font-family: var(--talos-font-display);
+  font-size: 1.5rem;
+  color: var(--pw-white);
+}
+
+.talos-gov-stat__value--small {
+  font-size: 0.88rem;
+  font-family: var(--font-body);
+  color: rgba(237, 229, 216, 0.8);
+}
+
+.talos-gov-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.talos-gov-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.talos-gov-muted {
+  font-size: 12px;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+.talos-gov-empty {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.6);
+  margin: 0;
+}
+
+.talos-gov-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.talos-gov-finding {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid rgba(237, 229, 216, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.talos-gov-finding:hover,
+.talos-gov-finding.is-active {
+  border-color: rgba(213, 208, 200, 0.45);
+  background: rgba(213, 208, 200, 0.07);
+}
+
+.talos-gov-finding__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.talos-gov-finding__body strong {
+  font-size: 13.5px;
+  color: var(--pw-white);
+}
+
+.talos-gov-finding__body span {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(237, 229, 216, 0.68);
+}
+
+.talos-gov-finding__meta {
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+  color: rgba(237, 229, 216, 0.45) !important;
+}
+
+.talos-gov-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(237, 229, 216, 0.25);
+  color: rgba(237, 229, 216, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.talos-gov-chip--compliant {
+  border-color: rgba(213, 208, 200, 0.5);
+  color: var(--talos-surface-light);
+}
+
+.talos-gov-chip--needs_review {
+  border-color: rgba(237, 229, 216, 0.4);
+  color: rgba(237, 229, 216, 0.85);
+}
+
+.talos-gov-chip--high_risk {
+  border-color: rgba(255, 157, 157, 0.5);
+  color: #ff9d9d;
+}
+
+.talos-gov-chip--not_applicable,
+.talos-gov-chip--not_assessed {
+  border-color: rgba(237, 229, 216, 0.2);
+  color: rgba(237, 229, 216, 0.6);
+}
+
+.talos-gov-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.talos-gov-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: rgba(237, 229, 216, 0.75);
+}
+
+.talos-gov-field select,
+.talos-gov-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--pw-white);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(237, 229, 216, 0.16);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.talos-gov-field select:focus-visible,
+.talos-gov-field textarea:focus-visible {
+  outline: none;
+  border-color: rgba(213, 208, 200, 0.5);
+}
+
+.talos-gov-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+.talos-gov-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.talos-gov-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(237, 229, 216, 0.8);
+}
+
+.talos-gov-checkbox input {
+  accent-color: var(--talos-surface-light);
+}
+
+.talos-gov-disclaimer {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: rgba(237, 229, 216, 0.45);
+}
+
+.talos-gov-footer-note {
+  margin-top: 22px;
+}
+
+.talos-gov-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.talos-gov-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(237, 229, 216, 0.7);
+}
+
+.talos-gov-subhead {
+  margin: 6px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.55);
+  font-weight: 600;
+}
+
+.talos-gov-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid rgba(213, 208, 200, 0.45);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pw-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.talos-gov-quote cite {
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.5);
+}
+
+.talos-gov-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+}
+
+.talos-gov-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.talos-gov-meta dt {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 216, 0.45);
+}
+
+.talos-gov-meta dd {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(237, 229, 216, 0.85);
+}
+
+.talos-gov-action {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.85);
+}
+
+.talos-gov-citation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid rgba(237, 229, 216, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.028);
+}
+
+.talos-gov-citation__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--pw-white);
+}
+
+.talos-gov-citation__ref,
+.talos-gov-citation__meta {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.6);
+}
+
+.talos-gov-citation__meta a,
+.talos-gov-library__link {
+  color: var(--talos-surface-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(213, 208, 200, 0.4);
+}
+
+.talos-gov-interpretation {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.78);
+}
+
+.talos-gov-limitations {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(237, 229, 216, 0.55);
+}
+
+.talos-gov-review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.talos-gov-audit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(237, 229, 216, 0.72);
+}
+
+.talos-gov-audit li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.talos-gov-library {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.talos-gov-library__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid rgba(237, 229, 216, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.talos-gov-library__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--pw-white);
+}
+
+@media (max-width: 1100px) {
+  .talos-gov-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
