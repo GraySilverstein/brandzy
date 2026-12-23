@@ -1,6 +1,5 @@
-// REFERENCE header account control on the @theme tokens: "Log in" for a visitor; account
-// link + log-out for a member. Correct and complete; per the skill's model you design your
-// own on useMember. Mount client:only="react" — it reads browser session state.
+// Header account control styled for Brandzy's floating pill navigation.
+// Mount client:only="react" — it reads browser Wix Members session state.
 import type { ComponentType, ReactNode } from "react";
 import { useMember } from "../../hooks/members/useMember";
 
@@ -30,7 +29,7 @@ export default function MemberMenu({
   if (loading) {
     return (
       <span
-        className="inline-block h-8 w-16 animate-pulse rounded-control bg-secondary"
+        className="inline-block h-9 w-[86px] animate-pulse rounded-full bg-white/10"
         aria-hidden="true"
       />
     );
@@ -38,38 +37,38 @@ export default function MemberMenu({
 
   if (!loggedIn) {
     return (
-      <a
-        href="/login"
-        className="rounded-control bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-      >
-        Log in
+      <a href="/login" className="brandzy-btn-primary brandzy-btn-nav">
+        <span>Log in</span>
+        <svg className="bz-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </a>
     );
   }
 
   return (
-    <span className="flex items-center gap-3">
+    <span className="flex items-center gap-2">
       <LinkComponent
         href={accountHref}
-        className="flex items-center gap-2 text-sm font-medium text-foreground no-underline transition-colors hover:text-muted-foreground"
+        className="flex h-9 items-center gap-2 rounded-full border border-white/14 bg-white/[0.06] pl-1.5 pr-3.5 text-[13px] font-medium text-white no-underline transition-colors hover:border-white/30 hover:bg-white/10"
       >
         {member?.photoUrl ? (
           <img
             src={member.photoUrl}
             alt=""
-            className="h-7 w-7 rounded-full object-cover"
+            className="h-6 w-6 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D5D0C8] text-[11px] font-bold text-[#050407]">
             {(member?.displayName ?? "M").slice(0, 1).toUpperCase()}
           </span>
         )}
-        {member?.displayName ?? "My account"}
+        <span className="max-w-[110px] truncate">{member?.displayName ?? "Account"}</span>
       </LinkComponent>
       <button
         type="button"
         onClick={() => void logout()}
-        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="h-9 cursor-pointer rounded-full px-3 text-[13px] font-medium text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white"
       >
         Log out
       </button>

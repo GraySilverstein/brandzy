@@ -8,25 +8,25 @@ export default function PlanDetailView({ plan }: { plan: PlanDetail }) {
   return (
     <div>
       <p>
-        <span className="text-4xl font-bold tracking-tight text-foreground">{plan.price}</span>
-        {plan.billing && <span className="ml-2 text-muted-foreground">{plan.billing}</span>}
-        {plan.duration && <span className="text-muted-foreground"> · valid {plan.duration}</span>}
+        <span className="font-heading text-4xl font-bold tracking-tight text-white">{plan.price}</span>
+        {plan.billing && <span className="ml-2 text-white/60">{plan.billing}</span>}
+        {plan.duration && <span className="text-white/60"> · valid {plan.duration}</span>}
       </p>
       {/* Fees are part of the price — under it, before the CTA, never hidden. */}
       {plan.fees.map((fee) => (
-        <p key={fee.name + fee.amount} className="mt-1 text-sm text-muted-foreground">
+        <p key={fee.name + fee.amount} className="mt-1 text-sm text-white/60">
           + {fee.amount} {fee.name}
         </p>
       ))}
       {plan.freeTrialDays !== null && (
-        <p className="mt-1 text-sm text-muted-foreground">{plan.freeTrialDays}-day free trial</p>
+        <p className="mt-1 text-sm text-white/60">{plan.freeTrialDays}-day free trial</p>
       )}
 
       {plan.perks.length > 0 && (
         <ul className="mt-6 space-y-2.5">
           {plan.perks.map((perk) => (
-            <li key={perk} className="flex gap-2 text-sm text-foreground">
-              <span className="text-muted-foreground" aria-hidden="true">
+            <li key={perk} className="flex gap-2.5 text-sm text-white/85">
+              <span className="text-[#EDE5D8]" aria-hidden="true">
                 ✓
               </span>
               <span>{perk}</span>
@@ -35,16 +35,16 @@ export default function PlanDetailView({ plan }: { plan: PlanDetail }) {
         </ul>
       )}
 
-      <div className="mt-6">
-        <SubscribeButton plan={plan} className="rounded-control bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50">
+      <div className="mt-8">
+        <SubscribeButton plan={plan} className="brandzy-btn-primary h-12 px-8 text-sm">
           {plan.free ? "Get this plan" : `Subscribe · ${plan.price}`}
         </SubscribeButton>
       </div>
 
       {plan.termsAndConditions && (
-        <div className="mt-10 border-t border-border pt-5">
+        <div className="mt-10 border-t border-white/12 pt-5">
           <p className="eyebrow">Terms &amp; conditions</p>
-          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-white/60">
             {plan.termsAndConditions}
           </p>
         </div>

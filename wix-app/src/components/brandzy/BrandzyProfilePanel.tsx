@@ -99,7 +99,10 @@ export default function BrandzyProfilePanel({
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       <form onSubmit={saveProfile} className="brandzy-glass space-y-4 rounded-2xl p-6 lg:col-span-7">
-        <h2 className="text-xl font-medium text-[#EDE5D8]">Business Profile</h2>
+        <div>
+          <p className="eyebrow">Tenant Profile</p>
+          <h2 className="mt-1.5 text-xl font-semibold text-white">Business Profile</h2>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <input required value={brandName} onChange={(e) => setBrandName(e.target.value)} placeholder="Brand name" className="brandzy-input" />
           <input type="url" value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://yourbrand.com" className="brandzy-input" />
@@ -114,7 +117,7 @@ export default function BrandzyProfilePanel({
 
       <div className="space-y-6 lg:col-span-5">
         <form onSubmit={generateStrategy} className="brandzy-glass-soft space-y-3 rounded-2xl p-6">
-          <h3 className="text-lg font-medium text-[#EDE5D8]">90-Day Strategy Generator</h3>
+          <h3 className="text-lg font-semibold text-white">90-Day Strategy Generator</h3>
           <textarea required rows={2} value={strategyObjective} onChange={(e) => setStrategyObjective(e.target.value)} placeholder="Primary 90-day growth objective" className="brandzy-input" />
           <button type="submit" disabled={busy === "strategy"} className="brandzy-btn-primary text-sm">
             {busy === "strategy" ? "Generating…" : "Generate Strategy Brief"}
@@ -122,17 +125,17 @@ export default function BrandzyProfilePanel({
         </form>
 
         <form onSubmit={transcribeVoice} className="brandzy-glass-soft space-y-3 rounded-2xl p-6">
-          <h3 className="text-lg font-medium text-[#EDE5D8]">Voice Note (Sarvam Auto-Detect)</h3>
-          <p className="text-xs text-[#A6A096]">Supports English, Hindi & Indian code-switching without pre-selecting language.</p>
+          <h3 className="text-lg font-semibold text-white">Voice Note (Sarvam Auto-Detect)</h3>
+          <p className="text-xs text-white/60">Supports English, Hindi &amp; Indian code-switching without pre-selecting language.</p>
           <input type="file" accept="audio/*" onChange={(e) => setVoiceFile(e.target.files?.[0] || null)} className="brandzy-input text-xs" />
-          <label className="flex items-start gap-2 text-xs text-[#D9D3C7]">
-            <input type="checkbox" checked={voiceConsent} onChange={(e) => setVoiceConsent(e.target.checked)} className="mt-0.5" />
+          <label className="flex items-start gap-2 text-xs text-white/80">
+            <input type="checkbox" checked={voiceConsent} onChange={(e) => setVoiceConsent(e.target.checked)} className="mt-0.5 accent-[#D5D0C8]" />
             <span>I consent to sending this audio clip for server-side transcription via Sarvam AI.</span>
           </label>
           <button type="submit" disabled={!voiceFile || busy === "voice"} className="brandzy-btn-secondary text-sm">
             {busy === "voice" ? "Transcribing…" : "Transcribe Audio"}
           </button>
-          {voiceResult && <p className="rounded-lg bg-white/5 p-3 text-xs text-[#EDE5D8]">{voiceResult}</p>}
+          {voiceResult && <p className="rounded-xl border border-white/10 bg-black/40 p-3 text-xs text-[#EDE5D8]">{voiceResult}</p>}
         </form>
       </div>
     </div>

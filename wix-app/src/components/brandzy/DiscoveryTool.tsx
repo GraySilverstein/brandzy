@@ -72,17 +72,17 @@ export default function DiscoveryTool() {
       >
         <div>
           <p className="eyebrow">Step 1 · Public Diagnostic</p>
-          <h2 className="mt-2 text-2xl font-medium text-[#EDE5D8]">
+          <h2 className="mt-2 text-2xl font-medium text-white">
             Tell Brandzy about your business
           </h2>
-          <p className="mt-1 text-sm text-[#A6A096]">
+          <p className="mt-1 text-sm text-white/65">
             Deterministic readiness scoring persisted to Wix Data CMS (`BrandzyDiscoveryReports`).
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm">
-            <span className="mb-1.5 block text-[#D9D3C7]">Brand name *</span>
+            <span className="mb-1.5 block text-white/80">Brand name *</span>
             <input
               type="text"
               required
@@ -95,7 +95,7 @@ export default function DiscoveryTool() {
           </label>
 
           <label className="block text-sm">
-            <span className="mb-1.5 block text-[#D9D3C7]">Website URL</span>
+            <span className="mb-1.5 block text-white/80">Website URL</span>
             <input
               type="url"
               value={websiteUrl}
@@ -108,7 +108,7 @@ export default function DiscoveryTool() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm">
-            <span className="mb-1.5 block text-[#D9D3C7]">Industry</span>
+            <span className="mb-1.5 block text-white/80">Industry</span>
             <select
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
@@ -125,7 +125,7 @@ export default function DiscoveryTool() {
           </label>
 
           <label className="block text-sm">
-            <span className="mb-1.5 block text-[#D9D3C7]">Monthly revenue band</span>
+            <span className="mb-1.5 block text-white/80">Monthly revenue band</span>
             <select
               value={monthlyRevenueBand}
               onChange={(e) => setMonthlyRevenueBand(e.target.value)}
@@ -140,7 +140,7 @@ export default function DiscoveryTool() {
         </div>
 
         <label className="block text-sm">
-          <span className="mb-1.5 block text-[#D9D3C7]">Primary growth channel</span>
+          <span className="mb-1.5 block text-white/80">Primary growth channel</span>
           <select
             value={primaryChannel}
             onChange={(e) => setPrimaryChannel(e.target.value)}
@@ -155,7 +155,7 @@ export default function DiscoveryTool() {
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1.5 block text-[#D9D3C7]">Primary 90-day objective *</span>
+          <span className="mb-1.5 block text-white/80">Primary 90-day objective *</span>
           <textarea
             required
             minLength={5}
@@ -186,25 +186,25 @@ export default function DiscoveryTool() {
         {!report ? (
           <div className="space-y-4">
             <p className="eyebrow">Diagnostic Output</p>
-            <h3 className="text-xl font-medium text-[#EDE5D8]">
+            <h3 className="text-xl font-semibold text-white">
               Deterministic readiness scorecard
             </h3>
-            <p className="text-sm text-[#A6A096]">
+            <p className="text-sm text-white/65">
               Submit the form to calculate a deterministic score across web presence,
               retention discipline, pricing evidence, and compliance readiness.
             </p>
-            <div className="space-y-2.5 pt-4 text-sm text-[#D9D3C7]">
-              <div className="flex items-center justify-between border-b border-border/60 pb-2">
+            <div className="space-y-3 pt-4 text-sm text-white/80">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <span>Persistence</span>
-                <span className="text-[#C6A47E]">Wix Data CMS</span>
+                <span className="text-[#EDE5D8]">Wix Data CMS</span>
               </div>
-              <div className="flex items-center justify-between border-b border-border/60 pb-2">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <span>Approval Gate</span>
-                <span className="text-[#C6A47E]">Owner-verified</span>
+                <span className="text-[#EDE5D8]">Owner-verified</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>Privacy</span>
-                <span className="text-[#C6A47E]">Tenant-scoped reads</span>
+                <span className="text-[#EDE5D8]">Tenant-scoped reads</span>
               </div>
             </div>
           </div>
@@ -213,41 +213,60 @@ export default function DiscoveryTool() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="eyebrow">Saved Report</p>
-                <h3 className="mt-1 text-xl font-medium text-[#EDE5D8]">
+                <h3 className="mt-1 text-xl font-semibold text-white">
                   {report.brandName}
                 </h3>
               </div>
-              <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border border-[#C6A47E]/50 bg-[#987654]/15">
-                <span className="text-xl font-bold text-[#EDE5D8]">
+              <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-full border border-white/20 bg-white/[0.06]">
+                <span className="font-heading text-xl font-bold text-white">
                   {report.readinessScore}
                 </span>
-                <span className="text-[10px] uppercase tracking-wider text-[#C6A47E]">
+                <span className="text-[10px] uppercase tracking-wider text-white/55">
                   /100
                 </span>
               </div>
             </div>
 
+            {report.extractedSignals && (
+              <div className="flex flex-wrap gap-2">
+                <span className={`rounded-full border px-2.5 py-0.5 text-[11px] ${report.extractedSignals.reachable ? "border-[#1f832e]/50 bg-[#1f832e]/15 text-emerald-200" : "border-white/14 bg-white/[0.04] text-white/60"}`}>
+                  {report.extractedSignals.reachable ? "Site reachable" : "Site unreachable"}
+                </span>
+                {report.extractedSignals.hasPricingSignals && (
+                  <span className="rounded-full border border-white/14 bg-white/[0.05] px-2.5 py-0.5 text-[11px] text-[#EDE5D8]">Pricing detected</span>
+                )}
+                {report.extractedSignals.hasComplianceLinks && (
+                  <span className="rounded-full border border-white/14 bg-white/[0.05] px-2.5 py-0.5 text-[11px] text-[#EDE5D8]">Compliance links</span>
+                )}
+                {report.extractedSignals.detectedCurrencies?.map((c) => (
+                  <span key={c} className="rounded-full border border-white/14 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-white/75">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            )}
+
             <div className="space-y-3">
               {report.findings.map((f, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-border/80 bg-[#050407]/55 p-3.5"
+                  className="rounded-xl border border-white/10 bg-black/40 p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#EDE5D8]">
+                    <span className="text-sm font-semibold text-white">
                       {f.area}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                         f.status === "strong"
-                          ? "bg-emerald-950/70 text-emerald-300 border border-emerald-500/30"
-                          : "bg-amber-950/70 text-amber-200 border border-amber-500/30"
+                          ? "border border-[#1f832e]/45 bg-[#1f832e]/15 text-emerald-300"
+                          : "border border-white/15 bg-white/[0.06] text-[#EDE5D8]"
                       }`}
                     >
                       {f.status}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A6A096]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">
                     {f.note}
                   </p>
                 </div>

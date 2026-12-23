@@ -203,10 +203,10 @@ function WorkspaceInner() {
       <div className="brandzy-glass flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
         <div>
           <p className="eyebrow">Phase 3 Command Workspace</p>
-          <h1 className="mt-1 text-2xl font-medium text-[#EDE5D8] sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-medium text-white sm:text-3xl">
             {orgSettings?.name || `Welcome${member?.displayName ? `, ${member.displayName}` : ""}`}
           </h1>
-          <p className="mt-1 text-xs text-[#A6A096]">
+          <p className="mt-1 text-xs text-white/60">
             Verified org membership · {entitlements?.planTier || "discovery_free"} · {entitlements?.role || "member"} · 23 Wix Data collections
           </p>
         </div>
@@ -215,17 +215,15 @@ function WorkspaceInner() {
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="bz-tab-strip" role="tablist" aria-label="Workspace sections">
         {tabs.map((t) => (
           <button
             key={t.key}
             type="button"
+            role="tab"
+            aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              tab === t.key
-                ? "bg-[#EDE5D8] text-[#0B0A0D]"
-                : "border border-border bg-[#050407]/50 text-[#A6A096] hover:text-[#EDE5D8]"
-            }`}
+            className={`bz-tab${tab === t.key ? " is-active" : ""}`}
           >
             {t.label}
           </button>
@@ -233,7 +231,7 @@ function WorkspaceInner() {
       </div>
 
       {notice && (
-        <div className="rounded-xl border border-[#C6A47E]/40 bg-[#987654]/15 px-4 py-3 text-sm text-[#EDE5D8]">
+        <div className="rounded-xl border border-white/20 bg-white/[0.06] px-4 py-3 text-sm text-white">
           {notice}
         </div>
       )}
@@ -253,24 +251,24 @@ function WorkspaceInner() {
               { label: "AI Credits", value: intelligence?.creditBalance ?? 0, sub: `Gemini: ${intelligence?.providers?.gemini?.configured ? "ready" : "unset"}` },
             ].map((s) => (
               <div key={s.label} className="brandzy-glass-soft rounded-2xl p-5">
-                <p className="text-xs uppercase tracking-widest text-[#C6A47E]">{s.label}</p>
-                <p className="mt-2 text-3xl font-bold text-[#EDE5D8]">{s.value}</p>
-                <p className="mt-1 text-xs text-[#A6A096]">{s.sub}</p>
+                <p className="text-xs uppercase tracking-widest text-white/55">{s.label}</p>
+                <p className="mt-2 text-3xl font-bold text-white">{s.value}</p>
+                <p className="mt-1 text-xs text-white/60">{s.sub}</p>
               </div>
             ))}
           </div>
           <div className="brandzy-glass-soft grid gap-4 rounded-2xl p-6 md:grid-cols-3 text-sm">
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#C6A47E]">Discovery Reports</p>
-              <p className="mt-1 text-[#EDE5D8]">{reports.length} saved</p>
+              <p className="text-xs uppercase tracking-wider text-white/55">Discovery Reports</p>
+              <p className="mt-1 text-white">{reports.length} saved</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#C6A47E]">Governance Ledger</p>
-              <p className="mt-1 text-[#EDE5D8]">{govRecords.length} hashed record(s)</p>
+              <p className="text-xs uppercase tracking-wider text-white/55">Governance Ledger</p>
+              <p className="mt-1 text-white">{govRecords.length} hashed record(s)</p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#C6A47E]">Nemotron Critic</p>
-              <p className="mt-1 text-[#EDE5D8]">{intelligence?.providers?.nemotronCritic?.enabled ? "Enabled" : "Disabled (opt-in)"}</p>
+              <p className="text-xs uppercase tracking-wider text-white/55">Nemotron Critic</p>
+              <p className="mt-1 text-white">{intelligence?.providers?.nemotronCritic?.enabled ? "Enabled" : "Disabled (opt-in)"}</p>
             </div>
           </div>
         </div>
@@ -287,23 +285,23 @@ function WorkspaceInner() {
         <div className="brandzy-glass space-y-4 rounded-2xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-xl font-medium text-[#EDE5D8]">Business Brain</h2>
-              <p className="text-xs text-[#A6A096]">
+              <h2 className="text-xl font-medium text-white">Business Brain</h2>
+              <p className="text-xs text-white/60">
                 Gemini orchestration via Wix Secrets Manager · Polling transport over `BrandzyConversations`
               </p>
             </div>
-            <span className="rounded-full border border-[#C6A47E]/35 px-3 py-1 text-[11px] uppercase text-[#C6A47E]">
+            <span className="rounded-full border border-white/18 px-3 py-1 text-[11px] uppercase text-white/55">
               {intelligence?.providers?.gemini?.configured ? "Gemini Ready" : "Key Unset"}
             </span>
           </div>
-          <div className="max-h-80 space-y-3 overflow-y-auto rounded-xl border border-border/70 bg-[#050407]/55 p-4">
+          <div className="max-h-80 space-y-3 overflow-y-auto rounded-xl border border-white/10 bg-black/40 p-4">
             {!activeConv?.messages?.length ? (
-              <p className="text-sm text-[#A6A096]">Ask a strategic question grounded in your workspace records.</p>
+              <p className="text-sm text-white/60">Ask a strategic question grounded in your workspace records.</p>
             ) : (
               activeConv.messages.map((m: any, i: number) => (
-                <div key={i} className={`rounded-xl px-4 py-3 text-sm ${m.role === "user" ? "ml-auto max-w-[85%] bg-[#987654]/20 border border-[#C6A47E]/30" : "mr-auto max-w-[90%] bg-white/5 border border-border/60"}`}>
-                  <p className="mb-1 text-[10px] uppercase tracking-wider text-[#A6A096]">{m.role}{m.provider ? ` · ${m.provider}` : ""}</p>
-                  <p className="text-[#EDE5D8]">{m.text}</p>
+                <div key={i} className={`rounded-xl px-4 py-3 text-sm ${m.role === "user" ? "ml-auto max-w-[85%] bg-white/[0.08] border border-white/18" : "mr-auto max-w-[90%] bg-white/5 border border-white/8"}`}>
+                  <p className="mb-1 text-[10px] uppercase tracking-wider text-white/60">{m.role}{m.provider ? ` · ${m.provider}` : ""}</p>
+                  <p className="text-white">{m.text}</p>
                 </div>
               ))
             )}
@@ -334,7 +332,7 @@ function WorkspaceInner() {
               return "Campaign drafted in pending_review.";
             });
           }} className="brandzy-glass space-y-4 rounded-2xl p-6 lg:col-span-5">
-            <h2 className="text-xl font-medium text-[#EDE5D8]">Draft Campaign Plan</h2>
+            <h2 className="text-xl font-medium text-white">Draft Campaign Plan</h2>
             <input required value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} placeholder="Campaign title" className="brandzy-input" />
             <div className="grid gap-3 sm:grid-cols-2">
               <select value={campaignChannel} onChange={(e) => setCampaignChannel(e.target.value)} className="brandzy-input">
@@ -348,19 +346,19 @@ function WorkspaceInner() {
 
           <div className="space-y-3 lg:col-span-7">
             {campaigns.length === 0 ? (
-              <div className="brandzy-glass-soft rounded-2xl p-6 text-sm text-[#A6A096]">No campaigns yet.</div>
+              <div className="brandzy-glass-soft rounded-2xl p-6 text-sm text-white/60">No campaigns yet.</div>
             ) : campaigns.map((c) => (
               <div key={c.id} className="brandzy-glass-soft rounded-2xl p-5">
                 <div className="flex flex-wrap justify-between gap-2">
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-[#C6A47E]">{c.channel} · v{c.planVersion}</p>
-                    <h3 className="text-lg font-medium text-[#EDE5D8]">{c.title}</h3>
-                    <p className="text-sm text-[#A6A096]">{c.objective}</p>
+                    <p className="text-xs uppercase tracking-wider text-white/55">{c.channel} · v{c.planVersion}</p>
+                    <h3 className="text-lg font-medium text-white">{c.title}</h3>
+                    <p className="text-sm text-white/60">{c.objective}</p>
                   </div>
-                  <span className="rounded-full border border-border px-3 py-1 text-xs uppercase text-[#EDE5D8] h-fit">{c.approvalStatus}</span>
+                  <span className="rounded-full border border-white/12 px-3 py-1 text-xs uppercase text-white h-fit">{c.approvalStatus}</span>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3">
-                  <span className="text-sm text-[#D9D3C7]">₹{Math.round((c.budgetMinor || 0) / 100).toLocaleString("en-IN")}</span>
+                <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3">
+                  <span className="text-sm text-white/80">₹{Math.round((c.budgetMinor || 0) / 100).toLocaleString("en-IN")}</span>
                   <div className="flex gap-2">
                     {c.approvalStatus !== "approved" && (
                       <button type="button" onClick={() => handleAction(c.id, async () => { await postJson("/api/campaigns", { id: c.id, action: "approve" }, "PATCH"); return "Campaign approved."; })} className="brandzy-btn-primary px-3 py-1 text-xs">Approve</button>
@@ -378,8 +376,8 @@ function WorkspaceInner() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <form onSubmit={handleMediaUpload} className="brandzy-glass space-y-3 rounded-2xl p-6">
-              <h2 className="text-lg font-medium text-[#EDE5D8]">Upload to Wix Media Manager</h2>
-              <p className="text-xs text-[#A6A096]">Direct upload via `@wix/media` `generateFileUploadUrl` (max 10 MB, no binaries in CMS).</p>
+              <h2 className="text-lg font-medium text-white">Upload to Wix Media Manager</h2>
+              <p className="text-xs text-white/60">Direct upload via `@wix/media` `generateFileUploadUrl` (max 10 MB, no binaries in CMS).</p>
               <input value={assetTitle} onChange={(e) => setAssetTitle(e.target.value)} placeholder="Asset title" className="brandzy-input" />
               <input type="file" onChange={(e) => setUploadFile(e.target.files?.[0] || null)} className="brandzy-input text-xs" />
               <button type="submit" disabled={!uploadFile || busy === "upload"} className="brandzy-btn-primary text-sm">Upload File</button>
@@ -392,25 +390,25 @@ function WorkspaceInner() {
                 return "Creative copy draft saved in pending_review.";
               });
             }} className="brandzy-glass-soft space-y-3 rounded-2xl p-6">
-              <h3 className="text-base font-medium text-[#EDE5D8]">Draft Ad Copy</h3>
+              <h3 className="text-base font-medium text-white">Draft Ad Copy</h3>
               <textarea required rows={3} value={assetCopy} onChange={(e) => setAssetCopy(e.target.value)} placeholder="Campaign copy…" className="brandzy-input" />
               <button type="submit" disabled={busy === "copy"} className="brandzy-btn-secondary text-sm">Save Copy Draft</button>
             </form>
           </div>
           <div className="space-y-3 lg:col-span-7">
             {assets.length === 0 ? (
-              <div className="brandzy-glass-soft rounded-2xl p-6 text-sm text-[#A6A096]">No creative assets yet.</div>
+              <div className="brandzy-glass-soft rounded-2xl p-6 text-sm text-white/60">No creative assets yet.</div>
             ) : assets.map((a) => (
               <div key={a.id} className="brandzy-glass-soft rounded-2xl p-5">
                 <div className="flex justify-between gap-2">
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-[#C6A47E]">{a.assetType} · {a.provider}</p>
-                    <h3 className="text-base font-medium text-[#EDE5D8]">{a.title}</h3>
+                    <p className="text-xs uppercase tracking-wider text-white/55">{a.assetType} · {a.provider}</p>
+                    <h3 className="text-base font-medium text-white">{a.title}</h3>
                   </div>
-                  <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] uppercase">{a.approvalStatus}</span>
+                  <span className="rounded-full border border-white/12 px-2.5 py-0.5 text-[11px] uppercase">{a.approvalStatus}</span>
                 </div>
-                {a.copyText && <p className="mt-2 text-sm text-[#D9D3C7]">{a.copyText}</p>}
-                {a.mediaUrl && <a href={a.mediaUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-[#C6A47E] underline">Open Wix Media URL</a>}
+                {a.copyText && <p className="mt-2 text-sm text-white/80">{a.copyText}</p>}
+                {a.mediaUrl && <a href={a.mediaUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-white/55 underline">Open Wix Media URL</a>}
               </div>
             ))}
           </div>
@@ -427,7 +425,7 @@ function WorkspaceInner() {
               return "Product added to BrandzyProducts.";
             });
           }} className="brandzy-glass space-y-3 rounded-2xl p-6 lg:col-span-5">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">Add Product</h2>
+            <h2 className="text-lg font-medium text-white">Add Product</h2>
             <input required value={prodTitle} onChange={(e) => setProdTitle(e.target.value)} placeholder="Product title" className="brandzy-input" />
             <input value={prodSku} onChange={(e) => setProdSku(e.target.value)} placeholder="SKU" className="brandzy-input" />
             <div className="grid grid-cols-2 gap-3">
@@ -437,13 +435,13 @@ function WorkspaceInner() {
             <button type="submit" disabled={busy === "prod"} className="brandzy-btn-primary text-sm">Save Product</button>
           </form>
           <div className="space-y-3 lg:col-span-7">
-            {products.length === 0 ? <div className="brandzy-glass-soft rounded-2xl p-6 text-sm text-[#A6A096]">No products yet.</div> : products.map((p) => (
+            {products.length === 0 ? <div className="brandzy-glass-soft rounded-2xl p-6 text-sm text-white/60">No products yet.</div> : products.map((p) => (
               <div key={p.id} className="brandzy-glass-soft flex items-center justify-between rounded-2xl p-4">
                 <div>
-                  <p className="font-medium text-[#EDE5D8]">{p.title}</p>
-                  <p className="text-xs text-[#A6A096]">SKU: {p.sku || "—"} · Source: {p.source} · Stock: {p.inventoryQty}</p>
+                  <p className="font-medium text-white">{p.title}</p>
+                  <p className="text-xs text-white/60">SKU: {p.sku || "—"} · Source: {p.source} · Stock: {p.inventoryQty}</p>
                 </div>
-                <span className="font-semibold text-[#C6A47E]">₹{Math.round((p.priceMinor || 0) / 100).toLocaleString("en-IN")}</span>
+                <span className="font-semibold text-white/55">₹{Math.round((p.priceMinor || 0) / 100).toLocaleString("en-IN")}</span>
               </div>
             ))}
           </div>
@@ -453,14 +451,14 @@ function WorkspaceInner() {
       {tab === "briefs" && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h2 className="text-xl font-medium text-[#EDE5D8]">Growth Briefs</h2>
+            <h2 className="text-xl font-medium text-white">Growth Briefs</h2>
             <button type="button" disabled={busy === "brief"} onClick={() => handleAction("brief", async () => { await postJson("/api/brief", {}); return "Growth Brief assembled."; })} className="brandzy-btn-primary text-sm">Assemble Brief</button>
           </div>
           {briefs.map((b) => (
             <div key={b.id} className="brandzy-glass-soft rounded-2xl p-6 space-y-2">
-              <div className="flex justify-between"><h3 className="text-lg font-medium text-[#EDE5D8]">{b.title}</h3><span className="text-xs text-[#C6A47E]">{b.evidenceCount} evidence items</span></div>
-              <p className="text-sm text-[#D9D3C7]">{b.summary}</p>
-              <ul className="list-disc pl-5 text-sm text-[#A6A096]">{b.recommendations.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul>
+              <div className="flex justify-between"><h3 className="text-lg font-medium text-white">{b.title}</h3><span className="text-xs text-white/55">{b.evidenceCount} evidence items</span></div>
+              <p className="text-sm text-white/80">{b.summary}</p>
+              <ul className="list-disc pl-5 text-sm text-white/60">{b.recommendations.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -469,17 +467,17 @@ function WorkspaceInner() {
       {tab === "analytics" && (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-[#C6A47E]">Mirrored Orders</p><p className="mt-2 text-2xl font-bold">{analytics?.ordersCount ?? 0}</p></div>
-            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-[#C6A47E]">Total Revenue</p><p className="mt-2 text-2xl font-bold">₹{Math.round((analytics?.totalRevenueMinor || 0) / 100).toLocaleString("en-IN")}</p></div>
-            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-[#C6A47E]">Planned Ad Budget</p><p className="mt-2 text-2xl font-bold">₹{Math.round((analytics?.plannedBudgetMinor || 0) / 100).toLocaleString("en-IN")}</p></div>
-            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-[#C6A47E]">AI Tokens Used</p><p className="mt-2 text-2xl font-bold">{analytics?.totalAiTokens ?? 0}</p></div>
+            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-white/55">Mirrored Orders</p><p className="mt-2 text-2xl font-bold">{analytics?.ordersCount ?? 0}</p></div>
+            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-white/55">Total Revenue</p><p className="mt-2 text-2xl font-bold">₹{Math.round((analytics?.totalRevenueMinor || 0) / 100).toLocaleString("en-IN")}</p></div>
+            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-white/55">Planned Ad Budget</p><p className="mt-2 text-2xl font-bold">₹{Math.round((analytics?.plannedBudgetMinor || 0) / 100).toLocaleString("en-IN")}</p></div>
+            <div className="brandzy-glass-soft rounded-2xl p-5"><p className="text-xs uppercase text-white/55">AI Tokens Used</p><p className="mt-2 text-2xl font-bold">{analytics?.totalAiTokens ?? 0}</p></div>
           </div>
           <div className="brandzy-glass-soft rounded-2xl p-6 space-y-3">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">Scored Opportunities ({opportunities.length})</h2>
-            {opportunities.length === 0 ? <p className="text-sm text-[#A6A096]">Run a `reasoning_scheduled_scan` job to generate opportunities.</p> : opportunities.map((o) => (
-              <div key={o.id} className="rounded-xl border border-border/60 p-4">
-                <div className="flex justify-between"><span className="font-medium text-[#EDE5D8]">{o.title}</span><span className="text-xs text-[#C6A47E]">Score {o.priorityScore}</span></div>
-                <p className="mt-1 text-xs text-[#A6A096]">{o.rationale}</p>
+            <h2 className="text-lg font-medium text-white">Scored Opportunities ({opportunities.length})</h2>
+            {opportunities.length === 0 ? <p className="text-sm text-white/60">Run a `reasoning_scheduled_scan` job to generate opportunities.</p> : opportunities.map((o) => (
+              <div key={o.id} className="rounded-xl border border-white/8 p-4">
+                <div className="flex justify-between"><span className="font-medium text-white">{o.title}</span><span className="text-xs text-white/55">Score {o.priorityScore}</span></div>
+                <p className="mt-1 text-xs text-white/60">{o.rationale}</p>
               </div>
             ))}
           </div>
@@ -496,7 +494,7 @@ function WorkspaceInner() {
               return "Governance record hashed (SHA-256) and stored.";
             });
           }} className="brandzy-glass space-y-3 rounded-2xl p-6 lg:col-span-5">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">Log Governance Record</h2>
+            <h2 className="text-lg font-medium text-white">Log Governance Record</h2>
             <input required value={govTitle} onChange={(e) => setGovTitle(e.target.value)} placeholder="Assessment title" className="brandzy-input" />
             <select value={govType} onChange={(e) => setGovType(e.target.value)} className="brandzy-input">
               <option value="asci_disclosure">ASCI Disclosure</option><option value="dpdp_consent">DPDP Consent</option><option value="price_claim_check">Price Claim Check</option><option value="data_retention">Data Retention</option><option value="audit_event">Audit Event</option>
@@ -509,8 +507,8 @@ function WorkspaceInner() {
           <div className="space-y-3 lg:col-span-7">
             {govRecords.map((r) => (
               <div key={r.id} className="brandzy-glass-soft rounded-2xl p-4">
-                <div className="flex justify-between"><span className="font-medium text-[#EDE5D8]">{r.title}</span><span className="text-xs uppercase text-[#C6A47E]">{r.riskLevel}</span></div>
-                <p className="mt-1 truncate font-mono text-[11px] text-[#A6A096]">sha256: {r.appendOnlyHash}</p>
+                <div className="flex justify-between"><span className="font-medium text-white">{r.title}</span><span className="text-xs uppercase text-white/55">{r.riskLevel}</span></div>
+                <p className="mt-1 truncate font-mono text-[11px] text-white/60">sha256: {r.appendOnlyHash}</p>
               </div>
             ))}
           </div>
@@ -527,7 +525,7 @@ function WorkspaceInner() {
               return `Integration metadata saved for ${intProvider}. Add webhook secrets in Wix Secrets Manager.`;
             });
           }} className="brandzy-glass space-y-3 rounded-2xl p-6 lg:col-span-5">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">Register Connector</h2>
+            <h2 className="text-lg font-medium text-white">Register Connector</h2>
             <select value={intProvider} onChange={(e) => setIntProvider(e.target.value)} className="brandzy-input">
               <option value="shopify">Shopify</option><option value="razorpay">Razorpay</option><option value="paddle">Paddle</option><option value="brevo">Brevo Email</option><option value="meta">Meta Ads</option><option value="instagram">Instagram</option>
             </select>
@@ -537,8 +535,8 @@ function WorkspaceInner() {
           <div className="space-y-3 lg:col-span-7">
             {integrations.map((i) => (
               <div key={i.id} className="brandzy-glass-soft flex justify-between rounded-2xl p-4">
-                <div><p className="font-medium uppercase text-[#EDE5D8]">{i.provider}</p><p className="text-xs text-[#A6A096]">{i.storeDomain || "No domain"} · {i.verificationStatus}</p></div>
-                <span className="text-xs text-[#C6A47E]">{i.status}</span>
+                <div><p className="font-medium uppercase text-white">{i.provider}</p><p className="text-xs text-white/60">{i.storeDomain || "No domain"} · {i.verificationStatus}</p></div>
+                <span className="text-xs text-white/55">{i.status}</span>
               </div>
             ))}
           </div>
@@ -548,14 +546,14 @@ function WorkspaceInner() {
       {tab === "billing" && (
         <div className="grid gap-6 md:grid-cols-2">
           <div className="brandzy-glass rounded-2xl p-6 space-y-3">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">Wix Pricing Plans Entitlement</h2>
-            <p className="text-sm text-[#D9D3C7]">Tier: <strong>{entitlements?.planTier || "discovery_free"}</strong></p>
-            <p className="text-xs text-[#A6A096]">Active Wix Orders: {entitlements?.activeWixOrders?.length || 0} · Billing Orders: {entitlements?.billingOrdersCount || 0}</p>
+            <h2 className="text-lg font-medium text-white">Wix Pricing Plans Entitlement</h2>
+            <p className="text-sm text-white/80">Tier: <strong>{entitlements?.planTier || "discovery_free"}</strong></p>
+            <p className="text-xs text-white/60">Active Wix Orders: {entitlements?.activeWixOrders?.length || 0} · Billing Orders: {entitlements?.billingOrdersCount || 0}</p>
             <a href="/plans" className="brandzy-btn-primary text-sm inline-flex">Manage Plan</a>
           </div>
           <div className="brandzy-glass-soft rounded-2xl p-6 space-y-3">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">DPDP Privacy Controls</h2>
-            <p className="text-xs text-[#A6A096]">Export your tenant-scoped operational records or enqueue a DPDP erasure review job.</p>
+            <h2 className="text-lg font-medium text-white">DPDP Privacy Controls</h2>
+            <p className="text-xs text-white/60">Export your tenant-scoped operational records or enqueue a DPDP erasure review job.</p>
             <div className="flex flex-wrap gap-3">
               <a href="/api/privacy" target="_blank" rel="noreferrer" className="brandzy-btn-secondary text-sm">Export JSON</a>
               <button type="button" onClick={() => handleAction("erasure", async () => { await postJson("/api/privacy", {}); return "DPDP erasure review job queued."; })} className="brandzy-btn-secondary text-sm">Request Erasure</button>
@@ -572,7 +570,7 @@ function WorkspaceInner() {
             return "Organization settings saved.";
           });
         }} className="brandzy-glass max-w-xl space-y-4 rounded-2xl p-6">
-          <h2 className="text-lg font-medium text-[#EDE5D8]">Organization Settings</h2>
+          <h2 className="text-lg font-medium text-white">Organization Settings</h2>
           <input value={settingsName} onChange={(e) => setSettingsName(e.target.value)} placeholder="Workspace name" className="brandzy-input" />
           <select value={settingsCurrency} onChange={(e) => setSettingsCurrency(e.target.value as "INR" | "USD")} className="brandzy-input">
             <option value="INR">INR (₹)</option><option value="USD">USD ($)</option>
@@ -590,7 +588,7 @@ function WorkspaceInner() {
               return `Queued ${jobType}. Trigger POST /api/jobs?action=run via external cron.`;
             });
           }} className="brandzy-glass space-y-3 rounded-2xl p-6 lg:col-span-5">
-            <h2 className="text-lg font-medium text-[#EDE5D8]">Enqueue Job (14 Types)</h2>
+            <h2 className="text-lg font-medium text-white">Enqueue Job (14 Types)</h2>
             <select value={jobType} onChange={(e) => setJobType(e.target.value)} className="brandzy-input">
               {(supportedJobTypes.length ? supportedJobTypes : ["growth_brief", "governance_freshness", "reasoning_scheduled_scan"]).map((jt) => <option key={jt} value={jt}>{jt}</option>)}
             </select>
@@ -600,11 +598,11 @@ function WorkspaceInner() {
             {jobs.map((j) => (
               <div key={j.id} className="brandzy-glass-soft flex items-center justify-between rounded-2xl p-4">
                 <div>
-                  <p className="text-sm font-medium text-[#EDE5D8]">{j.jobType}</p>
-                  <p className="text-xs text-[#A6A096]">Attempts: {j.attempts}</p>
+                  <p className="text-sm font-medium text-white">{j.jobType}</p>
+                  <p className="text-xs text-white/60">Attempts: {j.attempts}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full border border-[#C6A47E]/40 px-2.5 py-0.5 text-xs uppercase text-[#C6A47E]">{j.status}</span>
+                  <span className="rounded-full border border-[#C6A47E]/40 px-2.5 py-0.5 text-xs uppercase text-white/55">{j.status}</span>
                   {(j.status === "queued" || j.status === "retrying") && (
                     <button type="button" onClick={() => handleAction(j.id, async () => { await postJson("/api/jobs?action=resume", { id: j.id }); return `Executed ${j.jobType}.`; })} className="brandzy-btn-secondary px-2.5 py-1 text-xs">Run</button>
                   )}

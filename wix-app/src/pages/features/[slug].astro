@@ -51,43 +51,43 @@ const seoConfig = item
   {!item ? (
     <div class="brandzy-glass mx-auto max-w-xl rounded-2xl p-10 text-center">
       <p class="eyebrow">404</p>
-      <h1 class="mt-2 text-3xl font-normal text-[#EDE5D8]">Capability not found</h1>
-      <p class="mt-3 text-sm text-[#A6A096]">
-        No entry matched slug <code>{slug}</code> in BrandzyPlatformFeatures.
+      <h1 class="mt-3 text-3xl font-semibold text-white">Capability not found</h1>
+      <p class="mt-3 text-sm text-white/65">
+        No entry matched slug <code class="rounded bg-white/8 px-1.5 py-0.5 text-[#EDE5D8]">{slug}</code> in BrandzyPlatformFeatures.
       </p>
       <a href="/features" class="brandzy-btn-primary mt-6">Back to Platform</a>
     </div>
   ) : (
     <article class="mx-auto max-w-3xl">
-      <a href="/features" class="text-sm text-[#C6A47E] hover:text-[#EDE5D8] no-underline">
+      <a href="/features" class="text-sm text-white/60 transition-colors hover:text-white no-underline">
         ← All platform capabilities
       </a>
 
       <div class="brandzy-glass mt-6 rounded-3xl p-8 sm:p-12">
         <div class="flex flex-wrap items-center gap-3 text-xs">
           <span class="eyebrow">{String(item.category || "Module")}</span>
-          <span class="rounded-full border border-border px-3 py-0.5 text-[#D9D3C7]">
+          <span class="rounded-full border border-white/14 bg-white/[0.04] px-3 py-0.5 text-white/75">
             {String(item.phase || "Phase 1")}
           </span>
           {item.legacyRoute && (
-            <span class="rounded-full bg-white/5 px-3 py-0.5 font-mono text-[#A6A096]">
+            <span class="rounded-full bg-white/[0.05] px-3 py-0.5 font-mono text-white/50">
               {String(item.legacyRoute)}
             </span>
           )}
         </div>
 
-        <h1 class="mt-4 text-4xl font-normal text-[#EDE5D8] sm:text-5xl">
+        <h1 class="bz-hero-title mt-4 text-[clamp(2rem,4vw,42px)]">
           {String(item.title || "")}
         </h1>
-        <p class="mt-4 text-lg leading-relaxed text-[#C9C2B6]">
+        <p class="bz-hero-desc mt-4 text-[18px] text-white/72">
           {String(item.summary || "")}
         </p>
 
-        <div class="my-8 border-t border-border/70"></div>
+        <div class="my-8 border-t border-white/12"></div>
 
         <div class="prose-brandzy text-base" set:html={String(item.body || "")} />
 
-        <div class="mt-10 flex flex-wrap gap-3 border-t border-border/70 pt-6">
+        <div class="mt-10 flex flex-wrap gap-3 border-t border-white/12 pt-6">
           <a href="/discovery" class="brandzy-btn-primary text-sm">Run Business Discovery</a>
           <a href="/workspace" class="brandzy-btn-secondary text-sm">Open Workspace</a>
         </div>

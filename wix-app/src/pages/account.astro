@@ -7,14 +7,14 @@ import AccountPage from "../components/members/AccountPage";
   title="My Account — Brandzy"
   description="Manage your Brandzy profile and Wix Members session."
 >
-  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div class="bz-reveal is-revealed mb-8 flex flex-wrap items-end justify-between gap-4">
     <div>
       <p class="eyebrow">Member Profile</p>
-      <h1 class="mt-2 text-4xl font-normal text-[#EDE5D8]">My Account</h1>
+      <h1 class="bz-hero-title mt-2 text-[clamp(2rem,4vw,40px)]">My Account</h1>
     </div>
     <a href="/workspace" class="brandzy-btn-primary text-sm">Open Workspace →</a>
   </div>
-  <div class="brandzy-glass rounded-2xl p-6 sm:p-8">
+  <div class="brandzy-glass rounded-2xl p-7 sm:p-9">
     <AccountPage client:only="react" />
   </div>
 </SiteLayout>

@@ -42,9 +42,9 @@ export default function ContactForm() {
     return (
       <div className="brandzy-glass rounded-2xl p-8 text-center">
         <p className="eyebrow">Received</p>
-        <h2 className="mt-2 text-2xl font-medium text-[#EDE5D8]">{done}</h2>
-        <p className="mt-2 text-sm text-[#A6A096]">
-          Saved securely to Brandzy CMS (`BrandzyLeads`).
+        <h2 className="mt-2 text-2xl font-semibold text-white">{done}</h2>
+        <p className="mt-2 text-sm text-white/65">
+          Saved securely to Brandzy CMS (<code className="rounded bg-white/8 px-1.5 py-0.5 text-[#EDE5D8]">BrandzyLeads</code>).
         </p>
         <button type="button" onClick={() => setDone(null)} className="brandzy-btn-secondary mt-6 text-sm">
           Send another message
@@ -54,33 +54,33 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="brandzy-glass space-y-4 rounded-2xl p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="brandzy-glass space-y-5 rounded-2xl p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
-          <span className="mb-1.5 block text-[#D9D3C7]">Full name *</span>
+          <span className="mb-1.5 block text-white/80">Full name *</span>
           <input required value={name} onChange={(e) => setName(e.target.value)} className="brandzy-input" placeholder="Aarav Mehta" />
         </label>
         <label className="block text-sm">
-          <span className="mb-1.5 block text-[#D9D3C7]">Work email *</span>
+          <span className="mb-1.5 block text-white/80">Work email *</span>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="brandzy-input" placeholder="you@brand.com" />
         </label>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
-          <span className="mb-1.5 block text-[#D9D3C7]">Brand name</span>
+          <span className="mb-1.5 block text-white/80">Brand name</span>
           <input value={brandName} onChange={(e) => setBrandName(e.target.value)} className="brandzy-input" placeholder="Your Brand" />
         </label>
         <label className="block text-sm">
-          <span className="mb-1.5 block text-[#D9D3C7]">Website</span>
+          <span className="mb-1.5 block text-white/80">Website</span>
           <input type="url" value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} className="brandzy-input" placeholder="https://yourbrand.com" />
         </label>
       </div>
       <label className="block text-sm">
-        <span className="mb-1.5 block text-[#D9D3C7]">How can Brandzy help?</span>
+        <span className="mb-1.5 block text-white/80">How can Brandzy help?</span>
         <textarea rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className="brandzy-input" placeholder="Tell us about your growth goals, store platform, or onboarding needs." />
       </label>
       {error && (
-        <div className="rounded-lg border border-red-400/30 bg-red-950/40 px-4 py-2.5 text-sm text-red-200">{error}</div>
+        <div className="rounded-xl border border-red-400/30 bg-red-950/35 px-4 py-2.5 text-sm text-red-200">{error}</div>
       )}
       <button type="submit" disabled={busy} className="brandzy-btn-primary">
         {busy ? "Submitting…" : "Request Access"}
