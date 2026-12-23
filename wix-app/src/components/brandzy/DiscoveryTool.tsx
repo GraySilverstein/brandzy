@@ -12,6 +12,15 @@ interface ReportResult {
   readinessScore: number;
   findings: Finding[];
   persisted: boolean;
+  status?: string;
+  extractedSignals?: {
+    reachable: boolean;
+    title: string;
+    hasPricingSignals: boolean;
+    hasComplianceLinks: boolean;
+    detectedCurrencies: string[];
+    socialLinks: string[];
+  } | null;
 }
 
 export default function DiscoveryTool() {

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import RequireAuth from "../members/RequireAuth";
 import { useMember } from "../../hooks/members/useMember";
+import BrandzyProfilePanel from "./BrandzyProfilePanel";
 
 type TabKey =
   | "overview"
+  | "profile"
   | "brain"
   | "campaigns"
   | "creative"
@@ -180,6 +182,7 @@ function WorkspaceInner() {
 
   const tabs: Array<{ key: TabKey; label: string }> = [
     { key: "overview", label: "Overview" },
+    { key: "profile", label: "Profile & Voice" },
     { key: "brain", label: "Brain" },
     { key: "campaigns", label: "Campaigns" },
     { key: "creative", label: "Creative Studio" },
@@ -199,7 +202,7 @@ function WorkspaceInner() {
     <div className="space-y-6">
       <div className="brandzy-glass flex flex-col justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
         <div>
-          <p className="eyebrow">Phase 2 Command Workspace</p>
+          <p className="eyebrow">Phase 3 Command Workspace</p>
           <h1 className="mt-1 text-2xl font-medium text-[#EDE5D8] sm:text-3xl">
             {orgSettings?.name || `Welcome${member?.displayName ? `, ${member.displayName}` : ""}`}
           </h1>
@@ -271,6 +274,13 @@ function WorkspaceInner() {
             </div>
           </div>
         </div>
+      )}
+
+      {tab === "profile" && (
+        <BrandzyProfilePanel
+          onNotice={(m) => { setNotice(m); refreshAll().catch(() => {}); }}
+          onError={(m) => setErrorMsg(m || null)}
+        />
       )}
 
       {tab === "brain" && (
