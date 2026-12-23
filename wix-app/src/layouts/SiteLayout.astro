@@ -13,12 +13,14 @@ interface Props {
 const { title, description, fullBleed = false, backdropMode = "landing" } = Astro.props;
 const currentPath = Astro.url.pathname;
 
+// Real routes and meaningful homepage anchors only — zero dead links
 const navLinks = [
-  { href: "/features", label: "Platform" },
-  { href: "/discovery", label: "Discovery" },
-  { href: "/plans", label: "Pricing" },
-  { href: "/workspace", label: "Workspace" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#platform", label: "Platform", sectionId: "platform" },
+  { href: "/#capabilities", label: "Capabilities", sectionId: "capabilities" },
+  { href: "/#how-it-works", label: "How It Works", sectionId: "how-it-works" },
+  { href: "/#proof", label: "Case Studies", sectionId: "proof" },
+  { href: "/features", label: "Resources", sectionId: "" },
+  { href: "/plans", label: "Pricing", sectionId: "" },
 ];
 ---
 
@@ -33,7 +35,7 @@ const navLinks = [
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000000'/><path d='M16 5L25 16L16 27L7 16L16 5Z' stroke='%23FFFFFF' stroke-width='2' fill='none'/><circle cx='16' cy='16' r='3' fill='%23D5D0C8'/></svg>"
     />
     {title && <title>{title}</title>}
     {description && <meta name="description" content={description} />}
@@ -51,37 +53,50 @@ const navLinks = [
       Skip to content
     </a>
 
-    <!-- Layer 0: Shared client-only WebGL2 Flux Lines renderer -->
+    <!-- Layer 0: Official React Bits WebGL2 Flux Lines over pure #000000 -->
     <BrandzyBackdrop client:only="react" mode={backdropMode} />
 
     <!-- Layer 10: Application Shell -->
     <div class="relative z-10 flex min-h-screen flex-col">
-      <!-- Floating Pill Navigation Header -->
+      <!-- SECTION 1: Refined Floating Pill Navigation -->
       <header class="bz-header" id="bz-header" data-hidden="false">
         <div class="bz-header-inner">
-          <a href="/" class="bz-wordmark" aria-label="Brandzy home">
-            Brandzy
+          <a href="/" class="bz-wordmark inline-flex items-center gap-2.5" aria-label="Brandzy home">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L21 12L12 21.5L3 12L12 2.5Z" stroke="#FFFFFF" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.6" fill="#D5D0C8" />
+            </svg>
+            <span>Brandzy</span>
           </a>
 
           <nav class="bz-nav-pill" aria-label="Primary navigation">
             <div class="bz-nav-links">
               {navLinks.map((link) => {
-                const active =
-                  currentPath === link.href ||
-                  (link.href !== "/" && currentPath.startsWith(link.href));
+                const isRouteActive =
+                  !link.sectionId &&
+                  (currentPath === link.href ||
+                    (link.href !== "/" && currentPath.startsWith(link.href)));
                 return (
                   <a
                     href={link.href}
-                    class={`bz-nav-link${active ? " bz-nav-link--active" : ""}`}
-                    aria-current={active ? "page" : undefined}
+                    data-nav-section={link.sectionId || undefined}
+                    class={`bz-nav-link${isRouteActive ? " bz-nav-link--active" : ""}`}
+                    aria-current={isRouteActive ? "page" : undefined}
                   >
                     {link.label}
                   </a>
                 );
               })}
             </div>
-            <div class="flex items-center pl-1">
-              <MemberMenu client:only="react" />
+
+            <div class="flex items-center gap-2 border-l border-white/12 pl-3">
+              <MemberMenu client:only="react" compact={true} />
+              <a href="/discovery" class="brandzy-btn-primary brandzy-btn-nav">
+                <span>Start Business Discovery</span>
+                <svg class="bz-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </div>
           </nav>
 
@@ -99,10 +114,16 @@ const navLinks = [
         </div>
       </header>
 
-      <!-- Mobile Overlay Drawer -->
+      <!-- Mobile Overlay Drawer (solid #000000, header hidden while open) -->
       <div class="bz-mobile-drawer" id="bz-mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="Navigation menu">
         <div class="mb-12 flex items-center justify-between">
-          <a href="/" class="bz-wordmark">Brandzy</a>
+          <a href="/" class="bz-wordmark inline-flex items-center gap-2.5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5L21 12L12 21.5L3 12L12 2.5Z" stroke="#FFFFFF" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.6" fill="#D5D0C8" />
+            </svg>
+            <span>Brandzy</span>
+          </a>
           <button
             type="button"
             id="bz-mobile-close"
@@ -114,19 +135,20 @@ const navLinks = [
             </svg>
           </button>
         </div>
-        <nav class="flex flex-col gap-7" aria-label="Mobile navigation">
+        <nav class="flex flex-col gap-6" aria-label="Mobile navigation">
           {navLinks.map((link) => (
             <a href={link.href} class="bz-mobile-link">{link.label}</a>
           ))}
+          <a href="/workspace" class="bz-mobile-link">Workspace</a>
         </nav>
         <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/12 pt-8">
           <a href="/discovery" class="brandzy-btn-primary">
-            Run Business Discovery
+            <span>Start Business Discovery</span>
             <svg class="bz-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <a href="/login" class="brandzy-btn-secondary">Log in</a>
+          <a href="/login" class="brandzy-btn-secondary">Sign in</a>
         </div>
       </div>
 
@@ -141,43 +163,54 @@ const navLinks = [
         <slot />
       </main>
 
-      <footer class="bz-footer mt-auto px-[clamp(1.25rem,3vw,40px)] pb-16 pt-14">
+      <!-- SECTION 10: Refined Footer (verified real links only — zero invented addresses, legal URLs, or social handles) -->
+      <footer class="bz-footer mt-auto px-[clamp(1.25rem,3vw,40px)] pb-16 pt-16">
         <div class="mx-auto max-w-[1440px]">
-          <div class="flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
-            <div class="max-w-sm space-y-3">
-              <a href="/" class="bz-wordmark inline-block">Brandzy</a>
+          <div class="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
+            <div class="max-w-sm space-y-4">
+              <a href="/" class="bz-wordmark inline-flex items-center gap-2.5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5L21 12L12 21.5L3 12L12 2.5Z" stroke="#FFFFFF" stroke-width="1.6" />
+                  <circle cx="12" cy="12" r="2.6" fill="#D5D0C8" />
+                </svg>
+                <span>Brandzy</span>
+              </a>
               <p class="text-[13.5px] leading-relaxed text-white/55">
-                Evidence-backed marketing intelligence, strategy planning, and compliance governance for growing e-commerce brands.
+                AI-powered business intelligence and marketing platform connecting discovery, strategy, creative generation, campaigns, and owner-approved governance.
               </p>
-              <a href="/contact" class="bz-footer-link inline-block pt-1 text-[15px]">
-                Request onboarding access →
+              <a href="/discovery" class="bz-footer-link inline-block text-[14px] text-[#F5F2EC]">
+                Start Business Discovery →
               </a>
             </div>
 
-            <div class="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3">
+            <div class="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-3">
               <div class="flex flex-col gap-3">
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Platform</p>
-                <a href="/features" class="bz-footer-link">Capabilities</a>
-                <a href="/discovery" class="bz-footer-link">Business Discovery</a>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Product</p>
+                <a href="/#platform" class="bz-footer-link">Platform</a>
+                <a href="/#capabilities" class="bz-footer-link">Capabilities</a>
+                <a href="/discovery" class="bz-footer-link">Discovery</a>
+                <a href="/plans" class="bz-footer-link">Pricing</a>
                 <a href="/workspace" class="bz-footer-link">Workspace</a>
               </div>
               <div class="flex flex-col gap-3">
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Access</p>
-                <a href="/plans" class="bz-footer-link">Pricing</a>
-                <a href="/login" class="bz-footer-link">Sign in</a>
-                <a href="/account" class="bz-footer-link">My Account</a>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Resources</p>
+                <a href="/features" class="bz-footer-link">Platform Catalog</a>
+                <a href="/#how-it-works" class="bz-footer-link">How It Works</a>
+                <a href="/#proof" class="bz-footer-link">Product Walkthroughs</a>
+                <a href="/contact" class="bz-footer-link">Contact</a>
               </div>
               <div class="flex flex-col gap-3">
-                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">System</p>
-                <a href="/contact" class="bz-footer-link">Contact</a>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Account &amp; Status</p>
+                <a href="/login" class="bz-footer-link">Sign in</a>
+                <a href="/account" class="bz-footer-link">My Account</a>
                 <a href="/api/health" class="bz-footer-link">API Status</a>
               </div>
             </div>
           </div>
 
-          <div class="mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/45 sm:flex-row lg:pr-44">
+          <div class="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/45 sm:flex-row lg:pr-44">
             <span>© {new Date().getFullYear()} Brandzy. All rights reserved.</span>
-            <span>Wix Headless · Astro · React 19 · Wix Data · Wix Members · Wix Pricing Plans</span>
+            <span>Built on Wix Headless · Astro · React 19 · Wix Data · Wix Members · Wix Pricing Plans</span>
           </div>
         </div>
       </footer>
@@ -212,7 +245,7 @@ const navLinks = [
           if (e.key === 'Escape' && drawerOpen) setDrawer(false);
         });
 
-        // Scroll-aware pill nav hysteresis (hide down >= 20px, reveal up >= 14px)
+        // Scroll-aware floating pill nav hysteresis
         let lastY = window.scrollY || 0;
         let anchorY = lastY;
         let dir = 'none';
@@ -248,6 +281,28 @@ const navLinks = [
           }
         }, { passive: true });
         updateHeader();
+
+        // Active section scroll-spy on homepage
+        const sectionLinks = document.querySelectorAll('[data-nav-section]');
+        if (sectionLinks.length && typeof IntersectionObserver !== 'undefined') {
+          const spy = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const id = entry.target.id;
+                  sectionLinks.forEach((link) => {
+                    link.classList.toggle('bz-nav-link--active', link.getAttribute('data-nav-section') === id);
+                  });
+                }
+              });
+            },
+            { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+          );
+          ['platform', 'capabilities', 'how-it-works', 'proof'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) spy.observe(el);
+          });
+        }
 
         // Scroll reveal choreography (respects reduced motion)
         const reveals = document.querySelectorAll('.bz-reveal');
