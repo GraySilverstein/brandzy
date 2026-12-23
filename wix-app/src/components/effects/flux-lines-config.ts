@@ -1,7 +1,8 @@
 /**
  * Pure TypeScript configuration & math helpers for Brandzy's FluxLines WebGL2
- * background renderer. Shared cleanly by FluxLines.tsx, BrandzyBackdrop.tsx,
- * and unit tests without pulling CSS/JSX into Node environments.
+ * background renderer — aligned directly with the official React Bits
+ * @react-bits/FluxLines-TS-TW defaults, adapted solely to Brandzy's neutral
+ * white / warm ivory / muted stone palette over pure #000000 black.
  */
 
 export type FluxLinesFlow = 'up' | 'down' | 'left' | 'right';
@@ -21,8 +22,15 @@ export interface FluxPresetConfig {
   flowDirection: FluxLinesFlow;
   opacity: number;
   mouseInteraction: boolean;
-  mouseStrength?: number;
+  mouseStrength: number;
+  mouseRadius: number;
+  mouseDampening: number;
   clickSwirl: boolean;
+  intro: boolean;
+  lightMode: boolean;
+  transparent: boolean;
+  backgroundColor: string;
+  paused: boolean;
 }
 
 export const FLUX_MAX_COLORS = 8;
@@ -41,42 +49,61 @@ export function resolveFluxDpr(
 }
 
 /**
- * Authoritative neutral white -> warm ivory presets tuned over #050407 ground:
- *  - landing:   full flowing contour field, mouse magnet + click swirl.
- *  - workspace: slower and dimmer behind smoked-glass panels.
+ * Official React Bits FluxLines-TS-TW dynamics paired with Brandzy's
+ * restrained neutral palette (#FFFFFF, #F5F2EC, #DED9D0) on pure #000000.
+ *
+ *  - landing:   exact official React Bits motion/shimmer/glow/lineWidth defaults
+ *               (shimmer 1.5 breaks closed loops into living travelling arcs;
+ *               speed 0.5 produces smooth continuous organic churning).
+ *  - workspace: calm ambient motion behind smoked-glass panels (still visibly alive).
  */
 export const FLUX_PRESETS: Record<BrandzyBackdropMode, FluxPresetConfig> = {
   landing: {
-    colors: ['#ffffff', '#f5f2ec', '#ded9d0'],
-    speed: 0.4,
-    scale: 1.9,
+    colors: ['#FFFFFF', '#F5F2EC', '#DED9D0'],
+    speed: 0.5,
+    scale: 1.6,
     turbulence: 1,
     fluidity: 0.1,
-    rimWidth: 0.24,
-    sharpness: 2.4,
-    shimmer: 0.45,
-    glow: 0.85,
-    lineWidth: 1.8,
+    rimWidth: 0.2,
+    sharpness: 2.5,
+    shimmer: 1.5,
+    glow: 2,
+    lineWidth: 1,
     flowDirection: 'down',
-    opacity: 0.8,
+    opacity: 0.92,
     mouseInteraction: true,
+    mouseStrength: 1,
+    mouseRadius: 0.35,
+    mouseDampening: 0.15,
     clickSwirl: true,
+    intro: true,
+    lightMode: false,
+    transparent: true,
+    backgroundColor: '#000000',
+    paused: false,
   },
   workspace: {
-    colors: ['#ffffff', '#f5f2ec', '#ded9d0'],
-    speed: 0.14,
-    scale: 1.35,
-    turbulence: 0.6,
-    fluidity: 0.12,
-    rimWidth: 0.28,
-    sharpness: 2.4,
-    shimmer: 0.25,
-    glow: 0.6,
-    lineWidth: 1.5,
+    colors: ['#FFFFFF', '#F5F2EC', '#DED9D0'],
+    speed: 0.35,
+    scale: 1.6,
+    turbulence: 0.9,
+    fluidity: 0.1,
+    rimWidth: 0.2,
+    sharpness: 2.5,
+    shimmer: 1.35,
+    glow: 1.5,
+    lineWidth: 1,
     flowDirection: 'down',
-    opacity: 0.3,
+    opacity: 0.38,
     mouseInteraction: true,
-    mouseStrength: 0.5,
+    mouseStrength: 0.65,
+    mouseRadius: 0.35,
+    mouseDampening: 0.15,
     clickSwirl: false,
+    intro: true,
+    lightMode: false,
+    transparent: true,
+    backgroundColor: '#000000',
+    paused: false,
   },
 };

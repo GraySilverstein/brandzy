@@ -29,7 +29,7 @@ export default function AccountView({ initialMember }: AccountViewProps) {
         {member?.photoUrl ? (
           <img src={member.photoUrl} alt="" className="h-16 w-16 rounded-full object-cover ring-1 ring-white/15" />
         ) : (
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D5D0C8] font-heading text-xl font-bold text-[#050407]">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D5D0C8] font-heading text-xl font-bold text-[#000000]">
             {(member?.displayName ?? "M").slice(0, 1).toUpperCase()}
           </span>
         )}

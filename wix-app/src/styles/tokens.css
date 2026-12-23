@@ -1,25 +1,22 @@
 /* ─── Brandzy Shared Design Token System ─────────────────────────────────────
- * Single source of truth for Brandzy's visual identity (aligned with the
- * obsidian + warm-stone + flowing monochrome Flux Lines reference ecosystem).
- * All surfaces, typography, spacing, radii, shadows, motion, and WebGL2
- * backdrop parameters derive from these tokens.
+ * Pure #000000 black primary background (zero purple/blue/grey undertone),
+ * neutral near-black surface layers for depth, warm stone #D5D0C8 focal
+ * surfaces, and restrained white/ivory/stone Flux Lines.
  */
 
 :root {
   color-scheme: dark;
 
-  /* ── Ground & Neutral Surfaces ─────────────────────────────────────────── */
-  --bz-black: #050407;          /* Seamless page ground — near-black, faint warm cast */
-  --bz-dark-surface: #0b0b0b;   /* Deep elevated surface */
-  --bz-charcoal: #11100e;       /* Subtle charcoal base */
-  --bz-card-dark: #0e0e0e;      /* Matte dark capability / feature card */
-  --bz-card-elevated: #1a1a1a;  /* Elevated media / preview frame */
-  --bz-dyn-surface: #0d0c10;    /* Dynamic pricing / analytical block */
+  /* ── Ground & Pure Neutral Surfaces ────────────────────────────────────── */
+  --bz-black: #000000;          /* Primary page ground — exact rgb(0, 0, 0) */
+  --bz-dark-surface: #080808;   /* Deep elevated surface */
+  --bz-charcoal: #0d0d0d;       /* Subtle neutral dark layer */
+  --bz-card-dark: #0a0a0a;      /* Matte dark capability / feature card */
+  --bz-card-elevated: #141414;  /* Elevated media / preview frame */
+  --bz-dyn-surface: #080808;    /* Dynamic pricing / analytical block */
   --bz-grey: #9c9c9c;           /* Utility neutral */
 
   /* ── Warm Stone Light Surface (CTA pills & contrast pricing cards) ────── */
-  /* Never use harsh #ffffff fills on UI buttons or large light cards;
-     pure white is reserved for wordmark, headings, and Flux Lines. */
   --bz-surface-light: #d5d0c8;
   --bz-surface-light-hover: #dfdad2;
   --bz-surface-light-ink: #26241f;
@@ -27,50 +24,51 @@
 
   /* ── Foregrounds & Accents ─────────────────────────────────────────────── */
   --bz-white: #ffffff;
-  --bz-ivory: #ede5d8;
-  --bz-bronze: #987654;         /* Restrained ambient accent — never heavy gold chrome */
+  --bz-ivory: #f5f2ec;
+  --bz-stone: #ded9d0;
+  --bz-bronze: #987654;         /* Subtle semantic accent only — never background glow */
   --bz-bronze-soft: #c6a47e;
   --bz-green: #1f832e;          /* Validated / approved semantic status */
   --bz-danger: #e57373;
 
   --bz-text-primary: #ffffff;
-  --bz-text-ivory: #ede5d8;
+  --bz-text-ivory: #f5f2ec;
   --bz-text-muted: rgba(255, 255, 255, 0.7);
   --bz-text-subtle: rgba(255, 255, 255, 0.5);
-  --bz-text-warm-muted: rgba(237, 229, 216, 0.68);
-  --bz-text-dark: #050407;
+  --bz-text-warm-muted: rgba(245, 242, 236, 0.68);
+  --bz-text-dark: #000000;
 
   /* ── Hairlines & Borders ───────────────────────────────────────────────── */
-  --bz-line: rgba(237, 229, 216, 0.14);
-  --bz-line-strong: rgba(237, 229, 216, 0.28);
+  --bz-line: rgba(255, 255, 255, 0.12);
+  --bz-line-strong: rgba(255, 255, 255, 0.24);
   --bz-line-faint: rgba(255, 255, 255, 0.08);
   --bz-line-bright: rgba(255, 255, 255, 0.28);
 
-  /* ── Smoked Glass & Obsidian Hierarchy ─────────────────────────────────── */
-  --glass-bg: rgba(14, 14, 17, 0.86);
-  --glass-bg-soft: rgba(12, 11, 15, 0.78);
+  /* ── Pure Neutral Glass Hierarchy (no purple/blue cast) ────────────────── */
+  --glass-bg: rgba(10, 10, 10, 0.86);
+  --glass-bg-soft: rgba(12, 12, 12, 0.78);
   --glass-bg-faint: rgba(255, 255, 255, 0.03);
-  --glass-nav-bg: rgba(9, 9, 12, 0.78);
-  --glass-blur: blur(22px) saturate(1.35);
+  --glass-nav-bg: rgba(8, 8, 8, 0.78);
+  --glass-blur: blur(22px);
   --glass-blur-nav: blur(24px);
-  --glass-blur-soft: blur(14px) saturate(1.2);
-  --glass-blur-faint: blur(8px) saturate(1.1);
+  --glass-blur-soft: blur(14px);
+  --glass-blur-faint: blur(8px);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-border-nav: rgba(255, 255, 255, 0.14);
   --glass-border-strong: rgba(255, 255, 255, 0.22);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 32px 72px rgba(0, 0, 0, 0.6);
-  --glass-shadow-card: 0 20px 40px rgba(0, 0, 0, 0.6);
-  --glass-shadow-nav: 0 8px 32px rgba(0, 0, 0, 0.55);
-  --glass-shadow-nav-scrolled: 0 12px 36px rgba(0, 0, 0, 0.55);
-  --glass-focus-ring: 0 0 0 2px rgba(140, 170, 255, 0.55);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
+  --glass-shadow-card: 0 20px 40px rgba(0, 0, 0, 0.72);
+  --glass-shadow-nav: 0 8px 32px rgba(0, 0, 0, 0.65);
+  --glass-shadow-nav-scrolled: 0 12px 36px rgba(0, 0, 0, 0.72);
+  --glass-focus-ring: 0 0 0 2px rgba(255, 255, 255, 0.5);
   --glass-scrollbar-thumb: rgba(255, 255, 255, 0.2);
   --glass-scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
 
-  --obsidian-window: rgba(10, 10, 13, 0.88);
-  --obsidian-nav: rgba(11, 11, 15, 0.72);
-  --obsidian-panel: rgba(14, 14, 18, 0.55);
-  --obsidian-inset: rgba(5, 5, 8, 0.5);
+  --obsidian-window: rgba(8, 8, 8, 0.9);
+  --obsidian-nav: rgba(10, 10, 10, 0.78);
+  --obsidian-panel: rgba(12, 12, 12, 0.62);
+  --obsidian-inset: rgba(0, 0, 0, 0.65);
 
   /* ── Typography ────────────────────────────────────────────────────────── */
   --bz-font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -116,12 +114,12 @@
   --bz-dur-card: 0.35s;
   --bz-dur-reveal: 0.75s;
 
-  /* ── Flux Lines Reference Palette ──────────────────────────────────────── */
+  /* ── Flux Lines Neutral Palette ────────────────────────────────────────── */
   --bz-flux-color-1: #ffffff;
   --bz-flux-color-2: #f5f2ec;
   --bz-flux-color-3: #ded9d0;
-  --bz-flux-opacity-landing: 0.8;
-  --bz-flux-opacity-workspace: 0.3;
+  --bz-flux-opacity-landing: 0.92;
+  --bz-flux-opacity-workspace: 0.38;
 
   /* ── Z-Index Layering ──────────────────────────────────────────────────── */
   --bz-z-backdrop: 0;

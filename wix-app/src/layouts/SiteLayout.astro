@@ -27,7 +27,7 @@ const navLinks = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050407" />
+    <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,21 +43,13 @@ const navLinks = [
     <meta property="og:type" content="website" />
     <slot name="seo-tags" />
   </head>
-  <body class="relative min-h-screen bg-[#050407] text-white antialiased">
+  <body class="relative min-h-screen bg-black text-white antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#D5D0C8] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#050407]"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#D5D0C8] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-black"
     >
       Skip to content
     </a>
-
-    <!-- Layer 0: Celestial ambient drift (always present + fallback if WebGL2 unavailable) -->
-    <div class="bz-ambient" aria-hidden="true">
-      <div class="bz-ambient__field bz-ambient__field--a"></div>
-      <div class="bz-ambient__field bz-ambient__field--b"></div>
-      <div class="bz-ambient__field bz-ambient__field--c"></div>
-      <div class="bz-ambient__field bz-ambient__field--d"></div>
-    </div>
 
     <!-- Layer 0: Shared client-only WebGL2 Flux Lines renderer -->
     <BrandzyBackdrop client:only="react" mode={backdropMode} />

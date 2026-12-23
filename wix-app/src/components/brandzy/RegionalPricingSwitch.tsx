@@ -50,7 +50,7 @@ export default function RegionalPricingSwitch() {
               type="button"
               onClick={() => setRegion(r)}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer ${
-                region === r ? "bg-[#D5D0C8] text-[#050407]" : "text-white/60 hover:text-white"
+                region === r ? "bg-[#D5D0C8] text-[#000000]" : "text-white/60 hover:text-white"
               }`}
             >
               {r === "IN" ? "India (INR)" : "Global (USD)"}

@@ -62,7 +62,7 @@ export function PlanCard({
       <p className="mt-5">
         <span
           className={`font-heading text-3xl font-bold tracking-tight ${
-            isStone ? "text-[#050407]" : "text-white"
+            isStone ? "text-[#000000]" : "text-white"
           }`}
         >
           {plan.price}

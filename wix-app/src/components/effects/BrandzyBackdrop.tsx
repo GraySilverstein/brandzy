@@ -8,8 +8,9 @@ export type { BrandzyBackdropMode };
 export { FLUX_PRESETS };
 
 /**
- * BrandzyBackdrop — single shared WebGL2 FluxLines background renderer.
- * Reuses authoritative landing and workspace presets from flux-lines-config.ts.
+ * BrandzyBackdrop — single shared WebGL2 FluxLines renderer over pure #000000.
+ * Uses the official React Bits FluxLines-TS-TW implementation and presets from
+ * flux-lines-config.ts.
  */
 export const BrandzyBackdrop: React.FC<{ mode?: BrandzyBackdropMode }> = ({ mode = 'landing' }) => (
   <div
@@ -20,6 +21,7 @@ export const BrandzyBackdrop: React.FC<{ mode?: BrandzyBackdropMode }> = ({ mode
       zIndex: 0,
       pointerEvents: 'none',
       overflow: 'hidden',
+      backgroundColor: '#000000',
     }}
   >
     <FluxLines {...FLUX_PRESETS[mode]} />

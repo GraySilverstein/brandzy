@@ -97,7 +97,7 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
           type="button"
           onClick={() => setMode("login")}
           className={`rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer ${
-            mode === "login" ? "bg-[#D5D0C8] text-[#050407]" : "text-white/65 hover:text-white"
+            mode === "login" ? "bg-[#D5D0C8] text-[#000000]" : "text-white/65 hover:text-white"
           }`}
         >
           Sign in
@@ -106,7 +106,7 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
           type="button"
           onClick={() => setMode("register")}
           className={`rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer ${
-            mode === "register" ? "bg-[#D5D0C8] text-[#050407]" : "text-white/65 hover:text-white"
+            mode === "register" ? "bg-[#D5D0C8] text-[#000000]" : "text-white/65 hover:text-white"
           }`}
         >
           Sign up

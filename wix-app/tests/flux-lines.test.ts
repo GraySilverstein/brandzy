@@ -8,7 +8,7 @@ import {
   resolveFluxDpr,
 } from '../src/components/effects/flux-lines-config';
 
-describe('FluxLines & Brandzy Visual System', () => {
+describe('FluxLines (Official React Bits TS-TW) & Pure Black Visual System', () => {
   it('caps DPR on mobile viewports to avoid GPU saturation', () => {
     expect(resolveFluxDpr(undefined, 3, 390)).toBe(1.5);
     expect(resolveFluxDpr(2, 2, 767)).toBe(1.5);
@@ -24,35 +24,59 @@ describe('FluxLines & Brandzy Visual System', () => {
     expect(clampFlux(0.45, 0, 1)).toBe(0.45);
   });
 
-  it('exposes MAX_COLORS=8 and neutral white/warm-ivory presets for landing and workspace', () => {
+  it('matches official React Bits FluxLines defaults with Brandzy neutral palette on #000000', () => {
     expect(FLUX_MAX_COLORS).toBe(8);
-    expect(FLUX_PRESETS.landing.colors).toEqual(['#ffffff', '#f5f2ec', '#ded9d0']);
-    expect(FLUX_PRESETS.workspace.colors).toEqual(['#ffffff', '#f5f2ec', '#ded9d0']);
-    expect(FLUX_PRESETS.landing.opacity).toBeGreaterThan(FLUX_PRESETS.workspace.opacity!);
-    expect(FLUX_PRESETS.landing.speed).toBeGreaterThan(FLUX_PRESETS.workspace.speed!);
-    expect(FLUX_PRESETS.landing.clickSwirl).toBe(true);
+    expect(FLUX_PRESETS.landing).toMatchObject({
+      colors: ['#FFFFFF', '#F5F2EC', '#DED9D0'],
+      speed: 0.5,
+      scale: 1.6,
+      turbulence: 1,
+      fluidity: 0.1,
+      rimWidth: 0.2,
+      sharpness: 2.5,
+      shimmer: 1.5,
+      glow: 2,
+      lineWidth: 1,
+      flowDirection: 'down',
+      mouseInteraction: true,
+      mouseStrength: 1,
+      mouseRadius: 0.35,
+      mouseDampening: 0.15,
+      clickSwirl: true,
+      backgroundColor: '#000000',
+      paused: false,
+    });
+    expect(FLUX_PRESETS.workspace.paused).toBe(false);
+    expect(FLUX_PRESETS.workspace.speed).toBeGreaterThan(0.25);
+    expect(FLUX_PRESETS.workspace.shimmer).toBeGreaterThanOrEqual(1);
+    expect(FLUX_PRESETS.workspace.backgroundColor).toBe('#000000');
+    expect(FLUX_PRESETS.landing.opacity).toBeGreaterThan(FLUX_PRESETS.workspace.opacity);
     expect(FLUX_PRESETS.workspace.clickSwirl).toBe(false);
-    expect(FLUX_PRESETS.landing.flowDirection).toBe('down');
-    expect(FLUX_PRESETS.workspace.mouseStrength).toBe(0.5);
   });
 
-  it('defines authoritative obsidian, warm-stone, and typography tokens in tokens.css', () => {
+  it('enforces pure #000000 ground with zero purple/blue/violet ambient glows', () => {
     const tokensCss = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
-    expect(tokensCss).toContain('#050407');
-    expect(tokensCss).toContain('#d5d0c8');
-    expect(tokensCss).toContain('#ede5d8');
-    expect(tokensCss).toContain('#987654');
-    expect(tokensCss).toContain("'Inter'");
-    expect(tokensCss).toContain("'DM Sans'");
-    expect(tokensCss).toContain("'Libre Bodoni'");
+    const effectsCss = readFileSync(resolve(process.cwd(), 'src/styles/effects.css'), 'utf8');
+    const globalCss = readFileSync(resolve(process.cwd(), 'src/styles/global.css'), 'utf8');
+
+    expect(tokensCss).toContain('--bz-black: #000000;');
+    expect(tokensCss).not.toContain('#050407');
+    expect(globalCss).toContain('--color-background: #000000;');
+    expect(globalCss).not.toContain('#050407');
+    expect(effectsCss).not.toContain('74, 104, 182');
+    expect(effectsCss).not.toContain('96, 78, 168');
+    expect(effectsCss).not.toContain('150, 168, 214');
+    expect(effectsCss).not.toContain('152, 118, 84');
+    expect(effectsCss).not.toContain('bz-ambient');
   });
 
-  it('keeps FluxLines container and canvas non-blocking with reduced-motion and fallback guards', () => {
-    const css = readFileSync(resolve(process.cwd(), 'src/components/effects/FluxLines.css'), 'utf8');
+  it('keeps FluxLines non-blocking with reduced-motion, motion telemetry, and fallback guards', () => {
     const tsx = readFileSync(resolve(process.cwd(), 'src/components/effects/FluxLines.tsx'), 'utf8');
-    expect(css).toContain('pointer-events: none');
+    expect(tsx).toContain('pointer-events-none');
     expect(tsx).toContain('prefers-reduced-motion: reduce');
     expect(tsx).toContain('data-flux-webgl');
+    expect(tsx).toContain('data-flux-motion');
     expect(tsx).toContain('WEBGL_lose_context');
+    expect(tsx).toContain('[0, 0, 0]');
   });
 });

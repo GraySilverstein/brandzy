@@ -59,7 +59,7 @@ export default function MemberMenu({
             className="h-6 w-6 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D5D0C8] text-[11px] font-bold text-[#050407]">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D5D0C8] text-[11px] font-bold text-[#000000]">
             {(member?.displayName ?? "M").slice(0, 1).toUpperCase()}
           </span>
         )}

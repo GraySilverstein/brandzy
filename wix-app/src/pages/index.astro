@@ -192,7 +192,7 @@ const featured = features.filter((f) => f.featured !== false).slice(0, 6);
                   <h3 class={`mt-2 text-lg font-semibold ${isStone ? "text-[#26241F]" : "text-white"}`}>
                     {plan.name}
                   </h3>
-                  <p class={`mt-4 font-heading text-3xl font-bold tracking-tight ${isStone ? "text-[#050407]" : "text-white"}`}>
+                  <p class={`mt-4 font-heading text-3xl font-bold tracking-tight ${isStone ? "text-[#000000]" : "text-white"}`}>
                     {plan.free ? "Free" : plan.price}
                   </p>
                   {!plan.free && plan.billing && (

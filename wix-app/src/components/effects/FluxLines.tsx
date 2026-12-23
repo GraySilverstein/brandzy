@@ -1,5 +1,20 @@
 'use client';
 
+/**
+ * Official React Bits FluxLines (TypeScript + Tailwind variant)
+ * Source: https://www.reactbits.dev/backgrounds/flux-lines
+ * Registry: https://www.reactbits.dev/r/FluxLines-TS-TW.json
+ * Install command: npx shadcn@latest add @react-bits/FluxLines-TS-TW
+ *
+ * Adapted minimally for Brandzy on Astro 7 + React 19:
+ * - Default pure black background (#000000) & Brandzy neutral palette
+ * - SSR safety guard & WebGL2 fallback attribute (data-flux-webgl)
+ * - Running-state attribute (data-flux-motion: running|paused|reduced)
+ * - Responsive mobile DPR cap (<= 1.5 below 768px)
+ * - Non-blocking pointer-events-none wrapper & canvas
+ * - Live prefers-reduced-motion media listener
+ */
+
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
 import {
   clampFlux,
@@ -7,7 +22,6 @@ import {
   resolveFluxDpr,
   type FluxLinesFlow,
 } from './flux-lines-config';
-import './FluxLines.css';
 
 export type { FluxLinesFlow };
 
@@ -245,7 +259,7 @@ const link = (gl: WebGL2RenderingContext): Program | null => {
 };
 
 const FluxLines = ({
-  colors = ['#ffffff', '#f5f2ec', '#ded9d0'],
+  colors = ['#FFFFFF', '#F5F2EC', '#DED9D0'],
   speed = 0.5,
   scale = 1.6,
   turbulence = 1,
@@ -265,7 +279,7 @@ const FluxLines = ({
   intro = true,
   lightMode = false,
   transparent = true,
-  backgroundColor,
+  backgroundColor = '#000000',
   paused = false,
   dpr,
   mixBlendMode,
@@ -277,7 +291,7 @@ const FluxLines = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
   const settings: Settings = {
-    colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#ffffff'],
+    colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#FFFFFF'],
     speed,
     scale: Math.max(0.05, scale),
     turbulence,
@@ -325,12 +339,14 @@ const FluxLines = ({
 
     if (!gl) {
       container.setAttribute('data-flux-webgl', 'fallback');
+      container.setAttribute('data-flux-motion', 'fallback');
       return undefined;
     }
 
     const program = link(gl);
     if (!program) {
       container.setAttribute('data-flux-webgl', 'fallback');
+      container.setAttribute('data-flux-motion', 'fallback');
       return undefined;
     }
 
@@ -376,6 +392,15 @@ const FluxLines = ({
     let raf = 0;
     let last = 0;
     let visible = true;
+    let motionAttr = '';
+
+    const syncMotionAttr = (paused: boolean) => {
+      const next = reduce ? 'reduced' : paused ? 'paused' : 'running';
+      if (next !== motionAttr) {
+        motionAttr = next;
+        container.setAttribute('data-flux-motion', next);
+      }
+    };
 
     const render = () => {
       if (!gl) return;
@@ -408,7 +433,7 @@ const FluxLines = ({
       gl.uniform1f(u.uReveal, introFactor * introFactor * (3 - 2 * introFactor));
       gl.uniform1f(u.uLight, s.lightMode ? 1 : 0);
       gl.uniform1f(u.uOpaque, s.transparent ? 0 : 1);
-      gl.uniform3fv(u.uBackground, parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0.0196, 0.0157, 0.0275]));
+      gl.uniform3fv(u.uBackground, parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0, 0, 0]));
       gl.uniform1f(u.uOpacity, s.opacity);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -420,12 +445,13 @@ const FluxLines = ({
       const dt = last ? clampFlux((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;
       const motion = s.paused || reduce ? 0 : 1;
+      syncMotionAttr(s.paused);
       time += dt * motion;
       swirl.age += dt;
       if (s.intro && !reduce && reveal < 1) reveal = Math.min(1, reveal + dt / INTRO_SECONDS);
       else if (!s.intro || reduce) reveal = 1;
 
-      const engaged = s.mouseInteraction && pointer.inside && !reduce;
+      const engaged = s.mouseInteraction && pointer.inside;
       const follow = s.mouseDampening > 0 ? 1 - Math.exp(-dt / s.mouseDampening) : 1;
       if (engaged) {
         magnet.x += (pointer.x - magnet.x) * follow;
@@ -452,6 +478,7 @@ const FluxLines = ({
       const ratio = resolveFluxDpr(s.dpr, window.devicePixelRatio || 1, window.innerWidth);
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
+      syncMotionAttr(s.paused);
       render();
       wake();
     };
@@ -500,6 +527,7 @@ const FluxLines = ({
 
     const onMotionChange = (event: MediaQueryListEvent) => {
       reduce = event.matches;
+      syncMotionAttr(settingsRef.current.paused);
       if (reduce) {
         reveal = 1;
         swirl.age = 10;
@@ -513,13 +541,16 @@ const FluxLines = ({
     resizeObserver?.observe(container);
     const intersection =
       typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver((entries) => {
-            visible = entries.some((entry) => entry.isIntersecting);
-            if (visible) {
-              last = 0;
-              wake();
-            }
-          })
+        ? new IntersectionObserver(
+            (entries) => {
+              visible = entries.some((entry) => entry.isIntersecting);
+              if (visible) {
+                last = 0;
+                wake();
+              }
+            },
+            { threshold: 0 }
+          )
         : null;
     intersection?.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -534,6 +565,7 @@ const FluxLines = ({
     let lastDpr = settingsRef.current.dpr;
     wakeRef.current = () => {
       const s = settingsRef.current;
+      syncMotionAttr(s.paused);
       if (s.dpr !== lastDpr) {
         lastDpr = s.dpr;
         resize();
@@ -569,12 +601,18 @@ const FluxLines = ({
   return (
     <div
       ref={containerRef}
-      className={`flux-lines-container${className ? ` ${className}` : ''}`}
+      className={['flux-lines-container pointer-events-none relative h-full w-full overflow-hidden', className]
+        .filter(Boolean)
+        .join(' ')}
       style={mixBlendMode ? { ...style, mixBlendMode } : style}
       aria-hidden="true"
       {...rest}
     >
-      <canvas ref={canvasRef} className="flux-lines-canvas" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="flux-lines-canvas pointer-events-none absolute inset-0 block h-full w-full"
+        aria-hidden="true"
+      />
     </div>
   );
 };

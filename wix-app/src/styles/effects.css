@@ -1,101 +1,10 @@
-/* ─── Brandzy Atmospheric Effects & Motion Choreography ──────────────────────
- * Layered behind all content: celestial slow-drifting radial fields (fallback
- * + subtle depth beneath transparent WebGL2 Flux Lines), pure-black feathered
- * hero scrims, scroll reveal transitions, and reduced-motion guarantees.
+/* ─── Brandzy Motion & Scrims (Pure #000000 Ground) ───────────────────────────
+ * Zero colored ambient glows, zero blue/violet/purple radial washes.
+ * The pure #000000 ground lets the neutral white/ivory/stone WebGL2 Flux Lines
+ * stand out cleanly with subtle pure-black feathered text scrims only.
  */
 
-/* ── Celestial Ambient Light Field ───────────────────────────────────────── */
-.bz-ambient {
-  position: fixed;
-  inset: 0;
-  z-index: var(--bz-z-backdrop);
-  overflow: hidden;
-  pointer-events: none;
-  background: transparent;
-}
-
-.bz-ambient__field {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 170vmax;
-  height: 170vmax;
-  margin: -85vmax 0 0 -85vmax;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at center,
-    var(--ambient-color, rgba(76, 105, 182, 0.06)) 0%,
-    rgba(0, 0, 0, 0) 58%
-  );
-  will-change: transform, opacity;
-  animation: bz-ambient-drift-a var(--ambient-dur, 95s) linear infinite;
-  transition: opacity 1.2s ease;
-}
-
-.bz-ambient__field--a {
-  --ambient-color: rgba(74, 104, 182, 0.065);
-  --ambient-dur: 95s;
-  animation-name: bz-ambient-drift-a;
-}
-
-.bz-ambient__field--b {
-  --ambient-color: rgba(96, 78, 168, 0.045);
-  --ambient-dur: 150s;
-  animation-name: bz-ambient-drift-b;
-}
-
-.bz-ambient__field--c {
-  --ambient-color: rgba(150, 168, 214, 0.035);
-  --ambient-dur: 120s;
-  animation-name: bz-ambient-drift-c;
-}
-
-.bz-ambient__field--d {
-  --ambient-color: rgba(152, 118, 84, 0.035);
-  --ambient-dur: 180s;
-  animation-name: bz-ambient-drift-d;
-}
-
-@keyframes bz-ambient-drift-a {
-  0% { transform: translate3d(-7%, 3%, 0) scale(1); opacity: 0.85; }
-  29% { transform: translate3d(5%, -4%, 0) scale(1.1); opacity: 1; }
-  63% { transform: translate3d(-3%, 6%, 0) scale(0.94); opacity: 0.7; }
-  100% { transform: translate3d(-7%, 3%, 0) scale(1); opacity: 0.85; }
-}
-
-@keyframes bz-ambient-drift-b {
-  0% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 0.8; }
-  38% { transform: translate3d(-5%, -2%, 0) scale(0.95); opacity: 1; }
-  70% { transform: translate3d(3%, -6%, 0) scale(1.08); opacity: 0.72; }
-  100% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 0.8; }
-}
-
-@keyframes bz-ambient-drift-c {
-  0% { transform: translate3d(2%, -6%, 0) scale(0.92); opacity: 0.75; }
-  45% { transform: translate3d(-6%, 4%, 0) scale(1.12); opacity: 1; }
-  80% { transform: translate3d(4%, 2%, 0) scale(1); opacity: 0.75; }
-  100% { transform: translate3d(2%, -6%, 0) scale(0.92); opacity: 0.75; }
-}
-
-@keyframes bz-ambient-drift-d {
-  0% { transform: translate3d(-4%, -5%, 0) scale(1); opacity: 0.7; }
-  52% { transform: translate3d(6%, 5%, 0) scale(1.14); opacity: 0.95; }
-  100% { transform: translate3d(-4%, -5%, 0) scale(1); opacity: 0.7; }
-}
-
-@media (max-width: 720px) {
-  .bz-ambient__field {
-    width: 220vmax;
-    height: 220vmax;
-    margin: -110vmax 0 0 -110vmax;
-  }
-  .bz-ambient__field--a { --ambient-dur: 140s; }
-  .bz-ambient__field--b { --ambient-dur: 200s; }
-  .bz-ambient__field--c { --ambient-dur: 170s; }
-  .bz-ambient__field--d { --ambient-dur: 240s; }
-}
-
-/* ── Feathered Hero Readability Scrims (zero cards/boxes) ────────────────── */
+/* ── Feathered Hero Readability Scrims (pure black only, zero cards) ─────── */
 .bz-hero-scrim::before {
   content: '';
   position: absolute;
@@ -103,25 +12,25 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(52% 58% at 28% 58%, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0) 80%),
-    radial-gradient(44% 52% at 72% 62%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 80%);
+    radial-gradient(52% 58% at 28% 58%, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 80%),
+    radial-gradient(44% 52% at 72% 62%, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0) 80%);
 }
 
 @media (max-width: 992px) {
   .bz-hero-scrim::before {
     background:
-      radial-gradient(78% 42% at 50% 44%, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0) 82%),
-      radial-gradient(64% 40% at 50% 72%, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0) 84%);
+      radial-gradient(78% 42% at 50% 44%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0) 82%),
+      radial-gradient(64% 40% at 50% 72%, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 84%);
   }
 }
 
-/* ── Subtle Bottom Vignette over Flux Lines for Lower Content Readability ── */
+/* ── Subtle Pure-Black Lower Fade (no tint or lightening) ────────────────── */
 .bz-section-vignette {
   background: linear-gradient(
     to bottom,
-    rgba(5, 4, 7, 0) 0%,
-    rgba(5, 4, 7, 0.42) 14%,
-    rgba(5, 4, 7, 0.62) 100%
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.48) 14%,
+    rgba(0, 0, 0, 0.72) 100%
   );
 }
 
@@ -151,24 +60,20 @@
   box-shadow: var(--glass-focus-ring);
 }
 
-/* ── Backdrop-Filter Fallback ────────────────────────────────────────────── */
+/* ── Backdrop-Filter Fallback (pure neutral black) ───────────────────────── */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .brandzy-glass,
   .brandzy-glass-soft,
   .bz-nav-pill {
-    background: #101013 !important;
+    background: #0d0d0d !important;
   }
   .brandzy-input {
-    background: #0a0a0c !important;
+    background: #000000 !important;
   }
 }
 
 /* ── Accessibility: Reduced Motion ───────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .bz-ambient__field {
-    animation: none !important;
-  }
-
   .bz-reveal {
     opacity: 1 !important;
     transform: none !important;
