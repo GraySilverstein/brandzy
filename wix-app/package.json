@@ -11,7 +11,8 @@
     "release": "wix release",
     "generate": "wix generate",
     "env": "wix env",
-    "skills": "wix skills"
+    "skills": "wix skills",
+    "test": "vitest run"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.7",
@@ -20,6 +21,7 @@
     "@wix/dashboard": "^1.3.43",
     "@wix/data": "^1.0.512",
     "@wix/essentials": "^1.0.6",
+    "@wix/media": "^1.0.478",
     "@wix/members": "^1.0.511",
     "@wix/pricing-plans": "^1.0.378",
     "@wix/redirects": "^1.0.125",
@@ -39,6 +41,7 @@
     "@wix/astro-wix-hosting-adapter": "^3.0.2",
     "@wix/cli": "^1.1.92",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "vitest": "^5.1.2"
   }
 }
