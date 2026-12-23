@@ -106,9 +106,19 @@ export default function HeroProductPreview() {
   const [active, setActive] = useState<PreviewTab>("intelligence");
   const current = PREVIEW_TABS.find((t) => t.key === active) ?? PREVIEW_TABS[0];
 
+  function onTabKeyDown(e: React.KeyboardEvent, idx: number) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const nextIdx =
+      e.key === "ArrowRight"
+        ? (idx + 1) % PREVIEW_TABS.length
+        : (idx - 1 + PREVIEW_TABS.length) % PREVIEW_TABS.length;
+    setActive(PREVIEW_TABS[nextIdx].key);
+  }
+
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-white/14 bg-[#080808]/92 shadow-[0_32px_90px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+      className="bz-glow-panel relative overflow-hidden rounded-2xl border border-white/14 bg-[#080808]/92 shadow-[0_32px_90px_rgba(0,0,0,0.85)] backdrop-blur-xl"
       aria-label="Brandzy workspace architecture preview"
     >
       {/* Top chrome bar */}
@@ -132,7 +142,7 @@ export default function HeroProductPreview() {
         role="tablist"
         aria-label="Workspace preview modules"
       >
-        {PREVIEW_TABS.map((t) => {
+        {PREVIEW_TABS.map((t, idx) => {
           const isSelected = t.key === active;
           return (
             <button
@@ -141,11 +151,8 @@ export default function HeroProductPreview() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActive(t.key)}
-              className={`flex-shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 font-heading text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
-                isSelected
-                  ? "bg-[#D5D0C8] font-semibold text-black"
-                  : "text-white/60 hover:bg-white/[0.06] hover:text-white"
-              }`}
+              onKeyDown={(e) => onTabKeyDown(e, idx)}
+              className={`bz-tab flex-shrink-0 ${isSelected ? "is-active" : ""}`}
             >
               {t.label}
             </button>

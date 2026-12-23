@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { validateLeadInput } from "../../lib/lead-validation";
 
 export default function HomepageLeadForm() {
   const [name, setName] = useState("");
@@ -7,9 +8,19 @@ export default function HomepageLeadForm() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (inFlightRef.current) return;
+
+    const validationError = validateLeadInput({ name, email, websiteUrl });
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    inFlightRef.current = true;
     setError(null);
     setBusy(true);
     try {
@@ -24,25 +35,26 @@ export default function HomepageLeadForm() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data?.error || "Please check your details and try again.");
+      if (!res.ok || !data?.success) {
+        setError(data?.error || `Could not save your request (HTTP ${res.status}). Please try again.`);
         return;
       }
-      setDone(data?.message || "Thanks — your request has been recorded.");
+      setDone(data.message || "Thanks — your request has been recorded.");
       setName("");
       setEmail("");
       setWebsiteUrl("");
     } catch {
-      setError("Network error while saving your request. Please try again.");
+      setError("Network error while saving your request. Please check your connection and try again.");
     } finally {
+      inFlightRef.current = false;
       setBusy(false);
     }
   }
 
   if (done) {
     return (
-      <div className="rounded-2xl border border-white/15 bg-[#0a0a0a] p-6 sm:p-8" role="status" aria-live="polite">
-        <p className="eyebrow text-[#F5F2EC]">Received</p>
+      <div className="bz-glow-panel rounded-2xl border border-white/15 bg-[#0a0a0a] p-6 sm:p-8" role="status" aria-live="polite">
+        <p className="eyebrow text-[#F5F2EC]">Confirmed</p>
         <h3 className="mt-2 font-heading text-xl font-semibold text-white">{done}</h3>
         <p className="mt-2 text-sm text-white/65">
           Saved directly to Wix Data CMS (<code className="rounded bg-white/8 px-1.5 py-0.5 text-xs text-[#F5F2EC]">BrandzyLeads</code>).
@@ -66,8 +78,8 @@ export default function HomepageLeadForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl border border-white/12 bg-[#0a0a0a] p-6 sm:p-8"
-      noValidate={false}
+      className="bz-glow-panel space-y-4 rounded-2xl border border-white/12 bg-[#0a0a0a] p-6 sm:p-8"
+      noValidate
     >
       <div>
         <p className="eyebrow">Request Onboarding Access</p>
@@ -85,11 +97,12 @@ export default function HomepageLeadForm() {
           required
           minLength={2}
           maxLength={120}
+          disabled={busy}
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your full name"
           autoComplete="name"
-          className="brandzy-input"
+          className="brandzy-input disabled:opacity-60"
         />
       </label>
 
@@ -101,11 +114,12 @@ export default function HomepageLeadForm() {
           type="email"
           required
           maxLength={180}
+          disabled={busy}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@yourbrand.com"
           autoComplete="email"
-          className="brandzy-input"
+          className="brandzy-input disabled:opacity-60"
         />
       </label>
 
@@ -116,11 +130,12 @@ export default function HomepageLeadForm() {
           name="websiteUrl"
           type="url"
           maxLength={240}
+          disabled={busy}
           value={websiteUrl}
           onChange={(e) => setWebsiteUrl(e.target.value)}
           placeholder="https://yourbrand.com"
           autoComplete="url"
-          className="brandzy-input"
+          className="brandzy-input disabled:opacity-60"
         />
       </label>
 

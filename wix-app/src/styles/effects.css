@@ -54,6 +54,101 @@
 .bz-delay-3 { transition-delay: 0.24s; }
 .bz-delay-4 { transition-delay: 0.32s; }
 
+/* ── Shared Subtle Ambient Hover Glow Utilities (Neutral Palette Only) ─────
+ * Soft white rgba(255,255,255,0.08), warm ivory rgba(245,242,236,0.10),
+ * muted stone rgba(222,217,208,0.07). Nearly invisible at rest; gently
+ * illuminates on hover (fine-pointer devices only) and keyboard focus.
+ */
+.bz-glow-card,
+.bz-glow-panel,
+.bz-glow-subtle {
+  position: relative;
+  transition:
+    box-shadow 0.3s var(--bz-ease-out),
+    border-color 0.28s var(--bz-ease-out),
+    background-color 0.28s var(--bz-ease-out),
+    transform 0.3s var(--bz-ease-out);
+}
+
+.bz-glow-card::after,
+.bz-glow-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    80% 60% at 50% 0%,
+    rgba(245, 242, 236, 0.065),
+    rgba(255, 255, 255, 0) 72%
+  );
+  transition: opacity 0.32s var(--bz-ease-out);
+}
+
+.bz-glow-icon {
+  transition:
+    box-shadow 0.26s var(--bz-ease-out),
+    border-color 0.26s var(--bz-ease-out),
+    background-color 0.26s var(--bz-ease-out),
+    color 0.26s var(--bz-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bz-glow-card:hover {
+    border-color: rgba(245, 242, 236, 0.24);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 0 28px rgba(245, 242, 236, 0.07),
+      0 18px 40px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .bz-glow-card:hover::after {
+    opacity: 1;
+  }
+
+  .bz-glow-card:hover .bz-glow-icon {
+    border-color: rgba(245, 242, 236, 0.34);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 18px rgba(245, 242, 236, 0.1);
+  }
+
+  .bz-glow-panel:hover {
+    border-color: rgba(245, 242, 236, 0.22);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 0 42px rgba(245, 242, 236, 0.08),
+      0 32px 90px rgba(0, 0, 0, 0.88),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .bz-glow-panel:hover::after {
+    opacity: 1;
+  }
+
+  .bz-glow-subtle:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 20px rgba(222, 217, 208, 0.07);
+  }
+}
+
+.bz-glow-card:focus-visible,
+.bz-glow-panel:focus-visible,
+.bz-glow-subtle:focus-visible {
+  outline: none;
+  border-color: rgba(245, 242, 236, 0.38);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.42),
+    0 0 26px rgba(245, 242, 236, 0.1);
+}
+
+.bz-glow-card:focus-visible::after,
+.bz-glow-panel:focus-visible::after {
+  opacity: 1;
+}
+
 /* ── Focus Ring ──────────────────────────────────────────────────────────── */
 .bz-focus-ring:focus-visible {
   outline: none;
@@ -83,5 +178,10 @@
 
   .bz-header {
     transform: none !important;
+  }
+
+  .bz-glow-card::after,
+  .bz-glow-panel::after {
+    transition: none !important;
   }
 }

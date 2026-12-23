@@ -74,6 +74,16 @@ export default function ProductWalkthroughs() {
   const [selected, setSelected] = useState(0);
   const step = STEPS[selected];
 
+  function onTabKeyDown(e: React.KeyboardEvent, idx: number) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const nextIdx =
+      e.key === "ArrowRight"
+        ? (idx + 1) % STEPS.length
+        : (idx - 1 + STEPS.length) % STEPS.length;
+    setSelected(nextIdx);
+  }
+
   return (
     <div className="space-y-8">
       {/* Selector pills */}
@@ -87,10 +97,11 @@ export default function ProductWalkthroughs() {
               role="tab"
               aria-selected={active}
               onClick={() => setSelected(idx)}
-              className={`cursor-pointer rounded-2xl border p-5 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
+              onKeyDown={(e) => onTabKeyDown(e, idx)}
+              className={`bz-glow-subtle cursor-pointer rounded-2xl border p-5 text-left focus-visible:outline-none ${
                 active
                   ? "border-white/30 bg-[#0d0d0d] text-white"
-                  : "border-white/10 bg-[#060606] text-white/60 hover:border-white/20 hover:text-white/90"
+                  : "border-white/10 bg-[#060606] text-white/60 hover:text-white/90"
               }`}
             >
               <div className="flex items-center justify-between">
@@ -106,7 +117,7 @@ export default function ProductWalkthroughs() {
       </div>
 
       {/* Active walkthrough canvas */}
-      <div className="grid gap-8 rounded-2xl border border-white/12 bg-[#080808] p-6 sm:p-8 lg:grid-cols-12" role="tabpanel">
+      <div className="bz-glow-panel grid gap-8 rounded-2xl border border-white/12 bg-[#080808] p-6 sm:p-8 lg:grid-cols-12" role="tabpanel">
         <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
           <div>
             <span className="inline-flex rounded-full border border-white/14 bg-white/[0.04] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/65">
