@@ -35,7 +35,7 @@ export async function getCurrentMemberSafe(): Promise<ServerMember | null> {
     const res = await members.getCurrentMember({ fieldsets: ["FULL"] });
     const m = res?.member;
     if (!m?._id) return null;
-    const contact = m.contactDetails;
+    const contact = (m as { contactDetails?: { firstName?: string | null; lastName?: string | null } }).contactDetails;
     const nameParts = [contact?.firstName, contact?.lastName].filter(Boolean).join(" ").trim();
     const displayName =
       m.profile?.nickname ||
