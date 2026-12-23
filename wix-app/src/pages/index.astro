@@ -1,0 +1,246 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { queryItems } from "../wix/cms/items";
+import { fetchPlans } from "../wix/pricing-plans/plans";
+import type { CmsItem } from "../wix/cms/types";
+import type { PlanSummary } from "../wix/pricing-plans/types";
+
+let features: CmsItem[] = [];
+let plans: PlanSummary[] = [];
+
+try {
+  const res = await queryItems("BrandzyPlatformFeatures", {
+    sort: [{ field: "sortOrder", direction: "asc" }],
+    limit: 8,
+  });
+  features = res.items || [];
+} catch {
+  features = [];
+}
+
+try {
+  plans = await fetchPlans({ limit: 12 });
+} catch {
+  plans = [];
+}
+
+const featured = features.filter((f) => f.featured !== false).slice(0, 6);
+---
+
+<SiteLayout
+  title="Brandzy — Intelligence to understand, grow and govern your business"
+  description="Evidence-backed marketing strategy, campaign planning, and compliance governance for growing e-commerce brands. Built on Wix Headless."
+  fullBleed={true}
+  backdropMode="landing"
+>
+  <!-- 1. Editorial 92vh Hero directly over live WebGL2 Flux Lines (zero boxed card) -->
+  <section
+    class="bz-hero-scrim relative mx-auto flex min-h-[92vh] max-w-[1440px] flex-col justify-center px-[clamp(1.25rem,3vw,40px)] pb-[clamp(5rem,10vw,160px)] pt-[128px]"
+    aria-labelledby="brandzy-hero-title"
+  >
+    <div class="relative z-10 grid w-full grid-cols-1 items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+      <div>
+        <h1 id="brandzy-hero-title" class="bz-hero-title bz-reveal is-revealed max-w-[16ch]">
+          Intelligence to understand, grow and govern your business.
+        </h1>
+      </div>
+
+      <div class="flex max-w-[480px] flex-col gap-7 lg:pt-2">
+        <p class="bz-hero-desc bz-reveal is-revealed bz-delay-1">
+          Good decisions need connected context. Brandzy links business intelligence, strategy and marketing execution in one place — with mandatory owner approval before anything publishes.
+        </p>
+
+        <div class="bz-reveal is-revealed bz-delay-2 flex flex-wrap items-center gap-4">
+          <a href="/discovery" class="brandzy-btn-primary h-12 px-6 text-[15px]">
+            <span>Run Business Discovery</span>
+            <svg class="bz-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="/features" class="brandzy-btn-secondary h-12 px-6 text-[14.5px]">
+            Explore Platform
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lower sections sit gently on a soft bottom vignette so Flux Lines stay visible around cards -->
+  <div class="bz-section-vignette">
+    <!-- 2. Three Core Operating Pillars (restrained, no cluttered card chrome inside hero) -->
+    <section class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-24">
+      <div class="grid gap-10 border-t border-white/12 pt-14 md:grid-cols-3 md:gap-12">
+        <div class="bz-reveal">
+          <p class="eyebrow">01 · Evidence First</p>
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.015em] text-white">
+            Grounded in real business data
+          </h2>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-white/68">
+            Every strategy recommendation and growth brief traces to recorded storefront signals, discovery evidence, and verified workspace context.
+          </p>
+        </div>
+
+        <div class="bz-reveal bz-delay-1">
+          <p class="eyebrow">02 · Owner Approval Gates</p>
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.015em] text-white">
+            Nothing ships without sign-off
+          </h2>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-white/68">
+            Campaign plans remain locked in <code class="rounded bg-white/8 px-1.5 py-0.5 text-[13px] text-[#EDE5D8]">pending_review</code> until explicitly approved by the business owner.
+          </p>
+        </div>
+
+        <div class="bz-reveal bz-delay-2">
+          <p class="eyebrow">03 · India-First Governance</p>
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.015em] text-white">
+            Compliance built into execution
+          </h2>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-white/68">
+            DPDP consent evidence, ASCI ad disclosure checks, and SHA-256 append-only audit hashes protect every decision trail.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Live Platform Capabilities (Wix Data CMS: BrandzyPlatformFeatures) -->
+    <section class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28">
+      <div class="bz-reveal mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div class="max-w-xl">
+          <p class="eyebrow">Platform Architecture</p>
+          <h2 class="bz-section-title mt-3">
+            One connected operating layer
+          </h2>
+          <p class="mt-3 text-[17px] leading-relaxed text-white/68">
+            Live platform capabilities served directly from Wix Data CMS across discovery, strategy, creative, and governance.
+          </p>
+        </div>
+        <a href="/features" class="brandzy-btn-secondary w-fit">
+          View all capabilities →
+        </a>
+      </div>
+
+      {featured.length === 0 ? (
+        <div class="brandzy-glass-soft rounded-2xl p-8 text-sm text-white/65">
+          Platform capabilities are loading from Wix Data CMS. Visit <a href="/features" class="underline text-white">/features</a> or check <a href="/api/health" class="underline text-white">/api/health</a>.
+        </div>
+      ) : (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {featured.map((item, idx) => (
+            <a
+              href={`/features/${item.slug}`}
+              class={`brandzy-card-dark bz-reveal bz-delay-${Math.min(idx % 3 + 1, 3)} group flex flex-col justify-between p-6 no-underline`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">
+                    {String(item.category || "Module")}
+                  </span>
+                  <span class="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-white/65">
+                    {String(item.phase || "Phase 1")}
+                  </span>
+                </div>
+                <h3 class="mt-4 text-[20px] font-semibold tracking-[-0.015em] text-white">
+                  {String(item.title || "")}
+                </h3>
+                <p class="mt-2.5 text-[15px] leading-relaxed text-white/68 transition-colors group-hover:text-white/85">
+                  {String(item.summary || "")}
+                </p>
+              </div>
+              <div class="mt-7 flex items-center justify-between border-t border-white/8 pt-4 text-[13px] font-medium text-[#EDE5D8]/85 group-hover:text-white">
+                <span>{String(item.metricLabel || "Explore module")}</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- 4. Live Pricing Preview (Wix Pricing Plans V3 — alternating dark/warm-stone cards) -->
+    <section class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28">
+      <div class="bz-reveal mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div class="max-w-xl">
+          <p class="eyebrow">Pricing Plans</p>
+          <h2 class="bz-section-title mt-3">
+            Start with Discovery. Scale with evidence.
+          </h2>
+          <p class="mt-3 text-[17px] leading-relaxed text-white/68">
+            Transparent INR plans provisioned live in Wix Pricing Plans V3, with regional USD comparison on the pricing page.
+          </p>
+        </div>
+        <a href="/plans" class="brandzy-btn-secondary w-fit">
+          Compare INR &amp; USD →
+        </a>
+      </div>
+
+      {plans.length === 0 ? (
+        <div class="brandzy-glass-soft rounded-2xl p-8 text-sm text-white/65">
+          Live Wix Pricing Plans are available on <a href="/plans" class="underline text-white">/plans</a>.
+        </div>
+      ) : (
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {plans.map((plan, idx) => {
+            const isStone = idx === 0 || idx === 2;
+            return (
+              <div
+                class={`${isStone ? "brandzy-card-light" : "brandzy-card-dark"} bz-reveal bz-delay-${Math.min(idx + 1, 4)} flex flex-col justify-between p-6`}
+              >
+                <div>
+                  <p class={`text-[11px] font-bold uppercase tracking-[0.16em] ${isStone ? "text-[#4A4741]" : "text-white/50"}`}>
+                    {plan.free ? "Start Free" : `Tier ${idx + 1}`}
+                  </p>
+                  <h3 class={`mt-2 text-lg font-semibold ${isStone ? "text-[#26241F]" : "text-white"}`}>
+                    {plan.name}
+                  </h3>
+                  <p class={`mt-4 font-heading text-3xl font-bold tracking-tight ${isStone ? "text-[#050407]" : "text-white"}`}>
+                    {plan.free ? "Free" : plan.price}
+                  </p>
+                  {!plan.free && plan.billing && (
+                    <p class={`mt-0.5 text-xs ${isStone ? "text-[#4A4741]" : "text-white/55"}`}>
+                      {plan.billing}
+                    </p>
+                  )}
+                  <p class={`mt-4 text-sm leading-relaxed ${isStone ? "text-[#4A4741]" : "text-white/68"}`}>
+                    {plan.description}
+                  </p>
+                </div>
+                <a
+                  href={`/plans/${plan.slug}`}
+                  class={`${isStone ? "brandzy-btn-dark" : "brandzy-btn-secondary"} mt-8 w-full text-sm`}
+                >
+                  View plan
+                </a>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+
+    <!-- 5. Monumental Closing CTA (open typography over Flux Lines, full-width hairline divider) -->
+    <section class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] pb-28 pt-16">
+      <div class="border-t border-white/12 pt-16">
+        <div class="bz-reveal max-w-[680px] space-y-7">
+          <p class="eyebrow">Begin Today</p>
+          <h2 class="bz-hero-title text-[clamp(2.2rem,4.6vw,48px)]">
+            Turn disconnected brand data into governed growth.
+          </h2>
+          <p class="text-[16px] leading-relaxed text-white/68 max-w-[52ch]">
+            Run an SSRF-safe Business Discovery assessment in under two minutes, or sign in to open the live 13-tab Brandzy Command Workspace.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="/discovery" class="brandzy-btn-primary h-12 px-6 text-[15px]">
+              <span>Run Business Discovery</span>
+              <svg class="bz-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="/workspace" class="brandzy-btn-secondary h-12 px-6 text-[14.5px]">
+              Open Workspace
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

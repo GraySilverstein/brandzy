@@ -1,0 +1,286 @@
+---
+import "../styles/global.css";
+import BrandzyBackdrop, { type BrandzyBackdropMode } from "../components/effects/BrandzyBackdrop";
+import MemberMenu from "../components/members/MemberMenu";
+
+interface Props {
+  title?: string;
+  description?: string;
+  fullBleed?: boolean;
+  backdropMode?: BrandzyBackdropMode;
+}
+
+const { title, description, fullBleed = false, backdropMode = "landing" } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: "/features", label: "Platform" },
+  { href: "/discovery", label: "Discovery" },
+  { href: "/plans", label: "Pricing" },
+  { href: "/workspace", label: "Workspace" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050407" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>"
+    />
+    {title && <title>{title}</title>}
+    {description && <meta name="description" content={description} />}
+    {title && <meta property="og:title" content={title} />}
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content="Brandzy" />
+    <meta property="og:type" content="website" />
+    <slot name="seo-tags" />
+  </head>
+  <body class="relative min-h-screen bg-[#050407] text-white antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#D5D0C8] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#050407]"
+    >
+      Skip to content
+    </a>
+
+    <!-- Layer 0: Celestial ambient drift (always present + fallback if WebGL2 unavailable) -->
+    <div class="bz-ambient" aria-hidden="true">
+      <div class="bz-ambient__field bz-ambient__field--a"></div>
+      <div class="bz-ambient__field bz-ambient__field--b"></div>
+      <div class="bz-ambient__field bz-ambient__field--c"></div>
+      <div class="bz-ambient__field bz-ambient__field--d"></div>
+    </div>
+
+    <!-- Layer 0: Shared client-only WebGL2 Flux Lines renderer -->
+    <BrandzyBackdrop client:only="react" mode={backdropMode} />
+
+    <!-- Layer 10: Application Shell -->
+    <div class="relative z-10 flex min-h-screen flex-col">
+      <!-- Floating Pill Navigation Header -->
+      <header class="bz-header" id="bz-header" data-hidden="false">
+        <div class="bz-header-inner">
+          <a href="/" class="bz-wordmark" aria-label="Brandzy home">
+            Brandzy
+          </a>
+
+          <nav class="bz-nav-pill" aria-label="Primary navigation">
+            <div class="bz-nav-links">
+              {navLinks.map((link) => {
+                const active =
+                  currentPath === link.href ||
+                  (link.href !== "/" && currentPath.startsWith(link.href));
+                return (
+                  <a
+                    href={link.href}
+                    class={`bz-nav-link${active ? " bz-nav-link--active" : ""}`}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </div>
+            <div class="flex items-center pl-1">
+              <MemberMenu client:only="react" />
+            </div>
+          </nav>
+
+          <button
+            type="button"
+            class="bz-mobile-toggle"
+            id="bz-mobile-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="bz-mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Overlay Drawer -->
+      <div class="bz-mobile-drawer" id="bz-mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div class="mb-12 flex items-center justify-between">
+          <a href="/" class="bz-wordmark">Brandzy</a>
+          <button
+            type="button"
+            id="bz-mobile-close"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white"
+            aria-label="Close navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-7" aria-label="Mobile navigation">
+          {navLinks.map((link) => (
+            <a href={link.href} class="bz-mobile-link">{link.label}</a>
+          ))}
+        </nav>
+        <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/12 pt-8">
+          <a href="/discovery" class="brandzy-btn-primary">
+            Run Business Discovery
+            <svg class="bz-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="/login" class="brandzy-btn-secondary">Log in</a>
+        </div>
+      </div>
+
+      <main
+        id="main-content"
+        class={
+          fullBleed
+            ? "flex-1"
+            : "mx-auto w-full max-w-[1440px] flex-1 px-[clamp(1.25rem,3vw,40px)] pb-24 pt-[116px]"
+        }
+      >
+        <slot />
+      </main>
+
+      <footer class="bz-footer mt-auto px-[clamp(1.25rem,3vw,40px)] pb-16 pt-14">
+        <div class="mx-auto max-w-[1440px]">
+          <div class="flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
+            <div class="max-w-sm space-y-3">
+              <a href="/" class="bz-wordmark inline-block">Brandzy</a>
+              <p class="text-[13.5px] leading-relaxed text-white/55">
+                Evidence-backed marketing intelligence, strategy planning, and compliance governance for growing e-commerce brands.
+              </p>
+              <a href="/contact" class="bz-footer-link inline-block pt-1 text-[15px]">
+                Request onboarding access →
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3">
+              <div class="flex flex-col gap-3">
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Platform</p>
+                <a href="/features" class="bz-footer-link">Capabilities</a>
+                <a href="/discovery" class="bz-footer-link">Business Discovery</a>
+                <a href="/workspace" class="bz-footer-link">Workspace</a>
+              </div>
+              <div class="flex flex-col gap-3">
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">Access</p>
+                <a href="/plans" class="bz-footer-link">Pricing</a>
+                <a href="/login" class="bz-footer-link">Sign in</a>
+                <a href="/account" class="bz-footer-link">My Account</a>
+              </div>
+              <div class="flex flex-col gap-3">
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/45">System</p>
+                <a href="/contact" class="bz-footer-link">Contact</a>
+                <a href="/api/health" class="bz-footer-link">API Status</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[12.5px] text-white/45 sm:flex-row lg:pr-44">
+            <span>© {new Date().getFullYear()} Brandzy. All rights reserved.</span>
+            <span>Wix Headless · Astro · React 19 · Wix Data · Wix Members · Wix Pricing Plans</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const header = document.getElementById('bz-header');
+        const toggle = document.getElementById('bz-mobile-toggle');
+        const drawer = document.getElementById('bz-mobile-drawer');
+        const closeBtn = document.getElementById('bz-mobile-close');
+
+        let drawerOpen = false;
+        const setDrawer = (open) => {
+          drawerOpen = open;
+          if (!drawer || !toggle) return;
+          drawer.hidden = !open;
+          toggle.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
+          if (header) {
+            header.style.visibility = open ? 'hidden' : '';
+            if (open) header.classList.remove('bz-header--hidden');
+          }
+        };
+
+        toggle?.addEventListener('click', () => setDrawer(true));
+        closeBtn?.addEventListener('click', () => setDrawer(false));
+        drawer?.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => setDrawer(false));
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && drawerOpen) setDrawer(false);
+        });
+
+        // Scroll-aware pill nav hysteresis (hide down >= 20px, reveal up >= 14px)
+        let lastY = window.scrollY || 0;
+        let anchorY = lastY;
+        let dir = 'none';
+        let ticking = false;
+
+        const updateHeader = () => {
+          ticking = false;
+          if (!header) return;
+          const y = Math.max(0, window.scrollY || 0);
+          header.classList.toggle('bz-header--scrolled', y > 20);
+          const hasFocus = header.contains(document.activeElement);
+          if (drawerOpen || y <= 40 || hasFocus) {
+            header.classList.remove('bz-header--hidden');
+            anchorY = y;
+            dir = 'none';
+          } else {
+            const diff = y - lastY;
+            if (diff > 0) {
+              if (dir !== 'down') { dir = 'down'; anchorY = lastY; }
+              if (y - anchorY >= 20) header.classList.add('bz-header--hidden');
+            } else if (diff < 0) {
+              if (dir !== 'up') { dir = 'up'; anchorY = lastY; }
+              if (anchorY - y >= 14) header.classList.remove('bz-header--hidden');
+            }
+          }
+          lastY = y;
+        };
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateHeader);
+          }
+        }, { passive: true });
+        updateHeader();
+
+        // Scroll reveal choreography (respects reduced motion)
+        const reveals = document.querySelectorAll('.bz-reveal');
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || typeof IntersectionObserver === 'undefined') {
+          reveals.forEach((el) => el.classList.add('is-revealed'));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+          );
+          reveals.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) el.classList.add('is-revealed');
+            else io.observe(el);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

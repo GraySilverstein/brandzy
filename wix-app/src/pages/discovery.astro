@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import DiscoveryTool from "../components/brandzy/DiscoveryTool";
+---
+
+<SiteLayout
+  title="Business Discovery — Brandzy"
+  description="Run a free, deterministic Brandzy Business Discovery assessment persisted live to Wix Data CMS."
+>
+  <div class="bz-reveal is-revealed mb-12 max-w-3xl">
+    <p class="eyebrow">Public Assessment</p>
+    <h1 class="bz-hero-title mt-3 text-[clamp(2.2rem,4.5vw,48px)]">
+      Brandzy Business Discovery
+    </h1>
+    <p class="bz-hero-desc mt-4 text-[17px] text-white/70">
+      Benchmark your brand's web presence, retention discipline, pricing readiness, and compliance baseline in under two minutes. Reports save directly to <code class="rounded bg-white/8 px-1.5 py-0.5 text-[14px] text-[#EDE5D8]">BrandzyDiscoveryReports</code>.
+    </p>
+  </div>
+
+  <DiscoveryTool client:load />
+</SiteLayout>
