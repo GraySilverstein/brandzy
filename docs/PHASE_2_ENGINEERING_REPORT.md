@@ -10,6 +10,9 @@
 **Wix Code Store Revision:** `1b7106b61fad0e777c4590c3de128e8d32e3c76d`  
 **Talos Site (`7a09bc27-1cdd-466a-9023-85fdce243d3c`):** Untouched  
 
+> [!IMPORTANT]
+> **Superseded by Phase 3 (2026-12-23 UTC):** Phase 3 is now deployed live as deployment `c4b674c6-0a84-4ac4-83b9-9f8fde010756` (Code Store rev `ca661fd38339dcf0a3360583baab968f1dceb371`) with `tsc` 0 errors, `42/42` Vitest passing, SSRF-safe Business Discovery, Business Profile CRUD (`/api/profile`), 90-day Strategy Generator (`/api/strategy`), Sarvam STT (`/api/voice/transcribe`), Shopify OAuth init, Razorpay order init/verify, Meta publishing eligibility guards, and a 13-tab Workspace. Updated parity: Backend **50.0%** weighted (**75.0%** live routes), Data **30.3%**, Frontend **83.3%**, Auth/Security **88.9%**, Integrations **54.5%**, Testing **53.8%**, Production readiness **45.0%**. See [PHASE_3_ENGINEERING_REPORT.md](PHASE_3_ENGINEERING_REPORT.md) and [PHASE_3_TEST_RESULTS.md](PHASE_3_TEST_RESULTS.md).
+
 ---
 
 ## 1. Executive Summary
