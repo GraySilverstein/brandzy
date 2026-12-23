@@ -288,7 +288,7 @@
   transform: translateX(4px);
 }
 
-@media (max-width: 1140px) {
+@media (max-width: 1220px) {
   .bz-nav-pill {
     display: none;
   }

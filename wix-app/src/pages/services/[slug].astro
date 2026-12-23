@@ -1,0 +1,204 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ServiceIllustration from "../../components/services/ServiceIllustration";
+import ServiceEnquiryForm from "../../components/services/ServiceEnquiryForm";
+import { getRelatedServices, getServiceBySlug } from "../../lib/services-catalog";
+
+const slug = Astro.params.slug || "";
+const service = getServiceBySlug(slug);
+
+if (!service) {
+  Astro.response.status = 404;
+}
+
+const related = service ? getRelatedServices(service.slug, 3) : [];
+const statusDot =
+  service?.status === "available"
+    ? "bg-[#1f832e]"
+    : service?.status === "key_pending"
+      ? "bg-[#D5D0C8]"
+      : "bg-white/25";
+---
+
+<SiteLayout
+  title={service ? `${service.title} — Brandzy Services` : "Service Not Found — Brandzy"}
+  description={service ? service.summary : "The requested Brandzy service could not be found."}
+>
+  {!service ? (
+    <div class="brandzy-glass mx-auto max-w-xl rounded-2xl p-10 text-center">
+      <p class="eyebrow">404</p>
+      <h1 class="mt-3 text-3xl font-semibold text-white">Service not found</h1>
+      <p class="mt-3 text-sm text-white/65">
+        No Brandzy service matched <code class="rounded bg-white/8 px-1.5 py-0.5 text-[#F5F2EC]">{slug}</code>.
+      </p>
+      <a href="/services" class="brandzy-btn-primary mt-6">Back to Services</a>
+    </div>
+  ) : (
+    <article class="space-y-16">
+      <!-- Breadcrumb -->
+      <div class="flex flex-wrap items-center gap-2 text-sm text-white/55">
+        <a href="/services" class="transition-colors hover:text-white no-underline">
+          ← All Services
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-white/80">{service.shortTitle}</span>
+      </div>
+
+      <!-- Editorial Hero -->
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="eyebrow">
+              {service.num} · {service.group === "core" ? "Core Service" : "Additional Service"}
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#F5F2EC]">
+              <span class={`h-1.5 w-1.5 rounded-full ${statusDot}`} aria-hidden="true" />
+              {service.statusLabel}
+            </span>
+          </div>
+
+          <h1 class="bz-hero-title text-[clamp(2.1rem,4.4vw,48px)]">
+            {service.title}
+          </h1>
+
+          <p class="bz-hero-desc text-[17.5px] text-white/72">
+            {service.overview}
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#enquire" class="brandzy-btn-primary h-12 px-6 text-[15px]">
+              <span>{service.status === "planned" ? "Join Early Scoping" : "Get Started"}</span>
+              <svg class="bz-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href={service.relatedFeatureHref} class="brandzy-btn-secondary h-12 px-6 text-sm">
+              {service.relatedFeatureLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-4 lg:col-span-5">
+          <ServiceIllustration kind={service.illustration} />
+          <div class="rounded-2xl border border-white/12 bg-[#080808] p-5 text-xs leading-relaxed">
+            <p class="font-heading text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/45">
+              Actual Platform Backing
+            </p>
+            <p class="mt-1.5 text-white/80">{service.brandzyBacking}</p>
+            <div class="my-3.5 border-t border-white/8"></div>
+            <p class="font-heading text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/45">
+              Current Limitation / Requirement
+            </p>
+            <p class="mt-1.5 text-white/65">{service.limitationNote}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deliverables, Problems, Expected Outcomes -->
+      <section class="grid gap-6 border-t border-white/12 pt-14 lg:grid-cols-3">
+        <div class="bz-glow-panel rounded-2xl border border-white/12 bg-[#080808] p-7">
+          <p class="eyebrow text-[#F5F2EC]">Deliverables</p>
+          <h2 class="mt-2 font-heading text-xl font-semibold text-white">What this covers</h2>
+          <ul class="mt-5 space-y-3">
+            {service.deliverables.map((d) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-white/75">
+                <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#D5D0C8]" aria-hidden="true" />
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bz-glow-panel rounded-2xl border border-white/12 bg-[#080808] p-7">
+          <p class="eyebrow">Business Problems</p>
+          <h2 class="mt-2 font-heading text-xl font-semibold text-white">What it addresses</h2>
+          <ul class="mt-5 space-y-3">
+            {service.problems.map((p) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-white/70">
+                <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-white/40" aria-hidden="true" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="brandzy-card-light p-7">
+          <p class="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-[#4A4741]">
+            Expected Outcomes
+          </p>
+          <h2 class="mt-2 font-heading text-xl font-semibold text-black">Grounded impact</h2>
+          <ul class="mt-5 space-y-3">
+            {service.outcomes.map((o) => (
+              <li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#26241F]">
+                <span class="mt-1 font-bold text-black" aria-hidden="true">✓</span>
+                <span>{o}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 border-t border-[#26241F]/15 pt-4 text-[11.5px] text-[#4A4741]">
+            No fabricated guarantees, fixed ranking promises, or invented ROAS targets.
+          </p>
+        </div>
+      </section>
+
+      <!-- Live Enquiry Form -->
+      <section id="enquire" class="border-t border-white/12 pt-14">
+        <div class="grid items-start gap-10 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-5">
+            <p class="eyebrow">Next Step</p>
+            <h2 class="bz-section-title text-[clamp(1.8rem,3.4vw,36px)]">
+              Discuss {service.shortTitle} for your brand.
+            </h2>
+            <p class="text-[15px] leading-relaxed text-white/65">
+              Submit your site details below. Enquiries route straight to Brandzy's Wix Data intake collection (<code class="rounded bg-white/8 px-1.5 py-0.5 text-xs text-[#F5F2EC]">BrandzyLeads</code>) tagged with <code class="rounded bg-white/8 px-1.5 py-0.5 text-xs text-[#F5F2EC]">service:{service.slug}</code>.
+            </p>
+            <div class="pt-2">
+              <a href="/plans" class="text-sm text-white/70 underline decoration-white/25 underline-offset-4 hover:text-white">
+                Compare Brandzy Pricing Plans →
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <ServiceEnquiryForm
+              client:load
+              serviceSlug={service.slug}
+              serviceTitle={service.title}
+              statusLabel={service.statusLabel}
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Services -->
+      <section class="border-t border-white/12 pt-14">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Explore Further</p>
+            <h2 class="mt-2 font-heading text-2xl font-semibold text-white">Related services</h2>
+          </div>
+          <a href="/services" class="brandzy-btn-secondary text-sm">All 12 services →</a>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          {related.map((r) => (
+            <a
+              href={`/services/${r.slug}`}
+              class="brandzy-card-dark bz-glow-card group flex flex-col justify-between p-6 no-underline"
+            >
+              <div>
+                <p class="text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/45">
+                  {r.num} · {r.statusLabel}
+                </p>
+                <h3 class="mt-2 font-heading text-lg font-semibold text-white">{r.title}</h3>
+                <p class="mt-2 text-sm text-white/62 group-hover:text-white/80">{r.summary}</p>
+              </div>
+              <span class="mt-5 text-xs font-medium text-[#F5F2EC]/85 group-hover:text-white">
+                Learn More →
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </article>
+  )}
+</SiteLayout>
