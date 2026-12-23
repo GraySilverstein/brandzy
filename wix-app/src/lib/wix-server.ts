@@ -4,10 +4,18 @@ import { secrets } from "@wix/secrets";
 import { auth } from "@wix/essentials";
 
 /**
- * Elevated Wix Data helpers for Brandzy server endpoints.
- * NEVER import this file into client-side React components.
+ * Data-layer abstraction for elevated Wix Data access.
+ * Can be injected with an in-memory adapter inside Vitest integration tests.
  */
-export const elevatedData = {
+export interface ElevatedDataClient {
+  query: typeof items.query;
+  get: typeof items.get;
+  insert: typeof items.insert;
+  update: typeof items.update;
+  remove: typeof items.remove;
+}
+
+export const elevatedData: ElevatedDataClient = {
   query: auth.elevate(items.query),
   get: auth.elevate(items.get),
   insert: auth.elevate(items.insert),
@@ -22,10 +30,6 @@ export interface ServerMember {
   contactId: string;
 }
 
-/**
- * Resolves the authenticated Wix Member on the server from the ambient session cookie.
- * Returns null for anonymous visitors; never throws.
- */
 export async function getCurrentMemberSafe(): Promise<ServerMember | null> {
   try {
     const res = await members.getCurrentMember({ fieldsets: ["FULL"] });
@@ -50,9 +54,10 @@ export async function getCurrentMemberSafe(): Promise<ServerMember | null> {
 }
 
 /**
- * Reads a confidential secret from Wix Secrets Manager first (elevated),
- * falling back to server environment variables (process.env).
- * Never return secret values to browsers.
+ * Reads confidential secrets strictly on the server:
+ * 1) Wix Secrets Manager (elevated)
+ * 2) process.env fallback (for local dev / CI tests only)
+ * Never return secret values to clients.
  */
 export async function getBrandzySecret(name: string): Promise<string | null> {
   try {
@@ -60,7 +65,7 @@ export async function getBrandzySecret(name: string): Promise<string | null> {
     const res = await elevatedGetSecretValue(name);
     if (res?.value) return res.value;
   } catch {
-    // Secret may not exist in Secrets Manager yet; fall back to env
+    // Secret not configured in Secrets Manager
   }
   try {
     const val = typeof process !== "undefined" ? process.env?.[name] : undefined;
@@ -71,7 +76,7 @@ export async function getBrandzySecret(name: string): Promise<string | null> {
   return null;
 }
 
-/** Computes a SHA-256 hex digest using Web Crypto (Cloudflare Workers compatible). */
+/** Web Crypto SHA-256 hex digest (Cloudflare Workers compatible). */
 export async function sha256Hex(input: string): Promise<string> {
   const bytes = new TextEncoder().encode(input);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -80,7 +85,17 @@ export async function sha256Hex(input: string): Promise<string> {
     .join("");
 }
 
-/** Verifies an HMAC-SHA256 webhook signature using Web Crypto API. */
+/** Timing-safe string equality check. */
+export function timingSafeEqualStr(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/** Web Crypto HMAC-SHA256 hex verifier (Razorpay webhooks). */
 export async function verifyHmacSha256(
   rawBody: string,
   secret: string,
@@ -98,12 +113,60 @@ export async function verifyHmacSha256(
   const computedHex = Array.from(new Uint8Array(sig))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
-  if (computedHex.length !== providedHex.length) return false;
-  let diff = 0;
-  for (let i = 0; i < computedHex.length; i++) {
-    diff |= computedHex.charCodeAt(i) ^ providedHex.charCodeAt(i);
-  }
-  return diff === 0;
+  return timingSafeEqualStr(computedHex, providedHex.toLowerCase());
+}
+
+/** Web Crypto HMAC-SHA256 base64 verifier (Shopify webhooks). */
+export async function verifyHmacSha256Base64(
+  rawBody: string,
+  secret: string,
+  providedBase64: string
+): Promise<boolean> {
+  if (!secret || !providedBase64) return false;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(rawBody));
+  const bytes = new Uint8Array(sig);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  const computed = btoa(binary);
+  return timingSafeEqualStr(computed, providedBase64);
+}
+
+/** Computes HMAC-SHA256 hex (used in tests and outbound signatures). */
+export async function computeHmacSha256Hex(rawBody: string, secret: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(rawBody));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/** Computes HMAC-SHA256 base64 (used in Shopify tests). */
+export async function computeHmacSha256Base64(rawBody: string, secret: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(rawBody));
+  const bytes = new Uint8Array(sig);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
 }
 
 export function jsonResponse(body: unknown, status = 200): Response {
@@ -112,6 +175,9 @@ export function jsonResponse(body: unknown, status = 200): Response {
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
     },
   });
 }
@@ -120,17 +186,38 @@ export function getOrgIdForMember(member: ServerMember | null): string {
   return member ? `org_${member.id}` : "public_preview";
 }
 
+/**
+ * Exact JobType union mirroring original `server/src/types/index.ts` (14 types).
+ */
 export const BRANDZY_JOB_TYPES = [
-  "product_import_csv",
-  "growth_brief_generation",
-  "connector_sync",
-  "campaign_plan_evaluation",
-  "governance_evidence_refresh",
-  "outcome_evaluation",
-  "privacy_external_erasure",
-  "fx_rate_refresh",
-  "email_delivery_reconciliation",
+  "csv_product_import",
+  "shopify_sync",
+  "shopify_webhook",
+  "shopify_webhook_health",
+  "razorpay_webhook",
+  "paddle_webhook",
+  "governance_freshness",
+  "scheduled_publication",
+  "reasoning_scheduled_scan",
+  "store_audit",
+  "ai_generation",
+  "growth_brief",
+  "dpdp_erasure",
+  "email_send",
 ] as const;
+
+export type BrandzyJobType = (typeof BRANDZY_JOB_TYPES)[number];
+
+/** Safe URL validator (https only for external media/websites). */
+export function isSafeHttpsUrl(value: string): boolean {
+  if (!value) return true;
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
 
 export const BRANDZY_FALLBACK_PRICES = {
   INR: {
