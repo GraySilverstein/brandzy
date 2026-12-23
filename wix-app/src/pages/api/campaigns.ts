@@ -1,11 +1,14 @@
 import type { APIRoute } from "astro";
 import { z } from "zod";
+import { elevatedData, getCurrentMemberSafe, jsonResponse } from "../../lib/wix-server";
 import {
-  elevatedData,
-  getCurrentMemberSafe,
-  getOrgIdForMember,
-  jsonResponse,
-} from "../../lib/wix-server";
+  AuthzError,
+  assertTenantRecord,
+  checkIdempotency,
+  requireRole,
+  resolveTenantContext,
+  saveIdempotency,
+} from "../../lib/authz";
 
 const CreateCampaignSchema = z.object({
   title: z.string().trim().min(3).max(140),
@@ -17,25 +20,26 @@ const CreateCampaignSchema = z.object({
 
 const PatchCampaignSchema = z.object({
   id: z.string().min(1),
-  approvalStatus: z.enum(["draft", "pending_review", "approved", "rejected"]),
+  action: z.enum(["approve", "reject", "edit"]).default("approve"),
+  title: z.string().trim().min(3).max(140).optional(),
+  objective: z.string().trim().min(5).max(300).optional(),
+  budgetInr: z.number().min(0).max(50_000_000).optional(),
 });
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
   try {
-    const orgId = getOrgIdForMember(member);
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
     const res = await elevatedData
       .query("BrandzyCampaigns")
-      .eq("orgId", orgId)
+      .eq("orgId", ctx.orgId)
       .descending("_createdDate")
       .limit(50)
       .find();
 
     return jsonResponse({
+      orgId: ctx.orgId,
+      role: ctx.role,
       campaigns: (res.items || []).map((c: any) => ({
         id: c._id,
         title: c.title,
@@ -51,36 +55,29 @@ export const GET: APIRoute = async () => {
       })),
     });
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to fetch campaigns" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to fetch campaigns" }, 500);
   }
 };
 
 export const POST: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
-  let body: unknown;
   try {
-    body = await request.json();
-  } catch {
-    return jsonResponse({ error: "Invalid JSON body" }, 400);
-  }
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
+    requireRole(ctx, ["owner", "admin", "editor"]);
 
-  const parsed = CreateCampaignSchema.safeParse(body);
-  if (!parsed.success) {
-    return jsonResponse({ error: "Validation failed", details: parsed.error.flatten() }, 400);
-  }
+    const idem = await checkIdempotency(ctx.orgId, "POST:/api/campaigns", request.headers.get("idempotency-key"));
+    if (idem.hit) return jsonResponse(idem.body, idem.statusCode);
 
-  try {
-    const orgId = getOrgIdForMember(member);
-    const created = await elevatedData.insert("BrandzyCampaigns", {
-      orgId,
-      ownerMemberId: member.id,
+    const raw = await request.json().catch(() => null);
+    const parsed = CreateCampaignSchema.safeParse(raw);
+    if (!parsed.success) {
+      return jsonResponse({ error: "Validation failed", details: parsed.error.flatten() }, 400);
+    }
+
+    const created: any = await elevatedData.insert("BrandzyCampaigns", {
+      orgId: ctx.orgId,
+      ownerMemberId: ctx.memberId,
       title: parsed.data.title,
       channel: parsed.data.channel,
       objective: parsed.data.objective,
@@ -93,75 +90,86 @@ export const POST: APIRoute = async ({ request }) => {
       isTemplate: false,
     });
 
-    return jsonResponse(
-      {
-        campaign: {
-          id: created._id,
-          title: created.title,
-          channel: created.channel,
-          objective: created.objective,
-          status: created.status,
-          approvalStatus: created.approvalStatus,
-          budgetMinor: created.budgetMinor,
-          currency: created.currency,
-          planVersion: created.planVersion,
-          briefSummary: created.briefSummary,
-        },
+    const responseBody = {
+      campaign: {
+        id: created._id,
+        title: created.title,
+        channel: created.channel,
+        objective: created.objective,
+        status: created.status,
+        approvalStatus: created.approvalStatus,
+        budgetMinor: created.budgetMinor,
+        currency: created.currency,
+        planVersion: created.planVersion,
+        briefSummary: created.briefSummary,
       },
-      201
-    );
+    };
+    await saveIdempotency(ctx.orgId, "POST:/api/campaigns", idem.scopedKey, 201, responseBody);
+    return jsonResponse(responseBody, 201);
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to create campaign" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to create campaign" }, 500);
   }
 };
 
 export const PATCH: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
-  let body: unknown;
   try {
-    body = await request.json();
-  } catch {
-    return jsonResponse({ error: "Invalid JSON body" }, 400);
-  }
-
-  const parsed = PatchCampaignSchema.safeParse(body);
-  if (!parsed.success) {
-    return jsonResponse({ error: "Validation failed", details: parsed.error.flatten() }, 400);
-  }
-
-  try {
-    const existing: any = await elevatedData.get("BrandzyCampaigns", parsed.data.id);
-    if (!existing || existing.orgId !== getOrgIdForMember(member)) {
-      return jsonResponse({ error: "Campaign not found" }, 404);
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
+    const raw = await request.json().catch(() => null);
+    const parsed = PatchCampaignSchema.safeParse(raw);
+    if (!parsed.success) {
+      return jsonResponse({ error: "Validation failed", details: parsed.error.flatten() }, 400);
     }
 
-    const updated = await elevatedData.update("BrandzyCampaigns", {
-      ...existing,
-      approvalStatus: parsed.data.approvalStatus,
-      status: parsed.data.approvalStatus === "approved" ? "approved_ready" : existing.status,
-      planVersion: (existing.planVersion || 1) + 1,
-    });
+    const fetched: any = await elevatedData.get("BrandzyCampaigns", parsed.data.id);
+    const existing = assertTenantRecord(fetched, ctx, "Campaign");
 
+    if (parsed.data.action === "approve" || parsed.data.action === "reject") {
+      // Owner/admin gate for approval transitions
+      requireRole(ctx, ["owner", "admin"]);
+      const approvalStatus = parsed.data.action === "approve" ? "approved" : "rejected";
+      const updated: any = await elevatedData.update("BrandzyCampaigns", {
+        ...existing,
+        approvalStatus,
+        status: approvalStatus === "approved" ? "approved_ready" : "planned",
+        planVersion: Number(existing.planVersion || 1) + 1,
+      });
+      return jsonResponse({
+        campaign: {
+          id: updated._id,
+          title: updated.title,
+          status: updated.status,
+          approvalStatus: updated.approvalStatus,
+          planVersion: updated.planVersion,
+        },
+      });
+    }
+
+    // Editing a campaign invalidates previous owner approval (original Brandzy invariant!)
+    requireRole(ctx, ["owner", "admin", "editor"]);
+    const updated: any = await elevatedData.update("BrandzyCampaigns", {
+      ...existing,
+      title: parsed.data.title ?? existing.title,
+      objective: parsed.data.objective ?? existing.objective,
+      budgetMinor: parsed.data.budgetInr !== undefined ? Math.round(parsed.data.budgetInr * 100) : existing.budgetMinor,
+      approvalStatus: "pending_review",
+      status: "draft",
+      planVersion: Number(existing.planVersion || 1) + 1,
+    });
     return jsonResponse({
       campaign: {
         id: updated._id,
         title: updated.title,
+        objective: updated.objective,
         status: updated.status,
         approvalStatus: updated.approvalStatus,
         planVersion: updated.planVersion,
       },
+      note: "Campaign edits invalidate prior owner approval and return plan to pending_review.",
     });
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to update campaign approval" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to update campaign" }, 500);
   }
 };

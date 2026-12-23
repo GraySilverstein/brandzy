@@ -1,27 +1,20 @@
 import type { APIRoute } from "astro";
-import {
-  elevatedData,
-  getCurrentMemberSafe,
-  getOrgIdForMember,
-  jsonResponse,
-} from "../../lib/wix-server";
+import { elevatedData, getCurrentMemberSafe, jsonResponse } from "../../lib/wix-server";
+import { AuthzError, requireRole, resolveTenantContext } from "../../lib/authz";
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
   try {
-    const orgId = getOrgIdForMember(member);
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
     const res = await elevatedData
       .query("BrandzyGrowthBriefs")
-      .eq("orgId", orgId)
+      .eq("orgId", ctx.orgId)
       .descending("_createdDate")
-      .limit(10)
+      .limit(15)
       .find();
 
     return jsonResponse({
+      orgId: ctx.orgId,
       briefs: (res.items || []).map((b: any) => ({
         id: b._id,
         title: b.title,
@@ -40,25 +33,21 @@ export const GET: APIRoute = async () => {
       })),
     });
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to load growth briefs" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to load growth briefs" }, 500);
   }
 };
 
-export const POST: APIRoute = async () => {
+export const POST: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
   try {
-    const orgId = getOrgIdForMember(member);
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
+    requireRole(ctx, ["owner", "admin", "editor"]);
+
     const [campaignsRes, discoveryRes, govRes] = await Promise.all([
-      elevatedData.query("BrandzyCampaigns").eq("orgId", orgId).limit(50).find(),
-      elevatedData.query("BrandzyDiscoveryReports").eq("orgId", orgId).limit(10).find(),
-      elevatedData.query("BrandzyGovernanceRecords").eq("orgId", orgId).limit(20).find(),
+      elevatedData.query("BrandzyCampaigns").eq("orgId", ctx.orgId).limit(50).find(),
+      elevatedData.query("BrandzyDiscoveryReports").eq("orgId", ctx.orgId).limit(10).find(),
+      elevatedData.query("BrandzyGovernanceRecords").eq("orgId", ctx.orgId).limit(20).find(),
     ]);
 
     const campaigns = campaignsRes.items || [];
@@ -71,7 +60,7 @@ export const POST: APIRoute = async () => {
     const recommendations: string[] = [];
     if (reports.length === 0) {
       recommendations.push("Run a Business Discovery assessment to establish your readiness baseline.");
-    } else if (latestScore !== null && latestScore < 75) {
+    } else if (latestScore !== null && Number(latestScore) < 75) {
       recommendations.push(`Raise readiness score from ${latestScore}/100 by completing retention & disclosure items.`);
     }
     if (pendingApprovals > 0) {
@@ -87,9 +76,9 @@ export const POST: APIRoute = async () => {
     const periodLabel = new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" });
     const summary = `Assembled deterministically from ${campaigns.length} campaign(s), ${reports.length} discovery report(s), and ${gov.length} governance record(s).`;
 
-    const created = await elevatedData.insert("BrandzyGrowthBriefs", {
-      orgId,
-      ownerMemberId: member.id,
+    const created: any = await elevatedData.insert("BrandzyGrowthBriefs", {
+      orgId: ctx.orgId,
+      ownerMemberId: ctx.memberId,
       title: `Growth Brief — ${periodLabel}`,
       periodLabel,
       summary,
@@ -113,9 +102,7 @@ export const POST: APIRoute = async () => {
       201
     );
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to generate growth brief" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to generate growth brief" }, 500);
   }
 };

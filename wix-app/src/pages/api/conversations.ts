@@ -1,38 +1,28 @@
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import {
-  elevatedData,
-  getCurrentMemberSafe,
-  getOrgIdForMember,
-  jsonResponse,
-} from "../../lib/wix-server";
+import { elevatedData, getCurrentMemberSafe, jsonResponse } from "../../lib/wix-server";
+import { AuthzError, assertTenantRecord, resolveTenantContext } from "../../lib/authz";
+import { callGemini } from "../../lib/ai-orchestrator";
 
 const MessageSchema = z.object({
   conversationId: z.string().optional(),
-  prompt: z.string().trim().min(2).max(1200),
+  prompt: z.string().trim().min(2).max(1600),
 });
 
-/**
- * Polling-based Business Brain conversations endpoint.
- * Replaces legacy SSE stream (conversation.routes.ts) for Cloudflare Workers compatibility.
- */
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
   try {
-    const orgId = getOrgIdForMember(member);
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
     const res = await elevatedData
       .query("BrandzyConversations")
-      .eq("orgId", orgId)
+      .eq("orgId", ctx.orgId)
       .descending("_createdDate")
       .limit(15)
       .find();
 
     return jsonResponse({
       transport: "polling",
+      orgId: ctx.orgId,
       conversations: (res.items || []).map((c: any) => ({
         id: c._id,
         title: c.title,
@@ -49,74 +39,82 @@ export const GET: APIRoute = async () => {
       })),
     });
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to load conversations" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to load conversations" }, 500);
   }
 };
 
 export const POST: APIRoute = async ({ request }) => {
   const member = await getCurrentMemberSafe();
-  if (!member) {
-    return jsonResponse({ error: "Authentication required" }, 401);
-  }
-
-  let body: unknown;
   try {
-    body = await request.json();
-  } catch {
-    return jsonResponse({ error: "Invalid JSON body" }, 400);
-  }
+    const ctx = await resolveTenantContext(member, request.headers.get("x-organization-id"));
+    const raw = await request.json().catch(() => null);
+    const parsed = MessageSchema.safeParse(raw);
+    if (!parsed.success) {
+      return jsonResponse({ error: "Validation failed", details: parsed.error.flatten() }, 400);
+    }
 
-  const parsed = MessageSchema.safeParse(body);
-  if (!parsed.success) {
-    return jsonResponse({ error: "Validation failed", details: parsed.error.flatten() }, 400);
-  }
-
-  try {
-    const orgId = getOrgIdForMember(member);
     const [campaignsRes, discoveryRes, govRes] = await Promise.all([
-      elevatedData.query("BrandzyCampaigns").eq("orgId", orgId).limit(20).find(),
-      elevatedData.query("BrandzyDiscoveryReports").eq("orgId", orgId).limit(5).find(),
-      elevatedData.query("BrandzyGovernanceRecords").eq("orgId", orgId).limit(10).find(),
+      elevatedData.query("BrandzyCampaigns").eq("orgId", ctx.orgId).limit(20).find(),
+      elevatedData.query("BrandzyDiscoveryReports").eq("orgId", ctx.orgId).limit(5).find(),
+      elevatedData.query("BrandzyGovernanceRecords").eq("orgId", ctx.orgId).limit(10).find(),
     ]);
 
     const cCount = campaignsRes.items?.length || 0;
     const dScore = discoveryRes.items?.[0]?.readinessScore;
     const gCount = govRes.items?.length || 0;
-    const reply = `Context snapshot: ${cCount} campaign(s), ${gCount} governance record(s)${dScore !== undefined ? `, latest Discovery readiness ${dScore}/100` : ""}. Based on "${parsed.data.prompt}", prioritize owner approval on pending plans and verify ASCI/DPDP disclosures before scaling spend. (Live Gemini LLM synthesis activates once GEMINI_API_KEY is added to Wix Secrets Manager.)`;
+    const contextSummary = `Org ${ctx.orgId}: ${cCount} campaign(s), ${gCount} governance record(s)${dScore !== undefined ? `, latest Discovery readiness ${dScore}/100` : ""}.`;
+
+    const aiRes = await callGemini({
+      orgId: ctx.orgId,
+      actorMemberId: ctx.memberId,
+      task: "business_brain_turn",
+      systemInstruction: "You are Brandzy Business Brain. Be concise, evidence-grounded, and remind owners that publishing requires explicit approval.",
+      prompt: `${contextSummary}\n\nOwner question: ${parsed.data.prompt}`,
+    });
+
+    const assistantText = aiRes.ok
+      ? aiRes.text
+      : `Live AI provider unavailable (${aiRes.errorCode || "unconfigured"}). ${aiRes.errorMessage || "Add GEMINI_API_KEY in Wix Secrets Manager."} Verified context snapshot — ${contextSummary}`;
 
     const now = new Date().toISOString();
     const userMsg = { role: "user", text: parsed.data.prompt, at: now };
-    const assistantMsg = { role: "assistant", text: reply, at: now };
+    const assistantMsg = {
+      role: "assistant",
+      text: assistantText,
+      provider: aiRes.provider,
+      model: aiRes.model,
+      liveAi: aiRes.ok,
+      at: now,
+    };
 
     if (parsed.data.conversationId) {
-      const existing: any = await elevatedData.get("BrandzyConversations", parsed.data.conversationId);
-      if (existing && existing.orgId === orgId) {
-        let msgs: any[] = [];
-        try {
-          msgs = JSON.parse(existing.messagesJson || "[]");
-        } catch {
-          msgs = [];
-        }
-        msgs.push(userMsg, assistantMsg);
-        const updated = await elevatedData.update("BrandzyConversations", {
-          ...existing,
-          messagesJson: JSON.stringify(msgs.slice(-40)),
-        });
-        return jsonResponse({
-          transport: "polling",
-          conversation: { id: updated._id, title: updated.title, messages: msgs.slice(-40) },
-        });
+      const fetched: any = await elevatedData.get("BrandzyConversations", parsed.data.conversationId);
+      const existing = assertTenantRecord(fetched, ctx, "Conversation");
+      let msgs: any[] = [];
+      try {
+        msgs = JSON.parse(existing.messagesJson || "[]");
+      } catch {
+        msgs = [];
       }
+      msgs.push(userMsg, assistantMsg);
+      const updated: any = await elevatedData.update("BrandzyConversations", {
+        ...existing,
+        messagesJson: JSON.stringify(msgs.slice(-40)),
+      });
+      return jsonResponse({
+        transport: "polling",
+        liveAi: aiRes.ok,
+        provider: aiRes.provider,
+        conversation: { id: updated._id, title: updated.title, messages: msgs.slice(-40) },
+      });
     }
 
     const title = parsed.data.prompt.slice(0, 64);
     const messages = [userMsg, assistantMsg];
-    const created = await elevatedData.insert("BrandzyConversations", {
-      orgId,
-      ownerMemberId: member.id,
+    const created: any = await elevatedData.insert("BrandzyConversations", {
+      orgId: ctx.orgId,
+      ownerMemberId: ctx.memberId,
       title,
       mode: "brain",
       messagesJson: JSON.stringify(messages),
@@ -126,14 +124,14 @@ export const POST: APIRoute = async ({ request }) => {
     return jsonResponse(
       {
         transport: "polling",
+        liveAi: aiRes.ok,
+        provider: aiRes.provider,
         conversation: { id: created._id, title, messages },
       },
       201
     );
   } catch (err) {
-    return jsonResponse(
-      { error: err instanceof Error ? err.message : "Failed to save conversation turn" },
-      500
-    );
+    if (err instanceof AuthzError) return jsonResponse({ error: err.message, code: err.code }, err.status);
+    return jsonResponse({ error: err instanceof Error ? err.message : "Failed to save conversation turn" }, 500);
   }
 };
