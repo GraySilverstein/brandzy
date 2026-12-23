@@ -13,15 +13,18 @@ interface Props {
 const { title, description, fullBleed = false, backdropMode = "landing" } = Astro.props;
 const currentPath = Astro.url.pathname;
 
-// Real routes and meaningful homepage anchors only — zero dead links
-const navLinks = [
+// Simplified primary navigation pill (4 core destinations) — secondary links live in drawer & footer
+const primaryNavLinks = [
   { href: "/#platform", label: "Platform", sectionId: "platform" },
-  { href: "/#capabilities", label: "Capabilities", sectionId: "capabilities" },
   { href: "/services", label: "Services", sectionId: "" },
   { href: "/#how-it-works", label: "How It Works", sectionId: "how-it-works" },
+  { href: "/plans", label: "Pricing", sectionId: "" },
+];
+
+const secondaryNavLinks = [
+  { href: "/#capabilities", label: "Capabilities", sectionId: "capabilities" },
   { href: "/#proof", label: "Case Studies", sectionId: "proof" },
   { href: "/features", label: "Resources", sectionId: "" },
-  { href: "/plans", label: "Pricing", sectionId: "" },
 ];
 ---
 
@@ -72,7 +75,7 @@ const navLinks = [
 
           <nav class="bz-nav-pill" aria-label="Primary navigation">
             <div class="bz-nav-links">
-              {navLinks.map((link) => {
+              {primaryNavLinks.map((link) => {
                 const isRouteActive =
                   !link.sectionId &&
                   (currentPath === link.href ||
@@ -90,7 +93,7 @@ const navLinks = [
               })}
             </div>
 
-            <div class="flex items-center gap-2 border-l border-white/12 pl-3">
+            <div class="flex items-center gap-2.5 border-l border-white/12 pl-3.5">
               <MemberMenu client:only="react" compact={true} />
               <a href="/discovery" class="brandzy-btn-primary brandzy-btn-nav">
                 <span>Start Business Discovery</span>
@@ -117,7 +120,7 @@ const navLinks = [
 
       <!-- Mobile Overlay Drawer (solid #000000, header hidden while open) -->
       <div class="bz-mobile-drawer" id="bz-mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="Navigation menu">
-        <div class="mb-12 flex items-center justify-between">
+        <div class="mb-10 flex items-center justify-between">
           <a href="/" class="bz-wordmark inline-flex items-center gap-2.5">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 2.5L21 12L12 21.5L3 12L12 2.5Z" stroke="#FFFFFF" stroke-width="1.6" />
@@ -136,12 +139,20 @@ const navLinks = [
             </svg>
           </button>
         </div>
-        <nav class="flex flex-col gap-6" aria-label="Mobile navigation">
-          {navLinks.map((link) => (
+        <nav class="flex flex-col gap-5" aria-label="Mobile navigation">
+          {primaryNavLinks.map((link) => (
             <a href={link.href} class="bz-mobile-link">{link.label}</a>
           ))}
-          <a href="/workspace" class="bz-mobile-link">Workspace</a>
         </nav>
+        <div class="mt-8 border-t border-white/10 pt-6">
+          <p class="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">Explore</p>
+          <nav class="flex flex-col gap-3.5" aria-label="Secondary navigation">
+            {secondaryNavLinks.map((link) => (
+              <a href={link.href} class="text-[17px] font-medium text-white/72 no-underline transition-colors hover:text-white">{link.label}</a>
+            ))}
+            <a href="/workspace" class="text-[17px] font-medium text-white/72 no-underline transition-colors hover:text-white">Workspace</a>
+          </nav>
+        </div>
         <div class="mt-10 flex flex-wrap items-center gap-4 border-t border-white/12 pt-8">
           <a href="/discovery" class="brandzy-btn-primary">
             <span>Start Business Discovery</span>

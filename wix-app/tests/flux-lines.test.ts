@@ -24,28 +24,29 @@ describe('FluxLines (Official React Bits TS-TW) & Pure Black Visual System', () 
     expect(clampFlux(0.45, 0, 1)).toBe(0.45);
   });
 
-  it('matches official React Bits FluxLines defaults with Brandzy neutral palette on #000000', () => {
+  it('tunes official React Bits FluxLines for calm atmospheric restraint on #000000', () => {
     expect(FLUX_MAX_COLORS).toBe(8);
     expect(FLUX_PRESETS.landing).toMatchObject({
       colors: ['#FFFFFF', '#F5F2EC', '#DED9D0'],
-      speed: 0.5,
-      scale: 1.6,
-      turbulence: 1,
-      fluidity: 0.1,
-      rimWidth: 0.2,
-      sharpness: 2.5,
-      shimmer: 1.5,
-      glow: 2,
-      lineWidth: 1,
+      speed: 0.45,
+      scale: 2.15,
+      turbulence: 0.85,
+      fluidity: 0.12,
+      rimWidth: 0.18,
+      sharpness: 3.1,
+      shimmer: 1.45,
+      glow: 1.15,
+      lineWidth: 0.85,
       flowDirection: 'down',
       mouseInteraction: true,
-      mouseStrength: 1,
+      mouseStrength: 0.85,
       mouseRadius: 0.35,
       mouseDampening: 0.15,
       clickSwirl: true,
       backgroundColor: '#000000',
       paused: false,
     });
+    expect(FLUX_PRESETS.landing.opacity).toBeLessThanOrEqual(0.6);
     expect(FLUX_PRESETS.workspace.paused).toBe(false);
     expect(FLUX_PRESETS.workspace.speed).toBeGreaterThan(0.25);
     expect(FLUX_PRESETS.workspace.shimmer).toBeGreaterThanOrEqual(1);

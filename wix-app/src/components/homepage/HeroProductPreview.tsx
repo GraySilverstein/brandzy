@@ -5,100 +5,82 @@ type PreviewTab = "intelligence" | "strategy" | "creative" | "campaigns" | "anal
 interface TabMeta {
   key: PreviewTab;
   label: string;
-  collection: string;
-  endpoint: string;
-  badge: string;
+  meta: string;
   heading: string;
   summary: string;
-  rows: Array<{ label: string; value: string; status?: "ok" | "gate" | "info" }>;
-  note: string;
+  rows: Array<{ label: string; value: string; status?: "ok" | "gate" }>;
 }
 
 const PREVIEW_TABS: TabMeta[] = [
   {
     key: "intelligence",
     label: "Intelligence",
-    collection: "BrandzyBusinessProfiles",
-    endpoint: "GET /api/profile · POST /api/discovery",
-    badge: "Schema Preview",
+    meta: "BrandzyBusinessProfiles · GET /api/profile",
     heading: "Structured Business Context",
     summary:
-      "SSRF-safe HTML, OpenGraph, JSON-LD, currency, social, and policy link extraction persisted directly to tenant-scoped Wix Data collections.",
+      "SSRF-safe storefront signals, commerce cues, and compliance links saved in one tenant-scoped profile.",
     rows: [
-      { label: "Website signals", value: "Title, H1/H2 structure, OpenGraph site name", status: "ok" },
-      { label: "Commerce markers", value: "Detected currencies (INR / USD / EUR) & pricing cues", status: "ok" },
-      { label: "Compliance baseline", value: "Privacy, Terms & Refund link verification", status: "info" },
-      { label: "Tenant scope", value: "Resolved server-side via BrandzyMemberships", status: "ok" },
+      { label: "Website signals", value: "Title, headings & OpenGraph metadata", status: "ok" },
+      { label: "Commerce markers", value: "Currency & pricing cues (INR / USD / EUR)", status: "ok" },
+      { label: "Compliance baseline", value: "Privacy, Terms & Refund link check" },
+      { label: "Tenant isolation", value: "Resolved server-side via membership", status: "ok" },
     ],
-    note: "Feeds Business Brain, Strategy Briefs, and Campaign Studio.",
   },
   {
     key: "strategy",
     label: "Strategy",
-    collection: "BrandzyGrowthBriefs",
-    endpoint: "POST /api/strategy",
-    badge: "90-Day Brief",
-    heading: "Evidence-Linked Growth Priorities",
+    meta: "BrandzyGrowthBriefs · POST /api/strategy",
+    heading: "Evidence-Linked 90-Day Briefs",
     summary:
-      "Synthesizes profile, discovery report, catalog, and open opportunities into a structured 90-day brief. Uses Gemini when configured; otherwise creates a clearly labeled deterministic draft.",
+      "Turns discovery findings and catalog records into clear priorities—using Gemini when configured or a labeled draft.",
     rows: [
-      { label: "Objective framing", value: "90-day horizon tied to recorded business goals", status: "info" },
-      { label: "Source grounding", value: "Business profile + discovery findings + products", status: "ok" },
-      { label: "AI disclosure", value: "Explicit provider_unconfigured status if key unset", status: "info" },
-      { label: "Credit metering", value: "Logged to BrandzyAiUsage & BrandzyCreditLedger", status: "ok" },
+      { label: "Planning horizon", value: "90-day brief tied to recorded goals" },
+      { label: "Source grounding", value: "Profile, discovery findings & catalog", status: "ok" },
+      { label: "Provider disclosure", value: "Flags when AI key is unconfigured" },
+      { label: "Credit metering", value: "Logged to BrandzyAiUsage ledger", status: "ok" },
     ],
-    note: "Never fabricates research or claims an unexecuted tool ran.",
   },
   {
     key: "creative",
     label: "Creative",
-    collection: "BrandzyCreativeAssets",
-    endpoint: "POST /api/media/upload-url · /api/creative",
-    badge: "Wix Media",
+    meta: "BrandzyCreativeAssets · POST /api/media/upload-url",
     heading: "Brand-Context Creative Studio",
     summary:
-      "Drafts copy variants via OpenRouter when configured and stores binary uploads directly in Wix Media Manager with MIME allowlists, 10 MB caps, and HTTPS-only asset references.",
+      "Organizes brand-aligned assets through direct Wix Media Manager uploads with optional OpenRouter copy drafting.",
     rows: [
-      { label: "Upload transport", value: "Elevated @wix/media direct upload URL", status: "ok" },
-      { label: "Asset validation", value: "MIME allowlist, size limit & tenant ownership", status: "ok" },
-      { label: "Copy generation", value: "OpenRouter adapter (opt-in secret required)", status: "info" },
-      { label: "Metadata trail", value: "Versioned record linked to workspace org ID", status: "ok" },
+      { label: "Upload transport", value: "Direct @wix/media signed upload URL", status: "ok" },
+      { label: "Validation", value: "MIME allowlist & 10 MB size cap", status: "ok" },
+      { label: "Copy variants", value: "OpenRouter adapter (key optional)" },
+      { label: "Asset record", value: "Persisted only after upload succeeds", status: "ok" },
     ],
-    note: "Uploads persist metadata only after the media PUT succeeds.",
   },
   {
     key: "campaigns",
     label: "Campaigns",
-    collection: "BrandzyCampaigns",
-    endpoint: "POST /api/campaigns · /api/social/meta",
-    badge: "Owner Gate",
+    meta: "BrandzyCampaigns · POST /api/campaigns",
     heading: "Approval-Controlled Execution",
     summary:
-      "Campaign plans lock in pending_review until explicitly approved by the owner. Material edits increment planVersion and automatically reset prior approvals.",
+      "Every plan stays locked in pending_review until explicitly approved. Material edits reset prior sign-off.",
     rows: [
-      { label: "Approval state", value: "pending_review — locked until owner sign-off", status: "gate" },
-      { label: "Edit safeguard", value: "Material edits invalidate previous approval", status: "gate" },
-      { label: "Publishing check", value: "Meta Graph v21.0 verifies token + HTTPS media", status: "info" },
-      { label: "Audit digest", value: "SHA-256 appendOnlyHash in BrandzyGovernanceRecords", status: "ok" },
+      { label: "Approval state", value: "Locked pending owner sign-off", status: "gate" },
+      { label: "Edit safeguard", value: "Material edits invalidate approval", status: "gate" },
+      { label: "Meta Graph v21.0", value: "Checks token & HTTPS media" },
+      { label: "Audit digest", value: "SHA-256 append-only governance hash", status: "ok" },
     ],
-    note: "Nothing publishes externally without verified owner approval.",
   },
   {
     key: "analytics",
     label: "Analytics",
-    collection: "BrandzyAnalyticsObservations",
-    endpoint: "GET /api/analytics · /api/opportunities",
-    badge: "Source-Tagged",
-    heading: "Performance & Opportunity Tracking",
+    meta: "BrandzyAnalyticsObservations · GET /api/analytics",
+    heading: "Source-Tagged Performance",
     summary:
-      "Separates imported commerce/channel records from derived calculations and AI observations so teams always know where a number came from.",
+      "Separates imported provider records from derived calculations so every observation stays traceable.",
     rows: [
-      { label: "Catalog & orders", value: "BrandzyProducts & BrandzyOrders (source-tagged)", status: "info" },
-      { label: "Observations", value: "Distinct provider data vs calculated insights", status: "ok" },
-      { label: "Webhook safety", value: "HMAC-SHA256 verified + idempotent dedupe", status: "ok" },
-      { label: "Action queue", value: "Tracked in BrandzyOpportunities & BrandzyJobs", status: "ok" },
+      { label: "Commerce records", value: "Catalog & orders (source-tagged)" },
+      { label: "Observations", value: "Provider data vs calculated insights", status: "ok" },
+      { label: "Webhook integrity", value: "HMAC-SHA256 verified & idempotent", status: "ok" },
+      { label: "Action queue", value: "Opportunities & durable job queue", status: "ok" },
     ],
-    note: "Zero fabricated ROAS, traffic spikes, or invented metrics.",
   },
 ];
 
@@ -118,27 +100,26 @@ export default function HeroProductPreview() {
 
   return (
     <div
-      className="bz-glow-panel relative overflow-hidden rounded-2xl border border-white/14 bg-[#080808]/92 shadow-[0_32px_90px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+      className="bz-glow-panel relative overflow-hidden rounded-2xl border border-white/12 bg-[#070707]/95 shadow-[0_32px_90px_rgba(0,0,0,0.88)] backdrop-blur-xl"
       aria-label="Brandzy workspace architecture preview"
     >
-      {/* Top chrome bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-black/75 px-5 py-3.5">
-        <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/14" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden="true" />
-          <span className="ml-2 font-heading text-xs font-semibold tracking-tight text-white/85">
-            Brandzy Command Workspace
+      {/* Minimal chrome bar */}
+      <div className="flex items-center justify-between gap-3 border-b border-white/8 bg-black/80 px-5 py-3.5 sm:px-7">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-white/18" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-white/12" aria-hidden="true" />
+          <span className="ml-2 font-heading text-[12.5px] font-medium tracking-tight text-white/80">
+            Command Workspace
           </span>
         </div>
-        <span className="rounded-full border border-white/14 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
-          Illustrative Preview · Architecture View
+        <span className="text-[11px] font-medium tracking-[0.06em] text-white/42">
+          Illustrative Preview
         </span>
       </div>
 
-      {/* Tab navigation */}
+      {/* Clean underline tab navigation — all 5 tabs fit cleanly on 390px mobile */}
       <div
-        className="flex flex-nowrap gap-1 overflow-x-auto border-b border-white/10 bg-[#050505] px-4 py-2.5 [scrollbar-width:none]"
+        className="flex flex-nowrap items-center justify-between overflow-x-auto border-b border-white/8 bg-[#050505] px-3 sm:justify-start sm:gap-2 sm:px-7 [scrollbar-width:none]"
         role="tablist"
         aria-label="Workspace preview modules"
       >
@@ -152,45 +133,60 @@ export default function HeroProductPreview() {
               aria-selected={isSelected}
               onClick={() => setActive(t.key)}
               onKeyDown={(e) => onTabKeyDown(e, idx)}
-              className={`bz-tab flex-shrink-0 ${isSelected ? "is-active" : ""}`}
+              className={`relative flex-shrink-0 cursor-pointer whitespace-nowrap px-1 py-3 font-heading text-[11px] font-medium transition-colors sm:px-3 sm:py-3.5 sm:text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40 ${
+                isSelected ? "text-white" : "text-white/48 hover:text-white/80"
+              }`}
             >
               {t.label}
+              {isSelected && (
+                <span
+                  className="absolute inset-x-0.5 bottom-0 h-[1.5px] rounded-full bg-[#D5D0C8] sm:inset-x-3"
+                  aria-hidden="true"
+                />
+              )}
             </button>
           );
         })}
       </div>
 
-      {/* Active panel body */}
-      <div className="grid gap-6 p-6 md:grid-cols-12 md:p-7" role="tabpanel">
-        <div className="flex flex-col justify-between space-y-5 md:col-span-5">
+      {/* Calm editorial two-column body (stacks cleanly at 768px tablet) */}
+      <div className="grid gap-8 p-6 sm:p-7 lg:grid-cols-12 lg:gap-12 lg:px-9 lg:py-7" role="tabpanel">
+        <div className="flex flex-col justify-between gap-5 lg:col-span-5">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-white/14 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#F5F2EC]">
-                {current.badge}
-              </span>
-              <span className="font-mono text-[11px] text-white/45">{current.collection}</span>
-            </div>
-            <h3 className="mt-4 font-heading text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
+            <h3 className="font-heading text-xl font-semibold tracking-[-0.02em] text-white sm:text-[23px]">
               {current.heading}
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/68">{current.summary}</p>
+            <p className="mt-2.5 max-w-[38ch] text-[14.5px] leading-relaxed text-white/62">
+              {current.summary}
+            </p>
           </div>
 
-          <div className="border-t border-white/10 pt-4">
-            <p className="font-mono text-[11px] text-white/50">{current.endpoint}</p>
-            <p className="mt-1.5 text-xs text-white/60">{current.note}</p>
+          <div className="space-y-2.5 border-t border-white/8 pt-3.5">
+            <p className="font-mono text-[11px] text-white/40">{current.meta}</p>
+            <a
+              href="/workspace"
+              className="inline-flex items-center gap-1.5 font-heading text-[13px] font-medium text-[#F5F2EC]/88 no-underline transition-colors hover:text-white focus-visible:outline-none focus-visible:underline"
+            >
+              <span>Open live workspace</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
 
-        <div className="space-y-2.5 md:col-span-7">
+        {/* Hairline ledger rows — zero nested card boxes */}
+        <div className="divide-y divide-white/8 border-y border-white/8 lg:col-span-7">
           {current.rows.map((row) => (
             <div
               key={row.label}
-              className="flex flex-col justify-between gap-1.5 rounded-xl border border-white/10 bg-black/75 px-4 py-3 sm:flex-row sm:items-center sm:gap-4"
+              className="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-center sm:gap-6"
             >
-              <span className="font-heading text-xs font-medium text-white/55">{row.label}</span>
-              <div className="flex items-center gap-2 sm:text-right">
-                <span className="text-[13px] font-medium text-[#F5F2EC]">{row.value}</span>
+              <span className="font-heading text-[12.5px] font-medium text-white/48">
+                {row.label}
+              </span>
+              <div className="flex items-center gap-2.5 sm:text-right">
+                <span className="text-[13.5px] font-medium text-[#F5F2EC]/92">
+                  {row.value}
+                </span>
                 {row.status === "gate" && (
                   <span
                     className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#D5D0C8]"
@@ -208,22 +204,6 @@ export default function HeroProductPreview() {
               </div>
             </div>
           ))}
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] text-white/45">
-            <div className="flex items-center gap-4">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#1f832e]" aria-hidden="true" />
-                Implemented
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D5D0C8]" aria-hidden="true" />
-                Approval gate
-              </span>
-            </div>
-            <a href="/workspace" className="text-white/75 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
-              Open live workspace →
-            </a>
-          </div>
         </div>
       </div>
     </div>

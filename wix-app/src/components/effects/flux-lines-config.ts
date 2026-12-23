@@ -52,27 +52,28 @@ export function resolveFluxDpr(
  * Official React Bits FluxLines-TS-TW dynamics paired with Brandzy's
  * restrained neutral palette (#FFFFFF, #F5F2EC, #DED9D0) on pure #000000.
  *
- *  - landing:   exact official React Bits motion/shimmer/glow/lineWidth defaults
- *               (shimmer 1.5 breaks closed loops into living travelling arcs;
- *               speed 0.5 produces smooth continuous organic churning).
- *  - workspace: calm ambient motion behind smoked-glass panels (still visibly alive).
+ *  - landing:   official React Bits FluxLines shader tuned for atmospheric
+ *               restraint — lower opacity, softer glow, finer hairlines, and
+ *               higher scale (wider, sparser sweeping contours) so text stays
+ *               effortlessly readable while continuous motion remains visible.
+ *  - workspace: quiet ambient motion behind smoked-glass panels.
  */
 export const FLUX_PRESETS: Record<BrandzyBackdropMode, FluxPresetConfig> = {
   landing: {
     colors: ['#FFFFFF', '#F5F2EC', '#DED9D0'],
-    speed: 0.5,
-    scale: 1.6,
-    turbulence: 1,
-    fluidity: 0.1,
-    rimWidth: 0.2,
-    sharpness: 2.5,
-    shimmer: 1.5,
-    glow: 2,
-    lineWidth: 1,
+    speed: 0.45,
+    scale: 2.15,
+    turbulence: 0.85,
+    fluidity: 0.12,
+    rimWidth: 0.18,
+    sharpness: 3.1,
+    shimmer: 1.45,
+    glow: 1.15,
+    lineWidth: 0.85,
     flowDirection: 'down',
-    opacity: 0.92,
+    opacity: 0.5,
     mouseInteraction: true,
-    mouseStrength: 1,
+    mouseStrength: 0.85,
     mouseRadius: 0.35,
     mouseDampening: 0.15,
     clickSwirl: true,
@@ -85,18 +86,18 @@ export const FLUX_PRESETS: Record<BrandzyBackdropMode, FluxPresetConfig> = {
   workspace: {
     colors: ['#FFFFFF', '#F5F2EC', '#DED9D0'],
     speed: 0.35,
-    scale: 1.6,
-    turbulence: 0.9,
-    fluidity: 0.1,
-    rimWidth: 0.2,
-    sharpness: 2.5,
+    scale: 2.15,
+    turbulence: 0.8,
+    fluidity: 0.12,
+    rimWidth: 0.18,
+    sharpness: 3.1,
     shimmer: 1.35,
-    glow: 1.5,
-    lineWidth: 1,
+    glow: 1.0,
+    lineWidth: 0.85,
     flowDirection: 'down',
-    opacity: 0.38,
+    opacity: 0.28,
     mouseInteraction: true,
-    mouseStrength: 0.65,
+    mouseStrength: 0.6,
     mouseRadius: 0.35,
     mouseDampening: 0.15,
     clickSwirl: false,

@@ -161,14 +161,14 @@
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   background: var(--glass-nav-bg);
   backdrop-filter: var(--glass-blur-nav);
   -webkit-backdrop-filter: var(--glass-blur-nav);
   border: 1px solid var(--glass-border-nav);
   border-radius: var(--bz-radius-pill);
-  height: 48px;
-  padding: 0 6px 0 22px;
+  height: 46px;
+  padding: 0 5px 0 18px;
   box-shadow: var(--glass-shadow-nav);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -181,23 +181,19 @@
 .bz-nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .bz-nav-link {
   color: var(--bz-white);
   text-decoration: none;
   font-family: var(--bz-font-heading);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
-  opacity: 0.74;
+  opacity: 0.72;
   white-space: nowrap;
-  transition: opacity var(--bz-dur-base) var(--bz-ease-out), color var(--bz-dur-base) var(--bz-ease-out);
-}
-
-.bz-nav-link {
   border-radius: var(--bz-radius-pill);
-  padding: 5px 10px;
+  padding: 5px 12px;
   transition:
     opacity var(--bz-dur-base) var(--bz-ease-out),
     color var(--bz-dur-base) var(--bz-ease-out),
@@ -216,8 +212,8 @@
     opacity: 1;
     color: var(--bz-white);
     background-color: rgba(255, 255, 255, 0.06);
-    text-shadow: 0 0 14px rgba(245, 242, 236, 0.28);
-    box-shadow: 0 0 18px rgba(255, 255, 255, 0.05);
+    text-shadow: 0 0 14px rgba(245, 242, 236, 0.24);
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.04);
   }
 }
 
@@ -288,7 +284,7 @@
   transform: translateX(4px);
 }
 
-@media (max-width: 1220px) {
+@media (max-width: 960px) {
   .bz-nav-pill {
     display: none;
   }
@@ -577,20 +573,20 @@ select.brandzy-input option {
   font-family: var(--bz-font-heading);
   font-size: var(--bz-text-hero);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: var(--bz-tracking-hero);
   color: var(--bz-white);
-  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.55);
 }
 
 .bz-hero-desc {
   font-family: var(--bz-font-body);
-  font-size: clamp(1.1rem, 1.7vw, 20px);
-  font-weight: 300;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  font-size: clamp(0.97rem, 1.15vw, 16.5px);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.74);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
 }
 
 .bz-section-title {

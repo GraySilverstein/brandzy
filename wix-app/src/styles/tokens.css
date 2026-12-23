@@ -76,9 +76,9 @@
   --bz-font-display: 'Libre Bodoni', 'Bodoni 72', Didot, 'Bodoni MT', 'Times New Roman', serif;
   --bz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --bz-text-hero: clamp(2.6rem, 5.2vw, 54px);
-  --bz-text-section: clamp(1.9rem, 3.8vw, 36px);
-  --bz-text-editorial: clamp(1.55rem, 3vw, 2.4rem);
+  --bz-text-hero: clamp(2.05rem, 3.35vw, 44px);
+  --bz-text-section: clamp(1.85rem, 3.4vw, 36px);
+  --bz-text-editorial: clamp(1.5rem, 2.8vw, 2.25rem);
   --bz-text-display: clamp(24px, 2.4vw, 29px);
   --bz-text-title: 20px;
   --bz-text-body: 15px;
@@ -87,8 +87,8 @@
   --bz-text-caption: 12px;
   --bz-text-micro: 11px;
   --bz-leading-body: 1.55;
-  --bz-leading-snug: 1.1;
-  --bz-tracking-hero: -0.032em;
+  --bz-leading-snug: 1.12;
+  --bz-tracking-hero: -0.028em;
   --bz-tracking-section: -0.025em;
   --bz-tracking-eyebrow: 0.2em;
 
@@ -118,8 +118,8 @@
   --bz-flux-color-1: #ffffff;
   --bz-flux-color-2: #f5f2ec;
   --bz-flux-color-3: #ded9d0;
-  --bz-flux-opacity-landing: 0.92;
-  --bz-flux-opacity-workspace: 0.38;
+  --bz-flux-opacity-landing: 0.5;
+  --bz-flux-opacity-workspace: 0.28;
 
   /* ── Z-Index Layering ──────────────────────────────────────────────────── */
   --bz-z-backdrop: 0;
