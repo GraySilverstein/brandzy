@@ -1,0 +1,130 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import BrandzyEmbedDemo from "../components/embeds/BrandzyEmbedDemo";
+import { APPROVED_EMBED_HOSTS } from "../lib/embeds";
+
+const comparisonRows = [
+  {
+    mechanism: "Wix Editor HTML iFrame ($w / HtmlComponent)",
+    status: "Unsupported",
+    scope: "Per-page (Editor only)",
+    isolation: "Editor-managed iframe",
+    notes: "Not available on Wix Headless (EDITORLESS) — no visual editor DOM or $w runtime.",
+  },
+  {
+    mechanism: "Wix Custom Embeds API (embeds/v1/custom-embeds)",
+    status: "Live (API 200)",
+    scope: "Site-wide only (pageFilter read-only)",
+    isolation: "NONE — parent DOM",
+    notes: "Already streamed by @wix/astro htmlEmbeds middleware; reserve strictly for audited tracking/meta tags.",
+  },
+  {
+    mechanism: "Wix Marketing Tags API (marketing/v2/tags)",
+    status: "Premium Required",
+    scope: "Site-wide only",
+    isolation: "Parent DOM + consent",
+    notes: "Returns 428 NOT_A_PREMIUM_SITE on Free plan; use Custom Embeds on Free tier.",
+  },
+  {
+    mechanism: "Brandzy <SafeEmbed /> (Astro / React)",
+    status: "Live · Recommended",
+    scope: "Any page or section",
+    isolation: "Strict iframe sandbox + CSP",
+    notes: "Supports zero-JS static HTML blocks (sandbox=\"\") and allowlisted cross-origin HTTPS embeds with postMessage checks.",
+  },
+];
+---
+
+<SiteLayout
+  title="HTML Embeds & Sandbox Architecture — Brandzy"
+  description="Verified Wix Headless HTML Embed capabilities, restrictions, and Brandzy's reusable sandboxed <SafeEmbed /> component."
+  backdropMode="landing"
+>
+  <section class="mx-auto max-w-[1040px] pb-16 pt-6">
+    <p class="eyebrow text-white/50">Wix Headless Architecture</p>
+    <h1 class="bz-hero-title mt-3 text-[clamp(2rem,3.6vw,44px)]">
+      HTML Embeds &amp; Sandbox Isolation
+    </h1>
+    <p class="bz-hero-desc mt-4 max-w-[60ch]">
+      Traditional Wix Editor HTML iFrame elements are unavailable on Headless sites. Brandzy pairs
+      Wix's verified site-wide Custom Embeds API with a reusable, least-privilege{" "}
+      <code class="rounded bg-white/[0.06] px-1.5 py-0.5 text-[13px] text-[#F5F2EC]">&lt;SafeEmbed /&gt;</code>{" "}
+      component for page-specific blocks.
+    </p>
+
+    <!-- Live capability matrix -->
+    <div class="mt-12 overflow-x-auto rounded-2xl border border-white/12 bg-[#070707]">
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead class="border-b border-white/10 bg-black/80 text-[11px] uppercase tracking-[0.14em] text-white/48">
+          <tr>
+            <th class="px-5 py-3.5 font-semibold">Mechanism</th>
+            <th class="px-5 py-3.5 font-semibold">Status</th>
+            <th class="px-5 py-3.5 font-semibold">Scope</th>
+            <th class="px-5 py-3.5 font-semibold">Isolation</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/8">
+          {comparisonRows.map((row) => (
+            <tr class="align-top">
+              <td class="px-5 py-4">
+                <p class="font-heading font-medium text-white">{row.mechanism}</p>
+                <p class="mt-1 text-xs leading-relaxed text-white/52">{row.notes}</p>
+              </td>
+              <td class="px-5 py-4 whitespace-nowrap">
+                <span class="rounded-full border border-white/14 bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-[#F5F2EC]">
+                  {row.status}
+                </span>
+              </td>
+              <td class="px-5 py-4 text-xs text-white/65">{row.scope}</td>
+              <td class="px-5 py-4 text-xs text-white/65">{row.isolation}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive live sandbox verification -->
+    <div class="mt-16 border-t border-white/12 pt-14">
+      <p class="eyebrow text-white/50">Live Interactive Verification</p>
+      <h2 class="bz-section-title mt-2 text-[clamp(1.6rem,2.6vw,30px)]">
+        Test sandboxed markup &amp; safety rejections
+      </h2>
+      <p class="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-white/62">
+        Switch between approved static HTML and intentionally unsafe inputs to confirm blocked
+        payloads never mount an iframe and never touch authentication tokens, cookies, or Wix secrets.
+      </p>
+
+      <div class="mt-8">
+        <BrandzyEmbedDemo client:load />
+      </div>
+    </div>
+
+    <!-- Approved hosts list & security rules -->
+    <div class="mt-16 grid gap-8 border-t border-white/12 pt-14 md:grid-cols-2">
+      <div class="rounded-2xl border border-white/12 bg-[#070707] p-6">
+        <p class="eyebrow text-white/50">Default Approved HTTPS Hosts</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {APPROVED_EMBED_HOSTS.map((host) => (
+            <li class="rounded-full border border-white/12 bg-black px-3 py-1 font-mono text-[11.5px] text-white/72">
+              {host}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-xs leading-relaxed text-white/48">
+          <code class="text-white/70">www.google.com</code> is further restricted to{" "}
+          <code class="text-white/70">/maps/embed</code> paths only.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-white/12 bg-[#070707] p-6">
+        <p class="eyebrow text-white/50">Non-Negotiable Boundaries</p>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-white/68">
+          <li>• No default CSP or X-Frame-Options emitted by Wix Headless hosting — component-level sandboxing is mandatory.</li>
+          <li>• Static <code class="text-white/85">srcDoc</code> embeds lock <code class="text-white/85">sandbox=""</code> and block scripts, forms, and outbound network requests.</li>
+          <li>• Cross-origin <code class="text-white/85">postMessage</code> requires exact origin, <code class="text-white/85">event.source</code>, channel, version, and clamped height (<code class="text-white/85">120–2400px</code>).</li>
+          <li>• Auth tokens, cookies, and Wix Secrets Manager values are never passed into embedded frames.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
