@@ -2,14 +2,14 @@
 
 A complete, portable React + Vite + TypeScript application for Brandzy. It can run as a standalone website and can be embedded in a Wix host page through an HTTPS iframe.
 
-**Status:** The app is built and verified standalone at 390, 768, 1024, 1440 and 1920 widths. It is also verified in a local cross-origin iframe harness that enforces `frame-ancestors` and sends height messages. **It has not been embedded and tested inside an actual Wix site.** Do not claim Wix compatibility until that live test is done. See “Verified” and “Wix embedding” below.
+**Status (2026-12-24):** The production build is live on Freebuff Sites at **https://brandzy-owdhuw.freebuff.site** (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`). It passed **56/56 live production checks**, including all 12 routes at 390, 768, 1024, 1440 and 1920 widths, direct route/refresh, services order, contact links, D1 enquiry storage with honest delivery disclosure, and an iframe harness on the exact official Wix origin. **It has not been embedded and tested inside the live Wix editor yet.** Wix integration is handled separately. Brevo email delivery is not configured; enquiries are stored in D1 and the form discloses this. See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md), “Verified”, and “Wix embedding” below.
 
 ---
 
 ## 1. What is included
 
 - React 19, Vite 6, TypeScript, vanilla CSS with design tokens, Framer Motion.
-- Self-hosted Manrope variable font. No external font, image or script requests.
+- Self-hosted Manrope variable font. App code makes no external font, image or script requests. In production, Freebuff Sites injects a Cloudflare Web Analytics beacon at its edge; CSP allows only its exact script and report hosts.
 - No browser storage, cookies, Wix SDK or top-level-window assumptions.
 - Routes:
   - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, The Next Edition (blue closing contact feature with four contact links), The Colophon (magazine footer with four-column contact band).
@@ -41,7 +41,8 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
   - responsive layout using the iframe's own width, with container queries for cards,
   - no page scroll hijacking or fixed page heights,
   - strict SPA fallback for direct routes and refresh.
-- Deployment files: `public/_headers`, `public/_redirects`, `public/robots.txt`, `public/sitemap.xml`, `.env.example`.
+- Deployment files: `deploy.json` (Freebuff Sites manifest, at repository root), `worker/index.mjs` (production Worker for static assets, SPA fallback and contact API/D1), `scripts/build-worker.mjs`, `public/_headers`, `public/_redirects`, `public/robots.txt`, `public/sitemap.xml`, `.env.example`.
+- Production hosting: Freebuff Sites (Cloudflare Workers + static assets + D1 binding `DB`). See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md) for site ID, URLs, deploy commands, verification results and limitations.
 
 ### Design tokens and brand identity
 
@@ -160,6 +161,16 @@ Notes:
 4. Deploy the contact API separately (or use the Node server as the deploy target) and set `CORS_ORIGINS` on it to the app origin if it is cross-origin. Never put secrets in browser code.
 5. Confirm HTTPS, headers and deep-route refresh after deploy.
 
+This deployment uses **Freebuff Sites** (Option C): `editorial/worker/index.mjs` serves `editorial/dist` and the `/api/health` + `/api/enquiry` routes, with enquiries in D1. Build and deploy from `editorial/`:
+
+```bash
+VITE_SITE_URL="https://brandzy-owdhuw.freebuff.site" \
+VITE_WIX_PARENT_ORIGINS="https://smartyadnan686.wixsite.com" \
+npm run build:deploy
+```
+
+Use the Freebuff Sites tool with site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`, `manifestPath: "brandzy/deploy.json"`, and a new `requestId`. Optional Brevo credentials are Worker secrets (`BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_INTERNAL_EMAIL`, `BREVO_SENDER_NAME`); never commit them. Full deployment record: [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md).
+
 This repository does not include an untested Vercel config. If using Vercel, recreate the same CSP, header and rewrite rules there and verify them.
 
 ### SEO and legal notes
@@ -223,17 +234,18 @@ $w("#html1").onMessage((event) => {
 - Keep the element width at 100% and avoid fixing the app to a top-level viewport height.
 - If your Wix editor offers only a URL embed without message handling, check whether it supports auto-height. If neither is available, report that Wix Harmony limitation and use a different Wix embed method.
 
-### Required live Wix verification before claiming compatibility
+### Live Wix verification status
 
-This was **not** possible in this environment: the connected Wix app exposes account-level tools only, has no page/editor or publish tools, and no native Brandzy Wix site exists. The existing `ac972c51-9426-4c61-a052-840eade9a4f9` site is Wix-managed Headless, not a native editor site.
+The production URL is live at `https://brandzy-owdhuw.freebuff.site`. Its CSP `frame-ancestors` lists the exact official Wix origin `https://smartyadnan686.wixsite.com`, and a route-intercepted iframe harness at that exact origin verified frame loading, height messaging, no nested scrollbar at 1440 and 390 widths, and in-frame navigation/contact routing. The Wix site was **not modified**, and the embed has **not** been added or published in the live Wix editor. Complete that separate integration with approval and test the live page at all five widths before claiming live Wix compatibility.
 
-Minimum manual action to finish:
+Remaining manual actions after standalone deployment:
 
-1. Create or open the intended Wix Harmony site (do not modify the Talos site or unrelated sites).
-2. Deploy this app to an HTTPS host with the Wix origin configured in `VITE_WIX_PARENT_ORIGINS` and `FRAME_ANCESTORS`.
-3. Add an **Embed a Site** / HTML iframe pointing to the HTTPS app URL and apply the height handshake if the host allows it.
-4. Open the live Wix page and check at 390, 768, 1024, 1440 and 1920 widths: no nested scrollbar, navigation, refresh, fonts, images, contact form, blue closing section, console and network errors.
-5. Record the actual published Wix page URL and results in the release report. Until then, describe the app as “embedding-ready, tested in a local iframe harness; not yet tested on Wix”.
+1. Deploy is complete: production URL `https://brandzy-owdhuw.freebuff.site` (Freebuff Sites).
+2. In the official Wix site `https://smartyadnan686.wixsite.com/brandzy`, add an **Embed a Site** / HTML iframe pointing to the production HTTPS URL and apply the height handshake if the host allows it. Do not modify or publish the Wix site without owner approval.
+3. Open the live Wix page and check at 390, 768, 1024, 1440 and 1920 widths: no nested scrollbar, navigation, refresh, fonts, images, contact form, blue closing section, console and network errors.
+4. Configure optional Brevo Worker secrets and send a real test enquiry if approved.
+5. Connect a custom domain (and update DNS) only with owner approval; steps are in [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md) §7.
+6. Record the actual published Wix page URL and results in the release report. Until then, describe the app as “live standalone; verified in a production iframe harness on the exact Wix origin; not yet embedded in the live Wix editor”.
 
 ---
 
@@ -244,8 +256,14 @@ Minimum manual action to finish:
 ```bash
 npm run build       # tsc --noEmit + vite build — passed
 npm test            # node --test tests/*.test.mjs — 13/13 passed
-node scripts/verify-ui.mjs   # Edge via playwright-core — 99/99 passed
+node scripts/verify-ui.mjs   # local Edge via playwright-core — 99/99 passed before deployment changes
+VITE_SITE_URL="https://brandzy-owdhuw.freebuff.site" \
+  VITE_WIX_PARENT_ORIGINS="https://smartyadnan686.wixsite.com" \
+  npm run build:deploy      # production build + Worker bundle — passed
+# Live production suite against https://brandzy-owdhuw.freebuff.site — 56/56 passed
 ```
+
+The live production suite is recorded in [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md) §5: HTTP/headers/assets/404/API, 12 routes at five widths, service order, contact details, form validation/valid/duplicate against production D1, mobile drawer, refresh, motion states and the exact-Wix-origin iframe harness.
 
 `scripts/verify-ui.mjs` expects:
 
@@ -273,11 +291,11 @@ What the browser check covered:
 
 ### What was not verified
 
-- **Actual embedding inside a Wix Harmony / Wix Editor page.** No editor access in this environment.
-- **Live deployed HTTPS URL or hosting.** No deployment credentials/host was provided; no public URL exists yet.
-- **Brevo delivery.** Credentials are not configured. The stored-lead path and skipped email status were verified; live email sending was tested only against a mocked transport in unit tests. The form discloses this limitation and does not claim an email was sent.
-- **Instagram profile URL.** The repository has no profile-specific Instagram URL; the only existing destination is the legacy generic `https://instagram.com`. The CONNECT column preserves that destination and opens Instagram's home page. It is not a verified Brandzy profile; supply the confirmed profile URL and update `shared/contact-config.mjs` only.
-- **Mail and phone handoff.** Automated checks verify the exact `mailto:` and `tel:` links and schemes, but headless Edge cannot open a local mail client or place a call. WhatsApp and Instagram HTTP redirects were checked with `curl`.
+- **Actual embedding inside the live official Wix page.** The production URL was tested in an exact-Wix-origin iframe harness, but the Wix editor/site was not modified and no live embedded page was published or tested.
+- **Brevo delivery.** Credentials are not configured. The D1 stored-lead path and skipped email status were verified on production (including valid and duplicate submissions); live email sending was tested only against a mocked transport in unit tests. The form discloses this limitation and does not claim an email was sent.
+- **Custom domain.** Only the Freebuff subdomain is live; no DNS or custom domain was changed.
+- **Instagram profile URL.** Verified from the official Brandzy Wix site and set to `https://www.instagram.com/brandzy_marketingagency/`; the profile URL returned HTTP 200.
+- **Mail and phone handoff.** Automated checks verify the exact `mailto:` and `tel:` links and schemes, but headless Edge cannot open a local mail client or place a call. WhatsApp redirected correctly and the verified Instagram profile returned HTTP 200.
 - **Legal copy.** Privacy and Terms remain drafts for owner/legal review.
 - **Real portfolio, testimonials or client results.** None exist in the repository, and none were invented.
 - **Editorial imagery.** The seven still-life images are original generated art for this issue, not client or studio photography. Replace the files in `public/editorial/` if approved photography is supplied.
@@ -295,14 +313,15 @@ editorial/
   lib/           contact client, iframe height messaging, SEO metadata, error boundary, reveal observer, pointer glow
   pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
   styles/        tokens.css + global.css (layout, components, responsive, container queries)
-  server/          index.mjs (static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
+  server/          index.mjs (local/self-host static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
+  worker/          index.mjs (production Freebuff Sites Worker: assets, SPA fallback, API, D1, Brevo)
   shared/          service-registry.mjs (canonical services), contact-config.mjs (central contact details), lead-validation.mjs + typings
   public/          brand logos/icons, editorial art, _headers, _redirects, robots.txt, sitemap.xml, manifest
   tests/           contact.test.mjs, services.test.mjs (Node test runner)
-  scripts/         verify-ui.mjs (99 checks)
+  scripts/         verify-ui.mjs (99 local checks), build-worker.mjs
   .env.example
 ```
 
-Repository docs live in `../docs/`: contact audit (`BRANDZY_CONTACT_AUDIT.md`), design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), and before/after media in `../docs/audit/` and `../docs/audit/motion/`.
+Repository docs live in `../docs/`: deployment record (`BRANDZY_DEPLOYMENT.md`), contact audit (`BRANDZY_CONTACT_AUDIT.md`), design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), and before/after media in `../docs/audit/` and `../docs/audit/motion/`.
 
 Brand source assets remain in `../brand-assets/`; the app uses the official logo copy in `public/brand/brandzy-logo-official.png` and original editorial art in `public/editorial/`. Design audit: [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md). Motion audit: [`docs/BRANDZY_MOTION_AUDIT.md`](../docs/BRANDZY_MOTION_AUDIT.md).

@@ -201,8 +201,8 @@ test('central contact config preserves exact details, four footer columns and li
   assert.equal(CONTACT.whatsapp.label, 'WhatsApp');
   assert.equal(CONTACT.whatsapp.href, 'https://wa.me/919573749378');
   assert.equal(CONTACT.instagram.label, 'Instagram');
-  assert.equal(CONTACT.instagram.href, 'https://instagram.com');
-  assert.equal(CONTACT.instagram.profileVerified, false);
+  assert.equal(CONTACT.instagram.href, 'https://www.instagram.com/brandzy_marketingagency/');
+  assert.equal(CONTACT.instagram.profileVerified, true);
   assert.equal(CONTACT.email.external, false);
   assert.equal(CONTACT.phone.external, false);
   assert.equal(CONTACT.instagram.external, true);
@@ -211,7 +211,7 @@ test('central contact config preserves exact details, four footer columns and li
     CONTACT_COLUMNS.map(({ heading, label, href }) => ({ heading, label, href })),
     [
       { heading: 'Inquiries', label: 'brandzy26@gmail.com', href: 'mailto:brandzy26@gmail.com' },
-      { heading: 'Connect', label: 'Instagram', href: 'https://instagram.com' },
+      { heading: 'Connect', label: 'Instagram', href: 'https://www.instagram.com/brandzy_marketingagency/' },
       { heading: 'Studio', label: 'WhatsApp', href: 'https://wa.me/919573749378' },
       { heading: 'Reach Out', label: '+91 9573749378', href: 'tel:+919573749378' },
     ],
@@ -260,7 +260,7 @@ test('editorial source has no conflicting email, phone, WhatsApp or Instagram de
     .flatMap((entry) => entry.text.split('\n'))
     .filter((line) => line.includes('instagram.com') && !line.trim().startsWith('//'));
   const instagramLinks = Array.from(instagramCode.join('\n').matchAll(/https:\/\/[^\s'"`)]*instagram\.com[^\s'"`)]*/g), (match) => match[0]);
-  assert.deepEqual([...new Set(instagramLinks)], ['https://instagram.com']);
+  assert.deepEqual([...new Set(instagramLinks)], ['https://www.instagram.com/brandzy_marketingagency/']);
 
   for (const stale of ['contact@brandzy.com', 'contact@brandzy.ai', 'brandzyoff', 'brandzycreatives']) {
     assert.equal(combined.toLowerCase().includes(stale), false, `stale or unverified contact value present: ${stale}`);

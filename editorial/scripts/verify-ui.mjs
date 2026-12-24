@@ -48,7 +48,7 @@ const ROUTES = [
 
 const EXPECTED_CONTACT_COLUMNS = [
   { heading: 'Inquiries', label: 'brandzy26@gmail.com', href: 'mailto:brandzy26@gmail.com', target: '', rel: '' },
-  { heading: 'Connect', label: 'Instagram', href: 'https://instagram.com', target: '_blank', rel: 'noopener noreferrer' },
+  { heading: 'Connect', label: 'Instagram', href: 'https://www.instagram.com/brandzy_marketingagency/', target: '_blank', rel: 'noopener noreferrer' },
   { heading: 'Studio', label: 'WhatsApp', href: 'https://wa.me/919573749378', target: '_blank', rel: 'noopener noreferrer' },
   { heading: 'Reach Out', label: '+91 9573749378', href: 'tel:+919573749378', target: '', rel: '' },
 ];

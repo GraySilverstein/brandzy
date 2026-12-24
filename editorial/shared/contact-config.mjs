@@ -1,15 +1,13 @@
 // Central source of truth for Brandzy's published contact details.
 // Change contact details here only. Components and footer columns import this file.
 //
-// Instagram: the repository contains no profile-specific URL. The only existing
-// destination is the legacy generic https://instagram.com link from the old
-// Talos footer. Keep it unchanged until the studio confirms its actual profile
-// URL; do not invent or substitute a handle.
+// Instagram: verified from the official Brandzy Wix site
+// (https://smartyadnan686.wixsite.com/brandzy), which links to this profile.
 
 const EMAIL_ADDRESS = 'brandzy26@gmail.com';
 const PHONE_DISPLAY = '+91 9573749378';
 const PHONE_E164 = '919573749378';
-const INSTAGRAM_URL = 'https://instagram.com';
+const INSTAGRAM_URL = 'https://www.instagram.com/brandzy_marketingagency/';
 
 export const CONTACT = Object.freeze({
   email: Object.freeze({
@@ -26,8 +24,8 @@ export const CONTACT = Object.freeze({
     label: 'Instagram',
     href: INSTAGRAM_URL,
     external: true,
-    ariaLabel: 'Open Instagram (opens in a new tab)',
-    profileVerified: false,
+    ariaLabel: 'Open Brandzy on Instagram (opens in a new tab)',
+    profileVerified: true,
   }),
   whatsapp: Object.freeze({
     id: 'whatsapp',

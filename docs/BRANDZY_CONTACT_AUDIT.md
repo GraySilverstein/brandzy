@@ -17,7 +17,7 @@ All published contact details come from one file:
 | Email | `brandzy26@gmail.com` | `mailto:brandzy26@gmail.com` | Exact confirmed address. |
 | Phone | `+91 9573749378` | `tel:+919573749378` | Same number as WhatsApp. |
 | WhatsApp | `WhatsApp` | `https://wa.me/919573749378` | Opens in a new tab with `rel="noopener noreferrer"`. |
-| Instagram | `Instagram` | `https://instagram.com` | **No profile-specific URL exists in this repository.** See §4. |
+| Instagram | `Instagram` | `https://www.instagram.com/brandzy_marketingagency/` | Verified from the official Brandzy Wix site. See §4. |
 
 The config also fixes the required order of the four footer columns:
 
@@ -65,7 +65,7 @@ Each contact surface is inspected in Microsoft Edge through `playwright-core`. F
 | `mailto:brandzy26@gmail.com` | Exact `href` read from all four rendered surfaces; URL scheme checked as `mailto:`; email value matches config and unit tests. | Link markup and destination correct. A headless browser check cannot launch a local mail client, so actual message composition was not opened on this machine. |
 | `tel:+919573749378` | Exact `href` read from all four rendered surfaces; scheme checked as `tel:`; number matches config. | Link markup and destination correct. Headless Edge cannot place a call, so the handset dialler was not opened. |
 | `https://wa.me/919573749378` | Exact `href` and safe new-tab attributes read from all surfaces; live request sent with `curl` (no redirects followed). | **Works.** HTTP `302` to `https://api.whatsapp.com/send/?phone=919573749378&text&type=phone_number&app_absent=0`, with the correct phone number. |
-| `https://instagram.com` | Exact `href` and safe new-tab attributes read from all surfaces; live request sent with `curl` (no redirects followed). | **Destination works but is not a profile URL.** HTTP `301` to `https://www.instagram.com/`. Open question in §4. |
+| `https://www.instagram.com/brandzy_marketingagency/` | Exact `href` and safe new-tab attributes read from all surfaces; profile URL found on the official Wix site and live request sent with `curl` following redirects. | **Works.** HTTP `200` at the final URL `https://www.instagram.com/brandzy_marketingagency/`. |
 
 ### Source scan for stale or conflicting details
 
@@ -74,25 +74,24 @@ Each contact surface is inspected in Microsoft Edge through `playwright-core`. F
 - The only email-like values are `brandzy26@gmail.com` and the non-contact form placeholder `you@yourcompany.com`.
 - The only WhatsApp target is `https://wa.me/919573749378`.
 - The only `tel:` target is `tel:+919573749378`.
-- The only Instagram destination is `https://instagram.com` (generic). No invented handle appears.
+- The only Instagram destination is `https://www.instagram.com/brandzy_marketingagency/`. No invented handle appears.
 - No `contact@brandzy.com`, `contact@brandzy.ai`, `brandzyoff` or `brandzycreatives` value appears in the editorial app.
 
 **Legacy code outside the editorial app:** `src/components/TalosClosingFooter.tsx` (the separate old Talos surface) still contains `mailto:contact@brandzy.com` and `https://instagram.com`. It is not rendered by the editorial app and was not edited in this pass. Do not reuse its email or treat its generic Instagram link as a verified profile.
 
 ---
 
-## 4. Instagram limitation (do not invent a profile)
+## 4. Instagram verification
 
 The instruction was: preserve the existing Instagram destination and verify the actual profile URL; do not invent or substitute a profile.
 
-Inspection result:
+The editorial repository had no profile URL. During production verification, the official Brandzy Wix site (`https://smartyadnan686.wixsite.com/brandzy`) was inspected. Its Social Bar links to:
 
-- The editorial app had **no Instagram link before this pass**, and `wix-native/content/site.json` has no Instagram URL.
-- The only existing Instagram destination in the repository is the generic legacy link `https://instagram.com` in `src/components/TalosClosingFooter.tsx`.
-- Web search returns unrelated/unconfirmed Brandzy accounts. They are **not** linked from this project and were not used.
-- `profileVerified` in `shared/contact-config.mjs` is therefore `false`, and the CONNECT column opens the existing generic Instagram destination.
+`https://www.instagram.com/brandzy_marketingagency/`
 
-**Required follow-up:** supply the confirmed Brandzy Instagram profile URL, then change only `INSTAGRAM_URL` in `editorial/shared/contact-config.mjs`, update the config test expectation and this audit. Until then the CONNECT link works but lands on Instagram's home page, not a Brandzy profile.
+That exact URL is now used in `shared/contact-config.mjs`. `profileVerified` is `true`. The profile URL returned HTTP `200` when checked. No handle was invented or substituted.
+
+The production CSP allows only two additional exact origins: `https://static.cloudflareinsights.com` for script loading and `https://cloudflareinsights.com` for reporting. Freebuff Sites injects the Cloudflare Web Analytics beacon into HTML at its edge; blocking it caused a CSP console error on every production page. `frame-ancestors` remains `'self' https://smartyadnan686.wixsite.com`.
 
 ---
 
@@ -117,7 +116,7 @@ npm test ........................................... 13/13 passed
 node scripts/verify-ui.mjs ........................ 99/99 passed
 built CSS approved palette ........................ passed (14 colours)
 live curl: WhatsApp destination ................... 302 to correct api.whatsapp.com/send phone number
-live curl: Instagram destination .................. 301 to https://www.instagram.com/ (generic home)
+live curl: Instagram destination .................. 200 at https://www.instagram.com/brandzy_marketingagency/
 ```
 
 Browser checks ran against `http://127.0.0.1:4173` with the local test iframe parent origin `http://127.0.0.1:4180`, then screenshots were reviewed at 1440×900 and 390×844 for the footer, Contact page, The Next Edition, enquiry form and mobile drawer. The mobile drawer contact grid was corrected from an initial cramped four-column layout to 2×2 after visual review.
@@ -125,7 +124,6 @@ Browser checks ran against `http://127.0.0.1:4173` with the local test iframe pa
 ### Not verified
 
 - Actual handoff to a local mail app or phone dialler (headless browser limitation).
-- Actual Instagram profile (no profile URL exists in the repository).
 - Live Brevo email delivery (no credentials configured).
 - Live Wix embedding and deployed HTTPS hosting (unchanged from prior audits).
 
