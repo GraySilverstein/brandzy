@@ -55,163 +55,6 @@
     "seoDescription": "Technical and editorial SEO services from Brandzy: audits, on-page improvements, content planning and clear measurement."
   },
   {
-    "id": "affiliate-marketing",
-    "whatItIs": "Affiliate marketing is a way to grow through partners who recommend your brand in exchange for an agreed commission. Our planned service covers programme design, partner recruitment, tracking setup and disclosure requirements.",
-    "whoItIsFor": [
-      "E-commerce brands with products that partners would naturally recommend",
-      "Businesses that want a referral channel alongside paid and organic growth",
-      "Teams that need clear commission terms and compliant disclosure"
-    ],
-    "problems": [
-      "Referral arrangements are informal and hard to measure",
-      "Partners lack clear creative, terms and tracking links",
-      "Disclosure obligations are missed or inconsistent"
-    ],
-    "deliverables": [
-      "Planned: partner programme structure, commission policy and terms outline",
-      "Planned: partner application review and onboarding checklist",
-      "Planned: tracking and attribution setup guidance",
-      "Planned: creative and disclosure checklist for partners"
-    ],
-    "process": [
-      {
-        "title": "Discover",
-        "detail": "Review current referral activity and commercial goals."
-      },
-      {
-        "title": "Plan",
-        "detail": "Define commission terms, partner criteria and programme rules."
-      },
-      {
-        "title": "Recruit",
-        "detail": "Review applications and onboard selected partners with clear briefs."
-      },
-      {
-        "title": "Review",
-        "detail": "Track referrals, review results and refine the programme."
-      }
-    ],
-    "outcomes": [
-      "A considered programme design ready for tracking and recruitment",
-      "Clearer expectations for partners and customers",
-      "A framework to measure referrals when the programme launches"
-    ],
-    "limitations": [
-      "This service is planned and is not currently delivered.",
-      "Live tracking, attribution and payouts depend on the affiliate platform and commerce integrations selected during scoping. These are not configured today.",
-      "Enquiries are welcome for early scoping, but no launch date is promised."
-    ],
-    "ctaLabel": "Register interest",
-    "seoTitle": "Affiliate Marketing (Planned) | Brandzy",
-    "seoDescription": "Brandzy's planned affiliate marketing service: partner programme design, clear terms and disclosure planning. Not yet delivered."
-  },
-  {
-    "id": "social-media-marketing",
-    "whatItIs": "Social media marketing helps your brand stay visible and consistent on the platforms your audience uses. Brandzy plans the calendar, creates the posts and reviews performance with you.",
-    "whoItIsFor": [
-      "Brands that post inconsistently or without a clear plan",
-      "Businesses whose social content does not reflect their positioning",
-      "Teams that want a review step before anything is published"
-    ],
-    "problems": [
-      "Posting happens ad hoc, with no link to business goals",
-      "Copy and visuals change tone from one post to the next",
-      "Approvals and publishing responsibilities are unclear"
-    ],
-    "deliverables": [
-      "Channel strategy and content pillars for the platforms that matter to your audience",
-      "Monthly content calendar with post concepts and copy",
-      "Brand-aligned creative briefs for static and short-form posts",
-      "Review and approval workflow before publishing",
-      "Professional account access and publishing setup when credentials are provided"
-    ],
-    "process": [
-      {
-        "title": "Discover",
-        "detail": "Review your current channels, audience and content performance."
-      },
-      {
-        "title": "Plan",
-        "detail": "Agree content pillars, format mix and posting cadence."
-      },
-      {
-        "title": "Create",
-        "detail": "Draft copy and creative briefs for your review."
-      },
-      {
-        "title": "Publish",
-        "detail": "Schedule approved posts. Direct publishing is enabled only after platform credentials and access are configured."
-      },
-      {
-        "title": "Improve",
-        "detail": "Review engagement and enquiries together each month."
-      }
-    ],
-    "outcomes": [
-      "A consistent calendar that reflects your brand and priorities",
-      "A clear approval path so nothing is published without sign-off",
-      "Useful reporting that connects social activity to enquiries where tracking is available"
-    ],
-    "limitations": [
-      "Ready with access pending: planning and creative work can start now, but direct publishing and native platform analytics depend on Meta and other platform credentials that are not yet configured.",
-      "Paid social spend is not included in this service.",
-      "Platform algorithms affect reach. Brandzy does not guarantee reach or follower numbers."
-    ],
-    "ctaLabel": "Discuss social media",
-    "seoTitle": "Social Media Marketing | Brandzy",
-    "seoDescription": "Social media strategy, content calendars and review workflows from Brandzy. Direct publishing is pending platform access."
-  },
-  {
-    "id": "video-marketing",
-    "whatItIs": "Video marketing uses short-form and brand video to explain who you are, show products in use and support campaigns. Our planned service covers concepts, scripts, production briefs and distribution planning.",
-    "whoItIsFor": [
-      "Brands that want video but lack a clear content plan",
-      "E-commerce businesses that need product and campaign video assets",
-      "Teams looking for a repeatable short-form video process"
-    ],
-    "problems": [
-      "Video ideas are isolated one-offs with no strategic thread",
-      "Production starts without scripts, hooks or usage plans",
-      "Assets are not reused across channels or campaigns"
-    ],
-    "deliverables": [
-      "Planned: video content pillars and campaign concepts",
-      "Planned: scripts, hooks and shot briefs",
-      "Planned: production and editing coordination brief",
-      "Planned: distribution checklist for organic and paid video placements"
-    ],
-    "process": [
-      {
-        "title": "Discover",
-        "detail": "Review brand, audience and campaign goals."
-      },
-      {
-        "title": "Plan",
-        "detail": "Define video concepts and a repeatable series format."
-      },
-      {
-        "title": "Prepare",
-        "detail": "Write scripts and prepare production briefs."
-      },
-      {
-        "title": "Launch",
-        "detail": "Distribute approved assets and review performance."
-      }
-    ],
-    "outcomes": [
-      "A practical video roadmap tied to your brand and campaigns",
-      "Clearer scripts and briefs before production begins",
-      "A reusable library of video assets"
-    ],
-    "limitations": [
-      "This service is planned and is not currently delivered.",
-      "Production, editing and hosting arrangements will be scoped with approved partners. No partner or price is confirmed today."
-    ],
-    "ctaLabel": "Register interest",
-    "seoTitle": "Video Marketing (Planned) | Brandzy",
-    "seoDescription": "Brandzy's planned video marketing service: concepts, scripts and distribution planning. Not yet delivered."
-  },
-  {
     "id": "analytics-reporting",
     "whatItIs": "Analytics and reporting turns website and campaign data into straightforward answers about what is working and where to focus. Brandzy sets up tracking, reviews the numbers with you and provides useful reports.",
     "whoItIsFor": [
@@ -314,108 +157,6 @@
     "ctaLabel": "Discuss content",
     "seoTitle": "Content Marketing | Brandzy",
     "seoDescription": "Content strategy, editorial planning and writing from Brandzy that answers customer questions and supports your brand."
-  },
-  {
-    "id": "email-marketing",
-    "whatItIs": "Email marketing uses permission-based messages to keep customers informed, welcome new subscribers and win back lapsed buyers. Our planned service covers strategy, flows, copy and campaign planning.",
-    "whoItIsFor": [
-      "E-commerce brands with an existing subscriber list",
-      "Businesses that need a clear welcome and customer follow-up sequence",
-      "Teams that want to send useful campaigns without overwhelming their audience"
-    ],
-    "problems": [
-      "Subscribers are collected without a plan for what they receive next",
-      "Promotions are sent without segmentation or consent records",
-      "No one measures opens, clicks and unsubscribes consistently"
-    ],
-    "deliverables": [
-      "Planned: lifecycle flow map (welcome, browse, purchase, win-back)",
-      "Planned: campaign calendar and email copy",
-      "Planned: list segmentation and consent guidance",
-      "Planned: monthly performance review"
-    ],
-    "process": [
-      {
-        "title": "Discover",
-        "detail": "Review your audience and existing subscriber list."
-      },
-      {
-        "title": "Plan",
-        "detail": "Define capture points, segments and lifecycle flows."
-      },
-      {
-        "title": "Create",
-        "detail": "Write and prepare approved campaigns."
-      },
-      {
-        "title": "Review",
-        "detail": "Send through your chosen platform and review results."
-      }
-    ],
-    "outcomes": [
-      "A practical plan for consistent, consented communication",
-      "Clearer customer journeys that support retention",
-      "Reports that show how subscribers respond"
-    ],
-    "limitations": [
-      "This service is planned and is not currently delivered.",
-      "Sending requires your own email platform account and verified sending domain. Provider selection is part of scoping.",
-      "Marketing emails must always follow consent and unsubscribe rules in the countries where your customers live."
-    ],
-    "ctaLabel": "Register interest",
-    "seoTitle": "Email Marketing (Planned) | Brandzy",
-    "seoDescription": "Brandzy's planned email marketing service: lifecycle strategy, consented campaigns and clear reporting. Not yet delivered."
-  },
-  {
-    "id": "search-engine-marketing",
-    "whatItIs": "Search Engine Marketing uses paid search ads to reach people who are actively looking for your products or services. Our planned service covers campaign structure, ad copy, budget planning and landing-page alignment.",
-    "whoItIsFor": [
-      "Businesses that need leads quickly and have budget for paid search",
-      "Brands that want to test demand before investing more broadly",
-      "Teams whose past search campaigns lacked structure or tracking"
-    ],
-    "problems": [
-      "Ads point to pages that do not match the promise in the ad",
-      "Campaigns are unstructured, so budget is spread too thin",
-      "Lead or sales costs are not tracked properly"
-    ],
-    "deliverables": [
-      "Planned: campaign and budget plan aligned to business goals",
-      "Planned: keyword groups and negative keyword strategy",
-      "Planned: ad copy sets and landing-page recommendations",
-      "Planned: conversion tracking and monthly review"
-    ],
-    "process": [
-      {
-        "title": "Discover",
-        "detail": "Review targets, market and available budget."
-      },
-      {
-        "title": "Plan",
-        "detail": "Define account structure, keywords and measurement."
-      },
-      {
-        "title": "Prepare",
-        "detail": "Write ads and brief the landing pages."
-      },
-      {
-        "title": "Review",
-        "detail": "Launch with approval and review results."
-      }
-    ],
-    "outcomes": [
-      "A structured, measurable approach to paid search",
-      "Better alignment between ads and landing pages",
-      "Clearer visibility of cost per lead or acquisition"
-    ],
-    "limitations": [
-      "This service is planned and is not currently delivered.",
-      "Live campaign management requires access to your Google Ads account and billing, which are not configured today.",
-      "Paid media results depend on competition, budget and market conditions. No fixed results are promised."
-    ],
-    "ctaLabel": "Register interest",
-    "seoTitle": "Search Engine Marketing (Planned) | Brandzy",
-    "seoDescription": "Brandzy's planned search engine marketing service: campaign structure, ad planning and landing-page alignment. Not yet delivered."
   },
   {
     "id": "branding-creative-design",
@@ -526,55 +267,60 @@
     "seoDescription": "Responsive website design and Wix development from Brandzy, built around clear messaging, accessibility and enquiries."
   },
   {
-    "id": "influencer-marketing",
-    "whatItIs": "Influencer marketing partners with creators whose audience trusts them to introduce your brand. Our planned service covers creator selection criteria, campaign briefs, disclosure requirements and content review.",
+    "id": "social-media-marketing",
+    "whatItIs": "Social media marketing helps your brand stay visible and consistent on the platforms your audience uses. Brandzy plans the calendar, creates the posts and reviews performance with you.",
     "whoItIsFor": [
-      "Consumer brands whose customers rely on creator recommendations",
-      "Businesses planning a product launch with limited paid media",
-      "Teams that need a clear brief and disclosure process for creator partnerships"
+      "Brands that post inconsistently or without a clear plan",
+      "Businesses whose social content does not reflect their positioning",
+      "Teams that want a review step before anything is published"
     ],
     "problems": [
-      "Creators are chosen on follower count alone, without audience fit",
-      "Briefs are unclear, so content misses the product or message",
-      "Paid partnership disclosures are inconsistent or missing"
+      "Posting happens ad hoc, with no link to business goals",
+      "Copy and visuals change tone from one post to the next",
+      "Approvals and publishing responsibilities are unclear"
     ],
     "deliverables": [
-      "Planned: creator selection criteria and shortlist template",
-      "Planned: campaign brief with deliverables and usage rights checklist",
-      "Planned: disclosure and approval checklist",
-      "Planned: post-campaign review framework"
+      "Channel strategy and content pillars for the platforms that matter to your audience",
+      "Monthly content calendar with post concepts and copy",
+      "Brand-aligned creative briefs for static and short-form posts",
+      "Review and approval workflow before publishing",
+      "Professional account access and publishing setup when credentials are provided"
     ],
     "process": [
       {
         "title": "Discover",
-        "detail": "Review brand fit and campaign goals."
+        "detail": "Review your current channels, audience and content performance."
       },
       {
         "title": "Plan",
-        "detail": "Define creator criteria, deliverables and budget."
+        "detail": "Agree content pillars, format mix and posting cadence."
       },
       {
-        "title": "Review",
-        "detail": "Brief creators and check content before publishing."
+        "title": "Create",
+        "detail": "Draft copy and creative briefs for your review."
       },
       {
-        "title": "Measure",
-        "detail": "Publish approved partnerships and review results."
+        "title": "Publish",
+        "detail": "Schedule approved posts. Direct publishing is enabled only after platform credentials and access are configured."
+      },
+      {
+        "title": "Improve",
+        "detail": "Review engagement and enquiries together each month."
       }
     ],
     "outcomes": [
-      "A clearer process for selecting and briefing relevant creators",
-      "Safer entitlement to use creator content, documented in advance",
-      "A consistent approach to disclosures and approvals"
+      "A consistent calendar that reflects your brand and priorities",
+      "A clear approval path so nothing is published without sign-off",
+      "Useful reporting that connects social activity to enquiries where tracking is available"
     ],
     "limitations": [
-      "This service is planned and is not currently delivered.",
-      "Creator sourcing platforms, contracts, payments and legal review will be scoped per project and are not included in an initial enquiry.",
-      "Creator results vary and cannot be guaranteed."
+      "Ready with access pending: planning and creative work can start now, but direct publishing and native platform analytics depend on Meta and other platform credentials that are not yet configured.",
+      "Paid social spend is not included in this service.",
+      "Platform algorithms affect reach. Brandzy does not guarantee reach or follower numbers."
     ],
-    "ctaLabel": "Register interest",
-    "seoTitle": "Influencer Marketing (Planned) | Brandzy",
-    "seoDescription": "Brandzy's planned influencer marketing service: creator briefs, disclosure planning and content review. Not yet delivered."
+    "ctaLabel": "Discuss social media",
+    "seoTitle": "Social Media Marketing | Brandzy",
+    "seoDescription": "Social media strategy, content calendars and review workflows from Brandzy. Direct publishing is pending platform access."
   },
   {
     "id": "performance-marketing",
@@ -627,5 +373,259 @@
     "ctaLabel": "Discuss performance marketing",
     "seoTitle": "Performance Marketing | Brandzy",
     "seoDescription": "Performance marketing planning and measurement from Brandzy. Live campaign management is pending ad-account access."
+  },
+  {
+    "id": "affiliate-marketing",
+    "whatItIs": "Affiliate marketing is a way to grow through partners who recommend your brand in exchange for an agreed commission. Our planned service covers programme design, partner recruitment, tracking setup and disclosure requirements.",
+    "whoItIsFor": [
+      "E-commerce brands with products that partners would naturally recommend",
+      "Businesses that want a referral channel alongside paid and organic growth",
+      "Teams that need clear commission terms and compliant disclosure"
+    ],
+    "problems": [
+      "Referral arrangements are informal and hard to measure",
+      "Partners lack clear creative, terms and tracking links",
+      "Disclosure obligations are missed or inconsistent"
+    ],
+    "deliverables": [
+      "Planned: partner programme structure, commission policy and terms outline",
+      "Planned: partner application review and onboarding checklist",
+      "Planned: tracking and attribution setup guidance",
+      "Planned: creative and disclosure checklist for partners"
+    ],
+    "process": [
+      {
+        "title": "Discover",
+        "detail": "Review current referral activity and commercial goals."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define commission terms, partner criteria and programme rules."
+      },
+      {
+        "title": "Recruit",
+        "detail": "Review applications and onboard selected partners with clear briefs."
+      },
+      {
+        "title": "Review",
+        "detail": "Track referrals, review results and refine the programme."
+      }
+    ],
+    "outcomes": [
+      "A considered programme design ready for tracking and recruitment",
+      "Clearer expectations for partners and customers",
+      "A framework to measure referrals when the programme launches"
+    ],
+    "limitations": [
+      "This service is planned and is not currently delivered.",
+      "Live tracking, attribution and payouts depend on the affiliate platform and commerce integrations selected during scoping. These are not configured today.",
+      "Enquiries are welcome for early scoping, but no launch date is promised."
+    ],
+    "ctaLabel": "Register interest",
+    "seoTitle": "Affiliate Marketing (Planned) | Brandzy",
+    "seoDescription": "Brandzy's planned affiliate marketing service: partner programme design, clear terms and disclosure planning. Not yet delivered."
+  },
+  {
+    "id": "video-marketing",
+    "whatItIs": "Video marketing uses short-form and brand video to explain who you are, show products in use and support campaigns. Our planned service covers concepts, scripts, production briefs and distribution planning.",
+    "whoItIsFor": [
+      "Brands that want video but lack a clear content plan",
+      "E-commerce businesses that need product and campaign video assets",
+      "Teams looking for a repeatable short-form video process"
+    ],
+    "problems": [
+      "Video ideas are isolated one-offs with no strategic thread",
+      "Production starts without scripts, hooks or usage plans",
+      "Assets are not reused across channels or campaigns"
+    ],
+    "deliverables": [
+      "Planned: video content pillars and campaign concepts",
+      "Planned: scripts, hooks and shot briefs",
+      "Planned: production and editing coordination brief",
+      "Planned: distribution checklist for organic and paid video placements"
+    ],
+    "process": [
+      {
+        "title": "Discover",
+        "detail": "Review brand, audience and campaign goals."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define video concepts and a repeatable series format."
+      },
+      {
+        "title": "Prepare",
+        "detail": "Write scripts and prepare production briefs."
+      },
+      {
+        "title": "Launch",
+        "detail": "Distribute approved assets and review performance."
+      }
+    ],
+    "outcomes": [
+      "A practical video roadmap tied to your brand and campaigns",
+      "Clearer scripts and briefs before production begins",
+      "A reusable library of video assets"
+    ],
+    "limitations": [
+      "This service is planned and is not currently delivered.",
+      "Production, editing and hosting arrangements will be scoped with approved partners. No partner or price is confirmed today."
+    ],
+    "ctaLabel": "Register interest",
+    "seoTitle": "Video Marketing (Planned) | Brandzy",
+    "seoDescription": "Brandzy's planned video marketing service: concepts, scripts and distribution planning. Not yet delivered."
+  },
+  {
+    "id": "email-marketing",
+    "whatItIs": "Email marketing uses permission-based messages to keep customers informed, welcome new subscribers and win back lapsed buyers. Our planned service covers strategy, flows, copy and campaign planning.",
+    "whoItIsFor": [
+      "E-commerce brands with an existing subscriber list",
+      "Businesses that need a clear welcome and customer follow-up sequence",
+      "Teams that want to send useful campaigns without overwhelming their audience"
+    ],
+    "problems": [
+      "Subscribers are collected without a plan for what they receive next",
+      "Promotions are sent without segmentation or consent records",
+      "No one measures opens, clicks and unsubscribes consistently"
+    ],
+    "deliverables": [
+      "Planned: lifecycle flow map (welcome, browse, purchase, win-back)",
+      "Planned: campaign calendar and email copy",
+      "Planned: list segmentation and consent guidance",
+      "Planned: monthly performance review"
+    ],
+    "process": [
+      {
+        "title": "Discover",
+        "detail": "Review your audience and existing subscriber list."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define capture points, segments and lifecycle flows."
+      },
+      {
+        "title": "Create",
+        "detail": "Write and prepare approved campaigns."
+      },
+      {
+        "title": "Review",
+        "detail": "Send through your chosen platform and review results."
+      }
+    ],
+    "outcomes": [
+      "A practical plan for consistent, consented communication",
+      "Clearer customer journeys that support retention",
+      "Reports that show how subscribers respond"
+    ],
+    "limitations": [
+      "This service is planned and is not currently delivered.",
+      "Sending requires your own email platform account and verified sending domain. Provider selection is part of scoping.",
+      "Marketing emails must always follow consent and unsubscribe rules in the countries where your customers live."
+    ],
+    "ctaLabel": "Register interest",
+    "seoTitle": "Email Marketing (Planned) | Brandzy",
+    "seoDescription": "Brandzy's planned email marketing service: lifecycle strategy, consented campaigns and clear reporting. Not yet delivered."
+  },
+  {
+    "id": "search-engine-marketing",
+    "whatItIs": "Search Engine Marketing uses paid search ads to reach people who are actively looking for your products or services. Our planned service covers campaign structure, ad copy, budget planning and landing-page alignment.",
+    "whoItIsFor": [
+      "Businesses that need leads quickly and have budget for paid search",
+      "Brands that want to test demand before investing more broadly",
+      "Teams whose past search campaigns lacked structure or tracking"
+    ],
+    "problems": [
+      "Ads point to pages that do not match the promise in the ad",
+      "Campaigns are unstructured, so budget is spread too thin",
+      "Lead or sales costs are not tracked properly"
+    ],
+    "deliverables": [
+      "Planned: campaign and budget plan aligned to business goals",
+      "Planned: keyword groups and negative keyword strategy",
+      "Planned: ad copy sets and landing-page recommendations",
+      "Planned: conversion tracking and monthly review"
+    ],
+    "process": [
+      {
+        "title": "Discover",
+        "detail": "Review targets, market and available budget."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define account structure, keywords and measurement."
+      },
+      {
+        "title": "Prepare",
+        "detail": "Write ads and brief the landing pages."
+      },
+      {
+        "title": "Review",
+        "detail": "Launch with approval and review results."
+      }
+    ],
+    "outcomes": [
+      "A structured, measurable approach to paid search",
+      "Better alignment between ads and landing pages",
+      "Clearer visibility of cost per lead or acquisition"
+    ],
+    "limitations": [
+      "This service is planned and is not currently delivered.",
+      "Live campaign management requires access to your Google Ads account and billing, which are not configured today.",
+      "Paid media results depend on competition, budget and market conditions. No fixed results are promised."
+    ],
+    "ctaLabel": "Register interest",
+    "seoTitle": "Search Engine Marketing (Planned) | Brandzy",
+    "seoDescription": "Brandzy's planned search engine marketing service: campaign structure, ad planning and landing-page alignment. Not yet delivered."
+  },
+  {
+    "id": "influencer-marketing",
+    "whatItIs": "Influencer marketing partners with creators whose audience trusts them to introduce your brand. Our planned service covers creator selection criteria, campaign briefs, disclosure requirements and content review.",
+    "whoItIsFor": [
+      "Consumer brands whose customers rely on creator recommendations",
+      "Businesses planning a product launch with limited paid media",
+      "Teams that need a clear brief and disclosure process for creator partnerships"
+    ],
+    "problems": [
+      "Creators are chosen on follower count alone, without audience fit",
+      "Briefs are unclear, so content misses the product or message",
+      "Paid partnership disclosures are inconsistent or missing"
+    ],
+    "deliverables": [
+      "Planned: creator selection criteria and shortlist template",
+      "Planned: campaign brief with deliverables and usage rights checklist",
+      "Planned: disclosure and approval checklist",
+      "Planned: post-campaign review framework"
+    ],
+    "process": [
+      {
+        "title": "Discover",
+        "detail": "Review brand fit and campaign goals."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define creator criteria, deliverables and budget."
+      },
+      {
+        "title": "Review",
+        "detail": "Brief creators and check content before publishing."
+      },
+      {
+        "title": "Measure",
+        "detail": "Publish approved partnerships and review results."
+      }
+    ],
+    "outcomes": [
+      "A clearer process for selecting and briefing relevant creators",
+      "Safer entitlement to use creator content, documented in advance",
+      "A consistent approach to disclosures and approvals"
+    ],
+    "limitations": [
+      "This service is planned and is not currently delivered.",
+      "Creator sourcing platforms, contracts, payments and legal review will be scoped per project and are not included in an initial enquiry.",
+      "Creator results vary and cannot be guaranteed."
+    ],
+    "ctaLabel": "Register interest",
+    "seoTitle": "Influencer Marketing (Planned) | Brandzy",
+    "seoDescription": "Brandzy's planned influencer marketing service: creator briefs, disclosure planning and content review. Not yet delivered."
   }
 ]
