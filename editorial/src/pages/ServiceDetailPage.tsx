@@ -9,11 +9,13 @@ import {
   site,
 } from '../content';
 import { usePageMeta } from '../lib/seo';
+import { usePointerGlow } from '../lib/pointerGlow';
 import { ArrowRight, ArrowUpRight } from '../components/Icons';
 import { ContourLines } from '../components/ContourLines';
 import { EditorialArt } from '../components/EditorialArt';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { Reveal } from '../components/Reveal';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 import { StatusPill } from '../components/StatusPill';
 import NotFoundPage from './NotFoundPage';
 
@@ -22,6 +24,7 @@ const whatNext = site.pages.contact.whatNext;
 export default function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const service = getService(slug);
+  const heroRef = usePointerGlow<HTMLElement>();
 
   usePageMeta({
     title: service ? service.seoTitle : 'Service not found — Brandzy',
@@ -41,6 +44,7 @@ export default function ServiceDetailPage() {
   return (
     <>
       <section
+        ref={heroRef}
         className="service-hero surface-dark"
         aria-labelledby="service-title"
         data-accent={getServiceAccent(service.slug)}
@@ -215,13 +219,14 @@ export default function ServiceDetailPage() {
             <p className="kicker">Keep reading</p>
             <h2 id="related-title">Related services</h2>
           </div>
-          <div className="related-services__grid">
-            {related.map((item) => (
+          <RevealGroup className="related-services__grid" stagger={55}>
+            {related.map((item, index) => (
               <Link
                 key={item.slug}
                 to={`/services/${item.slug}`}
                 className="related-card"
                 data-accent={getServiceAccent(item.slug)}
+                style={staggerItemStyle(index)}
               >
                 <div className="related-card__top">
                   <span>{item.num}</span>
@@ -234,7 +239,7 @@ export default function ServiceDetailPage() {
                 </span>
               </Link>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 

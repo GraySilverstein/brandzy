@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24
 **Location:** `editorial/` (React + Vite + TypeScript)
-**Companion guides:** [`editorial/README.md`](../editorial/README.md) · [`BRANDZY_DESIGN_AUDIT.md`](BRANDZY_DESIGN_AUDIT.md) (screenshots, palette, logo and responsive audit)
+**Companion guides:** [`editorial/README.md`](../editorial/README.md) · [`BRANDZY_DESIGN_AUDIT.md`](BRANDZY_DESIGN_AUDIT.md) (screenshots, palette, logo and responsive audit) · [`BRANDZY_MOTION_AUDIT.md`](BRANDZY_MOTION_AUDIT.md) (motion, glow, reduced-motion audit and before/after recordings)
 
 ---
 
@@ -21,6 +21,7 @@ Implemented surface:
 - Official Brandzy logo PNG used unchanged in masthead and colophon on `#050505` with `mix-blend-mode: lighten`; original 1552×1013 asset.
 - Approved 14-colour palette centralised in `src/styles/tokens.css`; blue dominant, cyan secondary, other brand colours reserved for service accents, status and editorial artwork.
 - Manrope only, self-hosted. Seven original editorial still-life images in `public/editorial/`; no text, logos, people or client work.
+- Motion and atmosphere enhancement pass: Framer Motion page transitions, one-shot IntersectionObserver editorial reveals and staggered groups, CSS blue/cyan ambient glow, desktop-only pointer light, refined hover/focus states, contour-line draws and full reduced-motion handling. No new dependency; no redesign.
 - Contact form with shared client/server validation, honeypot, timing bot check, 15-minute duplicate protection, per-email rate limit, JSON lead storage and optional Brevo email.
 
 Key files:
@@ -32,8 +33,10 @@ Key files:
 - Deployment headers: `editorial/public/_headers`, `_redirects`
 - Iframe height messaging: `editorial/src/lib/embed.ts`
 - Editorial art and contours: `editorial/src/components/EditorialArt.tsx`, `ContourLines.tsx`
-- Verification script: `editorial/scripts/verify-ui.mjs`
+- Motion primitives: `editorial/src/components/Reveal.tsx`, `RevealGroup.tsx`, `editorial/src/lib/reveal.ts`, `editorial/src/lib/pointerGlow.ts`
+- Verification script: `editorial/scripts/verify-ui.mjs` (80 checks)
 - Design audit: `docs/BRANDZY_DESIGN_AUDIT.md` + screenshots in `docs/audit/`
+- Motion audit: `docs/BRANDZY_MOTION_AUDIT.md` + before/after media in `docs/audit/motion/`
 
 ---
 
@@ -43,11 +46,13 @@ Key files:
 | --- | --- |
 | `npm run build` (`tsc --noEmit` + Vite production build) | Passed |
 | `npm test` (8 Node tests: validation, duplicate, concurrency, rate limit, Brevo configured/failure, config) | 8/8 passed |
-| `node scripts/verify-ui.mjs` (Edge via `playwright-core`) | 66/66 passed |
+| `node scripts/verify-ui.mjs` (Edge via `playwright-core`) | 80/80 passed |
 | Visual inspection of screenshots at 390, 768, 1024, 1440, 1920 widths | Completed for key pages/sections |
 | `node scripts/scan-secrets.mjs` (from repo root) | Passed — no committed key material matched |
 
 Browser verification covered all 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: heading structure, no horizontal overflow, Manrope font loaded, images loaded, official masthead/footer logo, no hidden reveal content, no console/page/network errors. It also covered the approved-palette-only CSS scan, 14 matching design tokens, closing feature colour, internal links/hash targets, skip link, desktop services dropdown keyboard behaviour, mobile drawer focus/scroll/lock, direct route load and refresh, service filters (12 total / 5 Available / 2 Ready · Key Pending / 5 Planned), contact validation/storage/duplicate handling, server headers and API validation, and a local cross-origin iframe harness.
+
+Motion checks (14 new checks; total 80/80) cover page transition and ambient blue/cyan glow, contour draws, desktop pointer glow, button hover/focus glow, index hover accent/arrow/status, feature hover zoom/frame glow/link visibility, routing/history across page transitions, normal-motion overflow at all five widths, reduced-motion state and navigation, console errors, touch pointer behaviour and tap navigation. All 66 original checks still pass. Before/after screenshots and silent recordings are in `docs/audit/motion/` with details in [`BRANDZY_MOTION_AUDIT.md`](BRANDZY_MOTION_AUDIT.md).
 
 Iframe harness results:
 

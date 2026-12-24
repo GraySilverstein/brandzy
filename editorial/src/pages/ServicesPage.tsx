@@ -13,6 +13,7 @@ import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
 import { PageIntro } from '../components/PageIntro';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 import { StatusPill } from '../components/StatusPill';
 
 const copy = site.pages.services;
@@ -71,12 +72,13 @@ export default function ServicesPage() {
             Service catalogue
           </h2>
 
-          <div className="services-grid">
-            {visible.map((service) => (
+          <RevealGroup className="services-grid" stagger={45}>
+            {visible.map((service, index) => (
               <article
                 key={service.slug}
                 className={`service-card${service.featured ? ' service-card--featured' : ''}`}
                 data-accent={getServiceAccent(service.slug)}
+                style={staggerItemStyle(index)}
               >
                 <div className="service-card__top">
                   <span className="service-card__num">{service.num}</span>
@@ -98,7 +100,7 @@ export default function ServicesPage() {
                 </div>
               </article>
             ))}
-          </div>
+          </RevealGroup>
 
           <div className="catalogue-note">
             <p className="kicker">A note on availability</p>

@@ -518,6 +518,276 @@ try {
   check('no mobile console or network errors', mobileErrors.length === 0, mobileErrors.join(' | '));
   await mobileContext.close();
 
+  // ── Motion, ambient glow, reduced motion and touch ───────────────────────
+  const motionContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const motionPage = await motionContext.newPage();
+  const motionErrors = [];
+  trackPage(motionPage, motionErrors);
+  await motionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await motionPage.waitForTimeout(1150);
+
+  const glowInfo = await motionPage.evaluate(() => {
+    const cover = document.querySelector('.cover');
+    const closing = document.querySelector('.closing-feature');
+    const contour = document.querySelector('.cover__contours');
+    const pseudo = (el, which) => getComputedStyle(el, which);
+    const path = contour?.querySelector('path');
+    return {
+      transitionClass: document.querySelector('.page-transition')?.className || '',
+      coverGlow: pseudo(cover, '::before').backgroundImage,
+      coverGlowAnim: pseudo(cover, '::before').animationName,
+      closingGlow: pseudo(closing, '::before').backgroundImage,
+      closingGlowAnim: pseudo(closing, '::before').animationName,
+      contourClass: contour?.getAttribute('class') || '',
+      contourAnim: path ? getComputedStyle(path).animationName : '',
+    };
+  });
+  const hasBlue = (value) => /rgba?\(0,\s*98,\s*245/.test(value);
+  const hasCyan = (value) => /rgba?\(0,\s*155,\s*249/.test(value);
+  check(
+    'page transition and ambient blue/cyan cover and closing glows are active',
+    glowInfo.transitionClass.includes('page-transition') &&
+      hasBlue(glowInfo.coverGlow) && hasCyan(glowInfo.coverGlow) &&
+      glowInfo.coverGlowAnim.includes('ambient-glow-drift') &&
+      hasBlue(glowInfo.closingGlow) && hasCyan(glowInfo.closingGlow) &&
+      glowInfo.closingGlowAnim.includes('ambient-glow-drift'),
+    `cover=${glowInfo.coverGlowAnim}; closing=${glowInfo.closingGlowAnim}`,
+  );
+  check(
+    'contour lines draw once on enter',
+    glowInfo.contourClass.includes('contour-lines--draw') &&
+      glowInfo.contourClass.includes('is-drawn') &&
+      glowInfo.contourAnim.includes('contour-draw'),
+    glowInfo.contourClass,
+  );
+
+  const coverBox = await motionPage.locator('.cover').boundingBox();
+  if (coverBox) {
+    await motionPage.mouse.move(coverBox.x + coverBox.width * 0.72, coverBox.y + coverBox.height * 0.36);
+  }
+  await motionPage.waitForTimeout(450);
+  const pointerGlow = await motionPage.evaluate(() => {
+    const cover = document.querySelector('.cover');
+    return {
+      hasClass: cover.classList.contains('has-pointer-glow'),
+      glowX: getComputedStyle(cover).getPropertyValue('--glow-x').trim(),
+      glowY: getComputedStyle(cover).getPropertyValue('--glow-y').trim(),
+      afterOpacity: getComputedStyle(cover, '::after').opacity,
+      afterPointer: getComputedStyle(cover, '::after').pointerEvents,
+    };
+  });
+  check(
+    'cover pointer glow follows the desktop pointer and stays non-interactive',
+    pointerGlow.hasClass && /%$/.test(pointerGlow.glowX) && /%$/.test(pointerGlow.glowY) && pointerGlow.afterOpacity === '1' && pointerGlow.afterPointer === 'none',
+    JSON.stringify(pointerGlow),
+  );
+
+  await motionPage.locator('.closing-feature').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(850);
+  const cta = motionPage.locator('.closing-feature .btn');
+  const ctaBox = await cta.boundingBox();
+  if (ctaBox) await motionPage.mouse.move(ctaBox.x + ctaBox.width / 2, ctaBox.y + ctaBox.height / 2);
+  await motionPage.waitForTimeout(420);
+  const ctaHover = await cta.evaluate((el) => ({
+    boxShadow: getComputedStyle(el).boxShadow,
+    label: el.textContent?.replace(/\s+/g, ' ').trim() || '',
+    visible: el.offsetWidth > 0 && el.offsetHeight > 0,
+  }));
+  check(
+    'primary button hover adds a restrained blue/cyan glow while the label stays clear',
+    ctaHover.boxShadow !== 'none' &&
+      (ctaHover.boxShadow.includes('0, 98, 245') || ctaHover.boxShadow.includes('0, 155, 249')) &&
+      ctaHover.visible && ctaHover.label.includes("Let's Talk"),
+    `${ctaHover.boxShadow.slice(0, 110)}; label=${ctaHover.label}`,
+  );
+
+  await motionPage.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
+  await motionPage.keyboard.press('Tab');
+  await motionPage.locator('.enquiry-form button[type="submit"]').focus();
+  await motionPage.waitForTimeout(360);
+  const focusInfo = await motionPage.locator('.enquiry-form button[type="submit"]').evaluate((el) => ({
+    focusVisible: el.matches(':focus-visible'),
+    boxShadow: getComputedStyle(el).boxShadow,
+    outlineStyle: getComputedStyle(el).outlineStyle,
+  }));
+  check(
+    'keyboard focus on a primary button keeps a visible ring and glow',
+    focusInfo.focusVisible && focusInfo.outlineStyle !== 'none' && focusInfo.boxShadow !== 'none',
+    JSON.stringify(focusInfo),
+  );
+
+  await motionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await motionPage.locator('#the-index').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(800);
+  const firstRow = motionPage.locator('.index-row').first();
+  const rowBox = await firstRow.boundingBox();
+  if (rowBox) await motionPage.mouse.move(rowBox.x + rowBox.width * 0.55, rowBox.y + rowBox.height * 0.5);
+  await motionPage.waitForTimeout(450);
+  const indexHover = await firstRow.evaluate((row) => {
+    const arrow = row.querySelector('.index-row__arrow');
+    const pill = row.querySelector('.status-pill');
+    const num = row.querySelector('.index-row__num');
+    return {
+      href: row.getAttribute('href') || '',
+      rowShadow: getComputedStyle(row).boxShadow,
+      arrowTransform: arrow ? getComputedStyle(arrow).transform : '',
+      pillDisplay: pill ? getComputedStyle(pill).display : '',
+      pillText: pill?.textContent?.trim() || '',
+      numShadow: num ? getComputedStyle(num).textShadow : '',
+    };
+  });
+  check(
+    'service index hover illuminates the accent and moves the arrow without hiding status',
+    indexHover.href === '/services/search-engine-optimization' &&
+      indexHover.rowShadow !== 'none' &&
+      indexHover.arrowTransform !== 'none' &&
+      indexHover.pillDisplay !== 'none' &&
+      indexHover.pillText.length > 0 &&
+      indexHover.numShadow !== 'none',
+    JSON.stringify(indexHover),
+  );
+
+  await motionPage.locator('#features-title').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(750);
+  const featureVisual = motionPage.locator('.feature-story__visual').first();
+  const featureImg = featureVisual.locator('.editorial-art img');
+  const scaleOf = (transform) => {
+    if (!transform || transform === 'none') return 1;
+    const match = transform.match(/matrix\(([^,]+),/);
+    return match ? Number(match[1]) : 1;
+  };
+  const featureBefore = await featureImg.evaluate((el) => getComputedStyle(el).transform);
+  const featureBox = await featureVisual.boundingBox();
+  if (featureBox) await motionPage.mouse.move(featureBox.x + featureBox.width / 2, featureBox.y + featureBox.height / 2);
+  await motionPage.waitForTimeout(1050);
+  const featureHover = await motionPage.evaluate(() => {
+    const visual = document.querySelector('.feature-story__visual');
+    const img = visual?.querySelector('.editorial-art img');
+    const link = document.querySelector('.feature-story .feature-story__bottom .text-link');
+    return {
+      imgTransform: img ? getComputedStyle(img).transform : '',
+      visualShadow: visual ? getComputedStyle(visual).boxShadow : '',
+      linkVisible: Boolean(link && link.getBoundingClientRect().width > 0 && link.getBoundingClientRect().height > 0),
+      linkLabel: link?.textContent?.replace(/\s+/g, ' ').trim() || '',
+    };
+  });
+  const featureBeforeScale = scaleOf(featureBefore);
+  const featureAfterScale = scaleOf(featureHover.imgTransform);
+  check(
+    'featured story hover applies a subtle image zoom, frame glow and keeps the link visible',
+    featureAfterScale > 1.005 && featureAfterScale < 1.08 && featureAfterScale > featureBeforeScale &&
+      featureHover.visualShadow !== 'none' && featureHover.linkVisible && featureHover.linkLabel.includes('Read the service'),
+    `scale ${featureBeforeScale.toFixed(3)} -> ${featureAfterScale.toFixed(3)}; shadow=${featureHover.visualShadow.slice(0, 80)}`,
+  );
+
+  await motionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await motionPage.waitForTimeout(650);
+  await motionPage.locator('.nav-desktop a[href="/about"]').click();
+  await motionPage.waitForFunction(() => window.location.pathname === '/about' && document.querySelector('h1')?.textContent?.includes('A studio built'));
+  await motionPage.waitForTimeout(550);
+  const aboutTransition = await motionPage.evaluate(() => ({
+    transitionClass: document.querySelector('.page-transition')?.className || '',
+    heading: document.querySelector('h1')?.textContent?.trim() || '',
+  }));
+  await motionPage.goBack();
+  await motionPage.waitForFunction(() => window.location.pathname === '/' && document.querySelector('h1')?.textContent?.includes('Your brand deserves'));
+  await motionPage.waitForTimeout(450);
+  await motionPage.goForward();
+  await motionPage.waitForFunction(() => window.location.pathname === '/about' && document.querySelector('h1')?.textContent?.includes('A studio built'));
+  check(
+    'page transitions keep routing and browser history working',
+    aboutTransition.transitionClass.includes('page-transition') && aboutTransition.heading.startsWith('A studio built') && new URL(motionPage.url()).pathname === '/about',
+    JSON.stringify(aboutTransition),
+  );
+
+  const overflowIssues = [];
+  for (const width of [390, 768, 1024, 1440, 1920]) {
+    await motionPage.setViewportSize({ width, height: width === 768 ? 1024 : width === 1440 ? 900 : width === 1920 ? 1080 : 844 });
+    for (const route of ['/', '/services/search-engine-optimization']) {
+      await motionPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+      await motionPage.waitForTimeout(600);
+      const metrics = await motionPage.evaluate(() => {
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      await motionPage.waitForTimeout(200);
+      const afterScroll = await motionPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (metrics.overflow > 1 || afterScroll > 1) overflowIssues.push(`${width}px ${route}: ${metrics.overflow}/${afterScroll}`);
+    }
+  }
+  check(
+    'normal motion creates no horizontal overflow at 390, 768, 1024, 1440 or 1920',
+    overflowIssues.length === 0,
+    overflowIssues.length ? overflowIssues.join('; ') : 'home and service page, top and full scroll',
+  );
+  await motionContext.close();
+
+  const reduceContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  const reducePage = await reduceContext.newPage();
+  const reduceErrors = [];
+  trackPage(reducePage, reduceErrors);
+  await reducePage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await reducePage.waitForTimeout(250);
+  const reducedInfo = await reducePage.evaluate(() => {
+    const cover = document.querySelector('.cover');
+    const closing = document.querySelector('.closing-feature');
+    const titleWrap = document.querySelector('.closing-feature__title')?.closest('div');
+    const contour = document.querySelector('.cover__contours');
+    const path = contour?.querySelector('path');
+    const img = document.querySelector('.cover-plate .editorial-art img');
+    return {
+      pending: document.querySelectorAll('.reveal-pending').length,
+      pageTransition: document.querySelectorAll('.page-transition').length,
+      closingOpacity: titleWrap ? getComputedStyle(titleWrap).opacity : 'missing',
+      coverGlowAnim: getComputedStyle(cover, '::before').animationName,
+      closingGlowAnim: getComputedStyle(closing, '::before').animationName,
+      contourDrawClass: contour?.classList.contains('contour-lines--draw') || false,
+      contourAnim: path ? getComputedStyle(path).animationName : '',
+      imageTransform: img ? getComputedStyle(img).transform : '',
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      pointerGlow: cover.classList.contains('has-pointer-glow'),
+    };
+  });
+  check(
+    'reduced motion removes pending reveals, ambient drift, draw effects and pointer glow',
+    reducedInfo.pending === 0 && reducedInfo.pageTransition === 0 && reducedInfo.closingOpacity === '1' &&
+      reducedInfo.coverGlowAnim === 'none' && reducedInfo.closingGlowAnim === 'none' &&
+      !reducedInfo.contourDrawClass && reducedInfo.contourAnim === 'none' &&
+      reducedInfo.imageTransform === 'none' && reducedInfo.scrollBehavior === 'auto' && !reducedInfo.pointerGlow,
+    JSON.stringify(reducedInfo),
+  );
+  await reducePage.locator('.nav-desktop a[href="/about"]').click();
+  await reducePage.waitForFunction(() => window.location.pathname === '/about' && document.querySelector('h1')?.textContent?.includes('A studio built'));
+  check(
+    'reduced motion navigation reaches About with immediate content',
+    (await reducePage.locator('h1').innerText()).startsWith('A studio built') && (await reducePage.locator('.page-transition').count()) === 0 && (await reducePage.locator('.reveal-pending').count()) === 0,
+  );
+  check('no console or network errors with reduced motion', reduceErrors.length === 0, reduceErrors.join(' | '));
+  await reduceContext.close();
+
+  const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  const touchPage = await touchContext.newPage();
+  const touchErrors = [];
+  trackPage(touchPage, touchErrors);
+  await touchPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await touchPage.waitForTimeout(500);
+  const touchGlow = await touchPage.evaluate(() => ({
+    pointerGlow: document.querySelector('.cover').classList.contains('has-pointer-glow'),
+    finePointer: window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+  }));
+  await touchPage.locator('.menu-toggle').tap();
+  await touchPage.waitForSelector('#mobile-menu');
+  await touchPage.locator('#mobile-menu a[href="/about"]').first().tap();
+  await touchPage.waitForFunction(() => window.location.pathname === '/about' && document.querySelector('h1')?.textContent?.includes('A studio built'));
+  check(
+    'touch device skips pointer glow and supports tap navigation',
+    !touchGlow.pointerGlow && !touchGlow.finePointer && (await touchPage.locator('h1').innerText()).startsWith('A studio built'),
+    JSON.stringify(touchGlow),
+  );
+  check('no console or network errors on touch or desktop motion checks', touchErrors.length === 0 && motionErrors.length === 0, [...motionErrors, ...touchErrors].join(' | '));
+  await touchContext.close();
+
   // ── Contact flow: validation, success, duplicate protection ──────────────
   const contactContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const contactPage = await contactContext.newPage();

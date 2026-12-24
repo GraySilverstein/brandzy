@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import { usePointerGlow } from '../lib/pointerGlow';
 import { Reveal } from './Reveal';
 import { ArrowUpRight } from './Icons';
 import { ContourLines } from './ContourLines';
@@ -19,8 +20,10 @@ export function ClosingFeature({
   ctaLabel = "Let's Talk",
   ctaHref = '/contact',
 }: ClosingFeatureProps) {
+  const sectionRef = usePointerGlow<HTMLElement>();
+
   return (
-    <section className="closing-feature" aria-labelledby="closing-feature-title">
+    <section ref={sectionRef} className="closing-feature" aria-labelledby="closing-feature-title">
       <ContourLines className="closing-feature__contours" />
       <div className="container closing-feature__inner">
         <div className="closing-feature__top">

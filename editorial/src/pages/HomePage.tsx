@@ -13,8 +13,10 @@ import {
   site,
 } from '../content';
 import { usePageMeta } from '../lib/seo';
+import { usePointerGlow } from '../lib/pointerGlow';
 import { ArrowUpRight, ArrowRight } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 import { SectionHead } from '../components/SectionHead';
 import { StatusPill } from '../components/StatusPill';
 import { ClosingFeature } from '../components/ClosingFeature';
@@ -26,6 +28,8 @@ const home = site.homepage;
 const featureLayout = ['lead', 'tall', 'wide', 'wide'] as const;
 
 export default function HomePage() {
+  const coverRef = usePointerGlow<HTMLElement>();
+
   usePageMeta({
     title: home.seo.title,
     description: home.seo.description,
@@ -37,7 +41,7 @@ export default function HomePage() {
 
   return (
     <>
-      <article className="cover surface-dark" aria-labelledby="cover-title">
+      <article ref={coverRef} className="cover surface-dark" aria-labelledby="cover-title">
         <ContourLines className="cover__contours" />
         <div className="container">
           <div className="cover__mastline">
@@ -170,13 +174,14 @@ export default function HomePage() {
             }
           />
 
-          <div className="index-grid">
-            {services.map((service) => (
+          <RevealGroup className="index-grid" stagger={38}>
+            {services.map((service, index) => (
               <Link
                 key={service.slug}
                 to={`/services/${service.slug}`}
                 className="index-row"
                 data-accent={getServiceAccent(service.slug)}
+                style={staggerItemStyle(index)}
               >
                 <span className="index-row__num">{service.num}</span>
                 <span className="index-row__body">
@@ -187,7 +192,7 @@ export default function HomePage() {
                 <ArrowUpRight className="index-row__arrow" />
               </Link>
             ))}
-          </div>
+          </RevealGroup>
           <p className="index-legend">{home.servicesOverview.statusLegend}</p>
         </div>
       </section>
@@ -214,9 +219,9 @@ export default function HomePage() {
             </figure>
 
             <div className="behind__content">
-              <ol className="process-list">
-                {home.process.steps.map((step) => (
-                  <li key={step.num} className="process-step">
+              <RevealGroup as="ol" className="process-list" stagger={50}>
+                {home.process.steps.map((step, index) => (
+                  <li key={step.num} className="process-step" style={staggerItemStyle(index)}>
                     <span className="process-step__num" aria-hidden="true">
                       {step.num}
                     </span>
@@ -226,15 +231,15 @@ export default function HomePage() {
                     </div>
                   </li>
                 ))}
-              </ol>
+              </RevealGroup>
 
-              <aside className="behind__quote">
+              <Reveal className="behind__quote">
                 <p className="kicker kicker--light">The studio rule</p>
                 <blockquote>Strategy first. Craft throughout. Honest at every step.</blockquote>
                 <Link to="/about" className="text-link">
                   How we work <ArrowUpRight />
                 </Link>
-              </aside>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -250,7 +255,7 @@ export default function HomePage() {
             id="features-title"
           />
 
-          <div className="feature-layout">
+          <RevealGroup className="feature-layout" stagger={70}>
             {featureStories.map((story, index) => {
               const service = getService(story.slug);
               if (!service) return null;
@@ -259,6 +264,7 @@ export default function HomePage() {
                   key={story.slug}
                   className={`feature-story feature-story--${featureLayout[index] || 'wide'}`}
                   data-accent={story.accent}
+                  style={staggerItemStyle(index)}
                 >
                   <div className="feature-story__visual">
                     <EditorialArt variant={story.visual} />
@@ -289,9 +295,9 @@ export default function HomePage() {
                 </article>
               );
             })}
-          </div>
+          </RevealGroup>
 
-          <div className="features__note">
+          <Reveal className="features__note">
             <p className="kicker kicker--light">A note on the files</p>
             <p>
               These are service features, not client case studies. Client work is published only with permission
@@ -300,24 +306,25 @@ export default function HomePage() {
             <Link to="/our-work" className="text-link text-link--light">
               See the work standard <ArrowUpRight />
             </Link>
-          </div>
+          </Reveal>
 
           {remainingServices.length > 0 && (
             <div className="feature-more">
               <p className="kicker kicker--light">Also in this issue</p>
-              <div className="feature-more__links">
-                {remainingServices.map((service) => (
+              <RevealGroup className="feature-more__links" stagger={35}>
+                {remainingServices.map((service, index) => (
                   <Link
                     key={service.slug}
                     to={`/services/${service.slug}`}
                     data-accent={getServiceAccent(service.slug)}
+                    style={staggerItemStyle(index)}
                   >
                     <span>{service.num}</span>
                     {service.title}
                     <ArrowUpRight />
                   </Link>
                 ))}
-              </div>
+              </RevealGroup>
             </div>
           )}
         </div>
@@ -340,7 +347,8 @@ export default function HomePage() {
 
           {leadStory && (
             <div className="journal-home__grid">
-              <article className="journal-lead">
+              <Reveal className="journal-lead">
+                <article>
                 <Link
                   to={`/resources/${leadStory.slug}`}
                   className="journal-lead__visual"
@@ -366,11 +374,12 @@ export default function HomePage() {
                     {readMinutes(leadStory)} min read <span aria-hidden="true">·</span> {leadStory.category}
                   </p>
                 </div>
-              </article>
+                </article>
+              </Reveal>
 
-              <div className="journal-list">
+              <RevealGroup className="journal-list" stagger={55}>
                 {resources.slice(1).map((resource, index) => (
-                  <article key={resource.slug} className="journal-list__item">
+                  <article key={resource.slug} className="journal-list__item" style={staggerItemStyle(index)}>
                     <p className="journal-list__index">{String(index + 2).padStart(2, '0')}</p>
                     <div>
                       <p className="kicker">{resource.category}</p>
@@ -387,7 +396,7 @@ export default function HomePage() {
                     </div>
                   </article>
                 ))}
-              </div>
+              </RevealGroup>
             </div>
           )}
         </div>

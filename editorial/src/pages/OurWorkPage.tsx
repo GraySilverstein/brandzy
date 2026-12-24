@@ -6,6 +6,7 @@ import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
 import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 
 const work = site.pages.ourWork;
 
@@ -57,9 +58,9 @@ export default function OurWorkPage() {
             </div>
           </div>
 
-          <ol className="documentation-list">
+          <RevealGroup as="ol" className="documentation-list" stagger={55}>
             {work.documentFields.map((field, index) => (
-              <li key={field.label}>
+              <li key={field.label} style={staggerItemStyle(index)}>
                 <span className="documentation-list__num">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <h3>{field.label}</h3>
@@ -67,7 +68,7 @@ export default function OurWorkPage() {
                 </div>
               </li>
             ))}
-          </ol>
+          </RevealGroup>
         </div>
       </section>
 

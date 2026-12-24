@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 import { Footer } from './components/Footer';
@@ -45,6 +46,50 @@ function EmbedHeightReporter() {
   return null;
 }
 
+function RoutedPages() {
+  const location = useLocation();
+  const [reduceMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  const routes = (
+    <Suspense fallback={<RouteLoader />}>
+      <Routes location={location}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/:slug" element={<ServiceDetailPage />} />
+        <Route path="/our-work" element={<OurWorkPage />} />
+        <Route path="/resources" element={<ResourcesPage />} />
+        <Route path="/resources/:slug" element={<ResourceDetailPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<LegalPage kind="privacy" />} />
+        <Route path="/terms-of-service" element={<LegalPage kind="terms" />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
+  );
+
+  if (reduceMotion) {
+    return <div className="page-shell">{routes}</div>;
+  }
+
+  return (
+    <motion.div
+      key={location.pathname}
+      className="page-shell page-transition"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {routes}
+    </motion.div>
+  );
+}
+
 export default function App() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const basename = base || '/';
@@ -59,21 +104,7 @@ export default function App() {
         </a>
         <Masthead />
         <main id="main-content" tabIndex={-1}>
-          <Suspense fallback={<RouteLoader />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/:slug" element={<ServiceDetailPage />} />
-              <Route path="/our-work" element={<OurWorkPage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
-              <Route path="/resources/:slug" element={<ResourceDetailPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/privacy-policy" element={<LegalPage kind="privacy" />} />
-              <Route path="/terms-of-service" element={<LegalPage kind="terms" />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
+          <RoutedPages />
         </main>
         <Footer />
       </BrowserRouter>

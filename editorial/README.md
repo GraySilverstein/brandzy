@@ -52,7 +52,7 @@ Blue is the dominant accent. Cyan is secondary. Green, yellow, orange and red ap
 
 The official logo source `https://static.wixstatic.com/media/309992_9f03eb70458a482092638ea28a545678~mv2.png` is copied unchanged to `public/brand/brandzy-logo-official.png`. The supplied WebP URL resolves to a Wix page screenshot, not a logo, so it is not used. The PNG is placed on `#050505` with `mix-blend-mode: lighten`; original proportions and colours are preserved.
 
-Typography is Manrope only, self-hosted through `@fontsource-variable/manrope`. See [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md) for the design audit and screenshots.
+Typography is Manrope only, self-hosted through `@fontsource-variable/manrope`. Motion system: Framer Motion page transitions (380ms fade/rise), IntersectionObserver one-shot editorial reveals and staggered groups, CSS radial blue/cyan ambient glow, desktop-only pointer light on selected hero/editorial sections, restrained hover/focus micro-interactions and a full `prefers-reduced-motion` fallback. See [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md) and [`docs/BRANDZY_MOTION_AUDIT.md`](../docs/BRANDZY_MOTION_AUDIT.md) for audits, before/after screenshots and recordings.
 
 ---
 
@@ -240,7 +240,7 @@ Minimum manual action to finish:
 ```bash
 npm run build       # tsc --noEmit + vite build — passed
 npm test            # node --test tests/*.test.mjs — 8/8 passed
-node scripts/verify-ui.mjs   # Edge via playwright-core — 66/66 passed
+node scripts/verify-ui.mjs   # Edge via playwright-core — 80/80 passed
 ```
 
 `scripts/verify-ui.mjs` expects:
@@ -254,13 +254,16 @@ What the browser check covered:
 - 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: single H1, expected heading, no horizontal overflow, Manrope loaded, all images loaded, official masthead and colophon logo present, no hidden scroll reveals, no console/page/network errors.
 - Built CSS uses only the approved 14-colour palette; all 14 design tokens match the approved values; The Next Edition uses `rgb(0, 98, 245)` with `rgb(245, 245, 245)` text.
 - Internal-link audit: 23 unique destinations resolve, and all in-page hash targets exist.
+- Motion: page transition and ambient blue/cyan cover/closing glows active; contour lines draw once; desktop pointer glow follows the pointer and stays non-interactive; button hover and keyboard focus glow; service index hover accent/arrow; featured story hover zoom/glow/link visibility; routing and browser history survive page transitions; normal-motion overflow checks at all five widths.
+- Reduced motion: no pending reveals, no ambient drift, no contour draw class, no image transform, no pointer glow, no page-transition wrapper; navigation remains immediate.
+- Touch: coarse-pointer context skips pointer glow; tap opens the mobile menu and navigates to About.
 - Skip link keyboard focus, services dropdown (open, Escape, arrow keys, navigation), About navigation, direct load and refresh on service and journal URLs.
 - Service catalogue filters: all 12, 5 Available, 2 Ready · Key Pending, 5 Planned.
 - Mobile drawer: focus moves inside, scroll locks, 12 service links, Escape restores scroll/focus, link navigation closes it.
 - Contact: client validation blocks empty submit with no API call; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
 - Server: CSP headers, no `X-Frame-Options`, SPA fallback, 404 for missing assets, API validation, content-type rejection, health status.
 - Local cross-origin iframe harness: CSP framing allowed for the exact origin; fonts, images, no overflow; height messages with exact origin; iframe resized to content so no nested scrollbar; navigation works without moving the parent URL; height updates after route change; 390px iframe resize; direct route + refresh; contact form submission inside the iframe.
-- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. The audit screenshots are stored in `docs/audit/` and embedded in `docs/BRANDZY_DESIGN_AUDIT.md`. Browser screenshots are not a substitute for live Wix verification.
+- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. The audit screenshots are stored in `docs/audit/` and embedded in `docs/BRANDZY_DESIGN_AUDIT.md`. Motion before/after screenshots and silent WebM recordings are in `docs/audit/motion/` and described in `docs/BRANDZY_MOTION_AUDIT.md`. Browser screenshots and recordings are not a substitute for live Wix verification.
 
 ### What was not verified
 
@@ -279,17 +282,19 @@ What the browser check covered:
 ```text
 editorial/
   src/
-    components/    Masthead, Footer, ClosingFeature, EnquiryForm, EditorialArt, ContourLines, Reveal, icons, status pills
+    components/    Masthead, Footer, ClosingFeature, EnquiryForm, EditorialArt, ContourLines, Reveal, RevealGroup, icons, status pills
     content/       site.json, services.json, resources.json + typed helpers
-    lib/           contact client, iframe height messaging, SEO metadata, error boundary
+    lib/           contact client, iframe height messaging, SEO metadata, error boundary, reveal observer, pointer glow
     pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
     styles/        tokens.css + global.css (layout, components, responsive, container queries)
   server/          index.mjs (static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
   shared/          lead-validation.mjs + typings
   public/          brand logos/icons, editorial art, _headers, _redirects, robots.txt, sitemap.xml, manifest
   tests/           contact.test.mjs (Node test runner)
-  scripts/         verify-ui.mjs
+  scripts/         verify-ui.mjs (80 checks)
   .env.example
 ```
 
-Brand source assets remain in `../brand-assets/`; the app uses the official logo copy in `public/brand/brandzy-logo-official.png` and original editorial art in `public/editorial/`. Design audit: [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md).
+Repository docs live in `../docs/`: design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), and before/after media in `../docs/audit/` and `../docs/audit/motion/`.
+
+Brand source assets remain in `../brand-assets/`; the app uses the official logo copy in `public/brand/brandzy-logo-official.png` and original editorial art in `public/editorial/`. Design audit: [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md). Motion audit: [`docs/BRANDZY_MOTION_AUDIT.md`](../docs/BRANDZY_MOTION_AUDIT.md).

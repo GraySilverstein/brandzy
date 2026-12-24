@@ -5,6 +5,8 @@ import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
 import { PageIntro } from '../components/PageIntro';
+import { Reveal } from '../components/Reveal';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 import NotFoundPage from './NotFoundPage';
 
 const contactCopy = site.pages.contact;
@@ -53,7 +55,9 @@ export default function ResourceDetailPage() {
               All journal notes <ArrowUpRight />
             </Link>
           </aside>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: resource.body }} />
+          <Reveal>
+            <div className="prose" dangerouslySetInnerHTML={{ __html: resource.body }} />
+          </Reveal>
         </div>
       </article>
 
@@ -70,9 +74,14 @@ export default function ResourceDetailPage() {
               </Link>
             </div>
           </div>
-          <div className="journal-next-grid">
-            {more.map((item) => (
-              <Link key={item.slug} to={`/resources/${item.slug}`} className="journal-next-card">
+          <RevealGroup className="journal-next-grid" stagger={65}>
+            {more.map((item, index) => (
+              <Link
+                key={item.slug}
+                to={`/resources/${item.slug}`}
+                className="journal-next-card"
+                style={staggerItemStyle(index)}
+              >
                 <p className="kicker kicker--light">{item.category}</p>
                 <h3>{item.title}</h3>
                 <p>{item.excerpt}</p>
@@ -81,7 +90,7 @@ export default function ResourceDetailPage() {
                 </span>
               </Link>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 

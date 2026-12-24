@@ -4898,6 +4898,602 @@ main:focus {
   }
 }
 
+/* ── Motion, ambient glow & micro-interactions ───────────────────────────── */
+[data-accent='blue'] {
+  --accent-glow: rgba(0, 98, 245, 0.5);
+}
+
+[data-accent='green'] {
+  --accent-glow: rgba(42, 182, 37, 0.4);
+}
+
+[data-accent='orange'] {
+  --accent-glow: rgba(253, 115, 3, 0.4);
+}
+
+[data-accent='cyan'] {
+  --accent-glow: rgba(0, 155, 249, 0.45);
+}
+
+[data-accent='yellow'] {
+  --accent-glow: rgba(253, 197, 3, 0.36);
+}
+
+[data-accent='digital'] {
+  --accent-glow: rgba(0, 155, 249, 0.46);
+}
+
+.page-shell {
+  position: relative;
+  overflow-x: clip;
+}
+
+.page-transition {
+  will-change: opacity, transform;
+}
+
+/* Scroll-triggered editorial reveals. Visible by default; pending class comes
+   from JavaScript before paint, and a fallback timer prevents hidden content. */
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal.is-inview {
+  animation: editorial-rise var(--duration-reveal) var(--ease-editorial) var(--reveal-delay, 0ms) backwards;
+}
+
+.reveal-group.reveal-pending > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.reveal-group.is-inview > * {
+  animation: editorial-rise var(--duration-reveal) var(--ease-editorial) backwards;
+  animation-delay: calc(var(--group-delay, 0ms) + var(--stagger, 0) * var(--group-stagger, 55ms));
+}
+
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cover page entrance: staggered editorial rise with a subtle plate scale. */
+.cover__mastline {
+  animation: editorial-rise 560ms var(--ease-editorial) 20ms backwards;
+}
+
+.cover__dateline {
+  animation: editorial-rise 560ms var(--ease-editorial) 60ms backwards;
+}
+
+.cover__title {
+  animation: editorial-rise 640ms var(--ease-editorial) 100ms backwards;
+}
+
+.cover__deck {
+  animation: editorial-rise 560ms var(--ease-editorial) 160ms backwards;
+}
+
+.cover__actions {
+  animation: editorial-rise 560ms var(--ease-editorial) 210ms backwards;
+}
+
+.cover-plate {
+  animation: cover-plate-in 720ms var(--ease-editorial) 150ms backwards;
+}
+
+.cover__lower {
+  animation: editorial-rise 620ms var(--ease-editorial) 260ms backwards;
+}
+
+@keyframes cover-plate-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-intro__folio {
+  animation: folio-settle 900ms var(--ease-editorial) 120ms backwards;
+}
+
+@keyframes folio-settle {
+  from {
+    transform: translate3d(10px, -8px, 0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* Editorial imagery: subtle mask reveal on mount, gentle zoom on hover. */
+.editorial-art {
+  animation: art-mask-in 900ms var(--ease-editorial) 90ms backwards;
+}
+
+.editorial-art img {
+  transform: scale(1);
+  transform-origin: center;
+  transition:
+    transform 900ms var(--ease-editorial),
+    filter 400ms ease;
+}
+
+@keyframes art-mask-in {
+  from {
+    opacity: 0.78;
+    clip-path: inset(0 0 12% 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+.editorial-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 54%, rgba(5, 5, 5, 0.38) 100%);
+  opacity: 0;
+  transition: opacity var(--duration-hover) ease;
+}
+
+.cover-plate:hover .editorial-art img,
+.behind__visual:hover .editorial-art img,
+.feature-story:hover .feature-story__visual .editorial-art img,
+.feature-story__visual:hover .editorial-art img,
+.journal-lead__visual:hover .editorial-art img,
+.journal-card:hover .journal-card__visual .editorial-art img,
+.journal-card__visual:hover .editorial-art img,
+.service-hero__card:hover .service-hero__art .editorial-art img,
+.service-hero__art:hover .editorial-art img {
+  transform: scale(1.035);
+}
+
+.cover-plate:hover .editorial-art::after,
+.behind__visual:hover .editorial-art::after,
+.feature-story:hover .feature-story__visual .editorial-art::after,
+.journal-lead__visual:hover .editorial-art::after,
+.journal-card:hover .journal-card__visual .editorial-art::after,
+.service-hero__card:hover .service-hero__art .editorial-art::after {
+  opacity: 1;
+}
+
+/* Contour lines draw once when they enter the viewport. */
+.contour-lines--draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.contour-lines--draw.is-drawn path {
+  animation: contour-draw 1500ms var(--ease-editorial) both;
+}
+
+.contour-lines--draw.is-drawn path:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.contour-lines--draw.is-drawn path:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.contour-lines--draw.is-drawn path:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.contour-lines--draw.is-drawn path:nth-child(5) {
+  animation-delay: 320ms;
+}
+
+@keyframes contour-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Ambient lighting: soft blue/cyan illumination, never neon signage. */
+.cover::before,
+.cover::after,
+.closing-feature::before,
+.closing-feature::after,
+.service-hero::before,
+.service-hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cover > .container,
+.cover > .cover__ticker {
+  position: relative;
+  z-index: 1;
+}
+
+.cover::before {
+  inset: -14% -10% auto -10%;
+  height: 96%;
+  background:
+    radial-gradient(46% 52% at 74% 34%, rgba(0, 98, 245, 0.3), transparent 70%),
+    radial-gradient(34% 40% at 16% 72%, rgba(0, 155, 249, 0.11), transparent 72%);
+  filter: blur(6px);
+  animation: ambient-glow-drift 20s var(--ease-soft) infinite alternate;
+}
+
+.cover::after {
+  inset: 0;
+  background: radial-gradient(
+    420px 420px at var(--glow-x, 68%) var(--glow-y, 34%),
+    rgba(0, 155, 249, 0.14),
+    rgba(0, 98, 245, 0.08) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-hover) ease;
+}
+
+.closing-feature::before {
+  inset: -22% -12%;
+  background:
+    radial-gradient(42% 58% at 16% 18%, rgba(0, 155, 249, 0.5), transparent 70%),
+    radial-gradient(42% 60% at 86% 82%, rgba(0, 98, 245, 0.62), transparent 72%),
+    radial-gradient(30% 38% at 72% 8%, rgba(245, 245, 245, 0.1), transparent 70%);
+  filter: blur(10px);
+  animation: ambient-glow-drift 24s var(--ease-soft) infinite alternate;
+}
+
+.closing-feature::after {
+  inset: 0;
+  background: radial-gradient(
+    520px 520px at var(--glow-x, 72%) var(--glow-y, 30%),
+    rgba(0, 155, 249, 0.24),
+    rgba(245, 245, 245, 0.07) 38%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-hover) ease;
+}
+
+.service-hero::before {
+  top: -18%;
+  right: -10%;
+  width: 68%;
+  height: 96%;
+  background:
+    radial-gradient(50% 50% at 68% 32%, var(--accent-glow, rgba(0, 98, 245, 0.42)), transparent 72%),
+    radial-gradient(36% 40% at 26% 62%, rgba(0, 155, 249, 0.09), transparent 75%);
+  filter: blur(10px);
+  opacity: 0.58;
+}
+
+.service-hero::after {
+  inset: 0;
+  background: radial-gradient(
+    460px 460px at var(--glow-x, 68%) var(--glow-y, 30%),
+    var(--accent-soft, var(--blue-soft)),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-hover) ease;
+}
+
+.has-pointer-glow::after {
+  opacity: 1;
+}
+
+@keyframes ambient-glow-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(2%, 1.5%, 0) scale(1.05);
+  }
+}
+
+/* Soft illumination around selected editorial frames. */
+.cover-plate__frame,
+.behind__visual,
+.feature-story__visual,
+.journal-lead__visual,
+.journal-card__visual,
+.service-hero__art,
+.work-empty__visual {
+  box-shadow: 0 24px 70px -46px rgba(0, 98, 245, 0.55);
+  transition: box-shadow var(--duration-hover) ease;
+}
+
+.feature-story__visual,
+.service-card {
+  box-shadow: 0 24px 70px -48px var(--accent-glow, rgba(0, 98, 245, 0.5));
+}
+
+.cover-plate:hover .cover-plate__frame,
+.journal-lead__visual:hover {
+  box-shadow: 0 26px 76px -38px rgba(0, 155, 249, 0.5);
+}
+
+.behind__visual:hover {
+  box-shadow: 0 26px 76px -38px rgba(0, 98, 245, 0.58);
+}
+
+.feature-story:hover .feature-story__visual,
+.feature-story__visual:hover {
+  box-shadow: 0 26px 76px -40px var(--accent-glow, rgba(0, 98, 245, 0.55));
+}
+
+.journal-card:hover .journal-card__visual,
+.journal-card__visual:hover {
+  box-shadow: 0 26px 76px -40px rgba(0, 155, 249, 0.48);
+}
+
+.service-hero__card:hover .service-hero__art,
+.service-hero__art:hover {
+  box-shadow: 0 26px 76px -38px var(--accent-glow, rgba(0, 98, 245, 0.55));
+}
+
+.cover-plate__issue {
+  transition:
+    transform var(--duration-hover) var(--ease-editorial),
+    -webkit-text-stroke-color var(--duration-hover) ease;
+}
+
+.cover-plate:hover .cover-plate__issue {
+  transform: translateY(-3px);
+  -webkit-text-stroke-color: rgba(0, 155, 249, 0.7);
+}
+
+.cover-plate__word {
+  transition:
+    transform var(--duration-hover) var(--ease-editorial),
+    text-shadow var(--duration-hover) ease;
+}
+
+.cover-plate:hover .cover-plate__word {
+  transform: translateY(-2px);
+  text-shadow: 0 0 24px rgba(0, 98, 245, 0.45);
+}
+
+/* Buttons: smooth states with restrained blue/cyan aura. */
+.btn {
+  transition:
+    transform var(--duration-base) var(--ease-editorial),
+    background-color var(--duration-hover) ease,
+    color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    opacity var(--duration-fast) ease,
+    box-shadow var(--duration-hover) ease;
+}
+
+.btn:hover {
+  box-shadow:
+    0 12px 32px -16px rgba(0, 98, 245, 0.7),
+    0 0 22px -8px rgba(0, 98, 245, 0.55);
+}
+
+.btn:focus-visible {
+  box-shadow:
+    0 0 0 4px rgba(5, 5, 5, 0.8),
+    0 0 28px -4px rgba(0, 155, 249, 0.65);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 6px 18px -12px rgba(0, 98, 245, 0.55);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  box-shadow: none;
+  transform: none;
+}
+
+.btn--paper-on-blue:hover {
+  background: var(--bg);
+  border-color: var(--bg);
+  color: var(--text);
+  box-shadow:
+    0 12px 36px -14px rgba(5, 5, 5, 0.55),
+    0 0 26px -8px rgba(0, 155, 249, 0.7);
+}
+
+.btn--ghost-light:hover {
+  box-shadow: 0 0 26px -12px rgba(0, 98, 245, 0.65);
+}
+
+/* Navigation and text links. */
+.nav-link {
+  transition: color var(--duration-hover) var(--ease-editorial);
+}
+
+.nav-link::after {
+  box-shadow: 0 2px 10px rgba(0, 98, 245, 0);
+  transition:
+    transform var(--duration-hover) var(--ease-editorial),
+    box-shadow var(--duration-hover) ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after,
+.nav-link:focus-visible::after {
+  box-shadow: 0 2px 10px rgba(0, 98, 245, 0.65);
+}
+
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.text-link {
+  transition:
+    color var(--duration-hover) ease,
+    gap var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-hover) ease,
+    text-shadow var(--duration-hover) ease;
+}
+
+.text-link:hover {
+  text-shadow: 0 0 14px rgba(0, 155, 249, 0.4);
+}
+
+.text-link svg,
+.feature-more__links a svg,
+.related-card__link svg,
+.journal-next-card > span svg,
+.not-found__card .text-link svg {
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.text-link:hover svg,
+.feature-more__links a:hover svg,
+.related-card:hover .related-card__link svg,
+.journal-next-card:hover > span svg,
+.not-found__card:hover .text-link svg {
+  transform: translate(2px, -2px);
+}
+
+.footer__meta a,
+.footer__column a,
+.footer__legal a {
+  transition:
+    color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease;
+}
+
+/* Service index and catalogue: gentle accent illumination. */
+.index-row {
+  transition:
+    background-color var(--duration-hover) ease,
+    padding var(--duration-hover) var(--ease-editorial),
+    box-shadow var(--duration-hover) ease;
+}
+
+.index-row::before,
+.service-card::before {
+  box-shadow: 0 0 18px var(--accent-glow, rgba(0, 98, 245, 0.42));
+}
+
+.index-row:hover {
+  box-shadow:
+    inset 0 0 38px -24px var(--accent-glow, rgba(0, 98, 245, 0.5)),
+    0 18px 42px -34px var(--accent-glow, rgba(0, 98, 245, 0.5));
+}
+
+.index-row:hover .index-row__num,
+.service-card:hover .service-card__num {
+  text-shadow: 0 0 14px var(--accent-glow, rgba(0, 98, 245, 0.5));
+}
+
+.index-row:hover .index-row__arrow {
+  filter: drop-shadow(0 0 7px var(--accent-glow, rgba(0, 98, 245, 0.45)));
+}
+
+.service-card {
+  transition:
+    background-color var(--duration-hover) ease,
+    padding var(--duration-hover) var(--ease-editorial),
+    box-shadow var(--duration-hover) ease;
+}
+
+.service-card:hover {
+  box-shadow:
+    inset 0 0 42px -26px var(--accent-glow, rgba(0, 98, 245, 0.46)),
+    0 22px 48px -40px var(--accent-glow, rgba(0, 98, 245, 0.46));
+}
+
+.process-step__num {
+  transition:
+    -webkit-text-stroke-color var(--duration-hover) ease,
+    transform var(--duration-hover) var(--ease-editorial),
+    text-shadow var(--duration-hover) ease;
+}
+
+.process-step:hover .process-step__num {
+  transform: translateX(4px);
+  text-shadow: 0 0 16px rgba(0, 98, 245, 0.45);
+}
+
+.related-card {
+  transition:
+    transform var(--duration-hover) var(--ease-editorial),
+    box-shadow var(--duration-hover) ease;
+}
+
+.related-card:hover {
+  transform: translateY(-2px);
+}
+
+.journal-lead__visual .journal-lead__arrow svg {
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.journal-lead__visual:hover .journal-lead__arrow svg {
+  transform: translate(2px, -2px);
+}
+
+/* Contact illumination: stronger atmosphere, unchanged legibility. */
+.contact-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 62% at 78% 38%, rgba(0, 98, 245, 0.16), transparent 70%),
+    radial-gradient(32% 40% at 90% 80%, rgba(0, 155, 249, 0.08), transparent 72%);
+}
+
+.contact-main > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.enquiry-form {
+  box-shadow: 0 30px 90px -56px rgba(0, 98, 245, 0.65);
+  transition: box-shadow var(--duration-hover) ease;
+}
+
+.enquiry-form:focus-within {
+  box-shadow: 0 30px 90px -48px rgba(0, 155, 249, 0.55);
+}
+
+@media (max-width: 900px) {
+  .cover::before,
+  .closing-feature::before {
+    animation: none;
+  }
+
+  .cover::before {
+    background:
+      radial-gradient(60% 54% at 70% 34%, rgba(0, 98, 245, 0.24), transparent 72%),
+      radial-gradient(40% 38% at 18% 78%, rgba(0, 155, 249, 0.08), transparent 74%);
+  }
+
+  .feature-story__visual {
+    box-shadow: 0 20px 54px -44px var(--accent-glow, rgba(0, 98, 245, 0.5));
+  }
+}
+
 /* ── Reduced motion ───────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -4908,8 +5504,51 @@ main:focus {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal-pending,
+  .reveal-group.reveal-pending > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal.is-inview,
+  .reveal-group.is-inview > *,
+  .cover__mastline,
+  .cover__dateline,
+  .cover__title,
+  .cover__deck,
+  .cover__actions,
+  .cover-plate,
+  .cover__lower,
+  .page-intro__folio,
+  .editorial-art,
+  .cover::before,
+  .closing-feature::before,
+  .contour-lines--draw.is-drawn path {
+    animation: none !important;
+  }
+
+  .has-pointer-glow::after {
+    opacity: 0 !important;
+  }
+
+  .editorial-art img {
+    transition: none !important;
+  }
+
+  .editorial-art img,
+  .cover-plate:hover .editorial-art img,
+  .behind__visual:hover .editorial-art img,
+  .feature-story:hover .feature-story__visual .editorial-art img,
+  .journal-lead__visual:hover .editorial-art img,
+  .journal-card:hover .journal-card__visual .editorial-art img,
+  .service-hero__card:hover .service-hero__art .editorial-art img {
+    transform: none !important;
   }
 }

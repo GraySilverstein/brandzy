@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Reveal } from './Reveal';
+
 interface SectionHeadProps {
   kicker: string;
   title: string;
@@ -17,15 +19,15 @@ export function SectionHead({ kicker, title, deck, action, id, folio }: SectionH
           {folio}
         </span>
       )}
-      <div className="section-head__main">
+      <Reveal className="section-head__main">
         <p className="kicker">{kicker}</p>
         <h2 id={id}>{title}</h2>
-      </div>
+      </Reveal>
       {(deck || action) && (
-        <div className="section-head__side">
+        <Reveal className="section-head__side" delay={0.08}>
           {deck && <p>{deck}</p>}
           {action}
-        </div>
+        </Reveal>
       )}
     </div>
   );

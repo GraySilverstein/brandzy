@@ -63,11 +63,23 @@
   --radius: 2px;
   --radius-pill: 999px;
 
-  /* Motion */
+  /* Motion: editorial easing and restrained timing */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro: 180ms;
   --duration-fast: 180ms;
   --duration-base: 280ms;
+  --duration-hover: 280ms;
+  --duration-transition: 380ms;
   --duration-reveal: 650ms;
+
+  /* Ambient lighting: approved blue/cyan only, as transparent tints */
+  --glow-blue: rgba(0, 98, 245, 0.32);
+  --glow-blue-soft: rgba(0, 98, 245, 0.14);
+  --glow-blue-strong: rgba(0, 98, 245, 0.5);
+  --glow-cyan: rgba(0, 155, 249, 0.26);
 
   --focus: var(--cyan);
 }

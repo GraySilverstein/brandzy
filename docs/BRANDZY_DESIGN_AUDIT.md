@@ -171,7 +171,7 @@ Run on 2026-12-24 with Microsoft Edge via `playwright-core`.
 | --- | --- |
 | `npm run build` (`tsc --noEmit` + Vite production build) | Passed |
 | `npm test` (Node test runner: validation, duplicate, concurrency, rate limit, Brevo mock/failure, config) | 8/8 passed |
-| `node scripts/verify-ui.mjs` | **66/66 passed** |
+| `node scripts/verify-ui.mjs` | **66/66 passed** at the design audit baseline; **80/80 passed** after the [motion enhancement pass](BRANDZY_MOTION_AUDIT.md) |
 | Built CSS palette scan | 14 approved colours, 0 outside palette |
 | Design-token check | 14 tokens match approved hex values |
 | Official logo check | Correct file, alt, 1552×1013 natural dimensions in masthead and colophon |

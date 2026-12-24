@@ -6,6 +6,7 @@ import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
 import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 
 const copy = site.pages.resources;
 
@@ -37,9 +38,13 @@ export default function ResourcesPage() {
             </p>
           </div>
 
-          <div className="journal-grid">
+          <RevealGroup className="journal-grid" stagger={65}>
             {resources.map((resource, index) => (
-              <article key={resource.slug} className={`journal-card${index === 0 ? ' journal-card--lead' : ''}`}>
+              <article
+                key={resource.slug}
+                className={`journal-card${index === 0 ? ' journal-card--lead' : ''}`}
+                style={staggerItemStyle(index)}
+              >
                 {index === 0 && (
                   <div className="journal-card__visual">
                     <EditorialArt variant="journal" />
@@ -62,7 +67,7 @@ export default function ResourcesPage() {
                 </div>
               </article>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 

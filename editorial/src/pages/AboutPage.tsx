@@ -6,6 +6,7 @@ import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
 import { PageIntro } from '../components/PageIntro';
 import { Reveal } from '../components/Reveal';
+import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 
 const about = site.pages.about;
 
@@ -63,22 +64,22 @@ export default function AboutPage() {
 
       <section className="section section--dark about-principles" aria-labelledby="principles-title">
         <div className="container about-principles__grid">
-          <div className="about-principles__intro">
+          <Reveal className="about-principles__intro">
             <p className="kicker kicker--light">What we believe</p>
             <h2 id="principles-title">A short list of rules we do not want to break.</h2>
             <p>
               These principles shape how we scope work, give advice and report progress. They are practical
               commitments, not decoration.
             </p>
-          </div>
-          <ol className="principles-list">
+          </Reveal>
+          <RevealGroup as="ol" className="principles-list" stagger={55}>
             {about.principles.map((principle, index) => (
-              <li key={principle}>
+              <li key={principle} style={staggerItemStyle(index)}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <p>{principle}</p>
               </li>
             ))}
-          </ol>
+          </RevealGroup>
         </div>
       </section>
 
