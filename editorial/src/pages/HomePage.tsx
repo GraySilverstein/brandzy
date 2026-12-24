@@ -5,7 +5,6 @@ import {
   featureStories,
   getRemainingServices,
   getService,
-  getServiceAccent,
   issue,
   readMinutes,
   resources,
@@ -37,6 +36,7 @@ export default function HomePage() {
   });
 
   const remainingServices = getRemainingServices();
+  const capabilityStrip = services.slice(0, 6).map((service) => service.name);
   const leadStory = resources[0];
 
   return (
@@ -121,7 +121,7 @@ export default function HomePage() {
 
         <div className="cover__ticker">
           <div className="container cover__ticker-inner">
-            {home.capabilityStrip.map((capability) => (
+            {capabilityStrip.map((capability) => (
               <span key={capability}>{capability}</span>
             ))}
           </div>
@@ -177,15 +177,15 @@ export default function HomePage() {
           <RevealGroup className="index-grid" stagger={38}>
             {services.map((service, index) => (
               <Link
-                key={service.slug}
-                to={`/services/${service.slug}`}
+                key={service.id}
+                to={service.route}
                 className="index-row"
-                data-accent={getServiceAccent(service.slug)}
+                data-accent={service.accent}
                 style={staggerItemStyle(index)}
               >
                 <span className="index-row__num">{service.num}</span>
                 <span className="index-row__body">
-                  <span className="index-row__title">{service.title}</span>
+                  <span className="index-row__title">{service.name}</span>
                   <span className="index-row__summary">{service.summary}</span>
                 </span>
                 <StatusPill status={service.status} label={service.statusLabel} />
@@ -261,13 +261,13 @@ export default function HomePage() {
               if (!service) return null;
               return (
                 <article
-                  key={story.slug}
+                  key={service.id}
                   className={`feature-story feature-story--${featureLayout[index] || 'wide'}`}
-                  data-accent={story.accent}
+                  data-accent={service.accent}
                   style={staggerItemStyle(index)}
                 >
                   <div className="feature-story__visual">
-                    <EditorialArt variant={story.visual} />
+                    <EditorialArt variant={service.artVariant} />
                     <span className="feature-story__num" aria-hidden="true">
                       {service.num}
                     </span>
@@ -276,17 +276,17 @@ export default function HomePage() {
                   <div className="feature-story__body">
                     <div className="feature-story__top">
                       <StatusPill status={service.status} label={service.statusLabel} />
-                      <span>{service.title}</span>
+                      <span>{service.name}</span>
                     </div>
                     <h3>
-                      <Link to={`/services/${service.slug}`}>{story.displayTitle}</Link>
+                      <Link to={service.route}>{story.displayTitle}</Link>
                     </h3>
                     <p className="feature-story__summary">{service.summary}</p>
                     <div className="feature-story__bottom">
                       <Link
-                        to={`/services/${service.slug}`}
+                        to={service.route}
                         className="text-link"
-                        aria-label={`Read about ${service.title}`}
+                        aria-label={`Read about ${service.name}`}
                       >
                         Read the service <ArrowUpRight />
                       </Link>
@@ -314,13 +314,13 @@ export default function HomePage() {
               <RevealGroup className="feature-more__links" stagger={35}>
                 {remainingServices.map((service, index) => (
                   <Link
-                    key={service.slug}
-                    to={`/services/${service.slug}`}
-                    data-accent={getServiceAccent(service.slug)}
+                    key={service.id}
+                    to={service.route}
+                    data-accent={service.accent}
                     style={staggerItemStyle(index)}
                   >
                     <span>{service.num}</span>
-                    {service.title}
+                    {service.name}
                     <ArrowUpRight />
                   </Link>
                 ))}

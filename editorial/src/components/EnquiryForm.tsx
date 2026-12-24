@@ -263,8 +263,8 @@ export function EnquiryForm({ initialService = '', source = 'contact_page', form
           >
             <option value="">{copy.serviceNotSureLabel}</option>
             {services.map((service) => (
-              <option key={service.slug} value={service.slug}>
-                {service.num} · {service.title} ({service.statusLabel})
+              <option key={service.id} value={service.slug}>
+                {service.num} · {service.name} ({service.statusLabel})
               </option>
             ))}
           </select>

@@ -1,9 +1,15 @@
 import { Link } from 'react-router-dom';
 
-import { issue, site } from '../content';
+import { issue, services, site } from '../content';
 
 export function Footer() {
   const footer = site.footer;
+  const serviceLinks = services.slice(0, 5).map((service) => ({ label: service.name, href: service.route }));
+  const columns = footer.columns.map((column) =>
+    column.title === 'Services'
+      ? { ...column, links: [...serviceLinks, { label: 'All services', href: '/services' }] }
+      : column,
+  );
 
   return (
     <footer className="site-footer surface-dark">
@@ -58,7 +64,7 @@ export function Footer() {
           </div>
 
           <div className="footer__columns">
-            {footer.columns.map((column) => (
+            {columns.map((column) => (
               <div key={column.title} className="footer__column">
                 <h2 className="footer__heading">{column.title}</h2>
                 <ul>

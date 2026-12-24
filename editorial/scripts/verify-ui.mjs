@@ -16,11 +16,26 @@ const WIDTHS = [
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
 ];
+const CANONICAL_SERVICES = [
+  { num: '01', name: 'SEO', statusLabel: 'Available', route: '/services/search-engine-optimization' },
+  { num: '02', name: 'Analytics and Reporting', statusLabel: 'Available', route: '/services/analytics-and-reporting' },
+  { num: '03', name: 'Content Marketing', statusLabel: 'Available', route: '/services/content-marketing' },
+  { num: '04', name: 'Branding and Creative Design', statusLabel: 'Available', route: '/services/branding-and-creative-design' },
+  { num: '05', name: 'Website Design and Development', statusLabel: 'Available', route: '/services/website-design-and-development' },
+  { num: '06', name: 'Social Media Marketing', statusLabel: 'Ready · Key Pending', route: '/services/social-media-marketing' },
+  { num: '07', name: 'Performance Marketing', statusLabel: 'Ready · Key Pending', route: '/services/performance-marketing' },
+  { num: '08', name: 'Affiliate Marketing', statusLabel: 'Planned', route: '/services/affiliate-marketing' },
+  { num: '09', name: 'Video Marketing', statusLabel: 'Planned', route: '/services/video-marketing' },
+  { num: '10', name: 'Email Marketing', statusLabel: 'Planned', route: '/services/email-marketing' },
+  { num: '11', name: 'Search Engine Marketing', statusLabel: 'Planned', route: '/services/search-engine-marketing' },
+  { num: '12', name: 'Influencer Marketing', statusLabel: 'Planned', route: '/services/influencer-marketing' },
+];
+const CANONICAL_ROWS = CANONICAL_SERVICES.map(({ num, name, statusLabel, route }) => ({ num, name, statusLabel, route }));
 const ROUTES = [
   { path: '/', h1: 'Your brand deserves to be seen.' },
   { path: '/about', h1: 'A studio built around clear thinking and good craft.' },
   { path: '/services', h1: 'Marketing services, scoped around your goals.' },
-  { path: '/services/search-engine-optimization', h1: 'Search Engine Optimization' },
+  { path: '/services/search-engine-optimization', h1: 'SEO' },
   { path: '/services/affiliate-marketing', h1: 'Affiliate Marketing' },
   { path: '/our-work', h1: 'Selected work, shown honestly.' },
   { path: '/resources', h1: 'Practical notes from the studio.' },
@@ -279,6 +294,41 @@ try {
     );
   }
 
+  await sweepPage.setViewportSize({ width: 1440, height: 900 });
+  const directServiceIssues = [];
+  for (const service of CANONICAL_SERVICES) {
+    sweepErrors.length = 0;
+    await sweepPage.goto(`${BASE}${service.route}`, { waitUntil: 'networkidle' });
+    const info = await inspectPage(sweepPage);
+    const detail = await sweepPage.evaluate(() => ({
+      breadcrumb: (document.querySelector('.breadcrumb [aria-current="page"]')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      num: (document.querySelector('.service-hero__big-num')?.textContent || '').trim(),
+      status: (document.querySelector('.service-hero .status-pill')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      metaTitle: document.title,
+      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+    }));
+    if (
+      info.h1 !== service.name ||
+      detail.breadcrumb !== service.name ||
+      detail.num !== service.num ||
+      detail.status !== service.statusLabel ||
+      !detail.metaTitle.includes(service.name) ||
+      !detail.canonical.endsWith(service.route) ||
+      info.hiddenRevealCount !== 0 ||
+      info.scrollWidth > info.clientWidth + 1 ||
+      sweepErrors.length > 0
+    ) {
+      directServiceIssues.push(
+        `${service.num} ${service.route}: h1=${JSON.stringify(info.h1)} breadcrumb=${JSON.stringify(detail.breadcrumb)} num=${detail.num} status=${JSON.stringify(detail.status)} title=${JSON.stringify(detail.metaTitle)} canonical=${detail.canonical} errors=${JSON.stringify(sweepErrors)}`,
+      );
+    }
+  }
+  check(
+    'all 12 service routes resolve directly with canonical name, number, status and metadata',
+    directServiceIssues.length === 0,
+    directServiceIssues.length ? directServiceIssues.join(' | ') : 'SEO through Influencer Marketing, routes unchanged',
+  );
+
   const metaInfo = await (async () => {
     await sweepPage.setViewportSize({ width: 1440, height: 900 });
     await sweepPage.goto(`${BASE}/services/affiliate-marketing`, { waitUntil: 'networkidle' });
@@ -433,9 +483,102 @@ try {
     inMenu: Boolean(document.getElementById('services-dropdown')?.contains(document.activeElement)),
   }));
   check('arrow keys move focus inside the services dropdown', nextFocus.inMenu && nextFocus.href !== firstFocusHref && nextFocus.href.startsWith('/services/'), `${firstFocusHref} -> ${nextFocus.href}`);
+
+  const menuStructure = await navPage.evaluate(() => {
+    const columns = Array.from(document.querySelectorAll('#services-dropdown .services-dropdown__group'));
+    const readItems = (column) =>
+      Array.from(column.querySelectorAll('li')).map((li) => {
+        const link = li.querySelector('a');
+        const spans = link ? Array.from(link.children) : [];
+        return {
+          num: (spans[0]?.textContent || '').replace(/\s+/g, ' ').trim(),
+          name: (spans[1]?.textContent || '').replace(/\s+/g, ' ').trim(),
+          statusLabel: (spans[2]?.textContent || '').replace(/\s+/g, ' ').trim(),
+          route: link?.getAttribute('href') || '',
+        };
+      });
+    const readStyle = (column) => {
+      const label = column.querySelector('.services-dropdown__label');
+      const link = column.querySelector('li a');
+      const divider = column.querySelector('li + li');
+      const status = column.querySelector('.services-dropdown__status');
+      const pick = (el, props) => props.map((prop) => (el ? getComputedStyle(el)[prop] : 'missing')).join('|');
+      return {
+        label: pick(label, ['fontSize', 'fontWeight', 'letterSpacing', 'color', 'marginBottom', 'textTransform']),
+        link: pick(link, ['fontSize', 'fontWeight', 'lineHeight', 'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight', 'gridTemplateColumns', 'columnGap']),
+        divider: pick(divider, ['borderTopWidth', 'borderTopStyle', 'borderTopColor']),
+        status: pick(status, ['fontSize', 'fontWeight', 'letterSpacing', 'color', 'whiteSpace']),
+        rows: column.querySelectorAll('li').length,
+        dividers: column.querySelectorAll('li + li').length,
+      };
+    };
+    return columns.map((column) => ({
+      label: (column.querySelector('.services-dropdown__label')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      items: readItems(column),
+      style: readStyle(column),
+    }));
+  });
+  const menuItems = menuStructure.flatMap((column) => column.items);
+  check(
+    'mega-menu shows two balanced columns 01–06 and 07–12 in canonical order',
+    menuStructure.length === 2 &&
+      menuStructure[0].label === 'Services 01–06' &&
+      menuStructure[1].label === 'Services 07–12' &&
+      menuStructure[0].items.length === 6 &&
+      menuStructure[1].items.length === 6 &&
+      JSON.stringify(menuStructure[0].items) === JSON.stringify(CANONICAL_ROWS.slice(0, 6)) &&
+      JSON.stringify(menuStructure[1].items) === JSON.stringify(CANONICAL_ROWS.slice(6)),
+    menuStructure.map((column) => `${column.label}: ${column.items.map((item) => `${item.num} ${item.name} [${item.statusLabel}]`).join('; ')}`).join(' / '),
+  );
+  check(
+    'mega-menu columns share numbering, typography, spacing, divider and status conventions',
+    menuStructure.length === 2 &&
+      JSON.stringify(menuStructure[0].style) === JSON.stringify(menuStructure[1].style) &&
+      menuStructure[0].style.rows === 6 &&
+      menuStructure[1].style.rows === 6 &&
+      menuStructure[0].style.dividers === 5 &&
+      menuStructure[1].style.dividers === 5,
+    JSON.stringify(menuStructure.map((column) => column.style)),
+  );
+
   await navPage.locator('#services-dropdown a[href="/services/search-engine-optimization"]').click();
   await navPage.waitForSelector('h1');
-  check('dropdown link navigates to a service page', new URL(navPage.url()).pathname === '/services/search-engine-optimization' && (await navPage.locator('h1').innerText()) === 'Search Engine Optimization');
+  check('dropdown link navigates to a service page', new URL(navPage.url()).pathname === '/services/search-engine-optimization' && (await navPage.locator('h1').innerText()) === 'SEO');
+
+  const serviceLinkIssues = [];
+  for (const service of CANONICAL_SERVICES) {
+    await navPage.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+    await navPage.locator('.nav-services__trigger').click();
+    await navPage.waitForSelector('#services-dropdown');
+    const serviceLink = navPage.locator(`#services-dropdown a[href="${service.route}"]`);
+    const linkCount = await serviceLink.count();
+    if (linkCount !== 1) {
+      serviceLinkIssues.push(`${service.num} ${service.route}: ${linkCount} links`);
+      continue;
+    }
+    await serviceLink.click();
+    await navPage.waitForFunction((route) => window.location.pathname === route, service.route);
+    await navPage.waitForSelector('h1');
+    const detail = await navPage.evaluate(() => ({
+      h1: (document.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      status: (document.querySelector('.service-hero .status-pill')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      breadcrumb: (document.querySelector('.breadcrumb [aria-current="page"]')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      num: (document.querySelector('.service-hero__big-num')?.textContent || '').trim(),
+    }));
+    if (
+      detail.h1 !== service.name ||
+      detail.status !== service.statusLabel ||
+      detail.breadcrumb !== service.name ||
+      detail.num !== service.num
+    ) {
+      serviceLinkIssues.push(`${service.num} ${service.route}: ${JSON.stringify(detail)}`);
+    }
+  }
+  check(
+    'all 12 mega-menu links open the matching service page, name, number and status',
+    serviceLinkIssues.length === 0,
+    serviceLinkIssues.length ? serviceLinkIssues.join(' | ') : `${menuItems.length} links checked`,
+  );
 
   await navPage.getByRole('link', { name: 'About', exact: true }).first().click();
   await navPage.waitForFunction(() => window.location.pathname === '/about');
@@ -472,7 +615,56 @@ try {
   await navPage.waitForFunction(() => document.querySelectorAll('.service-card').length === 12);
   check('All services filter restores 12 services', (await countCards()) === 12);
 
+  const overviewOrder = await navPage.evaluate(() =>
+    Array.from(document.querySelectorAll('.service-card')).map((card) => ({
+      num: (card.querySelector('.service-card__num')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      name: (card.querySelector('h2 a')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      statusLabel: (card.querySelector('.status-pill')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      route: card.querySelector('h2 a')?.getAttribute('href') || '',
+    })),
+  );
+  check(
+    'services overview matches canonical 01–12 order, routes and status labels',
+    JSON.stringify(overviewOrder) === JSON.stringify(CANONICAL_ROWS),
+    overviewOrder.map((item) => `${item.num} ${item.name}`).join('; '),
+  );
+  check(
+    'mega-menu and services overview show identical ordering',
+    JSON.stringify(menuItems) === JSON.stringify(overviewOrder),
+  );
+
   await navPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const homeIndexOrder = await navPage.evaluate(() =>
+    Array.from(document.querySelectorAll('.index-row')).map((row) => ({
+      num: (row.querySelector('.index-row__num')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      name: (row.querySelector('.index-row__title')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      statusLabel: (row.querySelector('.status-pill')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      route: row.getAttribute('href') || '',
+    })),
+  );
+  check(
+    'homepage service index matches canonical 01–12 order, routes and status labels',
+    JSON.stringify(homeIndexOrder) === JSON.stringify(CANONICAL_ROWS),
+    homeIndexOrder.map((item) => `${item.num} ${item.name}`).join('; '),
+  );
+  const footerOrder = await navPage.evaluate(() => {
+    const column = Array.from(document.querySelectorAll('.site-footer .footer__column')).find(
+      (item) => (item.querySelector('.footer__heading')?.textContent || '').trim() === 'Services',
+    );
+    return Array.from(column?.querySelectorAll('a') || []).map((link) => ({
+      name: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+      route: link.getAttribute('href') || '',
+    }));
+  });
+  const expectedFooter = [
+    ...CANONICAL_SERVICES.slice(0, 5).map((service) => ({ name: service.name, route: service.route })),
+    { name: 'All services', route: '/services' },
+  ];
+  check(
+    'footer service links follow canonical order and names',
+    JSON.stringify(footerOrder) === JSON.stringify(expectedFooter),
+    footerOrder.map((item) => item.name).join('; '),
+  );
   const motionBefore = await navPage.locator('.closing-feature__title').evaluate((el) => {
     const wrapper = el.closest('div');
     return wrapper ? getComputedStyle(wrapper).opacity : getComputedStyle(el).opacity;
@@ -501,8 +693,23 @@ try {
     overflow: document.body.style.overflow,
     focusInside: Boolean(document.getElementById('mobile-menu')?.contains(document.activeElement)),
     serviceLinks: document.querySelectorAll('.mobile-drawer__service').length,
+    serviceOrder: Array.from(document.querySelectorAll('.mobile-drawer__service')).map((link) => {
+      const clone = link.cloneNode(true);
+      clone.querySelector('span')?.remove();
+      return {
+        num: (link.querySelector('span')?.textContent || '').replace(/\s+/g, ' ').trim(),
+        name: (clone.textContent || '').replace(/\s+/g, ' ').trim(),
+        route: link.getAttribute('href') || '',
+      };
+    }),
   }));
-  check('mobile drawer locks scroll, moves focus inside and lists 12 services', menuState.overflow === 'hidden' && menuState.focusInside && menuState.serviceLinks === 12, JSON.stringify(menuState));
+  check('mobile drawer locks scroll, moves focus inside and lists 12 services', menuState.overflow === 'hidden' && menuState.focusInside && menuState.serviceLinks === 12, JSON.stringify({ ...menuState, serviceOrder: undefined }));
+  check(
+    'mobile drawer lists all 12 services in canonical 01–12 order with matching routes',
+    JSON.stringify(menuState.serviceOrder) ===
+      JSON.stringify(CANONICAL_SERVICES.map(({ num, name, route }) => ({ num, name, route }))),
+    menuState.serviceOrder.map((item) => `${item.num} ${item.name}`).join('; '),
+  );
   await mobilePage.keyboard.press('Escape');
   const afterEscape = await mobilePage.evaluate(() => ({
     open: Boolean(document.getElementById('mobile-menu')),

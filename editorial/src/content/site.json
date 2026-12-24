@@ -58,30 +58,6 @@
       "label": "Let's Talk",
       "href": "/contact"
     },
-    "serviceMenuGroups": [
-      {
-        "label": "Core services",
-        "slugs": [
-          "search-engine-optimization",
-          "content-marketing",
-          "social-media-marketing",
-          "analytics-and-reporting",
-          "search-engine-marketing",
-          "email-marketing",
-          "video-marketing",
-          "affiliate-marketing"
-        ]
-      },
-      {
-        "label": "Brand and growth",
-        "slugs": [
-          "branding-and-creative-design",
-          "website-design-and-development",
-          "performance-marketing",
-          "influencer-marketing"
-        ]
-      }
-    ],
     "menuFooterLink": {
       "label": "View all 12 services",
       "href": "/services"
@@ -129,14 +105,6 @@
         "caption": "One studio. Strategy, creative and digital delivery."
       }
     },
-    "capabilityStrip": [
-      "Search Engine Optimization",
-      "Content Marketing",
-      "Branding and Creative Design",
-      "Website Design and Development",
-      "Social Media Marketing",
-      "Analytics and Reporting"
-    ],
     "intro": {
       "eyebrow": "The studio",
       "title": "A marketing studio for brands that want to be found, understood and remembered.",
@@ -157,12 +125,6 @@
       "eyebrow": "Services",
       "title": "Twelve services. One joined-up studio.",
       "body": "Start with one service or combine several. We scope each engagement around your goals and your current resources.",
-      "featuredSlugs": [
-        "search-engine-optimization",
-        "branding-and-creative-design",
-        "website-design-and-development",
-        "content-marketing"
-      ],
       "compactTitle": "The full service catalogue",
       "statusLegend": "Available — delivering now · Ready · Key Pending — ready to plan, access pending · Planned — not yet delivered"
     },
@@ -550,32 +512,7 @@
       },
       {
         "title": "Services",
-        "links": [
-          {
-            "label": "Search Engine Optimization",
-            "href": "/services/search-engine-optimization"
-          },
-          {
-            "label": "Content Marketing",
-            "href": "/services/content-marketing"
-          },
-          {
-            "label": "Branding and Creative Design",
-            "href": "/services/branding-and-creative-design"
-          },
-          {
-            "label": "Website Design and Development",
-            "href": "/services/website-design-and-development"
-          },
-          {
-            "label": "Analytics and Reporting",
-            "href": "/services/analytics-and-reporting"
-          },
-          {
-            "label": "All services",
-            "href": "/services"
-          }
-        ]
+        "links": []
       },
       {
         "title": "Enquiries",

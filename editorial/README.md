@@ -17,10 +17,11 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
   - `/services/:slug` — editorial detail page for all 12 services with honest status labels, deliverables, process, limits and an inline enquiry form.
   - `/privacy-policy`, `/terms-of-service` — draft legal pages marked `noindex`.
   - catch-all 404 page.
-- Content source: `src/content/*.json`, copied from the Brandzy studio content. All 12 service statuses are preserved:
+- Canonical service registry: `shared/service-registry.mjs` is the single source of truth for service IDs, order (01–12), display names, routes, availability labels, summaries and accents. The services mega-menu (two balanced columns, 01–06 and 07–12), homepage The Index, Services overview, footer service links, mobile drawer, related-service cards, sitemap order, enquiry form options and server validation all derive from this registry. Long-form detail copy lives in `src/content/services.json`, keyed by stable service ID. Existing service URLs are unchanged.
+- All 12 service statuses are preserved:
   - Available: SEO, Analytics and Reporting, Content Marketing, Branding and Creative Design, Website Design and Development.
   - Ready · Key Pending: Social Media Marketing, Performance Marketing.
-  - Planned: Affiliate, Video, Email, SEM, Influencer.
+  - Planned: Affiliate Marketing, Video Marketing, Email Marketing, Search Engine Marketing, Influencer Marketing.
 - No invented testimonials, clients, projects, results or statistics. Our Work shows an honest empty state. Featured Stories are labelled service features, not client case studies.
 - Official Brandzy logo PNG (`public/brand/brandzy-logo-official.png`, byte-identical to the supplied original, 1552×1013) used on `#050505` with `mix-blend-mode: lighten`. No crop, redraw or recolour.
 - Seven original editorial still-life images in `public/editorial/` for the cover, process, service files and journal. No text, logos, people or client work are depicted.
@@ -239,8 +240,8 @@ Minimum manual action to finish:
 
 ```bash
 npm run build       # tsc --noEmit + vite build — passed
-npm test            # node --test tests/*.test.mjs — 8/8 passed
-node scripts/verify-ui.mjs   # Edge via playwright-core — 80/80 passed
+npm test            # node --test tests/*.test.mjs — 11/11 passed
+node scripts/verify-ui.mjs   # Edge via playwright-core — 89/89 passed
 ```
 
 `scripts/verify-ui.mjs` expects:
@@ -257,9 +258,10 @@ What the browser check covered:
 - Motion: page transition and ambient blue/cyan cover/closing glows active; contour lines draw once; desktop pointer glow follows the pointer and stays non-interactive; button hover and keyboard focus glow; service index hover accent/arrow; featured story hover zoom/glow/link visibility; routing and browser history survive page transitions; normal-motion overflow checks at all five widths.
 - Reduced motion: no pending reveals, no ambient drift, no contour draw class, no image transform, no pointer glow, no page-transition wrapper; navigation remains immediate.
 - Touch: coarse-pointer context skips pointer glow; tap opens the mobile menu and navigates to About.
-- Skip link keyboard focus, services dropdown (open, Escape, arrow keys, navigation), About navigation, direct load and refresh on service and journal URLs.
+- Canonical service order: registry has 12 unique IDs, numbers and routes; numbers run 01–12 with no gaps or duplicates; names, statuses and descriptions match the canonical list. All 12 service URLs resolve directly with the correct name, number, status and metadata. All 12 mega-menu links open the matching service page. The two mega-menu columns (01–06 and 07–12) have identical label, link, divider and status conventions and a shared fixed status column. Homepage The Index, Services overview, footer service links and the mobile drawer follow the same registry order.
+- Skip link keyboard focus, services dropdown (open, Escape, arrow keys, canonical two-column order, navigation), About navigation, direct load and refresh on service and journal URLs.
 - Service catalogue filters: all 12, 5 Available, 2 Ready · Key Pending, 5 Planned.
-- Mobile drawer: focus moves inside, scroll locks, 12 service links, Escape restores scroll/focus, link navigation closes it.
+- Mobile drawer: focus moves inside, scroll locks, 12 service links in canonical order, Escape restores scroll/focus, link navigation closes it.
 - Contact: client validation blocks empty submit with no API call; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
 - Server: CSP headers, no `X-Frame-Options`, SPA fallback, 404 for missing assets, API validation, content-type rejection, health status.
 - Local cross-origin iframe harness: CSP framing allowed for the exact origin; fonts, images, no overflow; height messages with exact origin; iframe resized to content so no nested scrollbar; navigation works without moving the parent URL; height updates after route change; 390px iframe resize; direct route + refresh; contact form submission inside the iframe.
@@ -283,15 +285,15 @@ What the browser check covered:
 editorial/
   src/
     components/    Masthead, Footer, ClosingFeature, EnquiryForm, EditorialArt, ContourLines, Reveal, RevealGroup, icons, status pills
-    content/       site.json, services.json, resources.json + typed helpers
-    lib/           contact client, iframe height messaging, SEO metadata, error boundary, reveal observer, pointer glow
-    pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
-    styles/        tokens.css + global.css (layout, components, responsive, container queries)
+      content/       site.json, services.json (long-form service copy), resources.json + typed helpers
+  lib/           contact client, iframe height messaging, SEO metadata, error boundary, reveal observer, pointer glow
+  pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
+  styles/        tokens.css + global.css (layout, components, responsive, container queries)
   server/          index.mjs (static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
-  shared/          lead-validation.mjs + typings
+  shared/          service-registry.mjs (canonical services) + typings, lead-validation.mjs + typings
   public/          brand logos/icons, editorial art, _headers, _redirects, robots.txt, sitemap.xml, manifest
-  tests/           contact.test.mjs (Node test runner)
-  scripts/         verify-ui.mjs (80 checks)
+  tests/           contact.test.mjs, services.test.mjs (Node test runner)
+  scripts/         verify-ui.mjs (89 checks)
   .env.example
 ```
 

@@ -1,23 +1,43 @@
 import siteData from './site.json';
-import servicesData from './services.json';
+import serviceDetailsData from './services.json';
 import resourcesData from './resources.json';
+import { SERVICE_REGISTRY, getServiceSlug } from '../../shared/service-registry.mjs';
+import type {
+  ServiceAccent,
+  ServiceArtVariant,
+  ServiceRegistryEntry,
+  ServiceStatus,
+} from '../../shared/service-registry.mjs';
+
+export type { ServiceAccent, ServiceArtVariant, ServiceRegistryEntry, ServiceStatus };
 
 export interface ProcessStep {
   title: string;
   detail: string;
 }
 
-export interface Service {
-  num: string;
+interface ServiceDetail {
+  id: string;
+  whatItIs: string;
+  whoItIsFor: string[];
+  problems: string[];
+  deliverables: string[];
+  process: ProcessStep[];
+  outcomes: string[];
+  limitations: string[];
+  ctaLabel: string;
+  seoTitle: string;
+  seoDescription: string;
+}
+
+/**
+ * A service combines its canonical registry entry (order, number, name,
+ * route, status, summary, accent) with its long-form page copy.
+ * `slug` is derived from the registry route, so URL routing never depends
+ * on display order or display numbers.
+ */
+export interface Service extends ServiceRegistryEntry {
   slug: string;
-  title: string;
-  shortTitle: string;
-  group: string;
-  status: 'available' | 'key_pending' | 'planned';
-  statusLabel: string;
-  featured: boolean;
-  sortOrder: number;
-  summary: string;
   whatItIs: string;
   whoItIsFor: string[];
   problems: string[];
@@ -40,8 +60,36 @@ export interface Resource {
 }
 
 export const site = siteData;
-export const services = (servicesData as Service[]).slice().sort((a, b) => a.sortOrder - b.sortOrder);
 export const resources = (resourcesData as Resource[]).filter((resource) => resource.published);
+
+const serviceDetails = serviceDetailsData as ServiceDetail[];
+const detailsById = new Map<string, ServiceDetail>();
+for (const detail of serviceDetails) {
+  if (detailsById.has(detail.id)) {
+    throw new Error(`Duplicate service detail record for "${detail.id}".`);
+  }
+  detailsById.set(detail.id, detail);
+}
+
+if (SERVICE_REGISTRY.length !== serviceDetails.length) {
+  throw new Error('The canonical service registry and service detail records do not match.');
+}
+
+/** Canonical service list. Order comes only from shared/service-registry.mjs. */
+export const services: Service[] = SERVICE_REGISTRY.map((entry, index) => {
+  const detail = detailsById.get(entry.id);
+  if (!detail) {
+    throw new Error(`Missing service detail record for "${entry.id}".`);
+  }
+  if (entry.num !== String(index + 1).padStart(2, '0')) {
+    throw new Error(`Service "${entry.id}" has non-sequential display number "${entry.num}".`);
+  }
+  return {
+    ...entry,
+    ...detail,
+    slug: getServiceSlug(entry),
+  };
+});
 
 export const issue = {
   number: '01',
@@ -63,85 +111,34 @@ export const editorsNote = {
   signature: 'The Brandzy Studio',
 };
 
-export type ServiceAccent = 'blue' | 'green' | 'orange' | 'cyan' | 'yellow' | 'digital';
-export type ServiceArtVariant = 'search' | 'process' | 'brand' | 'web' | 'content' | 'journal';
-
 export interface FeatureStory {
   slug: string;
   label: string;
   displayTitle: string;
-  accent: ServiceAccent;
-  visual: ServiceArtVariant;
 }
 
-export const featureStories: FeatureStory[] = [
-  {
-    slug: 'search-engine-optimization',
-    label: 'Feature 01 · Search',
-    displayTitle: 'Be found when it matters.',
-    accent: 'blue',
-    visual: 'search',
-  },
-  {
-    slug: 'branding-and-creative-design',
-    label: 'Feature 02 · Brand',
-    displayTitle: 'A brand is a system, not a logo.',
-    accent: 'orange',
-    visual: 'brand',
-  },
-  {
-    slug: 'website-design-and-development',
-    label: 'Feature 03 · Web',
-    displayTitle: 'Your website is the first conversation.',
-    accent: 'digital',
-    visual: 'web',
-  },
-  {
-    slug: 'content-marketing',
-    label: 'Feature 04 · Content',
-    displayTitle: 'Publish with a purpose.',
-    accent: 'cyan',
-    visual: 'content',
-  },
+const featureStoryConfig: { id: string; theme: string; displayTitle: string }[] = [
+  { id: 'seo', theme: 'Search', displayTitle: 'Be found when it matters.' },
+  { id: 'branding-creative-design', theme: 'Brand', displayTitle: 'A brand is a system, not a logo.' },
+  { id: 'website-design-development', theme: 'Web', displayTitle: 'Your website is the first conversation.' },
+  { id: 'content-marketing', theme: 'Content', displayTitle: 'Publish with a purpose.' },
 ];
 
-const serviceAccents: Record<string, ServiceAccent> = {
-  'search-engine-optimization': 'blue',
-  'search-engine-marketing': 'blue',
-  'analytics-and-reporting': 'green',
-  'performance-marketing': 'green',
-  'affiliate-marketing': 'green',
-  'branding-and-creative-design': 'orange',
-  'content-marketing': 'cyan',
-  'email-marketing': 'cyan',
-  'social-media-marketing': 'yellow',
-  'influencer-marketing': 'yellow',
-  'website-design-and-development': 'digital',
-  'video-marketing': 'digital',
-};
-
-const serviceArt: Record<string, ServiceArtVariant> = {
-  'search-engine-optimization': 'search',
-  'search-engine-marketing': 'search',
-  'affiliate-marketing': 'search',
-  'analytics-and-reporting': 'process',
-  'performance-marketing': 'process',
-  'branding-and-creative-design': 'brand',
-  'content-marketing': 'content',
-  'email-marketing': 'content',
-  'video-marketing': 'content',
-  'social-media-marketing': 'journal',
-  'influencer-marketing': 'journal',
-  'website-design-and-development': 'web',
-};
-
-export function getServiceAccent(slug: string): ServiceAccent {
-  return serviceAccents[slug] || 'blue';
-}
-
-export function getServiceArtVariant(slug: string): ServiceArtVariant {
-  return serviceArt[slug] || 'search';
-}
+/**
+ * Editorial feature cards. Each card points at a canonical service by stable
+ * ID; numbering, accent and artwork come from the registry, not from card order.
+ */
+export const featureStories: FeatureStory[] = featureStoryConfig.map((config) => {
+  const service = services.find((item) => item.id === config.id);
+  if (!service) {
+    throw new Error(`Feature story references unknown service "${config.id}".`);
+  }
+  return {
+    slug: service.slug,
+    label: `Feature · ${config.theme}`,
+    displayTitle: config.displayTitle,
+  };
+});
 
 export function getService(slug: string | undefined): Service | undefined {
   return services.find((service) => service.slug === slug);
@@ -151,22 +148,29 @@ export function getResource(slug: string | undefined): Resource | undefined {
   return resources.find((resource) => resource.slug === slug);
 }
 
+/** Two equal menu columns in canonical sequence: 01–06 and 07–12. */
+export function getServiceMenuColumns(): { label: string; items: Service[] }[] {
+  const midpoint = Math.ceil(services.length / 2);
+  return [services.slice(0, midpoint), services.slice(midpoint)].map((items) => ({
+    label: `Services ${items[0].num}–${items[items.length - 1].num}`,
+    items,
+  }));
+}
+
 export function getFeaturedServices(): Service[] {
-  const order: string[] = site.homepage.servicesOverview.featuredSlugs;
-  return order
-    .map((slug) => getService(slug))
-    .filter((service): service is Service => Boolean(service));
+  return services.filter((service) => service.featured);
 }
 
 export function getRemainingServices(): Service[] {
-  const featured = new Set(site.homepage.servicesOverview.featuredSlugs);
-  return services.filter((service) => !featured.has(service.slug));
+  return services.filter((service) => !service.featured);
 }
 
+/** Next services in the canonical sequence, wrapping at the end. */
 export function getRelatedServices(service: Service, count = 3): Service[] {
-  const sameGroup = services.filter((item) => item.slug !== service.slug && item.group === service.group);
-  const others = services.filter((item) => item.slug !== service.slug && item.group !== service.group);
-  return [...sameGroup, ...others].slice(0, count);
+  const index = services.findIndex((item) => item.id === service.id);
+  if (index === -1) return [];
+  const total = Math.min(count, services.length - 1);
+  return Array.from({ length: total }, (_, offset) => services[(index + offset + 1) % services.length]);
 }
 
 export function getServiceGroupLabel(group: string): string {

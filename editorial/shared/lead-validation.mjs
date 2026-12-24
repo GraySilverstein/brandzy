@@ -4,35 +4,9 @@
  * Shared by the browser form and the Node contact server. No framework imports.
  */
 
-export const SERVICE_SLUGS = [
-  'search-engine-optimization',
-  'affiliate-marketing',
-  'social-media-marketing',
-  'video-marketing',
-  'analytics-and-reporting',
-  'content-marketing',
-  'email-marketing',
-  'search-engine-marketing',
-  'branding-and-creative-design',
-  'website-design-and-development',
-  'influencer-marketing',
-  'performance-marketing',
-];
+import { SERVICE_SLUGS, SERVICE_TITLES } from './service-registry.mjs';
 
-export const SERVICE_TITLES = {
-  'search-engine-optimization': 'Search Engine Optimization',
-  'affiliate-marketing': 'Affiliate Marketing',
-  'social-media-marketing': 'Social Media Marketing',
-  'video-marketing': 'Video Marketing',
-  'analytics-and-reporting': 'Analytics and Reporting',
-  'content-marketing': 'Content Marketing',
-  'email-marketing': 'Email Marketing',
-  'search-engine-marketing': 'Search Engine Marketing',
-  'branding-and-creative-design': 'Branding and Creative Design',
-  'website-design-and-development': 'Website Design and Development',
-  'influencer-marketing': 'Influencer Marketing',
-  'performance-marketing': 'Performance Marketing',
-};
+export { SERVICE_SLUGS, SERVICE_TITLES };
 
 export const LIMITS = {
   nameMin: 2,

@@ -3,8 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import {
   getRelatedServices,
   getService,
-  getServiceAccent,
-  getServiceArtVariant,
   getServiceGroupLabel,
   site,
 } from '../content';
@@ -47,14 +45,14 @@ export default function ServiceDetailPage() {
         ref={heroRef}
         className="service-hero surface-dark"
         aria-labelledby="service-title"
-        data-accent={getServiceAccent(service.slug)}
+        data-accent={service.accent}
       >
         <ContourLines className="service-hero__contours" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/services">Services</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{service.title}</span>
+            <span aria-current="page">{service.name}</span>
           </nav>
 
           <div className="service-hero__grid">
@@ -62,7 +60,7 @@ export default function ServiceDetailPage() {
               <p className="kicker kicker--light">
                 Service {service.num} <span aria-hidden="true">·</span> {getServiceGroupLabel(service.group)}
               </p>
-              <h1 id="service-title">{service.title}</h1>
+              <h1 id="service-title">{service.name}</h1>
               <p className="service-hero__deck">{service.summary}</p>
               <div className="service-hero__actions">
                 <a href="#enquiry" className="btn btn--paper btn--large">
@@ -72,9 +70,9 @@ export default function ServiceDetailPage() {
               </div>
             </div>
 
-            <aside className="service-hero__card" aria-label={`${service.title} at a glance`}>
+            <aside className="service-hero__card" aria-label={`${service.name} at a glance`}>
               <div className="service-hero__art">
-                <EditorialArt variant={getServiceArtVariant(service.slug)} />
+                <EditorialArt variant={service.artVariant} />
                 <span className="service-hero__art-label">Service file {service.num}</span>
               </div>
               <div className="service-hero__card-top">
@@ -94,7 +92,7 @@ export default function ServiceDetailPage() {
                 </div>
                 <div>
                   <dt>Short name</dt>
-                  <dd>{service.shortTitle}</dd>
+                  <dd>{service.shortName}</dd>
                 </div>
               </dl>
               <p>{service.summary}</p>
@@ -103,7 +101,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="section section--raised service-body" aria-label={`${service.title} details`}>
+      <section className="section section--raised service-body" aria-label={`${service.name} details`}>
         <div className="container service-layout">
           <div className="service-content">
             <Reveal className="service-section">
@@ -190,7 +188,7 @@ export default function ServiceDetailPage() {
                 <dl>
                   <div>
                     <dt>Service</dt>
-                    <dd>{service.title}</dd>
+                    <dd>{service.name}</dd>
                   </div>
                   <div>
                     <dt>Group</dt>
@@ -222,17 +220,17 @@ export default function ServiceDetailPage() {
           <RevealGroup className="related-services__grid" stagger={55}>
             {related.map((item, index) => (
               <Link
-                key={item.slug}
-                to={`/services/${item.slug}`}
+                key={item.id}
+                to={item.route}
                 className="related-card"
-                data-accent={getServiceAccent(item.slug)}
+                data-accent={item.accent}
                 style={staggerItemStyle(index)}
               >
                 <div className="related-card__top">
                   <span>{item.num}</span>
                   <StatusPill status={item.status} label={item.statusLabel} />
                 </div>
-                <h3>{item.title}</h3>
+                <h3>{item.name}</h3>
                 <p>{item.summary}</p>
                 <span className="related-card__link">
                   Read the service <ArrowUpRight />
@@ -247,7 +245,7 @@ export default function ServiceDetailPage() {
         <div className="container enquiry-section__grid">
           <div className="enquiry-section__intro">
             <p className="kicker kicker--light">Next step</p>
-            <h2 id="service-enquiry-title">Discuss {service.shortTitle.toLowerCase()} with the studio.</h2>
+            <h2 id="service-enquiry-title">Discuss {service.shortName} with the studio.</h2>
             <p>{service.summary}</p>
             <ol className="next-steps">
               {whatNext.steps.map((step) => (

@@ -47,7 +47,7 @@ test('accepts a valid enquiry and normalises fields', () => {
   assert.equal(result.value.email, 'asha@example.com');
   assert.equal(result.value.company, 'Rao Studio');
   assert.equal(result.value.websiteUrl, 'https://example.com/');
-  assert.equal(result.value.serviceTitle, 'Search Engine Optimization');
+  assert.equal(result.value.serviceTitle, 'SEO');
   assert.equal(result.value.consent, true);
 });
 

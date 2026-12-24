@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import {
-  getServiceAccent,
   getServiceGroupLabel,
   services,
   site,
@@ -75,9 +74,9 @@ export default function ServicesPage() {
           <RevealGroup className="services-grid" stagger={45}>
             {visible.map((service, index) => (
               <article
-                key={service.slug}
+                key={service.id}
                 className={`service-card${service.featured ? ' service-card--featured' : ''}`}
-                data-accent={getServiceAccent(service.slug)}
+                data-accent={service.accent}
                 style={staggerItemStyle(index)}
               >
                 <div className="service-card__top">
@@ -89,14 +88,14 @@ export default function ServicesPage() {
                   {service.featured && <span> · Featured</span>}
                 </p>
                 <h2>
-                  <Link to={`/services/${service.slug}`}>{service.title}</Link>
+                  <Link to={service.route}>{service.name}</Link>
                 </h2>
                 <p className="service-card__summary">{service.summary}</p>
                 <div className="service-card__footer">
-                  <Link to={`/services/${service.slug}`} className="text-link">
+                  <Link to={service.route} className="text-link">
                     Explore service <ArrowUpRight />
                   </Link>
-                  <span className="service-card__short">{service.shortTitle}</span>
+                  <span className="service-card__short">{service.shortName}</span>
                 </div>
               </article>
             ))}

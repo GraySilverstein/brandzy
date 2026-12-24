@@ -1,15 +1,6 @@
 [
   {
-    "num": "01",
-    "slug": "search-engine-optimization",
-    "title": "Search Engine Optimization",
-    "shortTitle": "SEO",
-    "group": "core",
-    "status": "available",
-    "statusLabel": "Available",
-    "featured": true,
-    "sortOrder": 1,
-    "summary": "Technical and editorial search work that helps people find your business when they are looking for what you offer.",
+    "id": "seo",
     "whatItIs": "Search Engine Optimization is the work of making your website easier to understand, easier to find and more useful to the people searching for your products or services. At Brandzy, it combines technical review, content planning and on-page improvements.",
     "whoItIsFor": [
       "Businesses with a website that receives little or no organic search traffic",
@@ -31,10 +22,22 @@
       "Measurement plan for organic visibility and enquiries"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review your site, current search visibility and business priorities." },
-      { "title": "Plan", "detail": "Prioritise the technical fixes and content opportunities with the clearest link to your goals." },
-      { "title": "Implement", "detail": "Deliver page-level improvements and content briefs, working with your team or our studio." },
-      { "title": "Measure", "detail": "Track impressions, clicks, qualified traffic and enquiries, then adjust the plan each month." }
+      {
+        "title": "Discover",
+        "detail": "Review your site, current search visibility and business priorities."
+      },
+      {
+        "title": "Plan",
+        "detail": "Prioritise the technical fixes and content opportunities with the clearest link to your goals."
+      },
+      {
+        "title": "Implement",
+        "detail": "Deliver page-level improvements and content briefs, working with your team or our studio."
+      },
+      {
+        "title": "Measure",
+        "detail": "Track impressions, clicks, qualified traffic and enquiries, then adjust the plan each month."
+      }
     ],
     "outcomes": [
       "A clearer technical foundation and page structure for search engines and visitors",
@@ -52,16 +55,7 @@
     "seoDescription": "Technical and editorial SEO services from Brandzy: audits, on-page improvements, content planning and clear measurement."
   },
   {
-    "num": "02",
-    "slug": "affiliate-marketing",
-    "title": "Affiliate Marketing",
-    "shortTitle": "Affiliate",
-    "group": "core",
-    "status": "planned",
-    "statusLabel": "Planned",
-    "featured": false,
-    "sortOrder": 2,
-    "summary": "A planned service for building and managing partner referral programmes with clear terms and honest tracking.",
+    "id": "affiliate-marketing",
     "whatItIs": "Affiliate marketing is a way to grow through partners who recommend your brand in exchange for an agreed commission. Our planned service covers programme design, partner recruitment, tracking setup and disclosure requirements.",
     "whoItIsFor": [
       "E-commerce brands with products that partners would naturally recommend",
@@ -80,10 +74,22 @@
       "Planned: creative and disclosure checklist for partners"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review current referral activity and commercial goals." },
-      { "title": "Plan", "detail": "Define commission terms, partner criteria and programme rules." },
-      { "title": "Recruit", "detail": "Review applications and onboard selected partners with clear briefs." },
-      { "title": "Review", "detail": "Track referrals, review results and refine the programme." }
+      {
+        "title": "Discover",
+        "detail": "Review current referral activity and commercial goals."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define commission terms, partner criteria and programme rules."
+      },
+      {
+        "title": "Recruit",
+        "detail": "Review applications and onboard selected partners with clear briefs."
+      },
+      {
+        "title": "Review",
+        "detail": "Track referrals, review results and refine the programme."
+      }
     ],
     "outcomes": [
       "A considered programme design ready for tracking and recruitment",
@@ -100,16 +106,7 @@
     "seoDescription": "Brandzy's planned affiliate marketing service: partner programme design, clear terms and disclosure planning. Not yet delivered."
   },
   {
-    "num": "03",
-    "slug": "social-media-marketing",
-    "title": "Social Media Marketing",
-    "shortTitle": "Social Media",
-    "group": "core",
-    "status": "key_pending",
-    "statusLabel": "Ready · Key Pending",
-    "featured": false,
-    "sortOrder": 3,
-    "summary": "Channel plans, brand-aligned posts and review workflows, with direct publishing ready once platform access is configured.",
+    "id": "social-media-marketing",
     "whatItIs": "Social media marketing helps your brand stay visible and consistent on the platforms your audience uses. Brandzy plans the calendar, creates the posts and reviews performance with you.",
     "whoItIsFor": [
       "Brands that post inconsistently or without a clear plan",
@@ -129,11 +126,26 @@
       "Professional account access and publishing setup when credentials are provided"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review your current channels, audience and content performance." },
-      { "title": "Plan", "detail": "Agree content pillars, format mix and posting cadence." },
-      { "title": "Create", "detail": "Draft copy and creative briefs for your review." },
-      { "title": "Publish", "detail": "Schedule approved posts. Direct publishing is enabled only after platform credentials and access are configured." },
-      { "title": "Improve", "detail": "Review engagement and enquiries together each month." }
+      {
+        "title": "Discover",
+        "detail": "Review your current channels, audience and content performance."
+      },
+      {
+        "title": "Plan",
+        "detail": "Agree content pillars, format mix and posting cadence."
+      },
+      {
+        "title": "Create",
+        "detail": "Draft copy and creative briefs for your review."
+      },
+      {
+        "title": "Publish",
+        "detail": "Schedule approved posts. Direct publishing is enabled only after platform credentials and access are configured."
+      },
+      {
+        "title": "Improve",
+        "detail": "Review engagement and enquiries together each month."
+      }
     ],
     "outcomes": [
       "A consistent calendar that reflects your brand and priorities",
@@ -150,16 +162,7 @@
     "seoDescription": "Social media strategy, content calendars and review workflows from Brandzy. Direct publishing is pending platform access."
   },
   {
-    "num": "04",
-    "slug": "video-marketing",
-    "title": "Video Marketing",
-    "shortTitle": "Video",
-    "group": "core",
-    "status": "planned",
-    "statusLabel": "Planned",
-    "featured": false,
-    "sortOrder": 4,
-    "summary": "A planned service for short-form and brand video planning, scripting and campaign distribution.",
+    "id": "video-marketing",
     "whatItIs": "Video marketing uses short-form and brand video to explain who you are, show products in use and support campaigns. Our planned service covers concepts, scripts, production briefs and distribution planning.",
     "whoItIsFor": [
       "Brands that want video but lack a clear content plan",
@@ -178,10 +181,22 @@
       "Planned: distribution checklist for organic and paid video placements"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review brand, audience and campaign goals." },
-      { "title": "Plan", "detail": "Define video concepts and a repeatable series format." },
-      { "title": "Prepare", "detail": "Write scripts and prepare production briefs." },
-      { "title": "Launch", "detail": "Distribute approved assets and review performance." }
+      {
+        "title": "Discover",
+        "detail": "Review brand, audience and campaign goals."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define video concepts and a repeatable series format."
+      },
+      {
+        "title": "Prepare",
+        "detail": "Write scripts and prepare production briefs."
+      },
+      {
+        "title": "Launch",
+        "detail": "Distribute approved assets and review performance."
+      }
     ],
     "outcomes": [
       "A practical video roadmap tied to your brand and campaigns",
@@ -197,16 +212,7 @@
     "seoDescription": "Brandzy's planned video marketing service: concepts, scripts and distribution planning. Not yet delivered."
   },
   {
-    "num": "05",
-    "slug": "analytics-and-reporting",
-    "title": "Analytics and Reporting",
-    "shortTitle": "Analytics",
-    "group": "core",
-    "status": "available",
-    "statusLabel": "Available",
-    "featured": false,
-    "sortOrder": 5,
-    "summary": "Clear measurement that shows how your website and marketing are performing, and what to do next.",
+    "id": "analytics-reporting",
     "whatItIs": "Analytics and reporting turns website and campaign data into straightforward answers about what is working and where to focus. Brandzy sets up tracking, reviews the numbers with you and provides useful reports.",
     "whoItIsFor": [
       "Businesses that have data but no clear view of performance",
@@ -226,10 +232,22 @@
       "Dashboard setup for key metrics"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review your goals, current tools and existing data." },
-      { "title": "Define", "detail": "Agree the core metrics and the questions the reporting must answer." },
-      { "title": "Set up", "detail": "Configure tracking, events and reports, and check the data for gaps." },
-      { "title": "Review", "detail": "Provide a monthly summary of results, learnings and suggested next steps." }
+      {
+        "title": "Discover",
+        "detail": "Review your goals, current tools and existing data."
+      },
+      {
+        "title": "Define",
+        "detail": "Agree the core metrics and the questions the reporting must answer."
+      },
+      {
+        "title": "Set up",
+        "detail": "Configure tracking, events and reports, and check the data for gaps."
+      },
+      {
+        "title": "Review",
+        "detail": "Provide a monthly summary of results, learnings and suggested next steps."
+      }
     ],
     "outcomes": [
       "A reliable picture of website traffic, enquiries and channel performance",
@@ -246,16 +264,7 @@
     "seoDescription": "Marketing analytics and reporting from Brandzy: measurement plans, tracking setup and monthly reports that explain what to do next."
   },
   {
-    "num": "06",
-    "slug": "content-marketing",
-    "title": "Content Marketing",
-    "shortTitle": "Content",
-    "group": "core",
-    "status": "available",
-    "statusLabel": "Available",
-    "featured": true,
-    "sortOrder": 6,
-    "summary": "Content strategy, editorial planning and writing that answers real customer questions and supports your brand.",
+    "id": "content-marketing",
     "whatItIs": "Content marketing attracts and informs customers through useful pages, articles, guides and resources. Brandzy connects your content to your services, products and brand voice so each piece has a purpose.",
     "whoItIsFor": [
       "Businesses with expertise or products that customers research before buying",
@@ -275,10 +284,22 @@
       "Content reviews and updates for existing pages"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review your audience, existing content and the questions customers ask." },
-      { "title": "Plan", "detail": "Build a topic map and editorial calendar tied to your services." },
-      { "title": "Create", "detail": "Research, draft and edit each piece for your review." },
-      { "title": "Publish and review", "detail": "Help publish approved content and check how it performs over time." }
+      {
+        "title": "Discover",
+        "detail": "Review your audience, existing content and the questions customers ask."
+      },
+      {
+        "title": "Plan",
+        "detail": "Build a topic map and editorial calendar tied to your services."
+      },
+      {
+        "title": "Create",
+        "detail": "Research, draft and edit each piece for your review."
+      },
+      {
+        "title": "Publish and review",
+        "detail": "Help publish approved content and check how it performs over time."
+      }
     ],
     "outcomes": [
       "Useful, accurate content that answers customer questions",
@@ -295,16 +316,7 @@
     "seoDescription": "Content strategy, editorial planning and writing from Brandzy that answers customer questions and supports your brand."
   },
   {
-    "num": "07",
-    "slug": "email-marketing",
-    "title": "Email Marketing",
-    "shortTitle": "Email",
-    "group": "core",
-    "status": "planned",
-    "statusLabel": "Planned",
-    "featured": false,
-    "sortOrder": 7,
-    "summary": "A planned service for lifecycle email strategy, campaign planning and consented newsletter programmes.",
+    "id": "email-marketing",
     "whatItIs": "Email marketing uses permission-based messages to keep customers informed, welcome new subscribers and win back lapsed buyers. Our planned service covers strategy, flows, copy and campaign planning.",
     "whoItIsFor": [
       "E-commerce brands with an existing subscriber list",
@@ -323,10 +335,22 @@
       "Planned: monthly performance review"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review your audience and existing subscriber list." },
-      { "title": "Plan", "detail": "Define capture points, segments and lifecycle flows." },
-      { "title": "Create", "detail": "Write and prepare approved campaigns." },
-      { "title": "Review", "detail": "Send through your chosen platform and review results." }
+      {
+        "title": "Discover",
+        "detail": "Review your audience and existing subscriber list."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define capture points, segments and lifecycle flows."
+      },
+      {
+        "title": "Create",
+        "detail": "Write and prepare approved campaigns."
+      },
+      {
+        "title": "Review",
+        "detail": "Send through your chosen platform and review results."
+      }
     ],
     "outcomes": [
       "A practical plan for consistent, consented communication",
@@ -343,16 +367,7 @@
     "seoDescription": "Brandzy's planned email marketing service: lifecycle strategy, consented campaigns and clear reporting. Not yet delivered."
   },
   {
-    "num": "08",
-    "slug": "search-engine-marketing",
-    "title": "Search Engine Marketing",
-    "shortTitle": "SEM",
-    "group": "core",
-    "status": "planned",
-    "statusLabel": "Planned",
-    "featured": false,
-    "sortOrder": 8,
-    "summary": "A planned service for search advertising strategy, campaign structure and landing-page planning.",
+    "id": "search-engine-marketing",
     "whatItIs": "Search Engine Marketing uses paid search ads to reach people who are actively looking for your products or services. Our planned service covers campaign structure, ad copy, budget planning and landing-page alignment.",
     "whoItIsFor": [
       "Businesses that need leads quickly and have budget for paid search",
@@ -371,10 +386,22 @@
       "Planned: conversion tracking and monthly review"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review targets, market and available budget." },
-      { "title": "Plan", "detail": "Define account structure, keywords and measurement." },
-      { "title": "Prepare", "detail": "Write ads and brief the landing pages." },
-      { "title": "Review", "detail": "Launch with approval and review results." }
+      {
+        "title": "Discover",
+        "detail": "Review targets, market and available budget."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define account structure, keywords and measurement."
+      },
+      {
+        "title": "Prepare",
+        "detail": "Write ads and brief the landing pages."
+      },
+      {
+        "title": "Review",
+        "detail": "Launch with approval and review results."
+      }
     ],
     "outcomes": [
       "A structured, measurable approach to paid search",
@@ -391,16 +418,7 @@
     "seoDescription": "Brandzy's planned search engine marketing service: campaign structure, ad planning and landing-page alignment. Not yet delivered."
   },
   {
-    "num": "09",
-    "slug": "branding-and-creative-design",
-    "title": "Branding and Creative Design",
-    "shortTitle": "Branding & Design",
-    "group": "additional",
-    "status": "available",
-    "statusLabel": "Available",
-    "featured": true,
-    "sortOrder": 9,
-    "summary": "Positioning, visual identity and practical brand guidelines that make your business recognisable everywhere.",
+    "id": "branding-creative-design",
     "whatItIs": "Branding and creative design shapes how your business is seen, remembered and understood. Brandzy helps define your positioning and create the visual and verbal elements that carry it across every channel.",
     "whoItIsFor": [
       "Businesses with an outdated or inconsistent visual identity",
@@ -420,10 +438,22 @@
       "Templates for social posts, presentations and essential stationery"
     ],
     "process": [
-      { "title": "Discover", "detail": "Explore your market, audience and ambitions for the brand." },
-      { "title": "Define", "detail": "Agree positioning, personality and creative direction." },
-      { "title": "Design", "detail": "Create identity concepts, refine the chosen route and build the system." },
-      { "title": "Deliver", "detail": "Hand over final files, guidelines and templates with a usage walkthrough." }
+      {
+        "title": "Discover",
+        "detail": "Explore your market, audience and ambitions for the brand."
+      },
+      {
+        "title": "Define",
+        "detail": "Agree positioning, personality and creative direction."
+      },
+      {
+        "title": "Design",
+        "detail": "Create identity concepts, refine the chosen route and build the system."
+      },
+      {
+        "title": "Deliver",
+        "detail": "Hand over final files, guidelines and templates with a usage walkthrough."
+      }
     ],
     "outcomes": [
       "A consistent identity across your website, social channels and materials",
@@ -440,16 +470,7 @@
     "seoDescription": "Brand positioning, visual identity and practical brand guidelines from Brandzy's digital marketing studio."
   },
   {
-    "num": "10",
-    "slug": "website-design-and-development",
-    "title": "Website Design and Development",
-    "shortTitle": "Web Design & Dev",
-    "group": "additional",
-    "status": "available",
-    "statusLabel": "Available",
-    "featured": true,
-    "sortOrder": 10,
-    "summary": "Responsive, accessible websites designed around clear messaging, easy navigation and real business goals.",
+    "id": "website-design-development",
     "whatItIs": "Website design and development covers the planning, design and build of your website. Brandzy creates responsive sites that make a strong first impression, explain what you offer and help visitors take action.",
     "whoItIsFor": [
       "Businesses whose current site looks dated or is hard to use on a phone",
@@ -469,11 +490,26 @@
       "Editor walkthrough so your team can update content with confidence"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review your goals, content, brand and customer journey." },
-      { "title": "Plan", "detail": "Agree the sitemap, page structure and content requirements." },
-      { "title": "Design", "detail": "Create and refine the visual design for key pages." },
-      { "title": "Build", "detail": "Develop the Wix site, connect content and forms, and test devices." },
-      { "title": "Launch", "detail": "Run final checks, publish and hand over editing guidance." }
+      {
+        "title": "Discover",
+        "detail": "Review your goals, content, brand and customer journey."
+      },
+      {
+        "title": "Plan",
+        "detail": "Agree the sitemap, page structure and content requirements."
+      },
+      {
+        "title": "Design",
+        "detail": "Create and refine the visual design for key pages."
+      },
+      {
+        "title": "Build",
+        "detail": "Develop the Wix site, connect content and forms, and test devices."
+      },
+      {
+        "title": "Launch",
+        "detail": "Run final checks, publish and hand over editing guidance."
+      }
     ],
     "outcomes": [
       "A clear, responsive website that represents your brand well",
@@ -490,16 +526,7 @@
     "seoDescription": "Responsive website design and Wix development from Brandzy, built around clear messaging, accessibility and enquiries."
   },
   {
-    "num": "11",
-    "slug": "influencer-marketing",
-    "title": "Influencer Marketing",
-    "shortTitle": "Influencer",
-    "group": "additional",
-    "status": "planned",
-    "statusLabel": "Planned",
-    "featured": false,
-    "sortOrder": 11,
-    "summary": "A planned service for creator partnerships, briefs and compliant disclosure planning.",
+    "id": "influencer-marketing",
     "whatItIs": "Influencer marketing partners with creators whose audience trusts them to introduce your brand. Our planned service covers creator selection criteria, campaign briefs, disclosure requirements and content review.",
     "whoItIsFor": [
       "Consumer brands whose customers rely on creator recommendations",
@@ -518,10 +545,22 @@
       "Planned: post-campaign review framework"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review brand fit and campaign goals." },
-      { "title": "Plan", "detail": "Define creator criteria, deliverables and budget." },
-      { "title": "Review", "detail": "Brief creators and check content before publishing." },
-      { "title": "Measure", "detail": "Publish approved partnerships and review results." }
+      {
+        "title": "Discover",
+        "detail": "Review brand fit and campaign goals."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define creator criteria, deliverables and budget."
+      },
+      {
+        "title": "Review",
+        "detail": "Brief creators and check content before publishing."
+      },
+      {
+        "title": "Measure",
+        "detail": "Publish approved partnerships and review results."
+      }
     ],
     "outcomes": [
       "A clearer process for selecting and briefing relevant creators",
@@ -538,16 +577,7 @@
     "seoDescription": "Brandzy's planned influencer marketing service: creator briefs, disclosure planning and content review. Not yet delivered."
   },
   {
-    "num": "12",
-    "slug": "performance-marketing",
-    "title": "Performance Marketing",
-    "shortTitle": "Performance",
-    "group": "additional",
-    "status": "key_pending",
-    "statusLabel": "Ready · Key Pending",
-    "featured": false,
-    "sortOrder": 12,
-    "summary": "Planning, measurement and continuous improvement across paid channels, ready for live ad-account access.",
+    "id": "performance-marketing",
     "whatItIs": "Performance marketing focuses on measurable outcomes from paid campaigns, such as qualified leads or sales. Brandzy combines campaign planning, conversion tracking and regular testing to improve returns.",
     "whoItIsFor": [
       "Businesses already spending on ads but unsure what is working",
@@ -567,10 +597,22 @@
       "Monthly performance review and next-step priorities"
     ],
     "process": [
-      { "title": "Discover", "detail": "Review current ad accounts, tracking and unit economics." },
-      { "title": "Plan", "detail": "Define campaigns, budgets and the metrics that define success." },
-      { "title": "Set up", "detail": "Check conversion tracking and creative before launch." },
-      { "title": "Run", "detail": "Manage approved campaigns, test changes and review results monthly." }
+      {
+        "title": "Discover",
+        "detail": "Review current ad accounts, tracking and unit economics."
+      },
+      {
+        "title": "Plan",
+        "detail": "Define campaigns, budgets and the metrics that define success."
+      },
+      {
+        "title": "Set up",
+        "detail": "Check conversion tracking and creative before launch."
+      },
+      {
+        "title": "Run",
+        "detail": "Manage approved campaigns, test changes and review results monthly."
+      }
     ],
     "outcomes": [
       "Clearer insight into which campaigns produce enquiries or sales",

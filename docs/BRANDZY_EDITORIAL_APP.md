@@ -17,6 +17,7 @@ Implemented surface:
 - The Next Edition: blue closing contact feature using approved `#0062F5` with `#F5F5F5` text, white CTA and contour lines.
 - The Colophon: magazine-style footer with official logo, edition meta, link columns and verified studio enquiry route.
 - Editorial service catalogue plus all 12 service detail pages with statuses preserved; each detail page has an accent-matched service file image.
+- Canonical service registry (`editorial/shared/service-registry.mjs`) drives service order, IDs, numbers, names, routes, availability labels, summaries and accents. The mega-menu columns (01–06 and 07–12), homepage index, services overview, footer links, mobile drawer, related services, sitemap order, form options and server validation all consume the same registry. Existing service URLs are unchanged.
 - About, Our Work honest empty state (typographic empty archive plate, no invented case studies), Resources/The Journal with 3 original guides and article pages, Contact, draft Privacy/Terms, 404.
 - Official Brandzy logo PNG used unchanged in masthead and colophon on `#050505` with `mix-blend-mode: lighten`; original 1552×1013 asset.
 - Approved 14-colour palette centralised in `src/styles/tokens.css`; blue dominant, cyan secondary, other brand colours reserved for service accents, status and editorial artwork.
@@ -27,14 +28,15 @@ Implemented surface:
 Key files:
 
 - App: `editorial/src/`
-- Content: `editorial/src/content/site.json`, `services.json`, `resources.json`
-- Shared validation: `editorial/shared/lead-validation.mjs`
+- Content: `editorial/src/content/site.json`, `services.json` (long-form copy keyed by stable service ID), `resources.json`
+- Canonical service registry: `editorial/shared/service-registry.mjs` + `service-registry.d.mts`
+- Shared validation: `editorial/shared/lead-validation.mjs` (re-exports service slugs and names from the registry)
 - Contact API/server: `editorial/server/contact-service.mjs`, `editorial/server/index.mjs`
 - Deployment headers: `editorial/public/_headers`, `_redirects`
 - Iframe height messaging: `editorial/src/lib/embed.ts`
 - Editorial art and contours: `editorial/src/components/EditorialArt.tsx`, `ContourLines.tsx`
 - Motion primitives: `editorial/src/components/Reveal.tsx`, `RevealGroup.tsx`, `editorial/src/lib/reveal.ts`, `editorial/src/lib/pointerGlow.ts`
-- Verification script: `editorial/scripts/verify-ui.mjs` (80 checks)
+- Verification script: `editorial/scripts/verify-ui.mjs` (89 checks)
 - Design audit: `docs/BRANDZY_DESIGN_AUDIT.md` + screenshots in `docs/audit/`
 - Motion audit: `docs/BRANDZY_MOTION_AUDIT.md` + before/after media in `docs/audit/motion/`
 
@@ -45,14 +47,16 @@ Key files:
 | Check | Result |
 | --- | --- |
 | `npm run build` (`tsc --noEmit` + Vite production build) | Passed |
-| `npm test` (8 Node tests: validation, duplicate, concurrency, rate limit, Brevo configured/failure, config) | 8/8 passed |
-| `node scripts/verify-ui.mjs` (Edge via `playwright-core`) | 80/80 passed |
+| `npm test` (11 Node tests: validation, duplicate, concurrency, rate limit, Brevo configured/failure, config, canonical service order/routes/IDs) | 11/11 passed |
+| `node scripts/verify-ui.mjs` (Edge via `playwright-core`) | 89/89 passed |
 | Visual inspection of screenshots at 390, 768, 1024, 1440, 1920 widths | Completed for key pages/sections |
 | `node scripts/scan-secrets.mjs` (from repo root) | Passed — no committed key material matched |
 
 Browser verification covered all 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: heading structure, no horizontal overflow, Manrope font loaded, images loaded, official masthead/footer logo, no hidden reveal content, no console/page/network errors. It also covered the approved-palette-only CSS scan, 14 matching design tokens, closing feature colour, internal links/hash targets, skip link, desktop services dropdown keyboard behaviour, mobile drawer focus/scroll/lock, direct route load and refresh, service filters (12 total / 5 Available / 2 Ready · Key Pending / 5 Planned), contact validation/storage/duplicate handling, server headers and API validation, and a local cross-origin iframe harness.
 
-Motion checks (14 new checks; total 80/80) cover page transition and ambient blue/cyan glow, contour draws, desktop pointer glow, button hover/focus glow, index hover accent/arrow/status, feature hover zoom/frame glow/link visibility, routing/history across page transitions, normal-motion overflow at all five widths, reduced-motion state and navigation, console errors, touch pointer behaviour and tap navigation. All 66 original checks still pass. Before/after screenshots and silent recordings are in `docs/audit/motion/` with details in [`BRANDZY_MOTION_AUDIT.md`](BRANDZY_MOTION_AUDIT.md).
+Motion checks (14 checks added in the motion pass; total then 80/80) cover page transition and ambient blue/cyan glow, contour draws, desktop pointer glow, button hover/focus glow, index hover accent/arrow/status, feature hover zoom/frame glow/link visibility, routing/history across page transitions, normal-motion overflow at all five widths, reduced-motion state and navigation, console errors, touch pointer behaviour and tap navigation. All 66 original checks still pass.
+
+Service-order checks (9 new browser checks added in the service-order pass; total 89/89) cover the canonical registry order (01–12), unique IDs/numbers/routes, exact names and availability labels, all 12 service URLs direct, all 12 mega-menu links, two balanced menu columns with identical typography/spacing/dividers/status conventions, homepage index, services overview, footer links, mobile drawer order and mega-menu/overview parity. Three new Node tests cover the registry sequence, metadata and route mapping plus one-to-one detail records. Before/after motion media remains in `docs/audit/motion/` with details in [`BRANDZY_MOTION_AUDIT.md`](BRANDZY_MOTION_AUDIT.md).
 
 Iframe harness results:
 

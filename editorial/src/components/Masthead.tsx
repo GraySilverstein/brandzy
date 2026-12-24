@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
-import { issue, services, site } from '../content';
+import { getServiceMenuColumns, issue, services } from '../content';
 import { ArrowUpRight, CloseIcon, MenuIcon } from './Icons';
 
 const primaryLinks = [
@@ -12,12 +12,8 @@ const primaryLinks = [
   { label: 'Contact', to: '/contact' },
 ];
 
-const dropdownGroups: { label: string; items: typeof services }[] = site.navigation.serviceMenuGroups.map((group) => ({
-  label: group.label,
-  items: group.slugs
-    .map((slug) => services.find((service) => service.slug === slug))
-    .filter((service): service is (typeof services)[number] => Boolean(service)),
-}));
+// Two equal columns in canonical order: 01–06 and 07–12.
+const dropdownColumns = getServiceMenuColumns();
 
 export function Masthead() {
   const location = useLocation();
@@ -202,15 +198,15 @@ export function Masthead() {
                   onKeyDown={onServicesMenuKeyDown}
                 >
                   <div className="services-dropdown__groups">
-                    {dropdownGroups.map((group) => (
-                      <div key={group.label} className="services-dropdown__group">
-                        <p className="services-dropdown__label">{group.label}</p>
+                    {dropdownColumns.map((column) => (
+                      <div key={column.label} className="services-dropdown__group">
+                        <p className="services-dropdown__label">{column.label}</p>
                         <ul>
-                          {group.items.map((service) => (
-                            <li key={service.slug}>
-                              <Link to={`/services/${service.slug}`}>
+                          {column.items.map((service) => (
+                            <li key={service.id}>
+                              <Link to={service.route}>
                                 <span className="services-dropdown__num">{service.num}</span>
-                                <span>{service.title}</span>
+                                <span>{service.name}</span>
                                 <span className="services-dropdown__status">{service.statusLabel}</span>
                               </Link>
                             </li>
@@ -286,9 +282,9 @@ export function Masthead() {
               <p className="kicker kicker--light">Services</p>
               <div className="mobile-drawer__service-grid">
                 {services.map((service) => (
-                  <Link key={service.slug} to={`/services/${service.slug}`} className="mobile-drawer__service">
+                  <Link key={service.id} to={service.route} className="mobile-drawer__service">
                     <span>{service.num}</span>
-                    {service.title}
+                    {service.name}
                   </Link>
                 ))}
               </div>
