@@ -1,0 +1,47 @@
+/*
+ * Brandzy editorial design tokens.
+ * Core palette: Dark Void #0C0C0C, Dark Maroon #390007, Maui Mist #F0F4F5,
+ * Shining Knight #9BA0AB. The closing contact feature uses the logo's own
+ * blue #015DF2 so the required blue feature stays inside the brand system.
+ * Typography: Manrope (self-hosted variable font), only.
+ */
+:root {
+  color-scheme: light;
+
+  --ink: #0c0c0c;
+  --ink-raised: #161617;
+  --ink-soft: #202122;
+  --paper: #f0f4f5;
+  --paper-muted: #e4e9eb;
+  --maroon: #390007;
+  --maroon-hover: #4b181f;
+  --muted: #9ba0ab;
+  --blue: #015df2;
+
+  --ink-72: rgba(12, 12, 12, 0.72);
+  --ink-64: rgba(12, 12, 12, 0.64);
+  --paper-86: rgba(240, 244, 245, 0.86);
+
+  --line-dark: rgba(155, 160, 171, 0.28);
+  --line-dark-strong: rgba(155, 160, 171, 0.48);
+  --line-light: rgba(12, 12, 12, 0.16);
+  --line-light-strong: rgba(12, 12, 12, 0.34);
+
+  --font-sans:
+    'Manrope Variable', 'Manrope', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --container: 1440px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --section-y: clamp(72px, 9vw, 140px);
+  --nav-height: 64px;
+
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+  --duration-reveal: 650ms;
+
+  --focus: var(--paper);
+}

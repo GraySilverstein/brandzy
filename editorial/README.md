@@ -1,0 +1,282 @@
+# Brandzy — Editorial Magazine App
+
+A complete, portable React + Vite + TypeScript application for Brandzy. It can run as a standalone website and can be embedded in a Wix host page through an HTTPS iframe.
+
+**Status:** The app is built and verified standalone at 390, 768, 1024, 1440 and 1920 widths. It is also verified in a local cross-origin iframe harness that enforces `frame-ancestors` and sends height messages. **It has not been embedded and tested inside an actual Wix site.** Do not claim Wix compatibility until that live test is done. See “Verified” and “Wix embedding” below.
+
+---
+
+## 1. What is included
+
+- React 19, Vite 6, TypeScript, vanilla CSS with design tokens, Framer Motion.
+- Self-hosted Manrope variable font. No external font, image or script requests.
+- No browser storage, cookies, Wix SDK or top-level-window assumptions.
+- Routes:
+  - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, blue closing contact feature, magazine footer.
+  - `/about`, `/services`, `/our-work`, `/resources`, `/resources/:slug`, `/contact`.
+  - `/services/:slug` — editorial detail page for all 12 services with honest status labels, deliverables, process, limits and an inline enquiry form.
+  - `/privacy-policy`, `/terms-of-service` — draft legal pages marked `noindex`.
+  - catch-all 404 page.
+- Content source: `src/content/*.json`, copied from the Brandzy studio content. All 12 service statuses are preserved:
+  - Available: SEO, Analytics and Reporting, Content Marketing, Branding and Creative Design, Website Design and Development.
+  - Ready · Key Pending: Social Media Marketing, Performance Marketing.
+  - Planned: Affiliate, Video, Email, SEM, Influencer.
+- No invented testimonials, clients, projects, results or statistics. Our Work shows an honest empty state.
+- SPA fallback server (`server/index.mjs`) and portable contact API (`server/contact-service.mjs`) with:
+  - shared client/server validation (`shared/lead-validation.mjs`),
+  - honeypot and impossible-speed bot checks,
+  - duplicate protection (15-minute window),
+  - per-email rate limit (5 enquiries per 10 minutes),
+  - JSON lead storage on disk,
+  - optional Brevo acknowledgement + internal notification.
+- Iframe embed support:
+  - `frame-ancestors` CSP (no `X-Frame-Options`),
+  - cross-origin `postMessage` height reporting only to exact allowlisted parent origins; no wildcard, no inbound message trust,
+  - responsive layout using the iframe's own width, with container queries for cards,
+  - no page scroll hijacking or fixed page heights,
+  - strict SPA fallback for direct routes and refresh.
+- Deployment files: `public/_headers`, `public/_redirects`, `public/robots.txt`, `public/sitemap.xml`, `.env.example`.
+
+### Design tokens
+
+Core palette: Dark Void `#0C0C0C`, Dark Maroon `#390007`, Maui Mist `#F0F4F5`, Shining Knight `#9BA0AB`.
+
+The required blue closing contact feature uses `#015DF2`, sampled from the supplied Brandzy logo blue. It is defined once as `--blue` in `src/styles/tokens.css`; change that token if a different approved blue is supplied. The logo gradient stays inside the supplied logo assets; it is not reused in UI gradients.
+
+Typography is Manrope only, self-hosted through `@fontsource-variable/manrope`.
+
+---
+
+## 2. Local development
+
+```bash
+cd editorial
+npm install
+```
+
+Terminal 1 — contact API for Vite's `/api` proxy (default proxy target `127.0.0.1:8787`):
+
+```bash
+PORT=8787 HOST=127.0.0.1 LEAD_STORE_PATH=./data/dev-leads.json node server/index.mjs
+```
+
+Terminal 2 — Vite dev server:
+
+```bash
+npm run dev
+```
+
+Open `http://127.0.0.1:5173`.
+
+Production build and local production-style start:
+
+```bash
+npm run build
+HOST=127.0.0.1 PORT=4173 node server/index.mjs
+```
+
+Open `http://127.0.0.1:4173`.
+
+`npm run build` runs `tsc --noEmit` then `vite build`. Fonts are emitted as files (`assetsInlineLimit: 0`) so the strict `font-src 'self'` CSP needs no `data:` allowance.
+
+---
+
+## 3. Environment variables
+
+Browser variables are baked in at build time. Server variables are read at runtime.
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `VITE_SITE_URL` | Build | Public app URL used for canonical, Open Graph and Twitter URLs. |
+| `VITE_BASE_PATH` | Build | Subpath hosting, e.g. `/brandzy/`. Default `/`. |
+| `VITE_WIX_PARENT_ORIGINS` | Build | Comma-separated exact parent origin(s) allowed to receive iframe height messages. Must be `https://` in production. Never `*`. |
+| `VITE_CONTACT_ENDPOINT` | Build | Contact API URL. Default same-origin `/api/enquiry`. Add cross-origin endpoints to CSP `connect-src` and server `CORS_ORIGINS`. |
+| `HOST` / `PORT` | Server | Bind address and port. Default `127.0.0.1:4173`. Set `HOST=0.0.0.0` only on a container platform. |
+| `FRAME_ANCESTORS` | Server | CSP `frame-ancestors` value. Set exact Wix/custom-domain origin(s). Never `*`. |
+| `CSP_CONNECT_SRC` | Server | Extra `connect-src` origins for a cross-origin contact endpoint. |
+| `FORCE_HTTPS` | Server | `1` redirects HTTP to HTTPS when behind a TLS proxy that sets `X-Forwarded-Proto`. |
+| `ENABLE_HSTS` | Server | `1` adds `Strict-Transport-Security`. Enable only on HTTPS. |
+| `LEAD_STORE_PATH` | Server | Persistent JSON lead store. Default `./data/leads.json`. |
+| `CORS_ORIGINS` | Server | Comma-separated exact browser origins allowed to POST `/api/enquiry`. |
+| `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_INTERNAL_EMAIL`, `BREVO_SENDER_NAME` | Server | Optional Brevo transactional email. Without them, leads are still stored and statuses are recorded as `skipped_not_configured`. |
+
+See `.env.example`.
+
+---
+
+## 4. Production deployment
+
+### Requirement: HTTPS
+
+The app must be served over HTTPS in production. Use the HTTPS endpoint of a platform (with managed TLS) or a TLS-terminating reverse proxy in front of the Node server. All assets are local; the app makes no mixed-content requests. Do not expose the contact server directly over plain HTTP on the public internet.
+
+### Option A — Node server (recommended; includes contact API)
+
+The server serves `dist/`, SPA fallback routes, security headers and `/api/enquiry`.
+
+```bash
+npm ci
+npm run build
+NODE_ENV=production \
+HOST=0.0.0.0 PORT=4173 \
+VITE_SITE_URL=https://your-app.example.com \
+FRAME_ANCESTORS="'self' https://your-site.wixsite.com" \
+FORCE_HTTPS=1 ENABLE_HSTS=1 \
+LEAD_STORE_PATH=/var/lib/brandzy/leads.json \
+BREVO_API_KEY=... BREVO_SENDER_EMAIL=... BREVO_INTERNAL_EMAIL=... \
+node server/index.mjs
+```
+
+Notes:
+
+- `VITE_SITE_URL` is build-time: set it when running `npm run build`, not only at server start.
+- Put the server behind HTTPS and forward `X-Forwarded-Proto: https`.
+- `LEAD_STORE_PATH` must be on a persistent disk/volume. The JSON store is suitable for one server instance. For multiple instances or higher volume, replace `createContactService` storage with a database.
+- `FRAME_ANCESTORS` and `VITE_WIX_PARENT_ORIGINS` must refer to the same exact host origin(s).
+- Health check: `GET /api/health` returns `{ ok, service, email: "configured" | "not_configured" }`.
+- No `X-Frame-Options` header is sent. CSP `frame-ancestors` is configured with `FRAME_ANCESTORS`.
+- The server binds `127.0.0.1` by default. Set `HOST=0.0.0.0` only when the platform requires it.
+
+### Option B — Static hosting (Netlify / Cloudflare Pages pattern)
+
+`public/_headers` and `public/_redirects` are copied into `dist/`.
+
+1. Build with `VITE_SITE_URL`, `VITE_CONTACT_ENDPOINT` (if the contact API is on another origin) and optional `VITE_BASE_PATH`.
+2. Edit `dist/_headers` (and the source `public/_headers`) so `frame-ancestors` lists only the exact Wix/custom-domain origin(s). Add the contact API origin to `connect-src` if it is cross-origin.
+3. Ensure SPA fallback `/* /index.html 200` is active (`_redirects` covers Netlify and Cloudflare Pages).
+4. Deploy the contact API separately (or use the Node server as the deploy target) and set `CORS_ORIGINS` on it to the app origin if it is cross-origin. Never put secrets in browser code.
+5. Confirm HTTPS, headers and deep-route refresh after deploy.
+
+This repository does not include an untested Vercel config. If using Vercel, recreate the same CSP, header and rewrite rules there and verify them.
+
+### SEO and legal notes
+
+- Set `VITE_SITE_URL` for canonical/OG URLs. Runtime meta tags update title, description, canonical and social tags per route.
+- Update `public/robots.txt` and `public/sitemap.xml` if the final domain is not `https://brandzy.ai`.
+- Privacy and Terms routes currently contain draft copy, are marked `noindex`, and require owner/legal review before launch. Add real legal entity details and governing law before removing the draft notice.
+- The contact server has no admin UI. Leads are stored in `LEAD_STORE_PATH`; without Brevo credentials, no email is sent.
+
+---
+
+## 5. Wix embedding
+
+Wix acts only as an embedding host. The app does not use Wix SDKs, Wix storage, Wix member sessions or Wix internal APIs.
+
+### Exact parent origin
+
+Set the intended host origin, for example:
+
+- Wix site address: `https://your-site.wixsite.com`
+- Custom domain connected to Wix: `https://www.your-domain.com`
+
+Do not use `*`. If both are used, list both comma-separated in `VITE_WIX_PARENT_ORIGINS` and space-separated in `FRAME_ANCESTORS`.
+
+Rebuild the app after changing `VITE_WIX_PARENT_ORIGINS`:
+
+```bash
+VITE_WIX_PARENT_ORIGINS="https://your-site.wixsite.com" \
+VITE_SITE_URL="https://brandzy-app.example.com" \
+npm run build
+```
+
+Server CSP example:
+
+```bash
+FRAME_ANCESTORS="'self' https://your-site.wixsite.com" node server/index.mjs
+```
+
+The response must keep `frame-ancestors` and must not add `X-Frame-Options`.
+
+### Adding the app in Wix
+
+Use the host's **Embed a Site** (or HTML iframe element, depending on what is available in the Wix editor) and point it to the deployed HTTPS app URL.
+
+- The app measures its own content height and sends only:
+  `{ type: "brandzy:embed:height", version: 1, height: <clamped 320–20000> }`
+  to the exact origins in `VITE_WIX_PARENT_ORIGINS`. It sends no cookies, tokens or form data.
+- If the Wix element supports custom message handling (for example an HTML iframe element with Velo), resize it on height messages:
+
+```js
+$w("#html1").onMessage((event) => {
+  const data = event.data;
+  if (!data || data.type !== "brandzy:embed:height" || data.version !== 1) return;
+  const height = Number(data.height);
+  if (!Number.isFinite(height)) return;
+  $w("#html1").height = Math.min(20000, Math.max(320, Math.ceil(height)));
+});
+```
+
+- Wix Harmony has limited custom-code support and may not expose Velo page messaging. If the host cannot auto-resize from the height message, use the element's auto-height option if present; otherwise set a sufficient fixed height and test the result. A fixed iframe shorter than the app creates a nested scrollbar, which fails the embedding requirement.
+- Keep the element width at 100% and avoid fixing the app to a top-level viewport height.
+- If your Wix editor offers only a URL embed without message handling, check whether it supports auto-height. If neither is available, report that Wix Harmony limitation and use a different Wix embed method.
+
+### Required live Wix verification before claiming compatibility
+
+This was **not** possible in this environment: the connected Wix app exposes account-level tools only, has no page/editor or publish tools, and no native Brandzy Wix site exists. The existing `ac972c51-9426-4c61-a052-840eade9a4f9` site is Wix-managed Headless, not a native editor site.
+
+Minimum manual action to finish:
+
+1. Create or open the intended Wix Harmony site (do not modify the Talos site or unrelated sites).
+2. Deploy this app to an HTTPS host with the Wix origin configured in `VITE_WIX_PARENT_ORIGINS` and `FRAME_ANCESTORS`.
+3. Add an **Embed a Site** / HTML iframe pointing to the HTTPS app URL and apply the height handshake if the host allows it.
+4. Open the live Wix page and check at 390, 768, 1024, 1440 and 1920 widths: no nested scrollbar, navigation, refresh, fonts, images, contact form, blue closing section, console and network errors.
+5. Record the actual published Wix page URL and results in the release report. Until then, describe the app as “embedding-ready, tested in a local iframe harness; not yet tested on Wix”.
+
+---
+
+## 6. Verification
+
+### Automated checks run in this pass
+
+```bash
+npm run build       # tsc --noEmit + vite build — passed
+npm test            # node --test tests/*.test.mjs — 8/8 passed
+node scripts/verify-ui.mjs   # Edge via playwright-core — 63/63 passed
+```
+
+`scripts/verify-ui.mjs` expects:
+
+- the production preview server at `http://127.0.0.1:4173` with the local test parent origin in `FRAME_ANCESTORS`,
+- a build made with `VITE_WIX_PARENT_ORIGINS=http://127.0.0.1:4180` for the iframe checks,
+- Microsoft Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` (change `EDGE` in the script if yours differs).
+
+What the browser check covered:
+
+- 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: single H1, expected heading, no horizontal overflow, fonts loaded, images loaded, no hidden scroll reveals, no console/page/network errors.
+- Skip link keyboard focus, services dropdown (open, Escape, arrow keys, navigation), About navigation, direct load and refresh on service and journal URLs.
+- Service catalogue filters: all 12, 5 Available, 2 Ready · Key Pending, 5 Planned.
+- Mobile drawer: focus moves inside, scroll locks, 12 service links, Escape restores scroll/focus, link navigation closes it.
+- Contact: client validation blocks empty submit with no API call; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
+- Server: CSP headers, no `X-Frame-Options`, SPA fallback, 404 for missing assets, API validation, content-type rejection, health status.
+- Local cross-origin iframe harness: CSP framing allowed for the exact origin; fonts, images, no overflow; height messages with exact origin; iframe resized to content so no nested scrollbar; navigation works without moving the parent URL; height updates after route change; 390px iframe resize; direct route + refresh; contact form submission inside the iframe.
+- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. Browser screenshots are not a substitute for live Wix verification.
+
+### What was not verified
+
+- **Actual embedding inside a Wix Harmony / Wix Editor page.** No editor access in this environment.
+- **Live deployed HTTPS URL or hosting.** No deployment credentials/host was provided; no public URL exists yet.
+- **Brevo delivery.** Credentials are not configured. The stored-lead path and skipped email status were verified; live email sending was tested only against a mocked transport in unit tests.
+- **Legal copy.** Privacy and Terms remain drafts for owner/legal review.
+- **Real portfolio, testimonials or client results.** None exist in the repository, and none were invented.
+
+---
+
+## 7. Project structure
+
+```text
+editorial/
+  src/
+    components/    Masthead, Footer, ClosingFeature, EnquiryForm, Reveal, icons, status pills
+    content/       site.json, services.json, resources.json + typed helpers
+    lib/           contact client, iframe height messaging, SEO metadata, error boundary
+    pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
+    styles/        tokens.css + global.css (layout, components, responsive, container queries)
+  server/          index.mjs (static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
+  shared/          lead-validation.mjs + typings
+  public/          brand logos/icons, _headers, _redirects, robots.txt, sitemap.xml, manifest
+  tests/           contact.test.mjs (Node test runner)
+  scripts/         verify-ui.mjs
+  .env.example
+```
+
+Brand source assets remain in `../brand-assets/`; the app uses copies in `public/brand/`.
