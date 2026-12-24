@@ -1,0 +1,11 @@
+{
+  "name": "brandzy-wix-native-kit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Content, CMS schema, design tokens and Velo code for the native Wix rebuild of Brandzy. Not deployed.",
+  "scripts": {
+    "test": "node --test tests/lead-validation.test.mjs tests/content-integrity.test.mjs",
+    "export:csv": "python scripts/export-csv.py"
+  }
+}

@@ -1,0 +1,111 @@
+/* Brandzy design tokens — native Wix theme reference.
+ * Source palette (authoritative):
+ *   Dark Void #0C0C0C · Dark Maroon #390007 · Maui Mist #F0F4F5 · Shining Knight #9BA0AB
+ * Use these values in Wix theme settings first. Custom CSS is only for
+ * details the editor cannot express, and is provided as reference only.
+ */
+:root {
+  color-scheme: dark;
+
+  /* ── Core brand palette ─────────────────────────────────────────────── */
+  --bz-dark-void: #0C0C0C;
+  --bz-dark-maroon: #390007;
+  --bz-maui-mist: #F0F4F5;
+  --bz-shining-knight: #9BA0AB;
+
+  /* ── Derived surfaces (from the four core colours only) ─────────────── */
+  --bz-surface-raised: #161617; /* Dark Void + 7% Shining Knight */
+  --bz-surface-muted: #202122;  /* Dark Void + 14% Shining Knight */
+  --bz-surface-maroon-hover: #4B181F; /* Dark Maroon + 10% Maui Mist */
+  --bz-surface-maroon-deep: #2E0308;  /* Dark Maroon + 25% Dark Void */
+  --bz-surface-light-muted: #EBEFF1;  /* Maui Mist + 6% Shining Knight */
+
+  /* ── Text colours (contrast-checked, see design system doc) ─────────── */
+  --bz-text-on-dark: #F0F4F5;            /* Maui Mist on Dark Void: 17.66:1 */
+  --bz-text-on-dark-muted: #9BA0AB;      /* Shining Knight on Dark Void: 7.46:1 */
+  --bz-text-on-maroon: #F0F4F5;          /* Maui Mist on Dark Maroon: 16.11:1 */
+  --bz-text-on-maroon-muted: #9BA0AB;    /* Shining Knight on Dark Maroon: 6.81:1 */
+  --bz-text-on-light: #0C0C0C;           /* Dark Void on Maui Mist: 17.66:1 */
+  --bz-text-on-light-strong: #390007;    /* Dark Maroon on Maui Mist: 16.11:1 */
+  --bz-text-on-light-muted: rgba(12, 12, 12, 0.76); /* #434444 over Maui Mist: 8.82:1 */
+
+  /* ── Borders and dividers (decorative, not for text) ────────────────── */
+  --bz-border-dark: rgba(155, 160, 171, 0.28);
+  --bz-border-dark-strong: rgba(155, 160, 171, 0.48);
+  --bz-border-light: rgba(12, 12, 12, 0.14);
+  --bz-border-maroon: rgba(240, 244, 245, 0.22);
+  --bz-focus-on-dark: #F0F4F5;
+  --bz-focus-on-light: #390007;
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  --bz-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --bz-font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --bz-size-display-xl: clamp(3rem, 6.2vw, 5.25rem);   /* 48 → 84px */
+  --bz-size-display-lg: clamp(2.5rem, 4.8vw, 4rem);    /* 40 → 64px */
+  --bz-size-h2: clamp(2rem, 4vw, 3.25rem);             /* 32 → 52px */
+  --bz-size-h3: clamp(1.375rem, 2.2vw, 1.75rem);       /* 22 → 28px */
+  --bz-size-h4: 1.25rem;                               /* 20px */
+  --bz-size-lead: clamp(1.0625rem, 1.5vw, 1.25rem);    /* 17 → 20px */
+  --bz-size-body: 1rem;                                /* 16px */
+  --bz-size-small: 0.875rem;                           /* 14px */
+  --bz-size-eyebrow: 0.75rem;                          /* 12px */
+  --bz-leading-display: 1.04;
+  --bz-leading-heading: 1.14;
+  --bz-leading-body: 1.65;
+  --bz-tracking-display: -0.02em;
+  --bz-tracking-eyebrow: 0.16em;
+
+  /* ── Spacing scale (4px base) ───────────────────────────────────────── */
+  --bz-space-1: 4px;
+  --bz-space-2: 8px;
+  --bz-space-3: 12px;
+  --bz-space-4: 16px;
+  --bz-space-5: 24px;
+  --bz-space-6: 32px;
+  --bz-space-7: 48px;
+  --bz-space-8: 64px;
+  --bz-space-9: 80px;
+  --bz-space-10: 96px;
+  --bz-space-11: 128px;
+  --bz-space-12: 160px;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --bz-container: 1240px;
+  --bz-container-wide: 1360px;
+  --bz-section-y: clamp(80px, 10vw, 160px);
+  --bz-gutter: clamp(20px, 5vw, 64px);
+  --bz-measure: 68ch;
+
+  /* ── Radii ──────────────────────────────────────────────────────────── */
+  --bz-radius-sm: 4px;
+  --bz-radius-md: 8px;
+  --bz-radius-lg: 16px;
+  --bz-radius-xl: 24px;
+  --bz-radius-pill: 999px;
+
+  /* ── Shadows (restrained) ───────────────────────────────────────────── */
+  --bz-shadow-card: 0 18px 40px rgba(12, 12, 12, 0.28);
+  --bz-shadow-raised: 0 24px 64px rgba(12, 12, 12, 0.42);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --bz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bz-duration-fast: 180ms;
+  --bz-duration-base: 280ms;
+  --bz-duration-reveal: 650ms;
+
+  /* ── Breakpoints (reference; Wix uses its own breakpoint controls) ──── */
+  --bz-bp-mobile: 390px;
+  --bz-bp-mobile-wide: 640px;
+  --bz-bp-tablet: 1024px;
+  --bz-bp-desktop: 1440px;
+  --bz-bp-wide: 1920px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bz-duration-fast: 1ms;
+    --bz-duration-base: 1ms;
+    --bz-duration-reveal: 1ms;
+  }
+}

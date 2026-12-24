@@ -1,0 +1,397 @@
+{
+  "site": {
+    "name": "Brandzy",
+    "tagline": "Building Brands",
+    "descriptor": "Digital marketing studio",
+    "domain": "https://brandzy.ai",
+    "locale": "en",
+    "palette": {
+      "darkVoid": "#0C0C0C",
+      "darkMaroon": "#390007",
+      "mauiMist": "#F0F4F5",
+      "shiningKnight": "#9BA0AB"
+    },
+    "fonts": {
+      "display": "Cormorant Garamond",
+      "body": "Manrope"
+    }
+  },
+  "navigation": {
+    "primary": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/about" },
+      { "label": "Services", "href": "/services", "children": "all-services" },
+      { "label": "Our Work", "href": "/our-work" },
+      { "label": "Resources", "href": "/resources" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "cta": { "label": "Let's Talk", "href": "/contact" },
+    "serviceMenuGroups": [
+      {
+        "label": "Core services",
+        "slugs": [
+          "search-engine-optimization",
+          "content-marketing",
+          "social-media-marketing",
+          "analytics-and-reporting",
+          "search-engine-marketing",
+          "email-marketing",
+          "video-marketing",
+          "affiliate-marketing"
+        ]
+      },
+      {
+        "label": "Brand and growth",
+        "slugs": [
+          "branding-and-creative-design",
+          "website-design-and-development",
+          "performance-marketing",
+          "influencer-marketing"
+        ]
+      }
+    ],
+    "menuFooterLink": { "label": "View all 12 services", "href": "/services" }
+  },
+  "homepage": {
+    "seo": {
+      "title": "Brandzy — Digital Marketing Studio",
+      "description": "Brandzy is a digital marketing studio. We bring strategy, creativity and digital expertise together to help brands build meaningful connections and grow."
+    },
+    "hero": {
+      "eyebrow": "Digital marketing studio",
+      "headline": "Your brand deserves to be seen.",
+      "headlineEmphasis": "seen.",
+      "supporting": "We bring strategy, creativity and digital expertise together to help brands build meaningful connections and grow.",
+      "primaryCta": { "label": "Let's Talk", "href": "/contact" },
+      "secondaryCta": { "label": "Explore Services", "href": "/services" },
+      "logo": "brandzy-logo-header.png",
+      "logoAlt": "Brandzy — Building Brands",
+      "panel": {
+        "eyebrow": "How we help",
+        "items": [
+          { "num": "01", "title": "Strategy", "text": "A clear plan tied to your business goals." },
+          { "num": "02", "title": "Creativity", "text": "Ideas and design with a purpose." },
+          { "num": "03", "title": "Digital", "text": "Channels built to be found and measured." }
+        ],
+        "caption": "One studio. Strategy, creative and digital delivery."
+      }
+    },
+    "capabilityStrip": [
+      "Search Engine Optimization",
+      "Content Marketing",
+      "Branding and Creative Design",
+      "Website Design and Development",
+      "Social Media Marketing",
+      "Analytics and Reporting"
+    ],
+    "intro": {
+      "eyebrow": "The studio",
+      "title": "A marketing studio for brands that want to be found, understood and remembered.",
+      "body": [
+        "Brandzy combines creative execution, strategic planning and digital marketing expertise to help businesses strengthen their online presence.",
+        "We work with businesses, startups, e-commerce brands and organisations. Every engagement starts with your goals, your customers and an honest look at what is working today.",
+        "From search and content to brand design and websites, we focus on work that serves a clear purpose and can be measured."
+      ],
+      "asideTitle": "Who we work with",
+      "aside": [
+        "Businesses that need a clearer digital presence",
+        "Startups preparing to launch or grow",
+        "E-commerce brands that want stronger acquisition and retention",
+        "Organisations that need dependable marketing delivery"
+      ]
+    },
+    "servicesOverview": {
+      "eyebrow": "Services",
+      "title": "Twelve services. One joined-up studio.",
+      "body": "Start with one service or combine several. We scope each engagement around your goals and your current resources.",
+      "featuredSlugs": [
+        "search-engine-optimization",
+        "branding-and-creative-design",
+        "website-design-and-development",
+        "content-marketing"
+      ],
+      "compactTitle": "The full service catalogue",
+      "statusLegend": "Available — delivering now · Ready · Key Pending — ready to plan, access pending · Planned — not yet delivered"
+    },
+    "why": {
+      "eyebrow": "Why Brandzy",
+      "title": "Strategy first. Craft throughout. Honest at every step.",
+      "body": "We keep the work clear, purposeful and connected to your business goals. No inflated promises, no work for the sake of appearing busy.",
+      "items": [
+        {
+          "num": "01",
+          "title": "Strategy before execution",
+          "text": "We agree the goals, audience and priorities before we produce work. That keeps every deliverable pointed at the same outcome."
+        },
+        {
+          "num": "02",
+          "title": "Creative with a clear purpose",
+          "text": "Design and copy are made to explain, persuade and work within your brand system, not to decorate for its own sake."
+        },
+        {
+          "num": "03",
+          "title": "Evidence-informed decisions",
+          "text": "We use the data you have, state its limits and improve tracking where it is missing. Recommendations come with reasons."
+        },
+        {
+          "num": "04",
+          "title": "Consistent communication",
+          "text": "You know what is happening, what is next and what we need from you. Reviews happen on a predictable rhythm."
+        },
+        {
+          "num": "05",
+          "title": "Measurable objectives",
+          "text": "We define what progress looks like before work starts and report against it in plain language."
+        },
+        {
+          "num": "06",
+          "title": "Aligned with your business",
+          "text": "Marketing is planned around your capacity, margins and priorities, so the work is practical to deliver and sustain."
+        }
+      ]
+    },
+    "work": {
+      "eyebrow": "Our work",
+      "title": "Work we can stand behind, shown only with permission.",
+      "body": "We publish client projects only when the details are verified and the client has approved them. Our portfolio is being prepared.",
+      "emptyStateTitle": "The first case studies are on their way.",
+      "emptyStateBody": "We would rather show nothing than show invented clients or results. In the meantime, tell us about your sector and goals, and we will share relevant examples from our work in conversation.",
+      "emptyStateCta": { "label": "Start a conversation", "href": "/contact" },
+      "caseStudyFields": [
+        { "label": "Client or industry", "note": "Named only with permission" },
+        { "label": "Challenge", "note": "What the business needed to change" },
+        { "label": "Approach", "note": "What we planned and did" },
+        { "label": "Deliverables", "note": "What was actually produced" },
+        { "label": "Outcomes", "note": "Reported only when verified" }
+      ]
+    },
+    "process": {
+      "eyebrow": "Our process",
+      "title": "Five clear steps from first conversation to lasting improvement.",
+      "steps": [
+        { "num": "01", "title": "Discover", "text": "We listen, review your business and look at what is working now." },
+        { "num": "02", "title": "Plan", "text": "We agree the goals, budget, priorities and how we will measure progress." },
+        { "num": "03", "title": "Create", "text": "We produce the strategy, design, content and campaigns for your approval." },
+        { "num": "04", "title": "Launch", "text": "We publish, connect and check everything on the channels that matter." },
+        { "num": "05", "title": "Improve", "text": "We review results, share what we learned and refine the next round." }
+      ]
+    },
+    "testimonials": {
+      "enabled": false,
+      "note": "No testimonials are published. The Testimonials CMS collection is ready for real, approved quotes only."
+    },
+    "contact": {
+      "eyebrow": "Start a conversation",
+      "title": "Tell us what you want your brand to achieve.",
+      "body": "Share a little about your business, your goals and what kind of help you are looking for. We will reply with a clear next step, not a sales script.",
+      "points": [
+        "A reply from a real person, usually within two working days",
+        "A short conversation to understand your goals and scope",
+        "A clear proposal with deliverables, timeline and fees"
+      ],
+      "formTitle": "Start an enquiry",
+      "formNote": "Fields marked * are required."
+    }
+  },
+  "pages": {
+    "about": {
+      "seo": {
+        "title": "About Brandzy — Digital Marketing Studio",
+        "description": "Brandzy is a digital marketing studio bringing strategy, creative execution and digital expertise together for businesses, startups, e-commerce brands and organisations."
+      },
+      "eyebrow": "About Brandzy",
+      "title": "A studio built around clear thinking and good craft.",
+      "intro": "Brandzy is a professional digital marketing studio. We help businesses strengthen their online presence through thoughtful strategy, creative work and dependable digital delivery.",
+      "sections": [
+        {
+          "title": "What we do",
+          "body": [
+            "We plan and deliver search, content, social, branding, websites, analytics and paid growth. Some clients need one focused service. Others need a partner to join the dots across several channels.",
+            "We bring creative execution, strategic planning and digital marketing expertise together. That means ideas are not left as presentations, and execution is not disconnected from the plan."
+          ]
+        },
+        {
+          "title": "Who we serve",
+          "body": [
+            "Our clients include established businesses, startups, e-commerce brands and organisations. We adapt our process to the size and pace of each team.",
+            "We look for clients who value clear communication, honest advice and work that can be measured."
+          ]
+        },
+        {
+          "title": "How we work",
+          "body": [
+            "Every engagement starts with discovery. We agree what success means, what is realistic for the budget and who is responsible for each decision.",
+            "We review work together on a regular rhythm. You get direct access to the people doing the work and a clear view of progress."
+          ]
+        }
+      ],
+      "principlesTitle": "What we believe",
+      "principles": [
+        "Give advice that serves the business, not the invoice.",
+        "Show the reasoning behind a recommendation.",
+        "Keep design and copy accessible and readable.",
+        "Say what a service can and cannot do before work starts.",
+        "Measure what matters and admit what is unknown."
+      ],
+      "cta": {
+        "title": "Let's see if we are a good fit.",
+        "body": "Tell us what you are working on and what you would like to change.",
+        "button": { "label": "Let's Talk", "href": "/contact" }
+      }
+    },
+    "services": {
+      "seo": {
+        "title": "Digital Marketing Services — Brandzy",
+        "description": "Explore Brandzy's 12 digital marketing services: SEO, content, branding, web design, analytics, social media, performance and more. Clear availability on every service."
+      },
+      "eyebrow": "Services",
+      "title": "Marketing services, scoped around your goals.",
+      "intro": "Every service below is described honestly. Available services are delivering now. Services marked Ready · Key Pending can be planned and scoped while platform access is completed. Planned services are not yet delivered.",
+      "statusLegend": [
+        { "key": "available", "label": "Available", "meaning": "Delivering now" },
+        { "key": "key_pending", "label": "Ready · Key Pending", "meaning": "Ready to plan and scope; platform access or credentials are pending" },
+        { "key": "planned", "label": "Planned", "meaning": "Not yet delivered; early scoping enquiries are welcome" }
+      ],
+      "cta": {
+        "title": "Not sure which service you need?",
+        "body": "Tell us the problem you want to solve. We will suggest a sensible starting point.",
+        "button": { "label": "Ask Brandzy", "href": "/contact" }
+      }
+    },
+    "ourWork": {
+      "seo": {
+        "title": "Our Work — Brandzy",
+        "description": "Brandzy publishes client work only when it is verified and approved. Our portfolio is being prepared; talk to us about relevant experience."
+      },
+      "eyebrow": "Our work",
+      "title": "Selected work, shown honestly.",
+      "intro": "We publish project details only with our client's permission and only when the outcomes are verified. We do not invent clients, results or numbers.",
+      "emptyState": {
+        "title": "Our portfolio is being prepared.",
+        "body": "The first case studies will appear here when they are approved for publication. In the meantime, tell us about your sector and goals. We will share relevant experience in a direct conversation.",
+        "cta": { "label": "Talk to the studio", "href": "/contact" }
+      },
+      "howWeDocumentTitle": "How every project will be presented",
+      "howWeDocumentBody": "When a case study is published, it will follow the same structure so you can judge the work fairly.",
+      "documentFields": [
+        { "label": "Project and client", "note": "Client named only with written approval" },
+        { "label": "Industry and category", "note": "The context for the work" },
+        { "label": "Challenge", "note": "The problem the business needed to solve" },
+        { "label": "Approach", "note": "What we planned and what we did" },
+        { "label": "Deliverables", "note": "The tangible work produced" },
+        { "label": "Outcomes", "note": "Verified results only, with the measurement period and source stated" },
+        { "label": "Media", "note": "Images or assets used with permission" }
+      ]
+    },
+    "resources": {
+      "seo": {
+        "title": "Resources — Brandzy",
+        "description": "Practical guides from Brandzy on search, branding and marketing strategy, written to be useful without jargon."
+      },
+      "eyebrow": "Resources",
+      "title": "Practical notes from the studio.",
+      "intro": "Short guides on search, branding and marketing planning. Written to be useful, without filler or jargon.",
+      "emptyState": "New guides are being prepared. Check back soon.",
+      "cta": {
+        "title": "Want to talk through a guide?",
+        "body": "If a topic applies to your business, tell us and we can discuss what it means for you.",
+        "button": { "label": "Contact the studio", "href": "/contact" }
+      }
+    },
+    "contact": {
+      "seo": {
+        "title": "Contact Brandzy — Let's Talk",
+        "description": "Start a conversation with Brandzy about your website, brand, search, content or marketing goals. Send an enquiry and we will reply with a clear next step."
+      },
+      "eyebrow": "Contact",
+      "title": "Let's talk about your brand.",
+      "intro": "Tell us what you are working on and what you would like help with. We will reply with a clear next step.",
+      "responseNote": "We usually reply within two working days.",
+      "form": {
+        "title": "Send an enquiry",
+        "note": "Fields marked * are required.",
+        "fields": {
+          "name": { "label": "Your name", "placeholder": "Full name", "required": true },
+          "email": { "label": "Email address", "placeholder": "you@yourcompany.com", "required": true },
+          "company": { "label": "Company or brand", "placeholder": "Your business name", "required": false },
+          "websiteUrl": { "label": "Website", "placeholder": "https://example.com", "required": false },
+          "serviceSlug": { "label": "What would you like help with?", "placeholder": "Choose a service", "required": false },
+          "message": { "label": "Tell us about your project", "placeholder": "What are you trying to achieve? What is not working today? Share any timing or budget context that helps.", "required": true },
+          "consent": { "label": "I agree that Brandzy may store and use these details to respond to my enquiry. See the Privacy Policy.", "required": true }
+        },
+        "serviceNotSureLabel": "Not sure yet",
+        "submitLabel": "Send enquiry",
+        "submittingLabel": "Sending…",
+        "successTitle": "Thank you. Your enquiry is with us.",
+        "successBody": "We will review it and reply to the email address you provided.",
+        "errorTitle": "We could not send your enquiry.",
+        "errorBody": "Please check the highlighted fields and try again. If the problem continues, wait a moment and submit the form again."
+      },
+      "whatNext": {
+        "title": "What happens next",
+        "steps": [
+          "We read your enquiry and check whether we are a good fit.",
+          "We reply with a few questions or invite you to a short call.",
+          "If the fit is right, we send a clear proposal with scope, timeline and fees."
+        ]
+      }
+    },
+    "legal": {
+      "privacy": {
+        "slug": "privacy-policy",
+        "title": "Privacy Policy",
+        "status": "draft-legal-review",
+        "seoTitle": "Privacy Policy — Brandzy",
+        "seoDescription": "How Brandzy collects and uses information submitted through this website.",
+        "body": "<p><strong>Draft notice for legal review. Do not publish until the business details and legal review are complete.</strong></p><p>This website is operated by Brandzy. This notice explains how we handle information you submit through our enquiry forms.</p><h2>Information we collect</h2><p>When you submit an enquiry, we collect the details you provide: your name, email address, company or brand name, website address, service interest and message. We also collect basic technical information needed to operate and protect the site, such as request logs and security counters.</p><h2>How we use it</h2><p>We use enquiry details to respond to your request, manage our relationship with you and keep a record of our communication. We do not sell personal information.</p><h2>Where it is stored</h2><p>Enquiry details are stored in our website content management system and may be processed by providers that host our website, email and analytics tools, under their terms.</p><h2>How long we keep it</h2><p>We keep enquiries only as long as needed to respond and maintain business records, then delete or anonymise them according to our retention practice.</p><h2>Your choices</h2><p>You can ask for access, correction or deletion of the enquiry details you provided by contacting us through the contact page.</p><h2>Contact</h2><p>For privacy questions, contact Brandzy through the contact page. Legal entity details, address and applicable jurisdiction must be added before publication.</p>"
+      },
+      "terms": {
+        "slug": "terms-of-service",
+        "title": "Terms of Service",
+        "status": "draft-legal-review",
+        "seoTitle": "Terms of Service — Brandzy",
+        "seoDescription": "Terms that apply to use of the Brandzy website and engagement of our services.",
+        "body": "<p><strong>Draft terms for legal review. Do not publish until the business details, governing law and review are complete.</strong></p><p>These terms govern use of the Brandzy website and the general basis on which we provide services.</p><h2>Use of this website</h2><p>You may use this website for lawful purposes. You must not attempt to disrupt, gain unauthorised access to or misuse any part of the site or its forms.</p><h2>Enquiries and proposals</h2><p>Submitting an enquiry does not create a binding contract. Services are provided under a separate written proposal or agreement that sets out scope, fees, timelines and responsibilities.</p><h2>Content and intellectual property</h2><p>Content on this website belongs to Brandzy unless stated otherwise. Client work, logos and brand assets are used only with permission, and ownership of project deliverables is set out in each client agreement.</p><h2>Third-party services</h2><p>Some website features and integrations rely on third-party providers. We are not responsible for changes or interruptions in those providers beyond our reasonable control.</p><h2>Liability</h2><p>This website is provided for general information. Marketing outcomes depend on many factors and no specific result is guaranteed except where a written agreement states it.</p><h2>Contact</h2><p>For questions about these terms, contact Brandzy through the contact page. Legal entity details and governing law must be added before publication.</p>"
+      }
+    }
+  },
+  "footer": {
+    "blurb": "Brandzy is a digital marketing studio. We bring strategy, creativity and digital expertise together to help brands build meaningful connections and grow.",
+    "logo": "brandzy-logo-footer.png",
+    "logoAlt": "Brandzy — Building Brands",
+    "columns": [
+      {
+        "title": "Studio",
+        "links": [
+          { "label": "Home", "href": "/" },
+          { "label": "About", "href": "/about" },
+          { "label": "Our Work", "href": "/our-work" },
+          { "label": "Resources", "href": "/resources" },
+          { "label": "Contact", "href": "/contact" }
+        ]
+      },
+      {
+        "title": "Services",
+        "links": [
+          { "label": "Search Engine Optimization", "href": "/services/search-engine-optimization" },
+          { "label": "Content Marketing", "href": "/services/content-marketing" },
+          { "label": "Branding and Creative Design", "href": "/services/branding-and-creative-design" },
+          { "label": "Website Design and Development", "href": "/services/website-design-and-development" },
+          { "label": "Analytics and Reporting", "href": "/services/analytics-and-reporting" },
+          { "label": "All services", "href": "/services" }
+        ]
+      },
+      {
+        "title": "Get in touch",
+        "links": [
+          { "label": "Start an enquiry", "href": "/contact" },
+          { "label": "Let's Talk", "href": "/contact" },
+          { "label": "Privacy Policy", "href": "/privacy-policy" },
+          { "label": "Terms of Service", "href": "/terms-of-service" }
+        ]
+      }
+    ],
+    "copyright": "© 2026 Brandzy. All rights reserved.",
+    "note": "Contact email, phone number and social links are added only after the owner verifies them."
+  }
+}
