@@ -46,6 +46,13 @@ const ROUTES = [
   { path: '/not-a-real-page', h1: 'This page missed the edition.' },
 ];
 
+const EXPECTED_CONTACT_COLUMNS = [
+  { heading: 'Inquiries', label: 'brandzy26@gmail.com', href: 'mailto:brandzy26@gmail.com', target: '', rel: '' },
+  { heading: 'Connect', label: 'Instagram', href: 'https://instagram.com', target: '_blank', rel: 'noopener noreferrer' },
+  { heading: 'Studio', label: 'WhatsApp', href: 'https://wa.me/919573749378', target: '_blank', rel: 'noopener noreferrer' },
+  { heading: 'Reach Out', label: '+91 9573749378', href: 'tel:+919573749378', target: '', rel: '' },
+];
+
 const results = [];
 function check(name, condition, detail = '') {
   const pass = Boolean(condition);
@@ -63,6 +70,22 @@ function trackPage(page, errors) {
   page.on('response', (res) => {
     if (res.status() >= 400) errors.push(`http ${res.status()}: ${res.url()}`);
   });
+}
+
+async function readContactColumns(page, selector) {
+  return page.evaluate((scopeSelector) => {
+    const scope = document.querySelector(scopeSelector);
+    return Array.from(scope?.querySelectorAll('.contact-grid__column') || []).map((column) => {
+      const link = column.querySelector('.contact-grid__link');
+      return {
+        heading: (column.querySelector('.contact-grid__heading')?.textContent || '').trim(),
+        label: (link?.textContent || '').replace(/\s+/g, ' ').trim(),
+        href: link?.getAttribute('href') || '',
+        target: link?.getAttribute('target') || '',
+        rel: link?.getAttribute('rel') || '',
+      };
+    });
+  }, selector);
 }
 
 async function inspectPage(page) {
@@ -718,10 +741,22 @@ try {
   }));
   check('Escape closes mobile drawer, restores scroll and focus', !afterEscape.open && afterEscape.overflow !== 'hidden' && afterEscape.focusOnToggle, JSON.stringify(afterEscape));
   await menuButton.click();
+  await mobilePage.waitForSelector('#mobile-menu');
+  const mobileContact = await readContactColumns(mobilePage, '#mobile-menu .contact-grid');
+  check(
+    'mobile navigation drawer shows all four contact columns with exact links',
+    JSON.stringify(mobileContact) === JSON.stringify(EXPECTED_CONTACT_COLUMNS),
+    mobileContact.map((item) => `${item.heading}=${item.label}`).join('; '),
+  );
   await mobilePage.locator('#mobile-menu a[href="/about"]').click();
   await mobilePage.waitForFunction(() => window.location.pathname === '/about');
   await mobilePage.waitForFunction(() => document.querySelector('h1')?.textContent?.includes('A studio built') && !document.getElementById('mobile-menu'));
   check('mobile drawer navigation reaches About and closes', (await mobilePage.locator('h1').innerText()).startsWith('A studio built') && (await mobilePage.locator('#mobile-menu').count()) === 0);
+  await menuButton.click();
+  await mobilePage.waitForSelector('#mobile-menu');
+  await mobilePage.locator('#mobile-menu .mobile-drawer__cta').click();
+  await mobilePage.waitForFunction(() => window.location.pathname === '/contact' && document.querySelector('h1')?.textContent?.includes("Let's talk"));
+  check('mobile Let\'s Talk CTA opens the Contact page', new URL(mobilePage.url()).pathname === '/contact' && (await mobilePage.locator('h1').innerText()).startsWith("Let's talk"), mobilePage.url());
   check('no mobile console or network errors', mobileErrors.length === 0, mobileErrors.join(' | '));
   await mobileContext.close();
 
@@ -1004,6 +1039,56 @@ try {
     if (req.method() === 'POST' && req.url().endsWith('/api/enquiry')) apiPosts += 1;
   });
   trackPage(contactPage, contactErrors);
+
+  await contactPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const footerContact = await readContactColumns(contactPage, '.site-footer .contact-grid');
+  check(
+    'footer shows the four required contact columns with exact values and link types',
+    JSON.stringify(footerContact) === JSON.stringify(EXPECTED_CONTACT_COLUMNS),
+    footerContact.map((item) => `${item.heading}=${item.label}`).join('; '),
+  );
+  check(
+    'footer contact grid keeps four columns at desktop width',
+    await contactPage.locator('.site-footer .contact-grid').evaluate((grid) => {
+      const tops = Array.from(grid.children).map((column) => Math.round(column.getBoundingClientRect().top));
+      return grid.children.length === 4 && new Set(tops).size === 1;
+    }),
+  );
+  const closingContact = await readContactColumns(contactPage, '.closing-feature .contact-grid');
+  check(
+    'homepage The Next Edition shows all four contact links',
+    JSON.stringify(closingContact) === JSON.stringify(EXPECTED_CONTACT_COLUMNS),
+    closingContact.map((item) => `${item.heading}=${item.label}`).join('; '),
+  );
+  await contactPage.locator('.nav-desktop a[href="/contact"]').click();
+  await contactPage.waitForFunction(() => window.location.pathname === '/contact' && document.querySelector('h1')?.textContent?.includes("Let's talk"));
+  check('desktop Contact navigation opens the Contact page', new URL(contactPage.url()).pathname === '/contact', contactPage.url());
+  const contactPageContact = await readContactColumns(contactPage, '.contact-direct .contact-grid');
+  check(
+    'Contact page shows all four direct contact links',
+    JSON.stringify(contactPageContact) === JSON.stringify(EXPECTED_CONTACT_COLUMNS),
+    contactPageContact.map((item) => `${item.heading}=${item.label}`).join('; '),
+  );
+  await contactPage.waitForSelector('.enquiry-delivery[data-email-status="not_configured"]');
+  const deliveryNotice = await contactPage.locator('.enquiry-delivery').evaluate((el) => ({
+    status: el.getAttribute('data-email-status') || '',
+    text: el.textContent?.replace(/\s+/g, ' ').trim() || '',
+    links: Array.from(el.querySelectorAll('a')).map((link) => link.getAttribute('href') || ''),
+  }));
+  check(
+    'enquiry form discloses that email delivery is not configured and does not claim an email was sent',
+    deliveryNotice.status === 'not_configured' &&
+      deliveryNotice.text.includes('Email delivery is not configured yet.') &&
+      /email (was|has been) sent/i.test(deliveryNotice.text) === false &&
+      deliveryNotice.links.includes('mailto:brandzy26@gmail.com') &&
+      deliveryNotice.links.includes('https://wa.me/919573749378'),
+    deliveryNotice.text.slice(0, 180),
+  );
+  await contactPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await contactPage.locator('.nav-cta').click();
+  await contactPage.waitForFunction(() => window.location.pathname === '/contact' && document.querySelector('h1')?.textContent?.includes("Let's talk"));
+  check('desktop Let\'s Talk CTA opens the Contact page', new URL(contactPage.url()).pathname === '/contact', contactPage.url());
+
   await contactPage.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
   await contactPage.waitForTimeout(950);
   await contactPage.locator('#contact-form button[type="submit"]').click();
@@ -1023,6 +1108,11 @@ try {
   await contactPage.waitForSelector('.enquiry-success');
   const successText = await contactPage.locator('.enquiry-success').innerText();
   check('valid enquiry reaches the success state', successText.includes('Thank you. Your enquiry is with us.'), successText.replace(/\s+/g, ' ').slice(0, 120));
+  check(
+    'success state keeps the email-delivery disclosure and direct contact links',
+    successText.includes('Email delivery is not configured yet.') && successText.includes('brandzy26@gmail.com') && successText.includes('WhatsApp'),
+    successText.replace(/\s+/g, ' ').slice(0, 180),
+  );
   const storeAfterFirst = JSON.parse(await fs.readFile(STORE, 'utf8'));
   check('valid enquiry is stored server-side with status new', storeAfterFirst.leads.length === 1 && storeAfterFirst.leads[0].email === 'asha@example.com' && storeAfterFirst.leads[0].status === 'new' && storeAfterFirst.leads[0].websiteUrl === 'https://raostudio.example.com/');
   check('Brevo-not-configured status is recorded honestly', storeAfterFirst.leads[0].acknowledgementStatus === 'skipped_not_configured' && storeAfterFirst.leads[0].notifyStatus === 'skipped_not_configured');

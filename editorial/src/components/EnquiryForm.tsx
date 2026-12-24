@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { site } from '../content';
 import { services } from '../content';
 import { validateEnquiry } from '../../shared/lead-validation.mjs';
-import { sendEnquiry } from '../lib/contact';
+import { CONTACT } from '../../shared/contact-config.mjs';
+import { getEmailDeliveryStatus, sendEnquiry, type EmailDeliveryStatus } from '../lib/contact';
 
 interface EnquiryFormProps {
   initialService?: string;
@@ -47,11 +48,22 @@ export function EnquiryForm({ initialService = '', source = 'contact_page', form
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<FormStatus>('idle');
   const [statusMessage, setStatusMessage] = useState('');
+  const [emailDelivery, setEmailDelivery] = useState<EmailDeliveryStatus>('checking');
   const startedAtRef = useRef(Date.now());
 
   useEffect(() => {
     setValues((current) => ({ ...current, serviceSlug: validInitialService }));
   }, [validInitialService]);
+
+  useEffect(() => {
+    let active = true;
+    void getEmailDeliveryStatus().then((next) => {
+      if (active) setEmailDelivery(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const setField = <K extends keyof FormValues>(field: K, value: FormValues[K]) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -131,12 +143,35 @@ export function EnquiryForm({ initialService = '', source = 'contact_page', form
     }
   };
 
+  const delivery = copy.delivery;
+  const resolvedDelivery: Exclude<EmailDeliveryStatus, 'checking'> =
+    emailDelivery === 'checking' ? 'unknown' : emailDelivery;
+  const deliveryCopy =
+    resolvedDelivery === 'not_configured'
+      ? { title: delivery.notConfiguredTitle, body: delivery.notConfiguredBody }
+      : resolvedDelivery === 'configured'
+        ? { title: delivery.configuredTitle, body: delivery.configuredBody }
+        : { title: delivery.unknownTitle, body: delivery.unknownBody };
+  const deliveryNotice = (
+    <div className="enquiry-delivery" data-email-status={resolvedDelivery}>
+      <p>
+        <strong>{deliveryCopy.title}</strong> {deliveryCopy.body}{' '}
+        <a href={CONTACT.email.href}>{CONTACT.email.label}</a> or{' '}
+        <a href={CONTACT.whatsapp.href} target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        .
+      </p>
+    </div>
+  );
+
   if (status === 'success' || status === 'duplicate') {
     return (
       <div className="enquiry-success" role="status">
         <p className="kicker">Enquiry received</p>
         <h3>{status === 'duplicate' ? 'We already have your enquiry.' : copy.successTitle}</h3>
         <p>{statusMessage || copy.successBody}</p>
+        {deliveryNotice}
         <button type="button" className="btn btn--blue" onClick={resetForm}>
           Send another enquiry
         </button>
@@ -155,6 +190,8 @@ export function EnquiryForm({ initialService = '', source = 'contact_page', form
         </div>
         <p className="enquiry-form__note">{copy.note}</p>
       </div>
+
+      {deliveryNotice}
 
       <div className="form-grid">
         <div className="field">

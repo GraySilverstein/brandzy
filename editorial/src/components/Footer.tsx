@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { issue, services, site } from '../content';
+import { ContactGrid } from './ContactGrid';
 
 export function Footer() {
   const footer = site.footer;
@@ -42,6 +43,10 @@ export function Footer() {
             </div>
           </dl>
         </div>
+
+        <section className="footer__contact" aria-label="Brandzy contact details">
+          <ContactGrid variant="footer" />
+        </section>
 
         <div className="footer__top">
           <div className="footer__brand">

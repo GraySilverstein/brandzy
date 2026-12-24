@@ -15,6 +15,7 @@ import {
   RATE_WINDOW_MS,
 } from '../shared/lead-validation.mjs';
 import { createContactService, getBrevoConfig } from '../server/contact-service.mjs';
+import { CONTACT, CONTACT_COLUMNS } from '../shared/contact-config.mjs';
 
 const validPayload = {
   name: '  Asha   Rao ',
@@ -190,6 +191,80 @@ test('sends Brevo notifications when configured and keeps the lead when email fa
     assert.equal(failedData.leads[0].acknowledgementStatus, 'failed');
     assert.equal(failedData.leads[0].status, 'new');
   });
+});
+
+test('central contact config preserves exact details, four footer columns and link schemes', () => {
+  assert.equal(CONTACT.email.label, 'brandzy26@gmail.com');
+  assert.equal(CONTACT.email.href, 'mailto:brandzy26@gmail.com');
+  assert.equal(CONTACT.phone.label, '+91 9573749378');
+  assert.equal(CONTACT.phone.href, 'tel:+919573749378');
+  assert.equal(CONTACT.whatsapp.label, 'WhatsApp');
+  assert.equal(CONTACT.whatsapp.href, 'https://wa.me/919573749378');
+  assert.equal(CONTACT.instagram.label, 'Instagram');
+  assert.equal(CONTACT.instagram.href, 'https://instagram.com');
+  assert.equal(CONTACT.instagram.profileVerified, false);
+  assert.equal(CONTACT.email.external, false);
+  assert.equal(CONTACT.phone.external, false);
+  assert.equal(CONTACT.instagram.external, true);
+  assert.equal(CONTACT.whatsapp.external, true);
+  assert.deepEqual(
+    CONTACT_COLUMNS.map(({ heading, label, href }) => ({ heading, label, href })),
+    [
+      { heading: 'Inquiries', label: 'brandzy26@gmail.com', href: 'mailto:brandzy26@gmail.com' },
+      { heading: 'Connect', label: 'Instagram', href: 'https://instagram.com' },
+      { heading: 'Studio', label: 'WhatsApp', href: 'https://wa.me/919573749378' },
+      { heading: 'Reach Out', label: '+91 9573749378', href: 'tel:+919573749378' },
+    ],
+  );
+});
+
+test('editorial source has no conflicting email, phone, WhatsApp or Instagram destinations', async () => {
+  const roots = ['src', 'shared', 'server'];
+  const allowedExtensions = new Set(['.ts', '.tsx', '.mjs', '.json', '.html']);
+  const sourceFiles = [];
+
+  async function collect(dir) {
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) await collect(full);
+      else if (allowedExtensions.has(path.extname(entry.name))) sourceFiles.push(full);
+    }
+  }
+
+  for (const root of roots) await collect(path.resolve(process.cwd(), root));
+  const entries = await Promise.all(
+    sourceFiles.map(async (file) => ({ file, text: await fs.readFile(file, 'utf8') })),
+  );
+  const combined = entries.map((entry) => entry.text).join('\n');
+
+  const emails = new Set(
+    Array.from(combined.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g), (match) => match[0].toLowerCase()),
+  );
+  emails.delete('you@yourcompany.com'); // form placeholder, not a contact destination
+  assert.deepEqual([...emails], ['brandzy26@gmail.com']);
+
+  const resolvePhoneToken = (value) => value.replace(/\$\{PHONE_E164\}/g, '919573749378');
+  const whatsappLinks = Array.from(
+    combined.matchAll(/https:\/\/wa\.me\/[A-Za-z0-9_${}]+/g),
+    (match) => resolvePhoneToken(match[0]),
+  );
+  assert.deepEqual([...new Set(whatsappLinks)], ['https://wa.me/919573749378']);
+  const phoneLinks = Array.from(
+    combined.matchAll(/tel:\+?[A-Za-z0-9_${}]+/g),
+    (match) => resolvePhoneToken(match[0]),
+  );
+  assert.deepEqual([...new Set(phoneLinks)], ['tel:+919573749378']);
+
+  const instagramCode = entries
+    .flatMap((entry) => entry.text.split('\n'))
+    .filter((line) => line.includes('instagram.com') && !line.trim().startsWith('//'));
+  const instagramLinks = Array.from(instagramCode.join('\n').matchAll(/https:\/\/[^\s'"`)]*instagram\.com[^\s'"`)]*/g), (match) => match[0]);
+  assert.deepEqual([...new Set(instagramLinks)], ['https://instagram.com']);
+
+  for (const stale of ['contact@brandzy.com', 'contact@brandzy.ai', 'brandzyoff', 'brandzycreatives']) {
+    assert.equal(combined.toLowerCase().includes(stale), false, `stale or unverified contact value present: ${stale}`);
+  }
 });
 
 test('Brevo config is only enabled when an API key exists', () => {

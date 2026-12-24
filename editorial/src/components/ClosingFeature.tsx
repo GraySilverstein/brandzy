@@ -4,6 +4,7 @@ import { usePointerGlow } from '../lib/pointerGlow';
 import { Reveal } from './Reveal';
 import { ArrowUpRight } from './Icons';
 import { ContourLines } from './ContourLines';
+import { ContactGrid } from './ContactGrid';
 
 interface ClosingFeatureProps {
   kicker?: string;
@@ -52,6 +53,9 @@ export function ClosingFeature({
             </Link>
           </Reveal>
         </div>
+        <Reveal className="closing-feature__contact" delay={0.18}>
+          <ContactGrid variant="closing" />
+        </Reveal>
         <div className="closing-feature__footer" aria-hidden="true">
           <span>Strategy</span>
           <span>Creativity</span>

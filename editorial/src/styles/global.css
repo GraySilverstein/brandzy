@@ -1007,6 +1007,44 @@ main:focus {
   height: 14px;
 }
 
+.mobile-drawer__contact {
+  padding: 16px 0 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-grid.contact-grid--mobile {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 16px;
+  margin-top: 12px;
+}
+
+.contact-grid.contact-grid--mobile .contact-grid__column {
+  padding: 0 0 0 14px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+
+.contact-grid.contact-grid--mobile .contact-grid__column:nth-child(odd) {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.contact-grid.contact-grid--mobile .contact-grid__heading {
+  margin-bottom: 5px;
+  font-size: 8.5px;
+}
+
+.contact-grid.contact-grid--mobile .contact-grid__link {
+  gap: 5px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.contact-grid.contact-grid--mobile .contact-grid__arrow {
+  width: 12px;
+  height: 12px;
+}
+
 .mobile-drawer__cta {
   align-self: flex-start;
 }
@@ -2186,6 +2224,201 @@ main:focus {
   font-size: clamp(1.8rem, 3.6vw, 3rem);
   line-height: 1;
   letter-spacing: 0;
+}
+
+/* ── Contact directory (footer, Contact page, closing feature, mobile) ────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.contact-grid__column {
+  min-width: 0;
+  padding-inline: clamp(16px, 2.2vw, 28px);
+  border-left: 1px solid var(--line);
+}
+
+.contact-grid__column:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.contact-grid__column:last-child {
+  padding-right: 0;
+}
+
+.contact-grid__heading {
+  margin: 0 0 11px;
+  color: var(--text-dim);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-grid__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  color: var(--text);
+  font-size: clamp(0.92rem, 1.45vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.contact-grid__link:hover {
+  color: var(--cyan);
+  border-color: var(--blue);
+}
+
+.contact-grid__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  color: var(--cyan);
+}
+
+.contact-grid__arrow {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  opacity: 0.58;
+  transition:
+    transform var(--duration-base) var(--ease-editorial),
+    opacity var(--duration-fast) ease;
+}
+
+.contact-grid__link:hover .contact-grid__arrow,
+.contact-grid__link:focus-visible .contact-grid__arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+.contact-grid--panel {
+  padding-top: clamp(20px, 2.6vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.contact-direct {
+  position: relative;
+  padding-block: clamp(36px, 4.8vw, 64px);
+  background: var(--bg);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  --focus: var(--text);
+}
+
+.contact-direct__head {
+  max-width: 760px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.contact-direct__head h2 {
+  margin-top: 12px;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.contact-direct__head > p:last-child {
+  max-width: 56ch;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.closing-feature__contact {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(34px, 4.5vw, 54px);
+  padding-top: clamp(22px, 3vw, 32px);
+  border-top: 1px solid rgba(245, 245, 245, 0.32);
+}
+
+.contact-grid--closing .contact-grid__column {
+  border-color: rgba(245, 245, 245, 0.32);
+}
+
+.contact-grid--closing .contact-grid__heading {
+  color: rgba(245, 245, 245, 0.74);
+}
+
+.contact-grid--closing .contact-grid__link {
+  color: var(--text);
+}
+
+.contact-grid--closing .contact-grid__link:hover,
+.contact-grid--closing .contact-grid__link:focus-visible {
+  color: var(--bg);
+  border-color: var(--bg);
+}
+
+.footer__contact {
+  padding-block: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .contact-grid:not(.contact-grid--mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column {
+    padding-inline: 20px;
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column:nth-child(n + 3) {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-grid--closing .contact-grid__column:nth-child(n + 3) {
+    border-top-color: rgba(245, 245, 245, 0.32);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-grid:not(.contact-grid--mobile) {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column {
+    padding: 16px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contact-grid:not(.contact-grid--mobile) .contact-grid__column:last-child {
+    padding-bottom: 0;
+  }
+
+  .contact-grid--closing .contact-grid__column {
+    border-top-color: rgba(245, 245, 245, 0.32);
+  }
 }
 
 /* ── The Colophon (footer) ────────────────────────────────────────────────── */
@@ -3997,6 +4230,39 @@ main:focus {
   color: var(--text-dim);
   font-size: 10px;
   line-height: 1.5;
+}
+
+.enquiry-delivery {
+  padding: 12px 14px;
+  border-left: 2px solid var(--blue);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.enquiry-delivery p {
+  margin: 0;
+}
+
+.enquiry-delivery strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.enquiry-delivery a {
+  color: var(--text);
+  text-decoration-color: var(--blue);
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.enquiry-delivery a:hover {
+  color: var(--cyan);
+}
+
+.enquiry-success .enquiry-delivery {
+  margin-top: 2px;
 }
 
 .form-grid {

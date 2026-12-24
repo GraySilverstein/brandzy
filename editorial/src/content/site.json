@@ -405,6 +405,11 @@
       "title": "Let's talk about your brand.",
       "intro": "Tell us what you are working on and what you would like help with. We will reply with a clear next step.",
       "responseNote": "We usually reply within two working days.",
+      "direct": {
+        "kicker": "Direct lines",
+        "title": "Reach the studio directly.",
+        "body": "Prefer email, a call or WhatsApp? Use the confirmed studio details below. The enquiry form remains the quickest way to share project details."
+      },
       "form": {
         "title": "Send an enquiry",
         "note": "Fields marked * are required.",
@@ -446,11 +451,19 @@
         },
         "serviceNotSureLabel": "Not sure yet",
         "submitLabel": "Send enquiry",
-        "submittingLabel": "Sending…",
+        "submittingLabel": "Submitting…",
         "successTitle": "Thank you. Your enquiry is with us.",
-        "successBody": "We will review it and reply to the email address you provided.",
-        "errorTitle": "We could not send your enquiry.",
-        "errorBody": "Please check the highlighted fields and try again. If the problem continues, wait a moment and submit the form again."
+        "successBody": "Your enquiry is saved. We review it and reply to the email address you provided.",
+        "errorTitle": "We could not submit your enquiry.",
+        "errorBody": "Please check the highlighted fields and try again. If the problem continues, wait a moment and submit the form again.",
+        "delivery": {
+          "notConfiguredTitle": "Email delivery is not configured yet.",
+          "notConfiguredBody": "Your enquiry is saved to the studio's enquiry store for manual review. For a direct reply, use email or WhatsApp:",
+          "unknownTitle": "Email delivery status is not confirmed.",
+          "unknownBody": "Your enquiry is saved for manual review when the form is submitted. For a direct reply, use email or WhatsApp:",
+          "configuredTitle": "Enquiry saved.",
+          "configuredBody": "We reply by email. No automatic email was sent to you. For a direct reply, use email or WhatsApp:"
+        }
       },
       "whatNext": {
         "title": "What happens next",
@@ -533,6 +546,6 @@
       }
     ],
     "copyright": "© 2026 Brandzy. All rights reserved.",
-    "note": "Contact email, phone number and social links are added only after the owner verifies them."
+    "note": "Official contact details are maintained in one central contact configuration."
   }
 }

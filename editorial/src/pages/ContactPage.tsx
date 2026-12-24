@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 
 import { site } from '../content';
 import { usePageMeta } from '../lib/seo';
+import { ContactGrid } from '../components/ContactGrid';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { PageIntro } from '../components/PageIntro';
 
@@ -27,6 +28,17 @@ export default function ContactPage() {
           <span>Issue 01 / Contact</span>
         </div>
       </PageIntro>
+
+      <section className="contact-direct" aria-labelledby="contact-direct-title">
+        <div className="container">
+          <div className="contact-direct__head">
+            <p className="kicker">{copy.direct.kicker}</p>
+            <h2 id="contact-direct-title">{copy.direct.title}</h2>
+            <p>{copy.direct.body}</p>
+          </div>
+          <ContactGrid variant="panel" />
+        </div>
+      </section>
 
       <section className="section section--raised contact-main" aria-labelledby="contact-form-title">
         <div className="container contact-main__grid">

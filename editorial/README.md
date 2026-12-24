@@ -12,12 +12,15 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
 - Self-hosted Manrope variable font. No external font, image or script requests.
 - No browser storage, cookies, Wix SDK or top-level-window assumptions.
 - Routes:
-  - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, The Next Edition (blue closing contact feature), The Colophon (magazine footer).
+  - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, The Next Edition (blue closing contact feature with four contact links), The Colophon (magazine footer with four-column contact band).
   - `/about`, `/services`, `/our-work`, `/resources`, `/resources/:slug`, `/contact`.
   - `/services/:slug` — editorial detail page for all 12 services with honest status labels, deliverables, process, limits and an inline enquiry form.
   - `/privacy-policy`, `/terms-of-service` — draft legal pages marked `noindex`.
   - catch-all 404 page.
 - Canonical service registry: `shared/service-registry.mjs` is the single source of truth for service IDs, order (01–12), display names, routes, availability labels, summaries and accents. The services mega-menu (two balanced columns, 01–06 and 07–12), homepage The Index, Services overview, footer service links, mobile drawer, related-service cards, sitemap order, enquiry form options and server validation all derive from this registry. Long-form detail copy lives in `src/content/services.json`, keyed by stable service ID. Existing service URLs are unchanged.
+- Central contact configuration: `shared/contact-config.mjs` is the single source for email `brandzy26@gmail.com`, phone `+91 9573749378`, WhatsApp `https://wa.me/919573749378`, Instagram and the four footer columns **INQUIRIES / CONNECT / STUDIO / REACH OUT**. The footer, Contact page, The Next Edition, mobile drawer and enquiry form disclosure all use `ContactGrid` / this config.
+- The footer keeps its brand and navigation columns and adds the four-column contact band with editorial dividers and spacing.
+- The enquiry form reads `/api/health` and discloses when email delivery is not configured. It never claims an email was sent; without Brevo credentials it states that enquiries are stored for manual review and provides direct email and WhatsApp links.
 - All 12 service statuses are preserved:
   - Available: SEO, Analytics and Reporting, Content Marketing, Branding and Creative Design, Website Design and Development.
   - Ready · Key Pending: Social Media Marketing, Performance Marketing.
@@ -240,8 +243,8 @@ Minimum manual action to finish:
 
 ```bash
 npm run build       # tsc --noEmit + vite build — passed
-npm test            # node --test tests/*.test.mjs — 11/11 passed
-node scripts/verify-ui.mjs   # Edge via playwright-core — 89/89 passed
+npm test            # node --test tests/*.test.mjs — 13/13 passed
+node scripts/verify-ui.mjs   # Edge via playwright-core — 99/99 passed
 ```
 
 `scripts/verify-ui.mjs` expects:
@@ -261,8 +264,9 @@ What the browser check covered:
 - Canonical service order: registry has 12 unique IDs, numbers and routes; numbers run 01–12 with no gaps or duplicates; names, statuses and descriptions match the canonical list. All 12 service URLs resolve directly with the correct name, number, status and metadata. All 12 mega-menu links open the matching service page. The two mega-menu columns (01–06 and 07–12) have identical label, link, divider and status conventions and a shared fixed status column. Homepage The Index, Services overview, footer service links and the mobile drawer follow the same registry order.
 - Skip link keyboard focus, services dropdown (open, Escape, arrow keys, canonical two-column order, navigation), About navigation, direct load and refresh on service and journal URLs.
 - Service catalogue filters: all 12, 5 Available, 2 Ready · Key Pending, 5 Planned.
-- Mobile drawer: focus moves inside, scroll locks, 12 service links in canonical order, Escape restores scroll/focus, link navigation closes it.
-- Contact: client validation blocks empty submit with no API call; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
+- Mobile drawer: focus moves inside, scroll locks, 12 service links in canonical order, four contact links in exact order, Escape restores scroll/focus, link navigation closes it and the Let's Talk CTA opens `/contact`.
+- Contact details: footer, Contact page, The Next Edition and mobile drawer all show the exact four contact columns from the central config; the footer keeps four columns on one row at desktop width; desktop Contact navigation and Let's Talk CTA open the Contact page.
+- Contact: client validation blocks empty submit with no API call; the form and success state disclose that email delivery is not configured without claiming an email was sent; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
 - Server: CSP headers, no `X-Frame-Options`, SPA fallback, 404 for missing assets, API validation, content-type rejection, health status.
 - Local cross-origin iframe harness: CSP framing allowed for the exact origin; fonts, images, no overflow; height messages with exact origin; iframe resized to content so no nested scrollbar; navigation works without moving the parent URL; height updates after route change; 390px iframe resize; direct route + refresh; contact form submission inside the iframe.
 - Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. The audit screenshots are stored in `docs/audit/` and embedded in `docs/BRANDZY_DESIGN_AUDIT.md`. Motion before/after screenshots and silent WebM recordings are in `docs/audit/motion/` and described in `docs/BRANDZY_MOTION_AUDIT.md`. Browser screenshots and recordings are not a substitute for live Wix verification.
@@ -271,7 +275,9 @@ What the browser check covered:
 
 - **Actual embedding inside a Wix Harmony / Wix Editor page.** No editor access in this environment.
 - **Live deployed HTTPS URL or hosting.** No deployment credentials/host was provided; no public URL exists yet.
-- **Brevo delivery.** Credentials are not configured. The stored-lead path and skipped email status were verified; live email sending was tested only against a mocked transport in unit tests.
+- **Brevo delivery.** Credentials are not configured. The stored-lead path and skipped email status were verified; live email sending was tested only against a mocked transport in unit tests. The form discloses this limitation and does not claim an email was sent.
+- **Instagram profile URL.** The repository has no profile-specific Instagram URL; the only existing destination is the legacy generic `https://instagram.com`. The CONNECT column preserves that destination and opens Instagram's home page. It is not a verified Brandzy profile; supply the confirmed profile URL and update `shared/contact-config.mjs` only.
+- **Mail and phone handoff.** Automated checks verify the exact `mailto:` and `tel:` links and schemes, but headless Edge cannot open a local mail client or place a call. WhatsApp and Instagram HTTP redirects were checked with `curl`.
 - **Legal copy.** Privacy and Terms remain drafts for owner/legal review.
 - **Real portfolio, testimonials or client results.** None exist in the repository, and none were invented.
 - **Editorial imagery.** The seven still-life images are original generated art for this issue, not client or studio photography. Replace the files in `public/editorial/` if approved photography is supplied.
@@ -290,13 +296,13 @@ editorial/
   pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
   styles/        tokens.css + global.css (layout, components, responsive, container queries)
   server/          index.mjs (static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
-  shared/          service-registry.mjs (canonical services) + typings, lead-validation.mjs + typings
+  shared/          service-registry.mjs (canonical services), contact-config.mjs (central contact details), lead-validation.mjs + typings
   public/          brand logos/icons, editorial art, _headers, _redirects, robots.txt, sitemap.xml, manifest
   tests/           contact.test.mjs, services.test.mjs (Node test runner)
-  scripts/         verify-ui.mjs (89 checks)
+  scripts/         verify-ui.mjs (99 checks)
   .env.example
 ```
 
-Repository docs live in `../docs/`: design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), and before/after media in `../docs/audit/` and `../docs/audit/motion/`.
+Repository docs live in `../docs/`: contact audit (`BRANDZY_CONTACT_AUDIT.md`), design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), and before/after media in `../docs/audit/` and `../docs/audit/motion/`.
 
 Brand source assets remain in `../brand-assets/`; the app uses the official logo copy in `public/brand/brandzy-logo-official.png` and original editorial art in `public/editorial/`. Design audit: [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md). Motion audit: [`docs/BRANDZY_MOTION_AUDIT.md`](../docs/BRANDZY_MOTION_AUDIT.md).
