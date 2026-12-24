@@ -1,47 +1,73 @@
 /*
- * Brandzy editorial design tokens.
- * Core palette: Dark Void #0C0C0C, Dark Maroon #390007, Maui Mist #F0F4F5,
- * Shining Knight #9BA0AB. The closing contact feature uses the logo's own
- * blue #015DF2 so the required blue feature stays inside the brand system.
+ * Brandzy editorial design system.
+ *
+ * Approved palette:
+ *   Brand: primary blue #0062F5, secondary cyan #009BF9,
+ *          green #2AB625, yellow #FDC503, orange #FD7303, red #F92514.
+ *   Surfaces: background #050505, raised #0D0D0D, elevated #171717 / #202020.
+ *   Text: primary #F5F5F5, secondary #A3A3A3, muted #737373.
+ *   Borders: #292929.
+ *
  * Typography: Manrope (self-hosted variable font), only.
+ * Blue is the dominant accent. Cyan is the secondary accent.
+ * Green, yellow, orange and red are reserved for editorial details
+ * (service accents, status, selected feature artwork) and are used sparingly.
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --ink: #0c0c0c;
-  --ink-raised: #161617;
-  --ink-soft: #202122;
-  --paper: #f0f4f5;
-  --paper-muted: #e4e9eb;
-  --maroon: #390007;
-  --maroon-hover: #4b181f;
-  --muted: #9ba0ab;
-  --blue: #015df2;
+  /* Brand colours */
+  --blue: #0062f5;
+  --cyan: #009bf9;
+  --green: #2ab625;
+  --yellow: #fdc503;
+  --orange: #fd7303;
+  --red: #f92514;
 
-  --ink-72: rgba(12, 12, 12, 0.72);
-  --ink-64: rgba(12, 12, 12, 0.64);
-  --paper-86: rgba(240, 244, 245, 0.86);
+  /* Core surfaces */
+  --bg: #050505;
+  --bg-raised: #0d0d0d;
+  --bg-elevated: #171717;
+  --bg-elevated-2: #202020;
 
-  --line-dark: rgba(155, 160, 171, 0.28);
-  --line-dark-strong: rgba(155, 160, 171, 0.48);
-  --line-light: rgba(12, 12, 12, 0.16);
-  --line-light-strong: rgba(12, 12, 12, 0.34);
+  /* Text */
+  --text: #f5f5f5;
+  --text-muted: #a3a3a3;
+  --text-dim: #737373;
 
+  /* Lines */
+  --line: #292929;
+  --line-strong: #292929;
+  --line-hover: #737373;
+  --line-soft: rgba(245, 245, 245, 0.09);
+
+  /* Tints derived only from approved colours */
+  --blue-soft: rgba(0, 98, 245, 0.14);
+  --blue-softer: rgba(0, 98, 245, 0.07);
+  --cyan-soft: rgba(0, 155, 249, 0.12);
+  --text-80: rgba(245, 245, 245, 0.8);
+  --text-64: rgba(245, 245, 245, 0.64);
+  --blue-text-80: rgba(245, 245, 245, 0.82);
+
+  /* Type */
   --font-sans:
     'Manrope Variable', 'Manrope', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
+  /* Layout */
   --container: 1440px;
-  --gutter: clamp(20px, 4vw, 64px);
-  --section-y: clamp(72px, 9vw, 140px);
-  --nav-height: 64px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --section-y: clamp(72px, 8.6vw, 144px);
+  --nav-height: 62px;
 
-  --radius-sm: 2px;
+  /* Shape: editorial pages stay square. Pills are reserved for actions and states. */
+  --radius: 2px;
   --radius-pill: 999px;
 
+  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
-  --duration-base: 260ms;
+  --duration-base: 280ms;
   --duration-reveal: 650ms;
 
-  --focus: var(--paper);
+  --focus: var(--cyan);
 }

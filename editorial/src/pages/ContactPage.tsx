@@ -20,7 +20,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageIntro kicker={copy.eyebrow} title={copy.title} deck={copy.intro}>
+      <PageIntro folio="06" kicker={copy.eyebrow} title={copy.title} deck={copy.intro}>
         <div className="page-intro__facts">
           <span>{copy.responseNote}</span>
           <span>No sales script</span>
@@ -28,7 +28,7 @@ export default function ContactPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--paper contact-main" aria-labelledby="contact-form-title">
+      <section className="section section--raised contact-main" aria-labelledby="contact-form-title">
         <div className="container contact-main__grid">
           <div className="contact-main__intro">
             <p className="kicker">Before you write</p>

@@ -40,7 +40,7 @@ export function usePageMeta({
   title,
   description,
   path,
-  image = '/brand/brandzy-logo-primary-transparent.png',
+  image = '/brand/brandzy-logo-official.png',
   type = 'website',
   noindex = false,
 }: PageMetaOptions) {

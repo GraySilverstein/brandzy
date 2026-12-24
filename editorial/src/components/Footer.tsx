@@ -9,10 +9,32 @@ export function Footer() {
     <footer className="site-footer surface-dark">
       <div className="container">
         <div className="footer__statement">
-          <p className="kicker kicker--light">From the studio</p>
-          <p className="footer__statement-text">
-            A marketing studio for brands that want to be found, understood and remembered.
-          </p>
+          <div>
+            <p className="kicker">The Colophon</p>
+            <p className="footer__statement-text">End of Issue {issue.number}. The work continues.</p>
+          </div>
+          <dl className="footer__meta">
+            <div>
+              <dt>Edition</dt>
+              <dd>
+                {issue.label} / {issue.year}
+              </dd>
+            </div>
+            <div>
+              <dt>Published by</dt>
+              <dd>Brandzy Studio</dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>Manrope</dd>
+            </div>
+            <div>
+              <dt>Correspondence</dt>
+              <dd>
+                <Link to="/contact">Studio enquiry desk</Link>
+              </dd>
+            </div>
+          </dl>
         </div>
 
         <div className="footer__top">
@@ -20,11 +42,10 @@ export function Footer() {
             <Link to="/" className="footer__logo-link" aria-label="Brandzy — home">
               <img
                 className="footer__logo"
-                src="/brand/brandzy-logo-footer.png"
+                src="/brand/brandzy-logo-official.png"
                 alt="Brandzy — Building Brands"
-                width="1200"
-                height="431"
-                loading="lazy"
+                width="1552"
+                height="1013"
                 decoding="async"
               />
             </Link>
@@ -42,7 +63,7 @@ export function Footer() {
                 <h2 className="footer__heading">{column.title}</h2>
                 <ul>
                   {column.links.map((link) => (
-                    <li key={`${column.title}-${link.href}`}>
+                    <li key={`${column.title}-${link.href}-${link.label}`}>
                       <Link to={link.href}>{link.label}</Link>
                     </li>
                   ))}

@@ -23,7 +23,7 @@ export class AppErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="fatal-error" role="alert">
-          <img src="/brand/brandzy-logo-symbol.png" alt="" width="56" height="56" />
+          <img src="/brand/brandzy-logo-official.png" alt="" width="1552" height="1013" />
           <p className="kicker">Something went wrong</p>
           <h1>This page could not be displayed.</h1>
           <p>Please reload the page. If the problem continues, return to the home page.</p>

@@ -5,6 +5,7 @@ import {
   featureStories,
   getRemainingServices,
   getService,
+  getServiceAccent,
   issue,
   readMinutes,
   resources,
@@ -17,8 +18,12 @@ import { Reveal } from '../components/Reveal';
 import { SectionHead } from '../components/SectionHead';
 import { StatusPill } from '../components/StatusPill';
 import { ClosingFeature } from '../components/ClosingFeature';
+import { ContourLines } from '../components/ContourLines';
+import { EditorialArt } from '../components/EditorialArt';
 
 const home = site.homepage;
+
+const featureLayout = ['lead', 'tall', 'wide', 'wide'] as const;
 
 export default function HomePage() {
   usePageMeta({
@@ -33,29 +38,56 @@ export default function HomePage() {
   return (
     <>
       <article className="cover surface-dark" aria-labelledby="cover-title">
-        <div className="container cover__grid">
-          <div className="cover__story">
-            <div className="cover__kicker-row">
-              <p className="kicker kicker--light">Cover story</p>
-              <p className="cover__folio">
-                {issue.label} <span aria-hidden="true">/</span> {issue.year}
-              </p>
-            </div>
-            <h1 id="cover-title" className="cover__title">
-              Your brand deserves to be <span className="cover__accent">seen.</span>
-            </h1>
-            <p className="cover__deck">
-              We bring strategy, creativity and digital expertise together to help brands build meaningful
-              connections and grow.
+        <ContourLines className="cover__contours" />
+        <div className="container">
+          <div className="cover__mastline">
+            <p className="kicker">Cover story</p>
+            <p className="cover__folio">
+              {issue.label} <span aria-hidden="true">/</span> {issue.year}{' '}
+              <span aria-hidden="true">/</span> {issue.title}
             </p>
-            <div className="button-row cover__actions">
-              <Link to="/contact" className="btn btn--paper btn--large">
-                Start a project <ArrowUpRight />
-              </Link>
-              <a href="#editors-note" className="btn btn--ghost-light btn--large">
-                Read the editor&apos;s note <ArrowRight />
-              </a>
+          </div>
+
+          <div className="cover__grid">
+            <div className="cover__story">
+              <p className="cover__dateline">
+                {issue.journal} <span aria-hidden="true">— No. {issue.number}</span>
+              </p>
+              <h1 id="cover-title" className="cover__title">
+                Your brand deserves to be <span className="cover__accent">seen.</span>
+              </h1>
+              <p className="cover__deck">
+                We bring strategy, creativity and digital expertise together to help brands build meaningful
+                connections and grow.
+              </p>
+              <div className="button-row cover__actions">
+                <Link to="/contact" className="btn btn--blue btn--large">
+                  Start a project <ArrowUpRight />
+                </Link>
+                <a href="#editors-note" className="btn btn--ghost-light btn--large">
+                  Read the editor&apos;s note <ArrowRight />
+                </a>
+              </div>
             </div>
+
+            <figure className="cover-plate">
+              <div className="cover-plate__frame">
+                <EditorialArt variant="cover" />
+                <span className="cover-plate__issue" aria-hidden="true">
+                  01
+                </span>
+                <span className="cover-plate__word" aria-hidden="true">
+                  SEEN.
+                </span>
+              </div>
+              <figcaption className="cover-plate__caption">
+                <span>Cover study / 01</span>
+                <span>Contour study in Brandzy blue. Built from lines, not noise.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="cover__lower">
             <dl className="cover__facts">
               <div>
                 <dt>Studio</dt>
@@ -66,33 +98,21 @@ export default function HomePage() {
                 <dd>Clear goals. Honest measurement. Good craft.</dd>
               </div>
             </dl>
-          </div>
 
-          <aside className="cover-card" aria-label="Brandzy issue one cover">
-            <div className="cover-card__top">
-              <img src="/brand/brandzy-logo-symbol.png" alt="" width="512" height="512" />
-              <span>
-                {issue.journal}
-                <br />
-                {issue.label} / {issue.year}
-              </span>
+            <div className="cover__contents" aria-label="In this issue">
+              <p className="kicker kicker--light">In this issue</p>
+              <div className="cover__contents-grid">
+                {home.hero.panel.items.map((item) => (
+                  <div key={item.num} className="cover__contents-item">
+                    <span>{item.num}</span>
+                    <strong>{item.title}</strong>
+                    <small>{item.text}</small>
+                  </div>
+                ))}
+              </div>
+              <p className="cover__caption">{home.hero.panel.caption}</p>
             </div>
-            <p className="cover-card__over">The cover story</p>
-            <p className="cover-card__word" aria-hidden="true">
-              SEEN.
-            </p>
-            <p className="cover-card__title">Building brands that deserve to be noticed.</p>
-            <div className="cover-card__contents">
-              {home.hero.panel.items.map((item) => (
-                <div key={item.num}>
-                  <span>{item.num}</span>
-                  <strong>{item.title}</strong>
-                  <small>{item.text}</small>
-                </div>
-              ))}
-            </div>
-            <p className="cover-card__caption">{home.hero.panel.caption}</p>
-          </aside>
+          </div>
         </div>
 
         <div className="cover__ticker">
@@ -104,15 +124,19 @@ export default function HomePage() {
         </div>
       </article>
 
-      <section className="section section--paper editors-note" id="editors-note" aria-labelledby="editors-note-title">
+      <section
+        className="section section--raised editors-note"
+        id="editors-note"
+        aria-labelledby="editors-note-title"
+      >
         <div className="container editors-note__grid">
           <aside className="editors-note__aside">
-            <p className="kicker">{editorsNote.kicker}</p>
-            <p className="editors-note__number" aria-hidden="true">
+            <span className="folio-number" aria-hidden="true">
               01
-            </p>
+            </span>
+            <p className="kicker">{editorsNote.kicker}</p>
             <p className="editors-note__signature">{editorsNote.signature}</p>
-            <p className="editors-note__meta">Page 02 / The Studio Journal</p>
+            <p className="editors-note__meta">Page 02 / {issue.journal}</p>
           </aside>
           <Reveal className="editors-note__content">
             <h2 id="editors-note-title">{editorsNote.title}</h2>
@@ -134,6 +158,7 @@ export default function HomePage() {
       <section className="section section--dark index-section" id="the-index" aria-labelledby="index-title">
         <div className="container">
           <SectionHead
+            folio="02"
             kicker="The Index"
             title="Twelve services. One joined-up studio."
             deck={home.servicesOverview.body}
@@ -147,7 +172,12 @@ export default function HomePage() {
 
           <div className="index-grid">
             {services.map((service) => (
-              <Link key={service.slug} to={`/services/${service.slug}`} className="index-row">
+              <Link
+                key={service.slug}
+                to={`/services/${service.slug}`}
+                className="index-row"
+                data-accent={getServiceAccent(service.slug)}
+              >
                 <span className="index-row__num">{service.num}</span>
                 <span className="index-row__body">
                   <span className="index-row__title">{service.title}</span>
@@ -162,73 +192,114 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--paper behind" id="behind-the-work" aria-labelledby="behind-title">
-        <div className="container behind__grid">
-          <div className="behind__intro">
-            <p className="kicker">Behind the work</p>
-            <h2 id="behind-title">{home.process.title}</h2>
-            <p className="behind__deck">
-              The process is deliberately simple. It keeps the work connected to the business problem and makes
-              progress visible at every stage.
-            </p>
-            <aside className="behind__quote">
-              <p className="kicker kicker--on-maroon">The studio rule</p>
-              <blockquote>Strategy first. Craft throughout. Honest at every step.</blockquote>
-              <Link to="/about" className="text-link text-link--light">
-                How we work <ArrowUpRight />
-              </Link>
-            </aside>
-          </div>
+      <section className="section section--raised behind" id="behind-the-work" aria-labelledby="behind-title">
+        <div className="container">
+          <SectionHead
+            folio="03"
+            kicker="Behind the work"
+            title={home.process.title}
+            deck="The process is deliberately simple. It keeps the work connected to the business problem and makes progress visible at every stage."
+            id="behind-title"
+          />
 
-          <ol className="process-list">
-            {home.process.steps.map((step) => (
-              <li key={step.num} className="process-step">
-                <span className="process-step__num">{step.num}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="behind__layout">
+            <figure className="behind__figure">
+              <div className="behind__visual">
+                <EditorialArt variant="process" />
+              </div>
+              <figcaption>
+                <span>Studio file / 03</span>
+                <span>One room. Strategy, design and measurement on the same page.</span>
+              </figcaption>
+            </figure>
+
+            <div className="behind__content">
+              <ol className="process-list">
+                {home.process.steps.map((step) => (
+                  <li key={step.num} className="process-step">
+                    <span className="process-step__num" aria-hidden="true">
+                      {step.num}
+                    </span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <aside className="behind__quote">
+                <p className="kicker kicker--light">The studio rule</p>
+                <blockquote>Strategy first. Craft throughout. Honest at every step.</blockquote>
+                <Link to="/about" className="text-link">
+                  How we work <ArrowUpRight />
+                </Link>
+              </aside>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="section section--dark features" aria-labelledby="features-title">
         <div className="container">
           <SectionHead
+            folio="04"
             kicker="Featured stories"
             title="Four ways into the work."
-            deck="Deep dives from the service book. Each one begins with a real business problem, not a list of deliverables."
+            deck="Feature files from the service book. Each one begins with a real business problem, not a list of deliverables."
             id="features-title"
           />
 
-          <div className="feature-grid">
-            {featureStories.map((story) => {
+          <div className="feature-layout">
+            {featureStories.map((story, index) => {
               const service = getService(story.slug);
               if (!service) return null;
               return (
-                <article key={story.slug} className={`feature-card feature-card--${story.tone}`}>
-                  <span className="feature-card__number" aria-hidden="true">
-                    {service.num}
-                  </span>
-                  <div className="feature-card__top">
-                    <p className="feature-card__label">{story.label}</p>
-                    <StatusPill status={service.status} label={service.statusLabel} />
+                <article
+                  key={story.slug}
+                  className={`feature-story feature-story--${featureLayout[index] || 'wide'}`}
+                  data-accent={story.accent}
+                >
+                  <div className="feature-story__visual">
+                    <EditorialArt variant={story.visual} />
+                    <span className="feature-story__num" aria-hidden="true">
+                      {service.num}
+                    </span>
+                    <p className="feature-story__label">{story.label}</p>
                   </div>
-                  <h3>
-                    <Link to={`/services/${service.slug}`}>{story.displayTitle}</Link>
-                  </h3>
-                  <p className="feature-card__summary">{service.summary}</p>
-                  <div className="feature-card__bottom">
-                    <span>{service.title}</span>
-                    <Link to={`/services/${service.slug}`} className="text-link" aria-label={`Read about ${service.title}`}>
-                      Read the service <ArrowUpRight />
-                    </Link>
+                  <div className="feature-story__body">
+                    <div className="feature-story__top">
+                      <StatusPill status={service.status} label={service.statusLabel} />
+                      <span>{service.title}</span>
+                    </div>
+                    <h3>
+                      <Link to={`/services/${service.slug}`}>{story.displayTitle}</Link>
+                    </h3>
+                    <p className="feature-story__summary">{service.summary}</p>
+                    <div className="feature-story__bottom">
+                      <Link
+                        to={`/services/${service.slug}`}
+                        className="text-link"
+                        aria-label={`Read about ${service.title}`}
+                      >
+                        Read the service <ArrowUpRight />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );
             })}
+          </div>
+
+          <div className="features__note">
+            <p className="kicker kicker--light">A note on the files</p>
+            <p>
+              These are service features, not client case studies. Client work is published only with permission
+              and verified outcomes. The first case studies are in preparation.
+            </p>
+            <Link to="/our-work" className="text-link text-link--light">
+              See the work standard <ArrowUpRight />
+            </Link>
           </div>
 
           {remainingServices.length > 0 && (
@@ -236,7 +307,11 @@ export default function HomePage() {
               <p className="kicker kicker--light">Also in this issue</p>
               <div className="feature-more__links">
                 {remainingServices.map((service) => (
-                  <Link key={service.slug} to={`/services/${service.slug}`}>
+                  <Link
+                    key={service.slug}
+                    to={`/services/${service.slug}`}
+                    data-accent={getServiceAccent(service.slug)}
+                  >
                     <span>{service.num}</span>
                     {service.title}
                     <ArrowUpRight />
@@ -248,9 +323,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--paper journal-home" aria-labelledby="journal-title">
+      <section className="section section--raised journal-home" aria-labelledby="journal-title">
         <div className="container">
           <SectionHead
+            folio="05"
             kicker="The Journal"
             title="Practical notes from the studio."
             deck={site.pages.resources.intro}
@@ -265,7 +341,12 @@ export default function HomePage() {
           {leadStory && (
             <div className="journal-home__grid">
               <article className="journal-lead">
-                <Link to={`/resources/${leadStory.slug}`} className="journal-lead__visual" aria-label={leadStory.title}>
+                <Link
+                  to={`/resources/${leadStory.slug}`}
+                  className="journal-lead__visual"
+                  aria-label={leadStory.title}
+                >
+                  <EditorialArt variant="journal" />
                   <span className="journal-lead__brand">The Journal</span>
                   <span className="journal-lead__category">{leadStory.category}</span>
                   <span className="journal-lead__index" aria-hidden="true">

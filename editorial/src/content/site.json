@@ -6,26 +6,58 @@
     "domain": "https://brandzy.ai",
     "locale": "en",
     "palette": {
-      "darkVoid": "#0C0C0C",
-      "darkMaroon": "#390007",
-      "mauiMist": "#F0F4F5",
-      "shiningKnight": "#9BA0AB"
+      "primaryBlue": "#0062F5",
+      "secondaryCyan": "#009BF9",
+      "green": "#2AB625",
+      "yellow": "#FDC503",
+      "orange": "#FD7303",
+      "red": "#F92514",
+      "background": "#050505",
+      "backgroundRaised": "#0D0D0D",
+      "surface": "#171717",
+      "surfaceRaised": "#202020",
+      "text": "#F5F5F5",
+      "textMuted": "#A3A3A3",
+      "textDim": "#737373",
+      "border": "#292929"
     },
     "fonts": {
-      "display": "Cormorant Garamond",
+      "display": "Manrope",
       "body": "Manrope"
     }
   },
   "navigation": {
     "primary": [
-      { "label": "Home", "href": "/" },
-      { "label": "About", "href": "/about" },
-      { "label": "Services", "href": "/services", "children": "all-services" },
-      { "label": "Our Work", "href": "/our-work" },
-      { "label": "Resources", "href": "/resources" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Services",
+        "href": "/services",
+        "children": "all-services"
+      },
+      {
+        "label": "Our Work",
+        "href": "/our-work"
+      },
+      {
+        "label": "Resources",
+        "href": "/resources"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
-    "cta": { "label": "Let's Talk", "href": "/contact" },
+    "cta": {
+      "label": "Let's Talk",
+      "href": "/contact"
+    },
     "serviceMenuGroups": [
       {
         "label": "Core services",
@@ -50,7 +82,10 @@
         ]
       }
     ],
-    "menuFooterLink": { "label": "View all 12 services", "href": "/services" }
+    "menuFooterLink": {
+      "label": "View all 12 services",
+      "href": "/services"
+    }
   },
   "homepage": {
     "seo": {
@@ -62,16 +97,34 @@
       "headline": "Your brand deserves to be seen.",
       "headlineEmphasis": "seen.",
       "supporting": "We bring strategy, creativity and digital expertise together to help brands build meaningful connections and grow.",
-      "primaryCta": { "label": "Let's Talk", "href": "/contact" },
-      "secondaryCta": { "label": "Explore Services", "href": "/services" },
-      "logo": "brandzy-logo-header.png",
+      "primaryCta": {
+        "label": "Let's Talk",
+        "href": "/contact"
+      },
+      "secondaryCta": {
+        "label": "Explore Services",
+        "href": "/services"
+      },
+      "logo": "brandzy-logo-official.png",
       "logoAlt": "Brandzy — Building Brands",
       "panel": {
         "eyebrow": "How we help",
         "items": [
-          { "num": "01", "title": "Strategy", "text": "A clear plan tied to your business goals." },
-          { "num": "02", "title": "Creativity", "text": "Ideas and design with a purpose." },
-          { "num": "03", "title": "Digital", "text": "Channels built to be found and measured." }
+          {
+            "num": "01",
+            "title": "Strategy",
+            "text": "A clear plan tied to your business goals."
+          },
+          {
+            "num": "02",
+            "title": "Creativity",
+            "text": "Ideas and design with a purpose."
+          },
+          {
+            "num": "03",
+            "title": "Digital",
+            "text": "Channels built to be found and measured."
+          }
         ],
         "caption": "One studio. Strategy, creative and digital delivery."
       }
@@ -156,24 +209,62 @@
       "body": "We publish client projects only when the details are verified and the client has approved them. Our portfolio is being prepared.",
       "emptyStateTitle": "The first case studies are on their way.",
       "emptyStateBody": "We would rather show nothing than show invented clients or results. In the meantime, tell us about your sector and goals, and we will share relevant examples from our work in conversation.",
-      "emptyStateCta": { "label": "Start a conversation", "href": "/contact" },
+      "emptyStateCta": {
+        "label": "Start a conversation",
+        "href": "/contact"
+      },
       "caseStudyFields": [
-        { "label": "Client or industry", "note": "Named only with permission" },
-        { "label": "Challenge", "note": "What the business needed to change" },
-        { "label": "Approach", "note": "What we planned and did" },
-        { "label": "Deliverables", "note": "What was actually produced" },
-        { "label": "Outcomes", "note": "Reported only when verified" }
+        {
+          "label": "Client or industry",
+          "note": "Named only with permission"
+        },
+        {
+          "label": "Challenge",
+          "note": "What the business needed to change"
+        },
+        {
+          "label": "Approach",
+          "note": "What we planned and did"
+        },
+        {
+          "label": "Deliverables",
+          "note": "What was actually produced"
+        },
+        {
+          "label": "Outcomes",
+          "note": "Reported only when verified"
+        }
       ]
     },
     "process": {
       "eyebrow": "Our process",
       "title": "Five clear steps from first conversation to lasting improvement.",
       "steps": [
-        { "num": "01", "title": "Discover", "text": "We listen, review your business and look at what is working now." },
-        { "num": "02", "title": "Plan", "text": "We agree the goals, budget, priorities and how we will measure progress." },
-        { "num": "03", "title": "Create", "text": "We produce the strategy, design, content and campaigns for your approval." },
-        { "num": "04", "title": "Launch", "text": "We publish, connect and check everything on the channels that matter." },
-        { "num": "05", "title": "Improve", "text": "We review results, share what we learned and refine the next round." }
+        {
+          "num": "01",
+          "title": "Discover",
+          "text": "We listen, review your business and look at what is working now."
+        },
+        {
+          "num": "02",
+          "title": "Plan",
+          "text": "We agree the goals, budget, priorities and how we will measure progress."
+        },
+        {
+          "num": "03",
+          "title": "Create",
+          "text": "We produce the strategy, design, content and campaigns for your approval."
+        },
+        {
+          "num": "04",
+          "title": "Launch",
+          "text": "We publish, connect and check everything on the channels that matter."
+        },
+        {
+          "num": "05",
+          "title": "Improve",
+          "text": "We review results, share what we learned and refine the next round."
+        }
       ]
     },
     "testimonials": {
@@ -236,7 +327,10 @@
       "cta": {
         "title": "Let's see if we are a good fit.",
         "body": "Tell us what you are working on and what you would like to change.",
-        "button": { "label": "Let's Talk", "href": "/contact" }
+        "button": {
+          "label": "Let's Talk",
+          "href": "/contact"
+        }
       }
     },
     "services": {
@@ -248,14 +342,29 @@
       "title": "Marketing services, scoped around your goals.",
       "intro": "Every service below is described honestly. Available services are delivering now. Services marked Ready · Key Pending can be planned and scoped while platform access is completed. Planned services are not yet delivered.",
       "statusLegend": [
-        { "key": "available", "label": "Available", "meaning": "Delivering now" },
-        { "key": "key_pending", "label": "Ready · Key Pending", "meaning": "Ready to plan and scope; platform access or credentials are pending" },
-        { "key": "planned", "label": "Planned", "meaning": "Not yet delivered; early scoping enquiries are welcome" }
+        {
+          "key": "available",
+          "label": "Available",
+          "meaning": "Delivering now"
+        },
+        {
+          "key": "key_pending",
+          "label": "Ready · Key Pending",
+          "meaning": "Ready to plan and scope; platform access or credentials are pending"
+        },
+        {
+          "key": "planned",
+          "label": "Planned",
+          "meaning": "Not yet delivered; early scoping enquiries are welcome"
+        }
       ],
       "cta": {
         "title": "Not sure which service you need?",
         "body": "Tell us the problem you want to solve. We will suggest a sensible starting point.",
-        "button": { "label": "Ask Brandzy", "href": "/contact" }
+        "button": {
+          "label": "Ask Brandzy",
+          "href": "/contact"
+        }
       }
     },
     "ourWork": {
@@ -269,18 +378,42 @@
       "emptyState": {
         "title": "Our portfolio is being prepared.",
         "body": "The first case studies will appear here when they are approved for publication. In the meantime, tell us about your sector and goals. We will share relevant experience in a direct conversation.",
-        "cta": { "label": "Talk to the studio", "href": "/contact" }
+        "cta": {
+          "label": "Talk to the studio",
+          "href": "/contact"
+        }
       },
       "howWeDocumentTitle": "How every project will be presented",
       "howWeDocumentBody": "When a case study is published, it will follow the same structure so you can judge the work fairly.",
       "documentFields": [
-        { "label": "Project and client", "note": "Client named only with written approval" },
-        { "label": "Industry and category", "note": "The context for the work" },
-        { "label": "Challenge", "note": "The problem the business needed to solve" },
-        { "label": "Approach", "note": "What we planned and what we did" },
-        { "label": "Deliverables", "note": "The tangible work produced" },
-        { "label": "Outcomes", "note": "Verified results only, with the measurement period and source stated" },
-        { "label": "Media", "note": "Images or assets used with permission" }
+        {
+          "label": "Project and client",
+          "note": "Client named only with written approval"
+        },
+        {
+          "label": "Industry and category",
+          "note": "The context for the work"
+        },
+        {
+          "label": "Challenge",
+          "note": "The problem the business needed to solve"
+        },
+        {
+          "label": "Approach",
+          "note": "What we planned and what we did"
+        },
+        {
+          "label": "Deliverables",
+          "note": "The tangible work produced"
+        },
+        {
+          "label": "Outcomes",
+          "note": "Verified results only, with the measurement period and source stated"
+        },
+        {
+          "label": "Media",
+          "note": "Images or assets used with permission"
+        }
       ]
     },
     "resources": {
@@ -295,7 +428,10 @@
       "cta": {
         "title": "Want to talk through a guide?",
         "body": "If a topic applies to your business, tell us and we can discuss what it means for you.",
-        "button": { "label": "Contact the studio", "href": "/contact" }
+        "button": {
+          "label": "Contact the studio",
+          "href": "/contact"
+        }
       }
     },
     "contact": {
@@ -311,13 +447,40 @@
         "title": "Send an enquiry",
         "note": "Fields marked * are required.",
         "fields": {
-          "name": { "label": "Your name", "placeholder": "Full name", "required": true },
-          "email": { "label": "Email address", "placeholder": "you@yourcompany.com", "required": true },
-          "company": { "label": "Company or brand", "placeholder": "Your business name", "required": false },
-          "websiteUrl": { "label": "Website", "placeholder": "https://example.com", "required": false },
-          "serviceSlug": { "label": "What would you like help with?", "placeholder": "Choose a service", "required": false },
-          "message": { "label": "Tell us about your project", "placeholder": "What are you trying to achieve? What is not working today? Share any timing or budget context that helps.", "required": true },
-          "consent": { "label": "I agree that Brandzy may store and use these details to respond to my enquiry. See the Privacy Policy.", "required": true }
+          "name": {
+            "label": "Your name",
+            "placeholder": "Full name",
+            "required": true
+          },
+          "email": {
+            "label": "Email address",
+            "placeholder": "you@yourcompany.com",
+            "required": true
+          },
+          "company": {
+            "label": "Company or brand",
+            "placeholder": "Your business name",
+            "required": false
+          },
+          "websiteUrl": {
+            "label": "Website",
+            "placeholder": "https://example.com",
+            "required": false
+          },
+          "serviceSlug": {
+            "label": "What would you like help with?",
+            "placeholder": "Choose a service",
+            "required": false
+          },
+          "message": {
+            "label": "Tell us about your project",
+            "placeholder": "What are you trying to achieve? What is not working today? Share any timing or budget context that helps.",
+            "required": true
+          },
+          "consent": {
+            "label": "I agree that Brandzy may store and use these details to respond to my enquiry. See the Privacy Policy.",
+            "required": true
+          }
         },
         "serviceNotSureLabel": "Not sure yet",
         "submitLabel": "Send enquiry",
@@ -357,37 +520,78 @@
   },
   "footer": {
     "blurb": "Brandzy is a digital marketing studio. We bring strategy, creativity and digital expertise together to help brands build meaningful connections and grow.",
-    "logo": "brandzy-logo-footer.png",
+    "logo": "brandzy-logo-official.png",
     "logoAlt": "Brandzy — Building Brands",
     "columns": [
       {
         "title": "Studio",
         "links": [
-          { "label": "Home", "href": "/" },
-          { "label": "About", "href": "/about" },
-          { "label": "Our Work", "href": "/our-work" },
-          { "label": "Resources", "href": "/resources" },
-          { "label": "Contact", "href": "/contact" }
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Our Work",
+            "href": "/our-work"
+          },
+          {
+            "label": "Resources",
+            "href": "/resources"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
         ]
       },
       {
         "title": "Services",
         "links": [
-          { "label": "Search Engine Optimization", "href": "/services/search-engine-optimization" },
-          { "label": "Content Marketing", "href": "/services/content-marketing" },
-          { "label": "Branding and Creative Design", "href": "/services/branding-and-creative-design" },
-          { "label": "Website Design and Development", "href": "/services/website-design-and-development" },
-          { "label": "Analytics and Reporting", "href": "/services/analytics-and-reporting" },
-          { "label": "All services", "href": "/services" }
+          {
+            "label": "Search Engine Optimization",
+            "href": "/services/search-engine-optimization"
+          },
+          {
+            "label": "Content Marketing",
+            "href": "/services/content-marketing"
+          },
+          {
+            "label": "Branding and Creative Design",
+            "href": "/services/branding-and-creative-design"
+          },
+          {
+            "label": "Website Design and Development",
+            "href": "/services/website-design-and-development"
+          },
+          {
+            "label": "Analytics and Reporting",
+            "href": "/services/analytics-and-reporting"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
         ]
       },
       {
-        "title": "Get in touch",
+        "title": "Enquiries",
         "links": [
-          { "label": "Start an enquiry", "href": "/contact" },
-          { "label": "Let's Talk", "href": "/contact" },
-          { "label": "Privacy Policy", "href": "/privacy-policy" },
-          { "label": "Terms of Service", "href": "/terms-of-service" }
+          {
+            "label": "Start an enquiry",
+            "href": "/contact"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy-policy"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "/terms-of-service"
+          }
         ]
       }
     ],

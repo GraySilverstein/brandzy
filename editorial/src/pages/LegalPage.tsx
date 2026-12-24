@@ -19,6 +19,7 @@ export default function LegalPage({ kind }: LegalPageProps) {
   return (
     <>
       <PageIntro
+        folio="07"
         kicker="Legal / draft"
         title={page.title}
         deck="This page is a draft. Business details, governing law and legal review are not complete. It is not published as final legal advice."
@@ -30,7 +31,7 @@ export default function LegalPage({ kind }: LegalPageProps) {
         </div>
       </PageIntro>
 
-      <section className="section section--paper legal-body">
+      <section className="section section--raised legal-body">
         <div className="container legal-body__grid">
           <aside className="legal-body__aside">
             <p className="kicker">Document</p>

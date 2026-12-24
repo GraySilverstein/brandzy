@@ -31,6 +31,7 @@ export default function ResourceDetailPage() {
   return (
     <>
       <PageIntro
+        folio="05"
         kicker={`The Journal · ${resource.category}`}
         title={resource.title}
         deck={resource.excerpt}
@@ -42,7 +43,7 @@ export default function ResourceDetailPage() {
         </div>
       </PageIntro>
 
-      <article className="section section--paper article-body" aria-label={resource.title}>
+      <article className="section section--raised article-body" aria-label={resource.title}>
         <div className="container article-body__grid">
           <aside className="article-body__aside">
             <p className="kicker">Filed under</p>

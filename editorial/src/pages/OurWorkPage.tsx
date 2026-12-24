@@ -4,6 +4,7 @@ import { site } from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
+import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
 
 const work = site.pages.ourWork;
@@ -17,7 +18,7 @@ export default function OurWorkPage() {
 
   return (
     <>
-      <PageIntro kicker={work.eyebrow} title={work.title} deck={work.intro}>
+      <PageIntro folio="04" kicker={work.eyebrow} title={work.title} deck={work.intro}>
         <div className="page-intro__facts">
           <span>Portfolio</span>
           <span>In preparation</span>
@@ -25,9 +26,10 @@ export default function OurWorkPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--paper work-empty" aria-labelledby="work-empty-title">
+      <section className="section section--raised work-empty" aria-labelledby="work-empty-title">
         <div className="container work-empty__grid">
           <div className="work-empty__visual" aria-hidden="true">
+            <EditorialArt variant="work" className="work-empty__art" />
             <span className="work-empty__folio">Portfolio / 2026</span>
             <span className="work-empty__word">NOT YET</span>
             <span className="work-empty__note">No borrowed logos. No invented results.</span>

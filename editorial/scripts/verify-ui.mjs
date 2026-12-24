@@ -89,6 +89,8 @@ async function inspectPage(page) {
       hiddenRevealCount: revealNodes.filter((node) => getComputedStyle(node).opacity === '0').length,
       hasHeader: Boolean(document.querySelector('header.site-header')),
       hasFooter: Boolean(document.querySelector('footer.site-footer')),
+      mastheadLogo: document.querySelector('.masthead__logo img')?.getAttribute('src') || '',
+      footerLogo: document.querySelector('.footer__logo')?.getAttribute('src') || '',
       canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
       description: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
       robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || '',
@@ -213,6 +215,24 @@ try {
   });
   check('contact API rejects non-JSON content type', wrongType.status === 415);
 
+  // ── Design system tokens and approved palette in the built bundle ─────────
+  const buildFiles = await fs.readdir(path.join(process.cwd(), 'dist', 'assets'));
+  const builtCssName = buildFiles.find((file) => file.endsWith('.css'));
+  const builtCss = builtCssName
+    ? await fs.readFile(path.join(process.cwd(), 'dist', 'assets', builtCssName), 'utf8')
+    : '';
+  const approvedPalette = new Set([
+    '#0062f5', '#009bf9', '#2ab625', '#fdc503', '#fd7303', '#f92514',
+    '#050505', '#0d0d0d', '#171717', '#202020', '#f5f5f5', '#a3a3a3', '#737373', '#292929',
+  ]);
+  const builtHexes = Array.from(new Set((builtCss.match(/#[0-9a-fA-F]{6}\b/g) || []).map((hex) => hex.toLowerCase())));
+  const outsidePalette = builtHexes.filter((hex) => !approvedPalette.has(hex));
+  check(
+    'built CSS uses only the approved Brandzy palette',
+    builtCss.length > 0 && builtHexes.length > 0 && outsidePalette.length === 0,
+    `${builtHexes.length} colours${outsidePalette.length ? `; outside palette: ${outsidePalette.join(', ')}` : ''}`,
+  );
+
   // ── Layout sweep at every required viewport width ────────────────────────
   const sweepContext = await browser.newContext({
     viewport: WIDTHS[0],
@@ -242,6 +262,8 @@ try {
         info.hiddenRevealCount === 0 &&
         info.hasHeader &&
         info.hasFooter &&
+        info.mastheadLogo === '/brand/brandzy-logo-official.png' &&
+        info.footerLogo === '/brand/brandzy-logo-official.png' &&
         sweepErrors.length === 0 &&
         info.scrollHeight > viewport.height;
       if (!routeOk) {
@@ -253,7 +275,7 @@ try {
     check(
       `all 12 routes render cleanly at ${viewport.width}x${viewport.height}`,
       widthOk,
-      widthOk ? 'headings, fonts, images, reveals, no overflow, no console/network errors' : widthDetail,
+      widthOk ? 'headings, fonts, images, official masthead/footer logo, reveals, no overflow, no console/network errors' : widthDetail,
     );
   }
 
@@ -267,20 +289,109 @@ try {
     const home = await sweepPage.evaluate(() => {
       const closing = document.querySelector('.closing-feature');
       const style = closing ? getComputedStyle(closing) : null;
+      const rootStyle = getComputedStyle(document.documentElement);
+      const token = (name) => rootStyle.getPropertyValue(name).trim().toLowerCase();
+      const logo = document.querySelector('.masthead__logo img');
       return {
         closingBg: style?.backgroundColor || '',
         closingColor: style?.color || '',
         containerWidth: document.querySelector('.container')?.getBoundingClientRect().width || 0,
         brandLogo: document.querySelector('.masthead__logo img')?.getAttribute('src') || '',
+        brandLogoAlt: document.querySelector('.masthead__logo img')?.getAttribute('alt') || '',
+        brandLogoNatural: [logo?.naturalWidth || 0, logo?.naturalHeight || 0],
+        footerLogo: document.querySelector('.footer__logo')?.getAttribute('src') || '',
+        tokens: {
+          blue: token('--blue'),
+          cyan: token('--cyan'),
+          green: token('--green'),
+          yellow: token('--yellow'),
+          orange: token('--orange'),
+          red: token('--red'),
+          bg: token('--bg'),
+          raised: token('--bg-raised'),
+          elevated: token('--bg-elevated'),
+          elevated2: token('--bg-elevated-2'),
+          text: token('--text'),
+          textMuted: token('--text-muted'),
+          textDim: token('--text-dim'),
+          line: token('--line'),
+        },
       };
     });
     return { serviceMeta, legalMeta, home };
   })();
   check('service page sets title, description and canonical metadata', metaInfo.serviceMeta.title.includes('Affiliate Marketing') && metaInfo.serviceMeta.description.length > 40 && metaInfo.serviceMeta.canonical.endsWith('/services/affiliate-marketing'));
   check('legal draft pages are marked noindex', metaInfo.legalMeta.robots === 'noindex, nofollow');
-  check('blue closing contact feature uses brand blue #015DF2 with light text', metaInfo.home.closingBg === 'rgb(1, 93, 242)' && metaInfo.home.closingColor === 'rgb(240, 244, 245)', `${metaInfo.home.closingBg} / ${metaInfo.home.closingColor}`);
+  check(
+    'blue closing contact feature uses approved blue #0062F5 with primary text #F5F5F5',
+    metaInfo.home.closingBg === 'rgb(0, 98, 245)' && metaInfo.home.closingColor === 'rgb(245, 245, 245)',
+    `${metaInfo.home.closingBg} / ${metaInfo.home.closingColor}`,
+  );
   check('container is capped at 1440px on wide desktop', metaInfo.home.containerWidth <= 1440.5, `${metaInfo.home.containerWidth}px`);
-  check('homepage uses the supplied logo lockup', metaInfo.home.brandLogo === '/brand/brandzy-logo-header.png');
+  check(
+    'official Brandzy logo PNG is used in masthead and colophon with original dimensions',
+    metaInfo.home.brandLogo === '/brand/brandzy-logo-official.png' &&
+      metaInfo.home.footerLogo === '/brand/brandzy-logo-official.png' &&
+      metaInfo.home.brandLogoAlt === 'Brandzy — Building Brands' &&
+      metaInfo.home.brandLogoNatural[0] === 1552 &&
+      metaInfo.home.brandLogoNatural[1] === 1013,
+    `${metaInfo.home.brandLogo}; ${metaInfo.home.brandLogoNatural.join('x')}`,
+  );
+  const expectedTokens = {
+    blue: '#0062f5',
+    cyan: '#009bf9',
+    green: '#2ab625',
+    yellow: '#fdc503',
+    orange: '#fd7303',
+    red: '#f92514',
+    bg: '#050505',
+    raised: '#0d0d0d',
+    elevated: '#171717',
+    elevated2: '#202020',
+    text: '#f5f5f5',
+    textMuted: '#a3a3a3',
+    textDim: '#737373',
+    line: '#292929',
+  };
+  const tokenMismatches = Object.entries(expectedTokens)
+    .filter(([key, value]) => metaInfo.home.tokens[key] !== value)
+    .map(([key, value]) => `${key}=${metaInfo.home.tokens[key]} (want ${value})`);
+  check(
+    'central design tokens expose every approved colour',
+    tokenMismatches.length === 0,
+    tokenMismatches.length ? tokenMismatches.join('; ') : `${Object.keys(expectedTokens).length} tokens match`,
+  );
+  // Internal links and hash targets audit across the publication.
+  const linkTargets = new Set();
+  const fragmentIssues = [];
+  for (const route of ['/', '/about', '/services', '/services/search-engine-optimization', '/services/affiliate-marketing', '/our-work', '/resources', '/resources/prepare-for-an-seo-audit', '/contact', '/privacy-policy']) {
+    await sweepPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+    const anchorData = await sweepPage.evaluate(() =>
+      Array.from(document.querySelectorAll('a[href]')).map((anchor) => ({
+        raw: anchor.getAttribute('href') || '',
+        href: anchor.href,
+        hash: anchor.hash,
+        target: anchor.hash ? document.getElementById(decodeURIComponent(anchor.hash.slice(1))) !== null : true,
+      })),
+    );
+    for (const anchor of anchorData) {
+      if (!anchor.href || !anchor.href.startsWith(BASE)) continue;
+      const url = new URL(anchor.href);
+      if (url.pathname === '/api/enquiry') continue;
+      if (anchor.raw.startsWith('#') && !anchor.target) fragmentIssues.push(`${route} ${anchor.raw}`);
+      linkTargets.add(url.pathname);
+    }
+  }
+  const brokenLinks = [];
+  for (const href of linkTargets) {
+    const response = await fetch(`${BASE}${href}`);
+    if (response.status !== 200) brokenLinks.push(`${href} (${response.status})`);
+  }
+  check(
+    'all internal links on primary pages resolve and hash targets exist',
+    linkTargets.size >= 20 && brokenLinks.length === 0 && fragmentIssues.length === 0,
+    `${linkTargets.size} destinations${brokenLinks.length ? `; broken: ${brokenLinks.join(', ')}` : ''}${fragmentIssues.length ? `; missing targets: ${fragmentIssues.join(', ')}` : ''}`,
+  );
   await sweepContext.close();
 
   // ── Standalone navigation, focus, filters, refresh ───────────────────────
@@ -335,7 +446,7 @@ try {
   check('refresh keeps the About route and content', new URL(navPage.url()).pathname === '/about' && (await navPage.locator('h1').innerText()).startsWith('A studio built'));
 
   await navPage.goto(`${BASE}/services/affiliate-marketing`, { waitUntil: 'networkidle' });
-  check('planned service shows Planned label and Register interest CTA', (await navPage.locator('.service-hero .status-pill').innerText()).includes('Planned') && (await navPage.locator('.service-hero__actions .btn').innerText()).includes('Register interest'));
+  check('planned service shows Planned label and Register interest CTA', (await navPage.locator('.service-hero .status-pill').innerText()).toLowerCase().includes('planned') && (await navPage.locator('.service-hero__actions .btn').innerText()).includes('Register interest'));
   await navPage.reload({ waitUntil: 'networkidle' });
   await navPage.waitForSelector('h1');
   check('refresh works on a dynamic service URL', (await navPage.locator('h1').innerText()) === 'Affiliate Marketing');
@@ -350,7 +461,7 @@ try {
   check('services catalogue shows all 12 services by default', (await countCards()) === 12);
   await navPage.getByRole('button', { name: /^Planned/ }).click();
   await navPage.waitForFunction(() => document.querySelectorAll('.service-card').length === 5);
-  check('Planned filter shows 5 planned services', (await countCards()) === 5 && (await navPage.locator('.services-toolbar__count').innerText()).toLowerCase().includes('5 of 12') && (await navPage.locator('.service-card .status-pill').allInnerTexts()).every((text) => text.includes('Planned')));
+  check('Planned filter shows 5 planned services', (await countCards()) === 5 && (await navPage.locator('.services-toolbar__count').innerText()).toLowerCase().includes('5 of 12') && (await navPage.locator('.service-card .status-pill').allInnerTexts()).every((text) => text.toLowerCase().includes('planned')));
   await navPage.getByRole('button', { name: /^Ready/ }).click();
   await navPage.waitForFunction(() => document.querySelectorAll('.service-card').length === 2);
   check('Ready · Key Pending filter shows 2 services', (await countCards()) === 2);

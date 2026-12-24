@@ -2,20 +2,26 @@ import type { ReactNode } from 'react';
 
 import { issue } from '../content';
 import { Reveal } from './Reveal';
+import { ContourLines } from './ContourLines';
 
 interface PageIntroProps {
   kicker: string;
   title: string;
   deck?: string;
+  folio?: string;
   children?: ReactNode;
 }
 
-export function PageIntro({ kicker, title, deck, children }: PageIntroProps) {
+export function PageIntro({ kicker, title, deck, folio = '01', children }: PageIntroProps) {
   return (
     <section className="page-intro surface-dark">
+      <ContourLines className="page-intro__contours" />
+      <span className="page-intro__folio" aria-hidden="true">
+        {folio}
+      </span>
       <div className="container page-intro__inner">
         <Reveal className="page-intro__main">
-          <p className="kicker kicker--light">{kicker}</p>
+          <p className="kicker">{kicker}</p>
           <h1>{title}</h1>
         </Reveal>
         <Reveal className="page-intro__side" delay={0.08}>

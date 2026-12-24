@@ -15,6 +15,7 @@ export default function NotFoundPage() {
   return (
     <>
       <PageIntro
+        folio="00"
         kicker="404 / Off the page"
         title="This page missed the edition."
         deck="The address may be wrong, or the page may have moved. These are the best places to pick up the issue again."
@@ -26,7 +27,7 @@ export default function NotFoundPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--paper not-found">
+      <section className="section section--raised not-found">
         <div className="container not-found__grid">
           <Link to="/" className="not-found__card">
             <span>01</span>

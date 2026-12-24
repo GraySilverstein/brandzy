@@ -12,7 +12,7 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
 - Self-hosted Manrope variable font. No external font, image or script requests.
 - No browser storage, cookies, Wix SDK or top-level-window assumptions.
 - Routes:
-  - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, blue closing contact feature, magazine footer.
+  - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, The Next Edition (blue closing contact feature), The Colophon (magazine footer).
   - `/about`, `/services`, `/our-work`, `/resources`, `/resources/:slug`, `/contact`.
   - `/services/:slug` — editorial detail page for all 12 services with honest status labels, deliverables, process, limits and an inline enquiry form.
   - `/privacy-policy`, `/terms-of-service` — draft legal pages marked `noindex`.
@@ -21,7 +21,9 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
   - Available: SEO, Analytics and Reporting, Content Marketing, Branding and Creative Design, Website Design and Development.
   - Ready · Key Pending: Social Media Marketing, Performance Marketing.
   - Planned: Affiliate, Video, Email, SEM, Influencer.
-- No invented testimonials, clients, projects, results or statistics. Our Work shows an honest empty state.
+- No invented testimonials, clients, projects, results or statistics. Our Work shows an honest empty state. Featured Stories are labelled service features, not client case studies.
+- Official Brandzy logo PNG (`public/brand/brandzy-logo-official.png`, byte-identical to the supplied original, 1552×1013) used on `#050505` with `mix-blend-mode: lighten`. No crop, redraw or recolour.
+- Seven original editorial still-life images in `public/editorial/` for the cover, process, service files and journal. No text, logos, people or client work are depicted.
 - SPA fallback server (`server/index.mjs`) and portable contact API (`server/contact-service.mjs`) with:
   - shared client/server validation (`shared/lead-validation.mjs`),
   - honeypot and impossible-speed bot checks,
@@ -37,13 +39,20 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
   - strict SPA fallback for direct routes and refresh.
 - Deployment files: `public/_headers`, `public/_redirects`, `public/robots.txt`, `public/sitemap.xml`, `.env.example`.
 
-### Design tokens
+### Design tokens and brand identity
 
-Core palette: Dark Void `#0C0C0C`, Dark Maroon `#390007`, Maui Mist `#F0F4F5`, Shining Knight `#9BA0AB`.
+All colours are declared once in `src/styles/tokens.css`:
 
-The required blue closing contact feature uses `#015DF2`, sampled from the supplied Brandzy logo blue. It is defined once as `--blue` in `src/styles/tokens.css`; change that token if a different approved blue is supplied. The logo gradient stays inside the supplied logo assets; it is not reused in UI gradients.
+- Brand: primary blue `#0062F5`, secondary cyan `#009BF9`, green `#2AB625`, yellow `#FDC503`, orange `#FD7303`, red `#F92514`.
+- Surfaces: background `#050505`, raised `#0D0D0D`, elevated `#171717` and `#202020`.
+- Text: primary `#F5F5F5`, secondary `#A3A3A3`, muted `#737373`.
+- Borders: `#292929`.
 
-Typography is Manrope only, self-hosted through `@fontsource-variable/manrope`.
+Blue is the dominant accent. Cyan is secondary. Green, yellow, orange and red appear only as meaningful editorial details: service accents (analytics/growth green, branding orange, content/social cyan and yellow, digital blue with restrained cyan), status dots and form errors. The Next Edition closing feature uses `#0062F5` with `#F5F5F5` text.
+
+The official logo source `https://static.wixstatic.com/media/309992_9f03eb70458a482092638ea28a545678~mv2.png` is copied unchanged to `public/brand/brandzy-logo-official.png`. The supplied WebP URL resolves to a Wix page screenshot, not a logo, so it is not used. The PNG is placed on `#050505` with `mix-blend-mode: lighten`; original proportions and colours are preserved.
+
+Typography is Manrope only, self-hosted through `@fontsource-variable/manrope`. See [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md) for the design audit and screenshots.
 
 ---
 
@@ -231,7 +240,7 @@ Minimum manual action to finish:
 ```bash
 npm run build       # tsc --noEmit + vite build — passed
 npm test            # node --test tests/*.test.mjs — 8/8 passed
-node scripts/verify-ui.mjs   # Edge via playwright-core — 63/63 passed
+node scripts/verify-ui.mjs   # Edge via playwright-core — 66/66 passed
 ```
 
 `scripts/verify-ui.mjs` expects:
@@ -242,14 +251,16 @@ node scripts/verify-ui.mjs   # Edge via playwright-core — 63/63 passed
 
 What the browser check covered:
 
-- 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: single H1, expected heading, no horizontal overflow, fonts loaded, images loaded, no hidden scroll reveals, no console/page/network errors.
+- 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: single H1, expected heading, no horizontal overflow, Manrope loaded, all images loaded, official masthead and colophon logo present, no hidden scroll reveals, no console/page/network errors.
+- Built CSS uses only the approved 14-colour palette; all 14 design tokens match the approved values; The Next Edition uses `rgb(0, 98, 245)` with `rgb(245, 245, 245)` text.
+- Internal-link audit: 23 unique destinations resolve, and all in-page hash targets exist.
 - Skip link keyboard focus, services dropdown (open, Escape, arrow keys, navigation), About navigation, direct load and refresh on service and journal URLs.
 - Service catalogue filters: all 12, 5 Available, 2 Ready · Key Pending, 5 Planned.
 - Mobile drawer: focus moves inside, scroll locks, 12 service links, Escape restores scroll/focus, link navigation closes it.
 - Contact: client validation blocks empty submit with no API call; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
 - Server: CSP headers, no `X-Frame-Options`, SPA fallback, 404 for missing assets, API validation, content-type rejection, health status.
 - Local cross-origin iframe harness: CSP framing allowed for the exact origin; fonts, images, no overflow; height messages with exact origin; iframe resized to content so no nested scrollbar; navigation works without moving the parent URL; height updates after route change; 390px iframe resize; direct route + refresh; contact form submission inside the iframe.
-- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. Browser screenshots are not a substitute for live Wix verification.
+- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. The audit screenshots are stored in `docs/audit/` and embedded in `docs/BRANDZY_DESIGN_AUDIT.md`. Browser screenshots are not a substitute for live Wix verification.
 
 ### What was not verified
 
@@ -258,6 +269,8 @@ What the browser check covered:
 - **Brevo delivery.** Credentials are not configured. The stored-lead path and skipped email status were verified; live email sending was tested only against a mocked transport in unit tests.
 - **Legal copy.** Privacy and Terms remain drafts for owner/legal review.
 - **Real portfolio, testimonials or client results.** None exist in the repository, and none were invented.
+- **Editorial imagery.** The seven still-life images are original generated art for this issue, not client or studio photography. Replace the files in `public/editorial/` if approved photography is supplied.
+- **Favicons/PWA icons.** Existing icon files remain in `public/brand/`; they are not used as the masthead or colophon logo.
 
 ---
 
@@ -266,17 +279,17 @@ What the browser check covered:
 ```text
 editorial/
   src/
-    components/    Masthead, Footer, ClosingFeature, EnquiryForm, Reveal, icons, status pills
+    components/    Masthead, Footer, ClosingFeature, EnquiryForm, EditorialArt, ContourLines, Reveal, icons, status pills
     content/       site.json, services.json, resources.json + typed helpers
     lib/           contact client, iframe height messaging, SEO metadata, error boundary
     pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
     styles/        tokens.css + global.css (layout, components, responsive, container queries)
   server/          index.mjs (static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
   shared/          lead-validation.mjs + typings
-  public/          brand logos/icons, _headers, _redirects, robots.txt, sitemap.xml, manifest
+  public/          brand logos/icons, editorial art, _headers, _redirects, robots.txt, sitemap.xml, manifest
   tests/           contact.test.mjs (Node test runner)
   scripts/         verify-ui.mjs
   .env.example
 ```
 
-Brand source assets remain in `../brand-assets/`; the app uses copies in `public/brand/`.
+Brand source assets remain in `../brand-assets/`; the app uses the official logo copy in `public/brand/brandzy-logo-official.png` and original editorial art in `public/editorial/`. Design audit: [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md).

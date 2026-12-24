@@ -137,7 +137,7 @@ export function EnquiryForm({ initialService = '', source = 'contact_page', form
         <p className="kicker">Enquiry received</p>
         <h3>{status === 'duplicate' ? 'We already have your enquiry.' : copy.successTitle}</h3>
         <p>{statusMessage || copy.successBody}</p>
-        <button type="button" className="btn btn--ink" onClick={resetForm}>
+        <button type="button" className="btn btn--blue" onClick={resetForm}>
           Send another enquiry
         </button>
       </div>
@@ -352,7 +352,7 @@ export function EnquiryForm({ initialService = '', source = 'contact_page', form
       </div>
 
       <div className="enquiry-form__submit">
-        <button type="submit" className="btn btn--ink btn--large" disabled={isSending}>
+        <button type="submit" className="btn btn--blue btn--large" disabled={isSending}>
           {isSending ? copy.submittingLabel : copy.submitLabel}
         </button>
         <p className="enquiry-form__privacy">

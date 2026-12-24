@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24
 **Location:** `editorial/` (React + Vite + TypeScript)
-**Companion guide:** [`editorial/README.md`](../editorial/README.md)
+**Companion guides:** [`editorial/README.md`](../editorial/README.md) · [`BRANDZY_DESIGN_AUDIT.md`](BRANDZY_DESIGN_AUDIT.md) (screenshots, palette, logo and responsive audit)
 
 ---
 
@@ -14,11 +14,13 @@ Implemented surface:
 
 - Magazine masthead, issue label `Issue 01 / 2026 / The Building Brands Issue`.
 - Cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal.
-- Blue closing contact feature using `#015DF2` (the blue sampled from the supplied Brandzy logo; controlled by `--blue` in `src/styles/tokens.css`).
-- Magazine-style footer.
-- Editorial service catalogue plus all 12 service detail pages with statuses preserved.
-- About, Our Work honest empty state, Resources/The Journal with 3 original guides and article pages, Contact, draft Privacy/Terms, 404.
-- Manrope typography, self-hosted. Approved four-colour palette retained; blue is limited to the closing contact feature and its action.
+- The Next Edition: blue closing contact feature using approved `#0062F5` with `#F5F5F5` text, white CTA and contour lines.
+- The Colophon: magazine-style footer with official logo, edition meta, link columns and verified studio enquiry route.
+- Editorial service catalogue plus all 12 service detail pages with statuses preserved; each detail page has an accent-matched service file image.
+- About, Our Work honest empty state (typographic empty archive plate, no invented case studies), Resources/The Journal with 3 original guides and article pages, Contact, draft Privacy/Terms, 404.
+- Official Brandzy logo PNG used unchanged in masthead and colophon on `#050505` with `mix-blend-mode: lighten`; original 1552×1013 asset.
+- Approved 14-colour palette centralised in `src/styles/tokens.css`; blue dominant, cyan secondary, other brand colours reserved for service accents, status and editorial artwork.
+- Manrope only, self-hosted. Seven original editorial still-life images in `public/editorial/`; no text, logos, people or client work.
 - Contact form with shared client/server validation, honeypot, timing bot check, 15-minute duplicate protection, per-email rate limit, JSON lead storage and optional Brevo email.
 
 Key files:
@@ -29,7 +31,9 @@ Key files:
 - Contact API/server: `editorial/server/contact-service.mjs`, `editorial/server/index.mjs`
 - Deployment headers: `editorial/public/_headers`, `_redirects`
 - Iframe height messaging: `editorial/src/lib/embed.ts`
+- Editorial art and contours: `editorial/src/components/EditorialArt.tsx`, `ContourLines.tsx`
 - Verification script: `editorial/scripts/verify-ui.mjs`
+- Design audit: `docs/BRANDZY_DESIGN_AUDIT.md` + screenshots in `docs/audit/`
 
 ---
 
@@ -39,11 +43,11 @@ Key files:
 | --- | --- |
 | `npm run build` (`tsc --noEmit` + Vite production build) | Passed |
 | `npm test` (8 Node tests: validation, duplicate, concurrency, rate limit, Brevo configured/failure, config) | 8/8 passed |
-| `node scripts/verify-ui.mjs` (Edge via `playwright-core`) | 63/63 passed |
+| `node scripts/verify-ui.mjs` (Edge via `playwright-core`) | 66/66 passed |
 | Visual inspection of screenshots at 390, 768, 1024, 1440, 1920 widths | Completed for key pages/sections |
 | `node scripts/scan-secrets.mjs` (from repo root) | Passed — no committed key material matched |
 
-Browser verification covered all 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: heading structure, no horizontal overflow, Manrope font loaded, images loaded, no hidden reveal content, no console/page/network errors. It also covered skip link, desktop services dropdown keyboard behaviour, mobile drawer focus/scroll/lock, direct route load and refresh, service filters (12 total / 5 Available / 2 Ready · Key Pending / 5 Planned), contact validation/storage/duplicate handling, server headers and API validation, and a local cross-origin iframe harness.
+Browser verification covered all 12 routes at 390×844, 768×1024, 1024×768, 1440×900 and 1920×1080: heading structure, no horizontal overflow, Manrope font loaded, images loaded, official masthead/footer logo, no hidden reveal content, no console/page/network errors. It also covered the approved-palette-only CSS scan, 14 matching design tokens, closing feature colour, internal links/hash targets, skip link, desktop services dropdown keyboard behaviour, mobile drawer focus/scroll/lock, direct route load and refresh, service filters (12 total / 5 Available / 2 Ready · Key Pending / 5 Planned), contact validation/storage/duplicate handling, server headers and API validation, and a local cross-origin iframe harness.
 
 Iframe harness results:
 
@@ -63,7 +67,9 @@ Iframe harness results:
 - **Not deployed.** No hosting credentials or target host were provided; there is no public HTTPS URL yet.
 - **Brevo is not configured.** Leads are stored on disk and email status is recorded as `skipped_not_configured`. Live Brevo delivery was not tested; mock-transport tests pass.
 - **Legal pages are drafts.** Privacy and Terms are marked `noindex` and need owner/legal review, entity details and governing law before publication.
-- **No real portfolio or testimonials.** Our Work remains an honest empty state. Do not seed invented clients, results or statistics.
+- **No real portfolio or testimonials.** Our Work remains an honest empty state. Featured Stories are explicitly labelled service features. Do not seed invented clients, results or statistics.
+- **Editorial imagery.** The seven still-life images are original generated art for this issue, not client or studio photography; replace files in `public/editorial/` if approved photography is supplied. Existing favicons/PWA icons remain; they are not the masthead logo.
+- **Supplied WebP URL.** It resolves to a 1366×720 Wix page screenshot, not a logo; the supplied PNG is the official asset in use.
 - **JSON lead store is single-instance.** Use a persistent volume and one server instance, or replace the store with a database before horizontal scaling.
 
 ---

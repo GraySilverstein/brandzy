@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import {
+  getServiceAccent,
   getServiceGroupLabel,
   services,
   site,
@@ -28,7 +29,7 @@ export default function ServicesPage() {
 
   return (
     <>
-      <PageIntro kicker={copy.eyebrow} title={copy.title} deck={copy.intro}>
+      <PageIntro folio="03" kicker={copy.eyebrow} title={copy.title} deck={copy.intro}>
         <div className="services-legend">
           {copy.statusLegend.map((item) => (
             <div key={item.key} className="services-legend__item">
@@ -39,7 +40,7 @@ export default function ServicesPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--paper services-catalogue" aria-labelledby="catalogue-title">
+      <section className="section section--raised services-catalogue" aria-labelledby="catalogue-title">
         <div className="container">
           <div className="services-toolbar">
             <div className="filter-group" role="group" aria-label="Filter services by availability">
@@ -75,6 +76,7 @@ export default function ServicesPage() {
               <article
                 key={service.slug}
                 className={`service-card${service.featured ? ' service-card--featured' : ''}`}
+                data-accent={getServiceAccent(service.slug)}
               >
                 <div className="service-card__top">
                   <span className="service-card__num">{service.num}</span>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { Reveal } from './Reveal';
 import { ArrowUpRight } from './Icons';
+import { ContourLines } from './ContourLines';
 
 interface ClosingFeatureProps {
   kicker?: string;
@@ -12,19 +13,23 @@ interface ClosingFeatureProps {
 }
 
 export function ClosingFeature({
-  kicker = 'Start a conversation',
-  title = 'Your next chapter starts with a conversation.',
+  kicker = 'The Next Edition',
+  title = 'The next edition starts with you.',
   body = 'Share a little about your business, your goals and what kind of help you are looking for. We will reply with a clear next step, not a sales script.',
   ctaLabel = "Let's Talk",
   ctaHref = '/contact',
 }: ClosingFeatureProps) {
   return (
     <section className="closing-feature" aria-labelledby="closing-feature-title">
+      <ContourLines className="closing-feature__contours" />
       <div className="container closing-feature__inner">
         <div className="closing-feature__top">
           <p className="kicker kicker--on-blue">{kicker}</p>
-          <p className="closing-feature__issue">Issue 01 / Contact</p>
+          <p className="closing-feature__issue">Issue 01 / Contact / Back cover</p>
         </div>
+        <span className="closing-feature__mark" aria-hidden="true">
+          06
+        </span>
         <Reveal>
           <h2 id="closing-feature-title" className="closing-feature__title">
             {title}
@@ -34,8 +39,8 @@ export function ClosingFeature({
           <Reveal className="closing-feature__copy" delay={0.08}>
             <p>{body}</p>
             <p className="closing-feature__points">
-              A reply from a real person, usually within two working days · A short conversation about goals and scope ·
-              A clear proposal with deliverables, timeline and fees.
+              A reply from a real person, usually within two working days · A short conversation about goals and
+              scope · A clear proposal with deliverables, timeline and fees.
             </p>
           </Reveal>
           <Reveal className="closing-feature__action" delay={0.14}>

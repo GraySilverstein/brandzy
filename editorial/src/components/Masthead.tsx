@@ -122,11 +122,11 @@ export function Masthead() {
     <header className="site-header">
       <div className="issue-bar">
         <div className="container issue-bar__inner">
-          <span>
+          <span className="issue-bar__issue">
             {issue.label} <span className="issue-bar__muted">· {issue.year}</span>
           </span>
           <span className="issue-bar__title">{issue.title}</span>
-          <span className="issue-bar__muted">{issue.descriptor}</span>
+          <span className="issue-bar__muted issue-bar__descriptor">{issue.descriptor}</span>
         </div>
       </div>
 
@@ -134,10 +134,10 @@ export function Masthead() {
         <div className="container masthead__inner">
           <Link to="/" className="masthead__logo" aria-label="Brandzy — home">
             <img
-              src="/brand/brandzy-logo-header.png"
+              src="/brand/brandzy-logo-official.png"
               alt="Brandzy — Building Brands"
-              width="900"
-              height="230"
+              width="1552"
+              height="1013"
               decoding="async"
             />
           </Link>
@@ -155,7 +155,7 @@ export function Masthead() {
       <div className="nav-bar">
         <div className="container nav-bar__inner">
           <Link to="/" className="nav-bar__mark" aria-label={`${issue.journal} — issue ${issue.number}`}>
-            <img src="/brand/brandzy-logo-symbol.png" alt="" width="512" height="512" />
+            <span className="nav-bar__mark-dot" aria-hidden="true" />
             <span>
               {issue.journal} <span className="nav-bar__mark-muted">/ {issue.number}</span>
             </span>
@@ -240,7 +240,7 @@ export function Masthead() {
           </nav>
 
           <div className="nav-bar__actions">
-            <Link to="/contact" className="btn btn--small btn--paper nav-cta">
+            <Link to="/contact" className="btn btn--small btn--blue nav-cta">
               Let&apos;s Talk
             </Link>
             <button
@@ -259,7 +259,14 @@ export function Masthead() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-menu" className="mobile-drawer surface-dark" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Site menu">
+        <div
+          id="mobile-menu"
+          className="mobile-drawer surface-dark"
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
           <div className="mobile-drawer__top">
             <span className="kicker kicker--light">
               {issue.label} · {issue.year}
@@ -295,7 +302,7 @@ export function Masthead() {
               </NavLink>
             ))}
           </nav>
-          <Link to="/contact" className="btn btn--paper mobile-drawer__cta">
+          <Link to="/contact" className="btn btn--blue mobile-drawer__cta">
             Let&apos;s Talk <ArrowUpRight />
           </Link>
         </div>

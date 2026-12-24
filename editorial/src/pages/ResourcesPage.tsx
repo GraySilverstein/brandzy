@@ -4,6 +4,7 @@ import { readMinutes, resources, site } from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
+import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
 
 const copy = site.pages.resources;
@@ -17,7 +18,7 @@ export default function ResourcesPage() {
 
   return (
     <>
-      <PageIntro kicker="The Journal" title={copy.title} deck={copy.intro}>
+      <PageIntro folio="05" kicker="The Journal" title={copy.title} deck={copy.intro}>
         <div className="page-intro__facts">
           <span>{resources.length} original notes</span>
           <span>No filler</span>
@@ -25,7 +26,7 @@ export default function ResourcesPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--paper journal-index" aria-labelledby="journal-index-title">
+      <section className="section section--raised journal-index" aria-labelledby="journal-index-title">
         <div className="container">
           <div className="journal-index__head">
             <p className="kicker">Practical notes</p>
@@ -39,6 +40,12 @@ export default function ResourcesPage() {
           <div className="journal-grid">
             {resources.map((resource, index) => (
               <article key={resource.slug} className={`journal-card${index === 0 ? ' journal-card--lead' : ''}`}>
+                {index === 0 && (
+                  <div className="journal-card__visual">
+                    <EditorialArt variant="journal" />
+                    <span>Journal file / 01</span>
+                  </div>
+                )}
                 <div className="journal-card__top">
                   <span className="journal-card__num">{String(index + 1).padStart(2, '0')}</span>
                   <span className="journal-card__category">{resource.category}</span>

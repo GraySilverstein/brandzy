@@ -63,11 +63,15 @@ export const editorsNote = {
   signature: 'The Brandzy Studio',
 };
 
+export type ServiceAccent = 'blue' | 'green' | 'orange' | 'cyan' | 'yellow' | 'digital';
+export type ServiceArtVariant = 'search' | 'process' | 'brand' | 'web' | 'content' | 'journal';
+
 export interface FeatureStory {
   slug: string;
   label: string;
   displayTitle: string;
-  tone: 'paper' | 'maroon' | 'dark';
+  accent: ServiceAccent;
+  visual: ServiceArtVariant;
 }
 
 export const featureStories: FeatureStory[] = [
@@ -75,27 +79,69 @@ export const featureStories: FeatureStory[] = [
     slug: 'search-engine-optimization',
     label: 'Feature 01 · Search',
     displayTitle: 'Be found when it matters.',
-    tone: 'paper',
+    accent: 'blue',
+    visual: 'search',
   },
   {
     slug: 'branding-and-creative-design',
     label: 'Feature 02 · Brand',
     displayTitle: 'A brand is a system, not a logo.',
-    tone: 'maroon',
+    accent: 'orange',
+    visual: 'brand',
   },
   {
     slug: 'website-design-and-development',
     label: 'Feature 03 · Web',
     displayTitle: 'Your website is the first conversation.',
-    tone: 'dark',
+    accent: 'digital',
+    visual: 'web',
   },
   {
     slug: 'content-marketing',
     label: 'Feature 04 · Content',
     displayTitle: 'Publish with a purpose.',
-    tone: 'dark',
+    accent: 'cyan',
+    visual: 'content',
   },
 ];
+
+const serviceAccents: Record<string, ServiceAccent> = {
+  'search-engine-optimization': 'blue',
+  'search-engine-marketing': 'blue',
+  'analytics-and-reporting': 'green',
+  'performance-marketing': 'green',
+  'affiliate-marketing': 'green',
+  'branding-and-creative-design': 'orange',
+  'content-marketing': 'cyan',
+  'email-marketing': 'cyan',
+  'social-media-marketing': 'yellow',
+  'influencer-marketing': 'yellow',
+  'website-design-and-development': 'digital',
+  'video-marketing': 'digital',
+};
+
+const serviceArt: Record<string, ServiceArtVariant> = {
+  'search-engine-optimization': 'search',
+  'search-engine-marketing': 'search',
+  'affiliate-marketing': 'search',
+  'analytics-and-reporting': 'process',
+  'performance-marketing': 'process',
+  'branding-and-creative-design': 'brand',
+  'content-marketing': 'content',
+  'email-marketing': 'content',
+  'video-marketing': 'content',
+  'social-media-marketing': 'journal',
+  'influencer-marketing': 'journal',
+  'website-design-and-development': 'web',
+};
+
+export function getServiceAccent(slug: string): ServiceAccent {
+  return serviceAccents[slug] || 'blue';
+}
+
+export function getServiceArtVariant(slug: string): ServiceArtVariant {
+  return serviceArt[slug] || 'search';
+}
 
 export function getService(slug: string | undefined): Service | undefined {
   return services.find((service) => service.slug === slug);

@@ -18,7 +18,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageIntro kicker={about.eyebrow} title={about.title} deck={about.intro}>
+      <PageIntro folio="02" kicker={about.eyebrow} title={about.title} deck={about.intro}>
         <div className="page-intro__facts">
           <span>Independent studio</span>
           <span>Strategy · Creative · Digital</span>
@@ -26,7 +26,7 @@ export default function AboutPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--paper about-story" aria-labelledby="about-story-title">
+      <section className="section section--raised about-story" aria-labelledby="about-story-title">
         <div className="container about-story__grid">
           <aside className="about-story__aside">
             <p className="kicker">The studio</p>

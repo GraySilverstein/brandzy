@@ -1,8 +1,17 @@
 import { Link, useParams } from 'react-router-dom';
 
-import { getRelatedServices, getService, getServiceGroupLabel, site } from '../content';
+import {
+  getRelatedServices,
+  getService,
+  getServiceAccent,
+  getServiceArtVariant,
+  getServiceGroupLabel,
+  site,
+} from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ArrowRight, ArrowUpRight } from '../components/Icons';
+import { ContourLines } from '../components/ContourLines';
+import { EditorialArt } from '../components/EditorialArt';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { Reveal } from '../components/Reveal';
 import { StatusPill } from '../components/StatusPill';
@@ -31,7 +40,12 @@ export default function ServiceDetailPage() {
 
   return (
     <>
-      <section className="service-hero surface-dark" aria-labelledby="service-title">
+      <section
+        className="service-hero surface-dark"
+        aria-labelledby="service-title"
+        data-accent={getServiceAccent(service.slug)}
+      >
+        <ContourLines className="service-hero__contours" />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/services">Services</Link>
@@ -55,6 +69,10 @@ export default function ServiceDetailPage() {
             </div>
 
             <aside className="service-hero__card" aria-label={`${service.title} at a glance`}>
+              <div className="service-hero__art">
+                <EditorialArt variant={getServiceArtVariant(service.slug)} />
+                <span className="service-hero__art-label">Service file {service.num}</span>
+              </div>
               <div className="service-hero__card-top">
                 <span className="service-hero__big-num" aria-hidden="true">
                   {service.num}
@@ -81,7 +99,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="section section--paper service-body" aria-label={`${service.title} details`}>
+      <section className="section section--raised service-body" aria-label={`${service.title} details`}>
         <div className="container service-layout">
           <div className="service-content">
             <Reveal className="service-section">
@@ -150,7 +168,7 @@ export default function ServiceDetailPage() {
             </Reveal>
 
             <Reveal className="service-limits">
-              <p className="kicker kicker--on-maroon">Read this first</p>
+              <p className="kicker kicker--light">Read this first</p>
               <h2>Limitations and dependencies</h2>
               <ul>
                 {service.limitations.map((item) => (
@@ -191,7 +209,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="section section--paper related-services" aria-labelledby="related-title">
+      <section className="section section--raised related-services" aria-labelledby="related-title">
         <div className="container">
           <div className="related-services__head">
             <p className="kicker">Keep reading</p>
@@ -199,7 +217,12 @@ export default function ServiceDetailPage() {
           </div>
           <div className="related-services__grid">
             {related.map((item) => (
-              <Link key={item.slug} to={`/services/${item.slug}`} className="related-card">
+              <Link
+                key={item.slug}
+                to={`/services/${item.slug}`}
+                className="related-card"
+                data-accent={getServiceAccent(item.slug)}
+              >
                 <div className="related-card__top">
                   <span>{item.num}</span>
                   <StatusPill status={item.status} label={item.statusLabel} />
