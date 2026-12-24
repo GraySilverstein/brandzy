@@ -1,6 +1,6 @@
 # Brandzy — Native Wix Build Kit
 
-**Current status: prepared, not deployed.** This workspace has no authenticated Wix session and no native Wix site exists for Brandzy. The existing `ac972c51-9426-4c61-a052-840eade9a4f9` site is Wix-managed **Headless** (Astro) and cannot be converted in place into a Wix Editor/Studio site.
+**Current status: prepared, not deployed.** The Wix app is connected to the account, but it exposes no page, CMS-write, Velo or publish tools, site-scoped calls fail without a site context, and no native Wix site exists for Brandzy. The existing `ac972c51-9426-4c61-a052-840eade9a4f9` site is Wix-managed **Headless** (Astro) and cannot be converted in place into a Wix Editor/Studio site. See `../docs/BRANDZY_RELEASE_REPORT.md` §12 for the verified evidence.
 
 This folder contains everything needed to build and publish the native Wix site once the owner provides a native Wix Studio/Editor site (or access to create one):
 

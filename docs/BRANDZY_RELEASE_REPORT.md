@@ -3,7 +3,7 @@
 **Date:** 2026-12-24
 **Branch:** `wix-headless` (pushed; existing PR #1 left unmerged)
 **Target direction:** Native Wix website for Brandzy (Wix Studio/Editor, CMS, Velo, Forms, Bookings, Automations, Media, SEO, hosting)
-**Outcome in one sentence:** The audit, brand assets, design system, complete studio content, CMS schema, Velo code and required architecture docs are complete and pushed, but **the native Wix site was not built, tested in a browser, or published because this environment has no Wix authentication or access to a native Wix site.**
+**Outcome in one sentence:** The audit, brand assets, design system, studio content, CMS schema, Velo code and architecture docs are complete and pushed. The Wix app is now connected to the account, but its tools cannot create or edit native pages, create CMS collections, deploy Velo or publish a site, and no native Brandzy site exists, so **the native Wix website is still not built, tested or published.**
 
 ---
 
@@ -111,10 +111,12 @@
 | Velo backend in Wix | **No** | Not deployed; Wix modules not executed |
 | Contact and service forms in a browser | **No** | No native site/page |
 | Brevo acknowledgement/notification | **No** | No Brevo credentials; integration unconfigured and untested |
-| Wix CMS collections | **No** | No native site |
+| Wix CMS collections | **No** | No native site; the connected Wix app exposes no collection or data-item write tools |
 | Wix Bookings, Automations, scheduled job | **No** | Not installed/configured; job code not run |
 | GA4 / Search Console / Wix Analytics | **No** | No native site or credentials |
 | Lead enquiries end-to-end | **No** | Depends on the native site + Wix Velo runtime + CMS |
+| Wix account/site access through the connected app | **Yes (account-level only)** | `WIX_QUERY_SITES` returned 3 sites; see §12 |
+| Native page/CMS/Velo/publish operations through the connected app | **No** | The tools needed for these operations are not exposed; see §12 |
 
 ---
 
@@ -130,6 +132,7 @@ Test results are recorded from the actual runs on 2026-12-24:
 - One test failed on the first run because the timing check read only the metadata argument; the validation helper was fixed to also accept `payload.elapsedMs`. A later content test failed because the kit README named the unrelated Wix site; the wording was changed. Both tests were rerun and passed.
 - Wix CLI checks: `npx @wix/cli@1.1.92 whoami` → not authenticated; `npx @wix/cli@latest whoami` → Node version too low (24.13.1 < 24.22.1).
 - Wix MCP probe: `POST https://mcp.wix.com/mcp` → HTTP 401 (OAuth required).
+- Connected Wix app probes (second pass): `WIX_QUERY_SITES` (with `WIX` and `HEADLESS` namespaces) returned 3 sites; `WIX_GET_SITE_PROPERTIES` and `WIX_UPDATE_BUSINESS_PROFILE` → `META_SITE_NOT_FOUND` ("MetaSiteId was not found on request"); `WIX_GENERATE_FILE_UPLOAD_URL` → HTTP 401; `WIX_LIST_CONTACTS_FACETS` → empty error; `WIX_GET_ROLES_INFO` returned account roles. Tool searches found no create-site, page, CMS-write, Velo-deploy or site-publish tools. Playwright MCP navigate → Chromium distribution 'chrome' not found. `npx @wix/cli@1.1.92 whoami` → "You are not authenticated". See §12.
 - Live site probes: `HEAD`/`GET` on the existing Headless host returned 200 with the old AI-platform title.
 - GitHub: `git ls-remote` and `git push --dry-run origin wix-headless` succeeded.
 
@@ -169,15 +172,16 @@ See `docs/BRANDZY_INTEGRATION_STATUS.md` for the full table. In short:
 
 ## 9. Outstanding credentials and owner actions
 
-1. **Wix authentication** — connect the Wix MCP to this agent (OAuth), or log in with Wix CLI (`cd brandzy/wix-app && npx -y @wix/cli@1.1.92 login`), or provide a scoped API key.
-2. **A native Wix Studio/Editor site** for Brandzy. The Headless site `ac972c51…` cannot be converted in place. If Wix authentication cannot edit native page layouts through available APIs, the owner must place the layouts in the editor using `wix-native/README.md`, or approve an editor automation approach.
-3. **Brevo secrets** (if using Brevo): `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_INTERNAL_EMAIL`, `BREVO_SENDER_NAME`.
-4. **Wix Bookings** app installation and service/policy configuration (optional but required for consultation booking).
-5. **GA4 + Search Console:** Wix Premium plan and connected domain; GA4 measurement ID; GSC verification.
-6. **Verified studio contact details and social URLs** for the footer.
-7. **Legal review** of Privacy Policy and Terms drafts; add legal entity, address and jurisdiction.
-8. **Real portfolio projects and testimonials** (with written client approval) before populating those collections.
-9. **Decide when to retire** the legacy Vite/Astro/Headless architecture and clean Talos-era docs/dev credentials after the native site is live.
+1. **A native Wix Studio/Editor site for Brandzy** — create it in the Wix editor under the connected account (display name Brandzy), or provide a site ID. The connected Wix app lists only the Headless Brandzy site, an unrelated published `A Portfolio` site and the unpublished Talos site (do not touch Talos). The Headless site `ac972c51…` cannot be converted in place.
+2. **Build the page layouts in the Wix editor** — no exposed Wix tool or public API can create native pages, sections or elements. Use `wix-native/README.md` as the step list: apply the four colours and two fonts, upload the logo/icons from `brand-assets/`, create the pages, add the six CMS collections and import `cms/services.csv` and `cms/resources.csv`, add the Velo files, and publish. Alternatively, connect the native site to GitHub through Git integration and Wix CLI for Sites so code can sync; page layouts still require the editor.
+3. **Wix API key (optional, for CMS/account tasks)** — if the owner wants CMS collections, site settings or scripted checks through REST, create an account or site API key in the Wix account and provide it. This still cannot create page layouts or deploy Velo. The connector is connected, but site-scoped tools fail because no site context is bound.
+4. **Brevo secrets** (if using Brevo): `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_INTERNAL_EMAIL`, `BREVO_SENDER_NAME`.
+5. **Wix Bookings** app installation and service/policy configuration (optional but required for consultation booking).
+6. **GA4 + Search Console:** Wix Premium plan and connected domain; GA4 measurement ID; GSC verification.
+7. **Verified studio contact details and social URLs** for the footer.
+8. **Legal review** of Privacy Policy and Terms drafts; add legal entity, address and jurisdiction.
+9. **Real portfolio projects and testimonials** (with written client approval) before populating those collections.
+10. **Decide when to retire** the legacy Vite/Astro/Headless architecture and clean Talos-era docs/dev credentials after the native site is live.
 
 ---
 
@@ -185,6 +189,7 @@ See `docs/BRANDZY_INTEGRATION_STATUS.md` for the full table. In short:
 
 - **Native Wix site:** not created, not published, no domain connected.
 - **Existing Wix Headless site:** unchanged; still live at `https://headless-igvmdessbfe-smartyadnan686-140e.wix-site-host.com/` with the old copy.
+- **Wix account connected through the Wix app (`wix_mort-yun`):** account-level read tools work; site-scoped write tools return `META_SITE_NOT_FOUND`; no editing or publishing tools are exposed. See §12.
 - **Git:** new files committed and pushed to `wix-headless`; `main` untouched; existing PR #1 left unmerged. The commit hash is visible in `git log` and in the delivery message.
 - **No production data, repositories, databases or deployed resources were deleted.**
 
@@ -192,7 +197,7 @@ See `docs/BRANDZY_INTEGRATION_STATUS.md` for the full table. In short:
 
 ## 11. Known limitations and remaining work
 
-- Native Wix page layouts, theme application, CMS creation, Velo attachment and publishing require Wix authentication and editor access that were not available.
+- Native Wix page layouts, theme application, CMS creation, Velo attachment and publishing require editor access. The connected Wix app is authenticated but exposes no tools for these operations, and the browser/CLI could not sign in (see §12).
 - The Wix Editor/Studio canvas has no verified public API for page-layout/HTML-Embed editing; the plan is manual build in the editor or an owner-approved route.
 - Velo code is written against official Wix module patterns but has **not** run inside Wix; expect small element/API adjustments during the live build.
 - The rate-limit/dedupe logic is best-effort rather than transactional.
@@ -200,3 +205,58 @@ See `docs/BRANDZY_INTEGRATION_STATUS.md` for the full table. In short:
 - No responsive or accessibility QA of the actual site has happened yet.
 - The old frontends still contain Talos concepts and pastel/AI-platform copy; they are not the final website and should be retired after cutover.
 - The four-colour reference image mentioned in the brief was not attached; palette implementation relies on the explicit hex table.
+
+---
+
+## 12. Connected Wix integration check (second pass)
+
+The Wix app was connected on 2026-12-24. Verification results:
+
+### 12.1 Account and sites
+
+- `WIX_QUERY_SITES` (account `wix_mort-yun`) returned **3 sites**:
+
+| Site | ID | Namespace / editor | Status | Use |
+| --- | --- | --- | --- | --- |
+| Brandzy | `ac972c51-9426-4c61-a052-840eade9a4f9` | `HEADLESS` / `EDITORLESS` | Published at the Wix Headless host | Existing site; not native; unchanged |
+| A Portfolio | `7bb1b6fa-6a7b-48ae-9821-2a115de69902` | `WIX` / `ODEDITOR` | Published at `smartyadnan686.wixsite.com/a-portfolio` | Unrelated existing site; not modified |
+| Talos | `7a09bc27-1cdd-466a-9023-85fdce243d3c` | `WIX` / `ODEDITOR` | Not published | Separate site; **not touched** |
+
+- **No native Brandzy Wix Studio/Editor site exists.** The existing Brandzy site is Wix-managed Headless and cannot be converted into a native editor site. A new native site must be created in the editor by the account owner (or via the Wix Projects API with an API key).
+- `WIX_GET_ROLES_INFO` returned the account roles. The integration does not expose which role the app holds.
+
+### 12.2 Tools available through the connection
+
+Available and account-level: list/query sites, folders, account roles, contacts/members, bookings, forms submissions, stores/inventory, email campaign list, media import/upload URL, business profile update, locale update.
+
+**Not exposed by this connection:**
+
+- Create a site/project or duplicate a site
+- Create/edit/delete native pages, sections or elements; apply a theme
+- Create CMS collections or insert/query CMS data items (only add collection permissions and delete fields are exposed)
+- Deploy Velo page/backend code or jobs
+- Publish a Wix site (the only publish tool, `WIX_PUBLISH_DRAFT`, publishes an event schedule)
+- Run arbitrary Wix REST API calls
+
+Site-scoped calls also failed without a bound site context: `WIX_GET_SITE_PROPERTIES` and `WIX_UPDATE_BUSINESS_PROFILE` returned `META_SITE_NOT_FOUND`; `WIX_GENERATE_FILE_UPLOAD_URL` returned HTTP 401; `WIX_LIST_CONTACTS_FACETS` returned an empty error. Logo upload could therefore not be completed through the connector.
+
+### 12.3 Other access routes tested
+
+| Route | Result |
+| --- | --- |
+| Wix CLI (`@wix/cli@1.1.92 whoami`) | "You are not authenticated"; no `~/.wix` credentials |
+| Browser MCP (Playwright) navigate | Fails: Chromium distribution `chrome` is not found at the expected path. Microsoft Edge exists, but the MCP server is fixed to Chrome. No logged-in Wix editor session could be driven. |
+| Wix docs research | Wix provides Projects API / site publishing REST endpoints, but these need an API key or OAuth and cannot create native page layouts. Wix CLI for Sites only syncs code for an existing Git-connected site; pages must be added in the browser editor. |
+
+### 12.4 Conclusion and minimum manual action
+
+**The connected Wix integration cannot complete the native build.** The missing capability is native site creation and editing (pages, theme, CMS collections, Velo deployment, publish), not account access.
+
+Minimum action by the account owner:
+
+1. Create a new native **Wix Studio or Wix Editor** site for Brandzy (display name Brandzy) in the Wix account. Do not use or alter Talos or A Portfolio. Do not delete the Headless site.
+2. Build the pages and theme in the editor from `wix-native/README.md`, using `brand-assets/` and `wix-native/content/`. Create the six CMS collections from `wix-native/cms/collections.md` and import the two CSV files. Add the Velo files and page element IDs, then publish.
+3. Optional: create an account/site API key (or connect the official Wix MCP at `https://mcp.wix.com/mcp` with site access) so CMS, media, SEO and publish steps can be scripted. Native page layouts and Velo still require the editor or Git-integrated site code workflow.
+4. Optional: connect the official Wix MCP or a site-bound connection, then provide the native site ID so the remaining scriptable steps can be completed here.
+
+Until then, the native Brandzy website is not built, not tested and not published; no published URL exists.
