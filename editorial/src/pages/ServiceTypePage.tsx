@@ -67,6 +67,8 @@ export default function ServiceTypePage() {
             <span aria-hidden="true">/</span>
             <Link to={service.route}>{service.name}</Link>
             <span aria-hidden="true">/</span>
+            <span className="breadcrumb__group">{category.name}</span>
+            <span aria-hidden="true">/</span>
             <span aria-current="page">{type.name}</span>
           </nav>
 
@@ -112,6 +114,10 @@ export default function ServiceTypePage() {
                 <div>
                   <dt>Offerings</dt>
                   <dd>{type.offerings.length} specific offerings</dd>
+                </div>
+                <div>
+                  <dt>Source</dt>
+                  <dd>{type.source === 'reference' ? 'Reference sub-service' : 'Brandzy addition'}</dd>
                 </div>
               </dl>
             </aside>

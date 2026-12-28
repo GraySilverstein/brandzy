@@ -5,7 +5,9 @@
 **Exact commit:** the commit that adds this report. Run `git log -1 --format=%H -- docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`. It sits directly on top of `e5696a8`.  
 **Status:** Built and verified locally. **Not deployed to production.** The live site `https://brandzy-owdhuw.freebuff.site` still runs the `e5696a8` build.
 
-Companion documents: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md) (full reference inventory, 148-type mapping, descriptions, offerings and routes), [`BRANDZY_DEPLOYMENT.md`](BRANDZY_DEPLOYMENT.md), [`editorial/README.md`](../editorial/README.md).
+Companion documents: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md) (full 162-type mapping, descriptions, offerings and routes), [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md) (exhaustive reference extraction inventory, before/after comparison table, source labels and anomaly notes), [`BRANDZY_DEPLOYMENT.md`](BRANDZY_DEPLOYMENT.md), [`editorial/README.md`](../editorial/README.md).
+
+> **Update — exhaustive reference re-audit (2026-12-28, same branch):** a second pass re-extracted every reference chart and corrected the taxonomy below to **162 types**: 104 reference-sourced type entries, 58 Brandzy-authored types, plus 2 reference names (Video Marketing, Influencer Marketing) mapped as links to dedicated services 09 and 12 (106 reference-listed entries in total: 98 named sub-services + 8 platforms). All 14 labelled SEM items now sit under 11 Search Engine Marketing, with one Brandzy-authored 15th entry (Voice Search Advertising); 07 Performance Marketing is Brandzy-defined; 06 Social Media Marketing carries 13 reference sub-services, 8 reference platform types and 2 mapped links. The tables and counts in this report are updated to the 162-type model. Local results after the re-audit: `npm test` 17/17, `node scripts/verify-ui.mjs` 121/121, clean build passed. Still **not deployed**.
 
 ---
 
@@ -19,20 +21,21 @@ The reference site publishes its service detail in infographic charts inside six
 | `blank-5` | Analytics Services | 16 service types | 02 Analytics and Reporting — category *Analytics services* (16 types) |
 | `blank-11` | Reporting Services | 20 numbered entries, 19 distinct labels; item 19 has no label | 02 Analytics and Reporting — category *Reporting services* (19 usable types; no label invented for item 19) |
 | `blank-9` | Content Marketing | 15 service types | 03 Content Marketing — 15 types, 3 categories |
-| `blank-10` | Social Media Marketing | 15 types plus named platforms | 13 map to 06 Social Media Marketing; *Video Marketing* maps to 09; *Influencer Marketing* maps to 12 |
-| `blank-3` | Search Engine Marketing | 14 distinct names | 9 search-only types map to 11; 5 wider paid types (*Display Advertising*, *Remarketing / Retargeting Ads*, *Shopping Ads*, *Video Search Advertising*, *Performance-Based SEM*) map to 07 |
+| `blank-10` | Social Media Marketing | 15 numbered sub-services plus the 8-platform "PLATFORMS WE HANDLE" strip | 13 map to types under 06 Social Media Marketing; *Video Marketing* maps as a link to 09; *Influencer Marketing* maps as a link to 12; all 8 platforms are reference types in the "Platforms we handle" category under 06 |
+| `blank-3` | Search Engine Marketing | 15 bubbles, 14 labelled names (number 11 absent; second 09 bubble unlabelled) | All 14 labelled names map to 11; one Brandzy-authored type (*Voice Search Advertising*) fills the 15th slot and is marked `brandzy` |
 | `blank-6` | Email Marketing | Empty page | No reference taxonomy — 10 is Brandzy-defined from existing copy |
 | `blank-7` | Affiliate Marketing | Empty page | No reference taxonomy — 08 is Brandzy-defined from existing copy |
 | `blank-8` | Video Marketing | Empty page | No reference taxonomy — 09 is Brandzy-defined from existing copy |
 | — | Branding and Creative Design | No reference service | 04 is Brandzy-defined from existing copy |
 | — | Website Design and Development | No reference service | 05 is Brandzy-defined from existing copy |
-| — | Performance Marketing | No reference service | 07 combines 5 reference SEM paid types and 4 Brandzy-defined measurement types |
-| — | Influencer Marketing | No reference service | 12 uses the reference Social *Influencer Marketing* type plus 6 Brandzy-defined types |
+| — | Performance Marketing | No reference service | 07 is Brandzy-defined from existing Brandzy copy (9 types); it contains no SEM items |
+| — | Influencer Marketing | No reference service | 12 is Brandzy-defined from existing Brandzy copy (7 types); the reference Social *Influencer Marketing* item maps here |
 
-- **100 types** are reference-grounded (`basis: 'reference'`): services 01, 02, 03, 06, 07, 11.
-- **48 types** are Brandzy-defined (`basis: 'brandzy'`): services 04, 05, 08, 09, 10, 12.
-- Each type has one stable ID, one name, one parent service, one category and one route. All 148 IDs, names and routes are unique (checked by `npm test`).
-- Full inventory, every type description, offering list and route: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md).
+- **104 type entries** are reference-sourced (`source: 'reference', detailSource: 'expanded'`): services 01, 02, 03, 06 (13 sub-services + 8 platforms) and 11 (14 labelled names).
+- **2 reference names** (*Influencer Marketing*, *Video Marketing*) are mapped links on 06 to dedicated services 12 and 09. Total reference-listed entries represented: **106** (98 named sub-services + 8 platforms).
+- **58 types** are Brandzy-authored (`source: 'brandzy'`): services 04, 05, 07, 08, 09, 10, 12 and the 15th SEM entry.
+- Each type has one stable ID, one name, one parent service, one category and one route. All 162 IDs, names and routes are unique (checked by `npm test`, which also compares the extracted inventory entry by entry).
+- Full inventory with source labels, before/after comparison table and anomalies: [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md). Full taxonomy with every type description, offering list and route: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md).
 
 ---
 
@@ -47,15 +50,15 @@ Canonical order 01–12 is unchanged. Availability is unchanged and every type i
 | 03 | Content Marketing | Available | cyan | Written content (5); Visual and social content (5); Campaign and interactive content (5) | 15 |
 | 04 | Branding and Creative Design | Available | orange | Strategy and identity (4); Creative system (3); Campaign creative (3) | 10 |
 | 05 | Website Design and Development | Available | blue-green | Plan and design (4); Build and content (3); Quality and handover (2) | 9 |
-| 06 | Social Media Marketing | Ready · Key Pending | yellow | Strategy and content (4); Growth and campaigns (4); Insight and reputation (2); Specialist social (3) | 13 |
-| 07 | Performance Marketing | Ready · Key Pending | red | Paid media (4); Measurement and testing (3); Optimisation (2) | 9 |
+| 06 | Social Media Marketing | Ready · Key Pending | yellow | Strategy and content (4); Growth and campaigns (4); Insight and reputation (2); Specialist social (3); Platforms we handle (8) — plus 2 mapped links to services 09 and 12 | 21 |
+| 07 | Performance Marketing | Ready · Key Pending | red | Paid media planning (3); Measurement and testing (4); Optimisation (2) — all Brandzy-authored | 9 |
 | 08 | Affiliate Marketing | Planned | green | Programme setup (2); Partner growth (2); Tracking and review (2) | 6 |
 | 09 | Video Marketing | Planned | orange | Plan and script (2); Production (3); Distribution and reuse (3) | 8 |
 | 10 | Email Marketing | Planned | cyan | Strategy and flows (3); Campaigns and list (3); Delivery and review (2) | 8 |
-| 11 | Search Engine Marketing | Planned | blue | Search campaigns (4); Local and mobile search (4); Commerce search (1) | 9 |
+| 11 | Search Engine Marketing | Planned | blue | Search campaigns (5); Display and retargeting (4); Local, mobile and voice (5); Commerce search (1) — 14 reference + 1 Brandzy | 15 |
 | 12 | Influencer Marketing | Planned | yellow | Creator selection (2); Briefs and rights (3); Delivery and review (2) | 7 |
 
-**Total: 148 service types in 12 services.** Each type page shows the inherited status, e.g. “Ready · Key Pending (inherited)” or “Available (inherited)”, and a note that states whether the type is delivered, scoped while access is pending, or planned only. No planned service or type is presented as for sale.
+**Total: 162 service types in 12 services** (104 reference-sourced, 58 Brandzy-authored; 2 mapped reference links). Each type page shows the inherited status, e.g. “Ready · Key Pending (inherited)” or “Available (inherited)”, the source label (“Reference sub-service” or “Brandzy addition”), and a note that states whether the type is delivered, scoped while access is pending, or planned only. No planned service or type is presented as for sale.
 
 ---
 
@@ -66,8 +69,9 @@ Canonical order 01–12 is unchanged. Availability is unchanged and every type i
 | File | Purpose |
 | --- | --- |
 | `editorial/shared/taxonomy-builders.mjs` | Small helpers that build and freeze category/type records. |
-| `editorial/shared/taxonomy-reference.mjs` | The 100 reference-grounded types with `referencePages`. |
-| `editorial/shared/taxonomy-brandzy.mjs` | The 48 Brandzy-defined types from existing copy. |
+| `editorial/shared/reference-inventory.mjs` | Extracted reference baseline (re-audit): exact names, chart numbers, platform strip, anomalies, empty pages, overview card sentences. |
+| `editorial/shared/taxonomy-reference.mjs` | Reference-based services: 104 reference-sourced type entries with `referencePages`; Social platform category and `referenceMappings`. |
+| `editorial/shared/taxonomy-brandzy.mjs` | 58 Brandzy-authored types, including the Brandzy-defined Performance Marketing service. |
 | `editorial/shared/service-taxonomy.mjs` | Validates and assembles the taxonomy per service; exports route helpers. |
 | `editorial/src/pages/ServiceTypePage.tsx` | Page for `/services/:slug/:typeId`: breadcrumb, hero, inherited status, offerings, sibling types, related types, related services, preselected enquiry form, 404 for unknown types. |
 | `editorial/src/styles/enhancements.css` | All new styles: taxonomy layouts, paper spreads, colour ribbon, mega-menu/drawer type panels, typography and contrast fixes. |
@@ -91,8 +95,8 @@ Canonical order 01–12 is unchanged. Availability is unchanged and every type i
 | `editorial/src/components/PageIntro.tsx`, `Footer.tsx` | Typography, prism contours, footer colour ribbon. |
 | `editorial/src/main.tsx` | Loads `enhancements.css` after `global.css`. |
 | `editorial/src/styles/global.css` | 41 `var(--text-dim)` text colours changed to `var(--text-muted)` (`#A3A3A3`). Token `--text-dim` itself is unchanged. |
-| `editorial/tests/services.test.mjs` | 3 new tests: taxonomy completeness and useful descriptions/offerings, reference coverage and duplicate check, unique routes and inherited availability. |
-| `editorial/scripts/verify-ui.mjs` | 18 new browser checks (see §6). |
+| `editorial/tests/services.test.mjs` | Entry-by-entry comparison of `reference-inventory.mjs` with the implemented taxonomy, source labels, Social platforms/mappings, SEM 15 entries, Brandzy/empty/missing reference honesty, counts 162/104/58, unique routes. |
+| `editorial/scripts/verify-ui.mjs` | 22 taxonomy browser checks (4 added in the re-audit, see §6). |
 | `editorial/README.md`, `docs/BRANDZY_EDITORIAL_APP.md`, `docs/BRANDZY_DEPLOYMENT.md`, `docs/BRANDZY_CONTACT_AUDIT.md` | Status, routes, typography/palette notes, verification counts. |
 
 ---
@@ -111,6 +115,7 @@ All files are in `docs/screenshots/taxonomy/`. Before shots were taken from the 
 | Type page (new) | — | `after-type-1440.jpg`, `after-type-390.jpg` |
 | Mega-menu with types open (new) | — | `after-megamenu-1440.jpg` |
 | Mobile drawer with types open (new) | — | `after-drawer-390.jpg` |
+| Expanded hierarchy after re-audit | — | `after-hierarchy-sem-display-1440.jpg`, `after-hierarchy-sem-voice-1440.jpg`, `after-hierarchy-social-platforms-1440.jpg`, `after-hierarchy-social-mappings-1440.jpg`, `after-hierarchy-voice-type-1440.jpg`, `after-hierarchy-voice-type-390.jpg` |
 | Contact, 1440 | `before-contact-1440.jpg` | `after-contact-1440.jpg` |
 
 Visual review of the after screenshots found and fixed one layout defect: the desktop mega-menu type links were inheriting a narrow three-column link grid from `global.css`. The type chips now use the full menu column width. The after screenshots show readable chips in one row per category.
@@ -167,27 +172,28 @@ Remaining small text below 14px is metadata, folios, status pills and captions a
 | Check | Command | Result |
 | --- | --- | --- |
 | Clean production build | `VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build` (`tsc --noEmit` + Vite build) | **Passed**. Vite warning only: main chunk 500.62 kB, above the 500 kB warning limit. |
-| Node tests | `npm test` | **16/16 passed** |
-| Local browser suite | `node scripts/verify-ui.mjs` (Edge, `playwright-core`, `http://127.0.0.1:4173`) | **117/117 passed** |
+| Node tests | `npm test` | **17/17 passed** |
+| Local browser suite | `node scripts/verify-ui.mjs` (Edge, `playwright-core`, `http://127.0.0.1:4173`) | **121/121 passed** |
 
 The browser suite uses the local production build served by `server/index.mjs` with `FRAME_ANCESTORS="'self' http://127.0.0.1:4180 https://*.wixsite.com"`. The build for the iframe checks uses `VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180"`.
 
-What the 117 checks cover (the previous 99 are preserved; 18 are new):
+What the 121 checks cover (the previous 99 are preserved; 18 taxonomy checks from the first pass and 4 from the re-audit):
 
 - **Existing baseline:** server headers/CSP, SPA fallback, 404s, API validation, palette-only CSS, 12 routes at 390, 768, 1024, 1440 and 1920 widths (no overflow, fonts, images, logo, reveals, no errors), canonical 12-service order everywhere, filters, contact details in footer/Contact/closing/mobile drawer, contact validation, valid submit, duplicate, disclosure, iframe harness, motion states, reduced motion, touch, keyboard, skip link.
 - **New taxonomy checks:**
   - Mega-menu discloses the 19 SEO types progressively, keeps one service open, and shows all 35 Analytics and Reporting types when switched; type accordion toggles with Enter and Space.
-  - All 12 service overview cards expand and collapse; the overview exposes all 148 canonical type links with no duplicates.
+  - All 12 service overview cards expand and collapse; the overview exposes all 162 canonical type links with no duplicates.
   - Mobile drawer accordion reveals and collapses 19 SEO types.
   - All 12 service pages show canonical categories and types, inherited availability, valid in-page anchors, and working category and type accordions; category and type accordions work with Enter and Space.
-  - All 148 type routes return HTTP 200 on direct load.
+  - All 162 type routes return HTTP 200 on direct load.
   - One type page per service (first type) shows the correct H1, all offerings, sibling links, 4 related type cards, related services, breadcrumb, inherited status, preselected service in the enquiry form, the enquiry form and the CTA, with no overflow.
   - Unknown type route shows the 404 page.
   - A type page has no horizontal overflow at 390px.
+  - Re-audit additions: mega-menu reveals all 15 SEM entries and all 21 Social entries (including 8 platforms), one service at a time; Search Engine Marketing page shows all 15 chart entries; Social Media Marketing page lists all 15 reference names (13 types + 2 mapped dedicated-service links) and all 8 platforms; Voice Search Advertising is marked as a Brandzy addition and inherits Planned status. Type-page checks also verify the category breadcrumb and source label.
 - **New readability audit:** 8 routes at 1440px and 390px — minimum sizes, contrast, paragraph sizes, body size (see §5).
 - **New colour checks:** six-colour ribbon in approved order, light paper spread colours, 12 cards cover all six accents, homepage alternates dark, paper, blue and colour-blocked spreads, blue is the most used brand token in built CSS.
 
-`npm test` (16 tests) covers contact validation and storage, duplicates, rate limits, Brevo paths, central contact config, conflicting contact scan, canonical registry order and statuses, detail-record mapping, and three new taxonomy tests: completeness with useful descriptions and offerings; reference coverage with unique names; unique type routes with inherited availability.
+`npm test` (17 tests) covers contact validation and storage, duplicates, rate limits, Brevo paths, central contact config, conflicting contact scan, canonical registry order and statuses, detail-record mapping, and four taxonomy tests: completeness with useful descriptions and offerings; entry-by-entry reference inventory comparison with honest source labels; Brandzy-only and empty/missing reference services recorded honestly (Social 21 types + 2 mappings, SEM 15 with 14 reference + 1 Brandzy, Performance Marketing all Brandzy, counts 162/104/58); unique type routes with inherited availability.
 
 ---
 
@@ -197,7 +203,7 @@ What the 117 checks cover (the previous 99 are preserved; 18 are new):
 - **No production checks after this change.** The 56-check live suite and the production iframe harness were not re-run because no deployment was made. The local iframe harness passed in the 117-check local suite.
 - **No live Wix editor embed.** Same limitation as before. The Wix site was not touched.
 - **Brevo email delivery is not configured.** Enquiries are stored and the form states this. Unchanged.
-- **Reference gaps.** The reference Email, Affiliate and Video pages are empty; Reporting item 19 has no label; there is no reference Branding, Website Design, Performance Marketing or Influencer service. Those types are Brandzy-defined from existing Brandzy copy and marked `basis: 'brandzy'`. They are not claimed as reference-derived.
+- **Reference gaps.** The reference Email, Affiliate and Video pages are empty; Reporting item 19 has no label and no entry is invented for it; SEO has no printed numbers 6, 14 and 15 (three unnumbered labelled cards); SEM has 15 bubbles but 14 labelled names (number 11 absent, second 09 bubble unlabelled) — the 15th type is a Brandzy addition marked `source: 'brandzy'`; there is no reference Branding, Website Design, Performance Marketing or Influencer list. Those types are Brandzy-authored and marked `source: 'brandzy'`. They are not claimed as reference-derived.
 - **Screenshots are of the local build.** After screenshots come from `http://127.0.0.1:4173`, not from production.
 - **Browser coverage.** Checks ran in headless Microsoft Edge through `playwright-core` at five widths. Other browsers and real touch hardware were not tested.
 - **Build warning.** The main JS chunk is 500.62 kB (warning limit 500 kB). The build passes; no behaviour impact.

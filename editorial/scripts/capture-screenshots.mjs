@@ -29,6 +29,26 @@ const expandFirstCard = async (page) => {
   await page.waitForTimeout(350);
 };
 
+const openSemDisplay = async (page) => {
+  await page.locator('.taxonomy-group__trigger').nth(1).click();
+  await page.waitForSelector('#category-panel-display-and-retargeting');
+  await page.waitForTimeout(350);
+};
+
+const openSemVoice = async (page) => {
+  await page.locator('.taxonomy-group__trigger').nth(2).click();
+  await page.waitForSelector('#category-panel-local-mobile-voice');
+  await page.locator('#category-panel-local-mobile-voice .taxonomy-type__trigger').last().click();
+  await page.waitForSelector('#type-panel-voice-search-advertising');
+  await page.waitForTimeout(350);
+};
+
+const openSocialPlatforms = async (page) => {
+  await page.locator('.taxonomy-group').filter({ hasText: 'Platforms we handle' }).locator('.taxonomy-group__trigger').click();
+  await page.waitForSelector('#category-panel-platforms-we-handle');
+  await page.waitForTimeout(350);
+};
+
 const targets = [
   { name: 'home-390', path: '/', width: 390, height: 844, fullPage: false },
   { name: 'home-768', path: '/', width: 768, height: 1024, fullPage: false },
@@ -49,6 +69,12 @@ const targets = [
   { name: 'megamenu-1440', path: '/', width: 1440, height: 900, fullPage: false, action: openMegaMenu },
   { name: 'drawer-390', path: '/', width: 390, height: 844, fullPage: false, action: openDrawer },
   { name: 'contact-1440', path: '/contact', width: 1440, height: 900, fullPage: false },
+  { name: 'hierarchy-sem-display-1440', path: '/services/search-engine-marketing', width: 1440, height: 900, fullPage: false, action: openSemDisplay, scrollTo: '#category-panel-display-and-retargeting' },
+  { name: 'hierarchy-sem-voice-1440', path: '/services/search-engine-marketing', width: 1440, height: 900, fullPage: false, action: openSemVoice, scrollTo: '#type-panel-voice-search-advertising' },
+  { name: 'hierarchy-social-platforms-1440', path: '/services/social-media-marketing', width: 1440, height: 900, fullPage: false, action: openSocialPlatforms, scrollTo: '#category-panel-platforms-we-handle' },
+  { name: 'hierarchy-social-mappings-1440', path: '/services/social-media-marketing', width: 1440, height: 900, fullPage: false, action: openSocialPlatforms, scrollTo: '.taxonomy-mappings' },
+  { name: 'hierarchy-voice-type-1440', path: '/services/search-engine-marketing/voice-search-advertising', width: 1440, height: 900, fullPage: false },
+  { name: 'hierarchy-voice-type-390', path: '/services/search-engine-marketing/voice-search-advertising', width: 390, height: 844, fullPage: false },
 ];
 
 await fs.mkdir(outDir, { recursive: true });

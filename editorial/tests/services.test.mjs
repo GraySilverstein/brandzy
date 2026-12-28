@@ -10,6 +10,11 @@ import {
   getServiceSlug,
   getTypeRoute,
 } from '../shared/service-registry.mjs';
+import {
+  REFERENCE_EMPTY_PAGES,
+  REFERENCE_MISSING_SERVICES,
+  REFERENCE_SERVICES,
+} from '../shared/reference-inventory.mjs';
 
 const CANONICAL_SERVICES = [
   { num: '01', name: 'SEO', status: 'available', statusLabel: 'Available', route: '/services/search-engine-optimization' },
@@ -93,78 +98,48 @@ test('service detail records map one-to-one to canonical stable IDs in src/conte
   }
 });
 
-// Names present on the reference site charts (checked 28 December 2026).
-// Email, Affiliate and Video pages are empty on the reference, so those
-// services are Brandzy-defined in shared/taxonomy-brandzy.mjs.
-const REFERENCE_INVENTORY = {
-  seo: [
-    'On-Page SEO', 'Off-Page SEO', 'Technical SEO', 'Local SEO', 'Ecommerce SEO', 'Enterprise SEO',
-    'AI SEO', 'Agentic AI SEO', 'LLM Optimization (Large Language Model SEO)', 'Link Building SEO',
-    'Hyperlocal SEO / Hyperlocal Marketing', 'Multilingual SEO', 'JavaScript SEO', 'SEO Audit',
-    'Google Penalty Recovery SEO', 'Mobile SEO', 'Content SEO', 'Video SEO', 'Image SEO',
-  ],
-  analytics: [
-    'Website Analytics', 'SEO Analytics', 'Social Media Analytics', 'PPC / Paid Ads Analytics',
-    'Conversion Rate Analytics', 'Email Marketing Analytics', 'Content Performance Analytics',
-    'E-commerce Analytics', 'Customer Behavior Analytics', 'Competitor Analytics', 'ROI & Revenue Analytics',
-    'Mobile Analytics', 'Real-Time Analytics', 'Audience & Demographic Analytics',
-    'Marketing Funnel Analytics', 'Predictive Analytics',
-  ],
-  reporting: [
-    'Website Traffic Reporting', 'SEO Performance Reporting', 'PPC Advertising Reporting',
-    'Social Media Performance Reporting', 'Content Marketing Reporting', 'Email Marketing Reporting',
-    'Lead Generation Reporting', 'Conversion Rate Reporting', 'Google Ads Reporting',
-    'Social Media Ads Reporting', 'ROI (Return on Investment) Reporting', 'Competitor Analysis Reporting',
-    'Brand Awareness Reporting', 'E-commerce Performance Reporting', 'Campaign Performance Reporting',
-    'Customer Engagement Reporting', 'Local SEO Reporting', 'Marketing Funnel Reporting',
-    'Monthly/Weekly Performance Reporting',
-  ],
-  content: [
-    'Blog Content', 'Social Media Content', 'Video Content Marketing', 'Email Marketing Content',
-    'Infographics', 'SEO Content', 'Podcast Content', 'E-books & Guides', 'Case Studies',
-    'User-Generated Content (UGC)', 'Webinars & Live Sessions', 'Interactive Content',
-    'Memes & Trend-Based Content', 'Whitepapers & Research Reports', 'Landing Page Content',
-  ],
-  social: [
-    'Social Media Strategy', 'Social Media Management', 'Content Creation & Marketing',
-    'Paid Social Media Advertising', 'Brand Awareness Campaigns', 'Lead Generation Marketing',
-    'Social Media SEO', 'Community Management', 'Analytics & Performance Tracking',
-    'Reputation Management', 'E-commerce Social Media Marketing',
-    'Local Business Social Media Marketing', 'Personal Branding',
-  ],
-  // Two reference Social types map to dedicated Brandzy services instead of
-  // being duplicated under Social Media Marketing.
-  socialMapped: {
-    'Influencer Marketing': 'influencer-marketing',
-    'Video Marketing': 'video-marketing',
-  },
-  sem: [
-    'Pay-Per-Click (PPC) Advertising', 'Search Ads', 'Display Advertising',
-    'Remarketing / Retargeting Ads', 'Shopping Ads', 'Local Search Marketing',
-    'Mobile Search Marketing', 'Video Search Advertising', 'Voice Search Marketing',
-    'Non-Branded Search Campaigns', 'Geo-Targeted Advertising', 'Competitor Keyword Advertising',
-    'Performance-Based SEM', 'E-commerce Search Marketing',
-  ],
-};
-
+/**
+ * Counts after the 28 December 2026 exhaustive reference re-audit.
+ * Total 162 types: 104 reference-sourced type entries, 58 Brandzy additions.
+ * Two more reference entries (Video Marketing, Influencer Marketing) are
+ * represented as dedicated services 09 and 12 and shown as mapped links on
+ * the Social Media Marketing page.
+ */
 const EXPECTED_TYPE_COUNTS = {
   seo: 19,
   'analytics-reporting': 35,
   'content-marketing': 15,
   'branding-creative-design': 10,
   'website-design-development': 9,
-  'social-media-marketing': 13,
+  'social-media-marketing': 21,
   'performance-marketing': 9,
   'affiliate-marketing': 6,
   'video-marketing': 8,
   'email-marketing': 8,
-  'search-engine-marketing': 9,
+  'search-engine-marketing': 15,
   'influencer-marketing': 7,
 };
 
+const EXPECTED_REFERENCE_TYPE_COUNTS = {
+  seo: 19,
+  'analytics-reporting': 35,
+  'content-marketing': 15,
+  'branding-creative-design': 0,
+  'website-design-development': 0,
+  'social-media-marketing': 21,
+  'performance-marketing': 0,
+  'affiliate-marketing': 0,
+  'video-marketing': 0,
+  'email-marketing': 0,
+  'search-engine-marketing': 14,
+  'influencer-marketing': 0,
+};
+
+const byId = Object.fromEntries(SERVICE_REGISTRY.map((service) => [service.id, service]));
 const allTypes = SERVICE_REGISTRY.flatMap((service) =>
   service.taxonomy.categories.flatMap((category) => category.types.map((item) => ({ service, category, type: item }))),
 );
+const typeNamesIn = (service) => service.taxonomy.categories.flatMap((group) => group.types.map((item) => item.name));
 
 test('every primary service has a complete, varied taxonomy with useful descriptions and offerings', () => {
   const counts = {};
@@ -177,12 +152,15 @@ test('every primary service has a complete, varied taxonomy with useful descript
     assert.ok(['reference', 'brandzy'].includes(taxonomy.basis));
     if (taxonomy.basis === 'reference') {
       assert.ok(taxonomy.referencePages.length > 0, `${service.id} records its reference pages`);
+    } else {
+      assert.equal(taxonomy.referencePages.length, 0, `${service.id} is Brandzy-defined and has no reference page`);
     }
     counts[service.id] = 0;
     for (const category of taxonomy.categories) {
       assert.ok(category.id && category.name, `${service.id} category has id and name`);
       assert.ok(category.summary.length >= 40, `${service.id}/${category.id} has a useful category summary`);
       assert.ok(category.types.length >= 1, `${service.id}/${category.id} has types`);
+      assert.ok(['expanded', 'brandzy'].includes(category.source), `${service.id}/${category.id} records its source`);
       for (const item of category.types) {
         counts[service.id] += 1;
         assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -200,50 +178,129 @@ test('every primary service has a complete, varied taxonomy with useful descript
   }
   // Depth must vary by service, not be padded to an identical count.
   assert.ok(new Set(Object.values(counts)).size >= 6, 'service depth varies naturally');
-  assert.equal(allTypes.length, 148);
+  assert.equal(allTypes.length, 162);
 });
 
-test('reference inventory is fully covered, mapped cleanly and free of duplicate type names', () => {
-  const typeNames = new Set(allTypes.map(({ type }) => type.name));
-  const serviceNames = new Set(SERVICE_REGISTRY.map((service) => service.name));
-  const byId = Object.fromEntries(SERVICE_REGISTRY.map((service) => [service.id, service]));
+test('every reference entry is implemented under its reference service, with honest source labels', () => {
+  let referenceListedEntries = 0;
+  let mappedEntries = 0;
+  for (const inventory of REFERENCE_SERVICES) {
+    const service = byId[inventory.serviceId];
+    assert.ok(service, `missing implemented service for ${inventory.key}`);
+    assert.equal(service.taxonomy.basis, 'reference', `${service.id} is reference-based`);
+    assert.ok(service.taxonomy.referencePages.includes(inventory.page), `${service.id} records reference page ${inventory.page}`);
+    for (const group of inventory.groups) {
+      if (group.page) assert.ok(service.taxonomy.referencePages.includes(group.page), `${service.id} records reference page ${group.page}`);
+    }
 
-  for (const name of REFERENCE_INVENTORY.seo) {
-    assert.ok(byId.seo.taxonomy.categories.some((group) => group.types.some((item) => item.name === name)), `SEO missing ${name}`);
+    const inventoryItems = inventory.groups.flatMap((group) => group.items.map((item) => ({ ...item, group })));
+    referenceListedEntries += inventoryItems.length;
+    const mapped = service.taxonomy.referenceMappings || [];
+
+    for (const item of inventoryItems) {
+      if (item.mappedServiceId) {
+        // Listed on the reference chart under this service, delivered as a dedicated Brandzy service.
+        mappedEntries += 1;
+        assert.ok(!typeNamesIn(service).includes(item.name), `${item.name} must not be duplicated as a type under ${service.id}`);
+        const mapping = mapped.find((entry) => entry.referenceName === item.name);
+        assert.ok(mapping, `${service.id} must record the reference mapping for ${item.name}`);
+        assert.equal(mapping.serviceId, item.mappedServiceId, `${item.name} maps to the recorded service`);
+        assert.equal(byId[item.mappedServiceId].name, item.name, `${item.name} is the name of dedicated service ${item.mappedServiceId}`);
+        continue;
+      }
+      const type = allTypes.find(({ service: owner, type: entry }) => owner.id === service.id && entry.name === item.name)?.type;
+      assert.ok(type, `${service.id} is missing reference entry "${item.name}"`);
+      assert.equal(type.source, 'reference', `${service.id}/${type.id} must be marked source reference`);
+      assert.equal(type.detailSource, 'expanded', `${service.id}/${type.id} must be marked detailSource expanded`);
+      if (item.group.kind === 'platforms') {
+        assert.equal(type.referenceContext, 'PLATFORMS WE HANDLE', `${type.id} records the reference platform strip`);
+        assert.equal(type.referencePage, inventory.page, `${type.id} records its reference page`);
+      }
+    }
+
+    // Reverse check: every type that claims to be a reference entry must be in the extracted inventory.
+    const referenceNames = new Set(inventoryItems.filter((item) => !item.mappedServiceId).map((item) => item.name));
+    for (const type of service.taxonomy.categories.flatMap((group) => group.types)) {
+      if (type.source === 'reference') {
+        assert.ok(referenceNames.has(type.name), `${service.id}/${type.id} claims reference source but is not in the inventory`);
+      }
+    }
+    if (inventory.unlabelledBubbles) {
+      // The SEM chart has 15 bubbles but only 14 labelled names. The 15th implemented type is a Brandzy addition.
+      const brandzyAdditions = service.taxonomy.categories.flatMap((group) => group.types).filter((type) => type.source === 'brandzy');
+      assert.equal(brandzyAdditions.length, 1, 'SEM has one Brandzy addition for the unlabelled duplicate bubble');
+      assert.equal(brandzyAdditions[0].name, 'Voice Search Advertising');
+      assert.equal(brandzyAdditions[0].detailSource, 'brandzy');
+      assert.match(brandzyAdditions[0].note, /unlabelled duplicate 09/);
+      assert.equal(service.typeCount, 15, 'SEM keeps all 15 chart slots');
+    }
   }
-  for (const name of [...REFERENCE_INVENTORY.analytics, ...REFERENCE_INVENTORY.reporting]) {
-    assert.ok(
-      byId['analytics-reporting'].taxonomy.categories.some((group) => group.types.some((item) => item.name === name)),
-      `Analytics and Reporting missing ${name}`,
-    );
+  assert.equal(referenceListedEntries, 106, 'exact reference-listed entry count (including 8 platforms)');
+  assert.equal(mappedEntries, 2, 'Influencer Marketing and Video Marketing map to dedicated services');
+  assert.equal(SERVICE_REGISTRY.reduce((total, service) => total + service.typeCount, 0), 162);
+});
+
+test('Service, Brandzy-only and empty-page services record their source and reference gaps honestly', () => {
+  for (const empty of REFERENCE_EMPTY_PAGES) {
+    const service = byId[empty.serviceId];
+    assert.ok(service, `${empty.page} maps to a Brandzy service`);
+    assert.equal(service.taxonomy.basis, 'brandzy', `${service.id} is Brandzy-authored because ${empty.page} is empty`);
+    assert.deepEqual(service.taxonomy.referencePages, []);
+    assert.ok(service.taxonomy.categories.every((group) => group.types.every((type) => type.source === 'brandzy' && type.detailSource === 'brandzy')));
   }
-  for (const name of REFERENCE_INVENTORY.content) {
-    assert.ok(byId['content-marketing'].taxonomy.categories.some((group) => group.types.some((item) => item.name === name)), `Content missing ${name}`);
+  for (const missing of REFERENCE_MISSING_SERVICES) {
+    const service = byId[missing.serviceId];
+    assert.ok(service, `${missing.name} exists in the registry`);
+    assert.equal(service.taxonomy.basis, 'brandzy', `${service.id} is Brandzy-defined`);
+    assert.deepEqual(service.taxonomy.referencePages, []);
+    assert.ok(service.taxonomy.categories.every((group) => group.types.every((type) => type.source === 'brandzy' && type.detailSource === 'brandzy')));
   }
-  for (const name of REFERENCE_INVENTORY.social) {
-    assert.ok(byId['social-media-marketing'].taxonomy.categories.some((group) => group.types.some((item) => item.name === name)), `Social missing ${name}`);
+
+  // Social Media Marketing lists all 15 reference sub-services: 13 types plus 2 mapped dedicated services, and 8 platforms.
+  const social = byId['social-media-marketing'];
+  assert.equal(social.typeCount, 21);
+  assert.equal(social.taxonomy.referenceMappings.length, 2);
+  assert.match(social.taxonomy.relatedServiceNote, /Influencer Marketing/);
+  assert.match(social.taxonomy.relatedServiceNote, /Video Marketing/);
+  const platformCategory = social.taxonomy.categories.find((group) => group.id === 'platforms-we-handle');
+  assert.ok(platformCategory, 'Social has a Platforms we handle category');
+  assert.equal(platformCategory.referenceSection, 'PLATFORMS WE HANDLE');
+  assert.deepEqual(
+    platformCategory.types.map((type) => type.name),
+    ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X (Twitter)', 'Pinterest', 'Snapchat', 'WhatsApp'],
+  );
+
+  // All 14 labelled SEM items live under SEM; Performance Marketing has no reference items.
+  const sem = byId['search-engine-marketing'];
+  const performance = byId['performance-marketing'];
+  assert.equal(sem.typeCount, 15);
+  assert.equal(sem.taxonomy.categories.flatMap((group) => group.types).filter((type) => type.source === 'reference').length, 14);
+  for (const name of ['Display Advertising', 'Remarketing / Retargeting Ads', 'Shopping Ads', 'Video Search Advertising', 'Performance-Based SEM']) {
+    assert.ok(typeNamesIn(sem).includes(name), `SEM must contain ${name}`);
+    assert.ok(!typeNamesIn(performance).includes(name), `Performance Marketing must not duplicate ${name}`);
   }
-  for (const [name, serviceId] of Object.entries(REFERENCE_INVENTORY.socialMapped)) {
-    assert.ok(!typeNames.has(name), `${name} must not be duplicated under Social Media Marketing`);
-    assert.equal(byId[serviceId].name, name, `${name} is covered by its dedicated service`);
-    assert.ok(byId['social-media-marketing'].taxonomy.relatedServiceNote.includes(name));
+  assert.equal(performance.taxonomy.basis, 'brandzy');
+  assert.ok(performance.taxonomy.categories.every((group) => group.types.every((type) => type.source === 'brandzy')));
+
+  // Every service-level reference count matches the reviewed numbers.
+  for (const service of SERVICE_REGISTRY) {
+    const count = service.taxonomy.categories.flatMap((group) => group.types).filter((type) => type.source === 'reference').length;
+    assert.equal(count, EXPECTED_REFERENCE_TYPE_COUNTS[service.id], `${service.id} reference type count`);
   }
-  for (const name of REFERENCE_INVENTORY.sem) {
-    assert.ok(
-      typeNames.has(name) &&
-        (byId['search-engine-marketing'].taxonomy.categories.some((group) => group.types.some((item) => item.name === name)) ||
-          byId['performance-marketing'].taxonomy.categories.some((group) => group.types.some((item) => item.name === name))),
-      `SEM reference type missing: ${name}`,
-    );
-  }
+  const referenceTypes = allTypes.filter(({ type }) => type.source === 'reference').length;
+  const brandzyTypes = allTypes.filter(({ type }) => type.source === 'brandzy').length;
+  assert.equal(referenceTypes, 104, 'reference-sourced type entries');
+  assert.equal(brandzyTypes, 58, 'Brandzy-authored type entries');
+  assert.equal(referenceTypes + brandzyTypes, 162);
+  assert.equal(referenceTypes + 2, 106, 'reference-listed entries = reference types + 2 mapped dedicated services');
+
   const normalized = allTypes.map(({ type }) => type.name.toLowerCase());
   assert.equal(new Set(normalized).size, normalized.length, 'no duplicate type names across the taxonomy');
   assert.equal(new Set(SERVICE_REGISTRY.map((service) => service.name)).size, SERVICE_REGISTRY.length);
-  assert.ok(serviceNames.has('Influencer Marketing') && serviceNames.has('Video Marketing'));
 });
 
 test('type routes are unique, inherit availability and stay attached to their parent service', () => {
-  assert.equal(SERVICE_TYPE_ROUTES.length, 148);
+  assert.equal(SERVICE_TYPE_ROUTES.length, 162);
   const routes = new Set();
   for (const service of SERVICE_REGISTRY) {
     for (const group of service.taxonomy.categories) {
@@ -258,6 +315,9 @@ test('type routes are unique, inherit availability and stay attached to their pa
   }
   assert.equal(routes.size, SERVICE_TYPE_ROUTES.length);
   assert.ok(SERVICE_TYPE_ROUTES.every((entry) => entry.route.startsWith('/services/')));
+  assert.ok(SERVICE_TYPE_ROUTES.every((entry) => ['reference', 'brandzy'].includes(entry.source)));
   assert.equal(SERVICE_TYPE_ROUTES.filter((entry) => entry.serviceId === 'seo').length, 19);
   assert.equal(SERVICE_TYPE_ROUTES.filter((entry) => entry.serviceId === 'analytics-reporting').length, 35);
+  assert.equal(SERVICE_TYPE_ROUTES.filter((entry) => entry.serviceId === 'search-engine-marketing').length, 15);
+  assert.equal(SERVICE_TYPE_ROUTES.filter((entry) => entry.serviceId === 'social-media-marketing').length, 21);
 });

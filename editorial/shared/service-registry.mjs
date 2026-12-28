@@ -223,6 +223,7 @@ export const SERVICE_TYPE_ROUTES = SERVICE_REGISTRY.flatMap((service) =>
     typeId: item.id,
     name: item.name,
     route: getTypeRoute(service, item.id),
+    source: item.source,
   })),
 );
 

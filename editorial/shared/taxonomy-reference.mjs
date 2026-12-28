@@ -9,12 +9,21 @@
  * Affiliate Marketing (blank-7) and Video Marketing (blank-8) pages are
  * empty on the reference, so those services live in taxonomy-brandzy.mjs.
  *
- * Brandzy keeps every service type, but removes two duplicates:
- * - Influencer Marketing (reference Social Media) is Brandzy service 12.
- * - Video Marketing (reference Social Media) is Brandzy service 09.
- * - Display, Remarketing, Shopping, Video Search and Performance-Based SEM
- *   types are grouped under Brandzy Performance Marketing (07) instead of
- *   Search Engine Marketing (11), so the two paid services stay distinct.
+ * Every labelled item on those charts is implemented under its reference
+ * service. Three mapping decisions are recorded here and in
+ * shared/reference-inventory.mjs:
+ * - Influencer Marketing and Video Marketing (reference Social Media items)
+ *   are listed on the Social Media Marketing page as mapped links to the
+ *   dedicated Brandzy services 12 and 09, so all 15 reference names appear
+ *   under Social without duplicate type pages.
+ * - The 8 platforms in the reference "PLATFORMS WE HANDLE" strip are
+ *   implemented as a "Platforms we handle" category under Social Media
+ *   Marketing (06).
+ * - All 14 labelled Search Engine Marketing items live under Search Engine
+ *   Marketing (11). The chart has 15 bubbles: number 11 is missing and one
+ *   unlabelled bubble repeats 09. A 15th Brandzy-authored type, "Voice
+ *   Search Advertising", completes the slot; it is marked source: 'brandzy'.
+ *   Performance Marketing (07) is Brandzy-defined in taxonomy-brandzy.mjs.
  */
 import { category, type } from './taxonomy-builders.mjs';
 
@@ -340,8 +349,12 @@ export const REFERENCE_TAXONOMY = {
     basis: 'reference',
     referencePages: ['blank-10'],
     platforms: ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X (Twitter)', 'Pinterest', 'Snapchat', 'WhatsApp'],
+    referenceMappings: [
+      { referenceName: 'Influencer Marketing', serviceId: 'influencer-marketing', serviceNum: '12' },
+      { referenceName: 'Video Marketing', serviceId: 'video-marketing', serviceNum: '09' },
+    ],
     relatedServiceNote:
-      'Creator partnerships sit in our separate Influencer Marketing service (12). Video production and distribution sit in our separate Video Marketing service (09).',
+      'The reference Social Media Marketing chart lists Influencer Marketing and Video Marketing. Brandzy delivers them as dedicated services: Influencer Marketing (12) and Video Marketing (09). The 8 platforms in the reference "PLATFORMS WE HANDLE" strip are listed below under Platforms we handle.',
     categories: [
       category('strategy-and-content', 'Strategy and content', 'The plan, calendar and creative that keep your social channels consistent.', [
         type('social-media-strategy', 'Social Media Strategy', 'A clear view of which channels matter, who you are speaking to and what each channel should achieve.', [
@@ -403,57 +416,40 @@ export const REFERENCE_TAXONOMY = {
           ['Profile and content review', 'Practical improvements for your public profiles and posts.'],
         ]),
       ]),
-    ],
-  },
-
-  'performance-marketing': {
-    basis: 'reference',
-    referencePages: ['blank-3'],
-    relatedServiceNote:
-      'Search-only campaign types sit in our separate Search Engine Marketing service (11). Performance Marketing covers the wider paid channel mix and measurement.',
-    categories: [
-      category('paid-media', 'Paid media', 'Cross-channel advertising formats that reach people beyond a search results page.', [
-        type('display-advertising', 'Display Advertising', 'Banner and visual ads shown across websites and apps to put your brand in front of relevant audiences.', [
-          ['Audience and placement plan', 'Where ads appear and who they should reach.'],
-          ['Creative and size guidance', 'Message and format recommendations for each placement.'],
-        ]),
-        type('remarketing-retargeting-ads', 'Remarketing / Retargeting Ads', 'Ads shown to people who already visited your site or engaged with your brand, to bring them back.', [
-          ['Audience segment plan', 'Rules for who sees each retargeting message.'],
-          ['Message and frequency guidance', 'Relevant offers and limits that avoid overexposure.'],
-        ]),
-        type('shopping-ads', 'Shopping Ads', 'Product ads that show images, prices and store details for shoppers ready to compare and buy.', [
-          ['Product feed guidance', 'Titles, descriptions, images and category checks.'],
-          ['Campaign structure plan', 'Grouping products so budget follows your priorities.'],
-        ]),
-        type('video-search-advertising', 'Video Search Advertising', 'Video ads that appear alongside search and browsing contexts to explain a product or offer.', [
-          ['Video ad concept and script', 'Hook, message and call to action written for paid placement.'],
-          ['Audience and format plan', 'Placement, length and targeting recommendations.'],
-        ]),
-      ]),
-      category('measurement-and-testing', 'Measurement and testing', 'The tracking and experiments that show which paid activity produces real outcomes.', [
-        type('conversion-tracking-attribution', 'Conversion Tracking & Attribution', 'Set up and review the conversion data that tells you which campaigns create leads or sales.', [
-          ['Conversion event review', 'Check that form submits, calls and purchases are recorded correctly.'],
-          ['Attribution notes', 'A clear view of how credit is assigned across campaigns.'],
-        ]),
-        type('landing-page-offer-testing', 'Landing Page & Offer Testing', 'Test the page and offer behind your ads so clicks have the best chance to convert.', [
-          ['Landing page alignment review', 'Check the page matches the promise in the ad.'],
-          ['Offer and call-to-action test plan', 'Simple changes to test and how to measure them.'],
-        ]),
-        type('creative-testing', 'Creative & Audience Testing', 'Structured experiments with ad copy, creative and audiences instead of constant guesswork.', [
-          ['Test roadmap', 'Which elements to test, in what order and against what baseline.'],
-          ['Result readout', 'What the test showed, with confidence limits stated.'],
-        ]),
-      ]),
-      category('optimisation', 'Optimisation', 'Ongoing decisions about budget, bids and campaign structure.', [
-        type('performance-based-sem', 'Performance-Based SEM', 'Search advertising planned around measurable outcomes such as cost per qualified lead or sale.', [
-          ['Outcome and target plan', 'Define the result that matters and a realistic target range.'],
-          ['Campaign and budget structure', 'Organise campaigns so spend follows verified performance.'],
-        ]),
-        type('budget-bid-planning', 'Budget & Bid Planning', 'A practical plan for how much to spend, where to spend it and how to adjust as results arrive.', [
-          ['Budget split by channel', 'Recommended allocation with assumptions documented.'],
-          ['Review and adjustment rhythm', 'A schedule for checking results and changing bids or budgets.'],
-        ]),
-      ]),
+      category('platforms-we-handle', 'Platforms we handle', 'The eight platforms named on the reference chart. Each entry explains how Brandzy plans, publishes and reviews work on that channel.', [
+        type('facebook', 'Facebook', 'Page management, community replies and paid placements that help local and national audiences find your business on Facebook.', [
+          ['Page setup and content plan', 'Post formats, posting rhythm and profile checks for the page.'],
+          ['Community and reply workflow', 'Reply guidance, moderation rules and response times for comments and messages.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('instagram', 'Instagram', 'Reels, Stories and feed posts that show your brand clearly and turn saves, shares and messages into enquiries.', [
+          ['Reels and Story plan', 'Format mix, hooks and publishing schedule for short visual content.'],
+          ['Profile and highlight guidance', 'Bio, link path and highlight structure for a clear first impression.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('linkedin', 'LinkedIn', 'Company page content, founder posts and B2B campaigns that reach decision makers with useful, credible ideas.', [
+          ['Page and founder content plan', 'Post themes, formats and cadence for company and personal profiles.'],
+          ['B2B campaign briefs', 'Audience, message and format guidance for sponsored LinkedIn posts.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('youtube', 'YouTube', 'Channel setup, video descriptions and playlist structure that help viewers find, watch and act on your videos.', [
+          ['Channel and playlist structure', 'Channel layout, playlists and video titles mapped to viewer intent.'],
+          ['Video metadata checklist', 'Titles, descriptions, thumbnails and chapters prepared for each upload.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('x-twitter', 'X (Twitter)', 'Timely posts, replies and paid promotions that keep your brand part of current conversations on X.', [
+          ['Posting and reply guidance', 'Posting rhythm, reply scenarios and tone notes for real-time conversation.'],
+          ['Promoted post plan', 'Objective, audience and creative notes for paid campaigns on X.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('pinterest', 'Pinterest', 'Idea Pins and pins that make your products, guides and visual ideas easy to discover and save.', [
+          ['Pin and board plan', 'Board themes, pin descriptions and seasonal publishing ideas.'],
+          ['Visual asset guidance', 'Image sizes, text overlays and landing links for each pin.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('snapchat', 'Snapchat', 'Short vertical stories and local promotions that reach younger audiences on Snapchat with a clear, informal tone.', [
+          ['Story and Spotlight plan', 'Content ideas, posting times and creative formats for Snapchat.'],
+          ['Local promotion notes', 'Audience area, offer and measurement guidance for local campaigns.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+        type('whatsapp', 'WhatsApp', 'Broadcast lists, business profiles and click-to-chat journeys that support personal replies without spam.', [
+          ['Business profile and reply setup', 'Profile details, labels and quick replies for consistent answers.'],
+          ['Broadcast and opt-in plan', 'Consent rules, message calendar and unsubscribe path for broadcasts.'],
+        ], { referencePage: 'blank-10', referenceContext: 'PLATFORMS WE HANDLE' }),
+      ], { source: 'expanded', referenceSection: 'PLATFORMS WE HANDLE' }),
     ],
   },
 
@@ -461,7 +457,7 @@ export const REFERENCE_TAXONOMY = {
     basis: 'reference',
     referencePages: ['blank-3'],
     relatedServiceNote:
-      'Display Advertising, Remarketing / Retargeting Ads, Shopping Ads, Video Search Advertising and Performance-Based SEM are grouped under Performance Marketing (07).',
+      'All 14 labelled Search Engine Marketing items from the reference chart live here. Voice Search Advertising is a Brandzy addition that fills the unlabelled duplicate 09 slot. Wider paid planning and measurement sit in Performance Marketing (07).',
     categories: [
       category('search-campaigns', 'Search campaigns', 'Text ads on search engines that reach people while they are actively looking.', [
         type('pay-per-click-advertising', 'Pay-Per-Click (PPC) Advertising', 'Search ads where you pay when someone clicks, letting you test demand and control spend.', [
@@ -480,8 +476,30 @@ export const REFERENCE_TAXONOMY = {
           ['Competitor term review', 'Relevant competitor searches and comparisons worth targeting.'],
           ['Differentiation messaging', 'Honest reasons to choose your business instead.'],
         ]),
+        type('performance-based-sem', 'Performance-Based SEM', 'Search advertising planned around measurable outcomes such as cost per qualified lead or sale.', [
+          ['Outcome and target plan', 'Define the result that matters and a realistic target range.'],
+          ['Campaign and budget structure', 'Organise campaigns so spend follows verified performance.'],
+        ]),
       ]),
-      category('local-and-mobile-search', 'Local and mobile search', 'Paid search shaped by where and how people search.', [
+      category('display-and-retargeting', 'Display and retargeting', 'Visual, product and video ads that reach people across websites, apps and video while they compare and return.', [
+        type('display-advertising', 'Display Advertising', 'Banner and visual ads shown across websites and apps to put your brand in front of relevant audiences.', [
+          ['Audience and placement plan', 'Where ads appear and who they should reach.'],
+          ['Creative and size guidance', 'Message and format recommendations for each placement.'],
+        ]),
+        type('remarketing-retargeting-ads', 'Remarketing / Retargeting Ads', 'Ads shown to people who already visited your site or engaged with your brand, to bring them back.', [
+          ['Audience segment plan', 'Rules for who sees each retargeting message.'],
+          ['Message and frequency guidance', 'Relevant offers and limits that avoid overexposure.'],
+        ]),
+        type('shopping-ads', 'Shopping Ads', 'Product ads that show images, prices and store details for shoppers ready to compare and buy.', [
+          ['Product feed guidance', 'Titles, descriptions, images and category checks.'],
+          ['Campaign structure plan', 'Grouping products so budget follows your priorities.'],
+        ]),
+        type('video-search-advertising', 'Video Search Advertising', 'Video ads that appear alongside search and browsing contexts to explain a product or offer.', [
+          ['Video ad concept and script', 'Hook, message and call to action written for paid placement.'],
+          ['Audience and format plan', 'Placement, length and targeting recommendations.'],
+        ]),
+      ]),
+      category('local-mobile-voice', 'Local, mobile and voice', 'Paid search shaped by where and how people search, including spoken questions on phones and smart speakers.', [
         type('local-search-marketing', 'Local Search Marketing', 'Ads that reach people searching for nearby services and locations.', [
           ['Location targeting plan', 'Service areas, radius and location-specific campaigns.'],
           ['Local ad copy and page guidance', 'Messages and landing pages that match local searches.'],
@@ -490,14 +508,23 @@ export const REFERENCE_TAXONOMY = {
           ['Mobile ad and page review', 'Checks for speed, tap targets and quick actions.'],
           ['Call and message paths', 'Clear routes to call, WhatsApp or complete a short form.'],
         ]),
-        type('voice-search-marketing', 'Voice Search Marketing', 'Preparing for spoken searches that ask a full question instead of typing a short keyword.', [
-          ['Question keyword research', 'Natural-language queries worth answering.'],
-          ['Answer-friendly content plan', 'Concise answers on pages and listings.'],
-        ]),
         type('geo-targeted-advertising', 'Geo-Targeted Advertising', 'Ads shown only to defined cities, regions or service areas, so budget reaches the places you actually serve.', [
           ['Area priority map', 'Locations ranked by opportunity and budget.'],
           ['Geo campaign setup plan', 'Location groups, exclusions and local offers.'],
         ]),
+        type('voice-search-marketing', 'Voice Search Marketing', 'Preparing for spoken searches that ask a full question instead of typing a short keyword.', [
+          ['Question keyword research', 'Natural-language queries worth answering.'],
+          ['Answer-friendly content plan', 'Concise answers on pages and listings.'],
+        ]),
+        type('voice-search-advertising', 'Voice Search Advertising', 'Paid placements that put your business in front of people who use voice assistants and smart speakers to find a service or product nearby.', [
+          ['Voice assistant listing review', 'Checks how your business appears through common voice queries on phones and smart speakers.'],
+          ['Audio creative and placement plan', 'Short spoken messages, location details and sponsored placements worth testing.'],
+        ], {
+          source: 'brandzy',
+          detailSource: 'brandzy',
+          referencePage: 'blank-3',
+          note: 'Brandzy addition that fills the unlabelled duplicate 09 bubble on the reference SEM chart. It is not a reference label.',
+        }),
       ]),
       category('commerce-search', 'Commerce search', 'Paid search for product-led businesses where purchase intent is high.', [
         type('ecommerce-search-marketing', 'E-commerce Search Marketing', 'Search campaigns that send high-intent shoppers to relevant product and category pages.', [

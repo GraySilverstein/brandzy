@@ -1,13 +1,19 @@
 /**
  * Brandzy-defined service taxonomy.
  *
- * The reference site has no detail on its Branding, Website Design,
+ * The reference site has no chart on its Branding, Website Design,
  * Affiliate Marketing, Video Marketing or Email Marketing pages, and it does
  * not list Branding, Website Design, Performance Marketing or Influencer
  * Marketing as services. These hierarchies are written by Brandzy from the
  * existing approved service descriptions, deliverables and limitations, so
  * every primary service has the same depth without inventing reference facts.
- * Each type inherits the availability of its parent service.
+ *
+ * Performance Marketing (07) is fully Brandzy-defined: the reference has no
+ * Performance Marketing page, and all reference Search Engine Marketing items
+ * now live under Search Engine Marketing (11).
+ *
+ * Each type inherits the availability of its parent service. Every type in
+ * this file is marked source: 'brandzy' by service-taxonomy.mjs.
  */
 import { category, type } from './taxonomy-builders.mjs';
 
@@ -109,6 +115,57 @@ export const BRANDZY_TAXONOMY = {
         type('cms-editor-handover', 'CMS Setup & Editor Handover', 'An editing setup and walkthrough so your team can update content with confidence.', [
           ['Editor walkthrough', 'A guided session and short guide for everyday updates.'],
           ['Pre-launch checks', 'Forms, links, devices, page speed and tracking verified before launch.'],
+        ]),
+      ]),
+    ],
+  },
+
+  'performance-marketing': {
+    basis: 'brandzy',
+    referencePages: [],
+    relatedServiceNote:
+      'Search ads, display, retargeting, shopping and other reference SEM items sit in Search Engine Marketing (11). Performance Marketing covers Brandzy planning, measurement and optimisation for paid channels.',
+    categories: [
+      category('paid-media', 'Paid media planning', 'Deciding which paid channels to use, who to reach and how the budget is shared.', [
+        type('paid-media-strategy-channel-mix', 'Paid Media Strategy & Channel Mix', 'A clear plan for which paid channels to use, what each should achieve and how the budget is shared across search, social and display.', [
+          ['Channel mix recommendation', 'Which paid channels fit your goals, audience and budget, with reasons.'],
+          ['Objectives and success metrics', 'Plain definitions of the leads, sales and cost targets that mark success.'],
+        ]),
+        type('audience-research-targeting', 'Audience Research & Targeting', 'Defines the audiences worth paying to reach and how to group them for clear testing and reporting.', [
+          ['Audience map', 'Customer groups, needs and where they spend time online.'],
+          ['Targeting setup notes', 'Audience segments, exclusions and priority order for campaigns.'],
+        ]),
+        type('campaign-structure-budget-split', 'Campaign Structure & Budget Split', 'Organises campaigns and budgets so spend follows your priorities and results are easy to compare.', [
+          ['Campaign structure plan', 'How to group campaigns, ad groups and channels for clean reading.'],
+          ['Budget split and review rhythm', 'Recommended allocation with a simple schedule for adjusting it.'],
+        ]),
+      ]),
+      category('measurement-and-testing', 'Measurement and testing', 'The tracking and experiments that show which paid activity produces real outcomes.', [
+        type('unit-economics-target-setting', 'Unit Economics & Target Setting', 'Sets realistic cost and return targets from your prices, margins and sales data before campaigns go live.', [
+          ['Unit economics review', 'Check of order value, margin, conversion data and what you can afford to spend.'],
+          ['Target range sheet', 'Plain target ranges for cost per lead or sale, with assumptions stated.'],
+        ]),
+        type('conversion-tracking-attribution', 'Conversion Tracking & Attribution', 'Set up and review the conversion data that tells you which campaigns create leads or sales.', [
+          ['Conversion event review', 'Check that form submits, calls and purchases are recorded correctly.'],
+          ['Attribution notes', 'A clear view of how credit is assigned across campaigns.'],
+        ]),
+        type('landing-page-offer-testing', 'Landing Page & Offer Testing', 'Test the page and offer behind your ads so clicks have the best chance to convert.', [
+          ['Landing page alignment review', 'Check the page matches the promise in the ad.'],
+          ['Offer and call-to-action test plan', 'Simple changes to test and how to measure them.'],
+        ]),
+        type('creative-testing', 'Creative & Audience Testing', 'Structured experiments with ad copy, creative and audiences instead of constant guesswork.', [
+          ['Test roadmap', 'Which elements to test, in what order and against what baseline.'],
+          ['Result readout', 'What the test showed, with confidence limits stated.'],
+        ]),
+      ]),
+      category('optimisation', 'Optimisation', 'Ongoing decisions about budget, bids and campaign structure.', [
+        type('budget-bid-planning', 'Budget & Bid Planning', 'A practical plan for how much to spend, where to spend it and how to adjust as results arrive.', [
+          ['Budget split by channel', 'Recommended allocation with assumptions documented.'],
+          ['Review and adjustment rhythm', 'A schedule for checking results and changing bids or budgets.'],
+        ]),
+        type('performance-review-next-steps', 'Performance Review & Next-Step Plan', 'A monthly review that turns campaign data into a short list of decisions on budget, creative and audiences.', [
+          ['Monthly performance review', 'A plain summary of what spent, what converted and what changed.'],
+          ['Next-step plan', 'A small set of prioritised actions and tests for the next period.'],
         ]),
       ]),
     ],

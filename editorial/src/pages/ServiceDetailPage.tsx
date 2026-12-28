@@ -5,6 +5,7 @@ import {
   getRelatedServices,
   getService,
   getServiceGroupLabel,
+  services,
   site,
 } from '../content';
 import { usePageMeta } from '../lib/seo';
@@ -55,6 +56,7 @@ export default function ServiceDetailPage() {
   }
 
   const related = getRelatedServices(service);
+  const referenceMappings = service.taxonomy.referenceMappings || [];
 
   return (
     <>
@@ -203,11 +205,11 @@ export default function ServiceDetailPage() {
         <div className="container">
           <div className="service-taxonomy__head">
             <div>
-              <p className="kicker">04 / Types and categories</p>
+              <p className="kicker">04 / Sub-services and types</p>
               <h2 id="service-types-title">Explore the {service.name} service.</h2>
             </div>
             <p className="service-taxonomy__deck">
-              Choose a category to see its service types. Open any type to read what it involves and the
+              Choose a category to see its sub-services and types. Open any entry to read what it involves and the
               specific offerings included.
             </p>
           </div>
@@ -216,10 +218,34 @@ export default function ServiceDetailPage() {
             <StatusPill status={service.status} label={service.statusLabel} />
             <p>{availabilityNote(service.status)}</p>
             <p className="taxonomy-availability__count">
-              {service.categoryCount} categories · {service.typeCount} types · every type inherits{' '}
+              {service.categoryCount} categories · {service.typeCount} sub-services &amp; types · every type inherits{' '}
               {service.statusLabel}.
             </p>
           </div>
+
+          {referenceMappings.length > 0 && (
+            <div className="taxonomy-mappings">
+              <p className="taxonomy-mappings__label">
+                Listed on the reference chart and delivered as dedicated Brandzy services
+              </p>
+              <ul>
+                {referenceMappings.map((mapping) => {
+                  const mapped = services.find((entry) => entry.id === mapping.serviceId);
+                  if (!mapped) return null;
+                  return (
+                    <li key={mapping.referenceName}>
+                      <Link to={mapped.route} data-accent={mapped.accent}>
+                        <span className="taxonomy-mappings__num">{mapping.serviceNum}</span>
+                        <span className="taxonomy-mappings__name">{mapping.referenceName}</span>
+                        <span className="taxonomy-mappings__meta">{mapped.statusLabel} · dedicated service</span>
+                        <ArrowUpRight />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
           <div className="service-taxonomy__layout">
             <aside className="taxonomy-ledger" aria-label={`${service.name} categories`}>

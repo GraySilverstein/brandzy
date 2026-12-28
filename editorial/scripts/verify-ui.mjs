@@ -605,6 +605,32 @@ try {
     megaKeyboardClosed === 'false' && megaKeyboardOpen === 'true',
     `closed=${megaKeyboardClosed} open=${megaKeyboardOpen}`,
   );
+  const semMegaToggle = navPage.locator('#services-dropdown .services-mega__toggle[aria-label*="Search Engine Marketing types"]');
+  await semMegaToggle.click();
+  await navPage.waitForSelector('#mega-types-search-engine-marketing');
+  const semMega = await navPage.evaluate(() => ({
+    links: document.querySelectorAll('#mega-types-search-engine-marketing a[href^="/services/search-engine-marketing/"]').length,
+    names: Array.from(document.querySelectorAll('#mega-types-search-engine-marketing a[href^="/services/search-engine-marketing/"]')).map((a) => a.textContent.trim()),
+    analyticsOpen: Boolean(document.getElementById('mega-types-analytics-reporting')),
+  }));
+  const socialMegaToggle = navPage.locator('#services-dropdown .services-mega__toggle[aria-label*="Social Media Marketing types"]');
+  await socialMegaToggle.click();
+  await navPage.waitForSelector('#mega-types-social-media-marketing');
+  const socialMega = await navPage.evaluate(() => ({
+    links: document.querySelectorAll('#mega-types-social-media-marketing a[href^="/services/social-media-marketing/"]').length,
+    names: Array.from(document.querySelectorAll('#mega-types-social-media-marketing a[href^="/services/social-media-marketing/"]')).map((a) => a.textContent.trim()),
+    semOpen: Boolean(document.getElementById('mega-types-search-engine-marketing')),
+  }));
+  check(
+    'mega-menu reveals all 15 SEM entries and all 21 Social entries including 8 platforms, one service at a time',
+    semMega.links === 15 &&
+      ['Display Advertising', 'Remarketing / Retargeting Ads', 'Shopping Ads', 'Video Search Advertising', 'Performance-Based SEM', 'Voice Search Advertising'].every((name) => semMega.names.includes(name)) &&
+      !semMega.analyticsOpen &&
+      socialMega.links === 21 &&
+      ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X (Twitter)', 'Pinterest', 'Snapchat', 'WhatsApp'].every((name) => socialMega.names.includes(name)) &&
+      !socialMega.semOpen,
+    `sem=${semMega.links} social=${socialMega.links}`,
+  );
 
   await navPage.locator('#services-dropdown a[href="/services/search-engine-optimization"]').click();
   await navPage.waitForSelector('h1');
@@ -731,7 +757,7 @@ try {
   );
   const canonicalTypeRouteList = SERVICE_TYPE_ROUTES.map((entry) => entry.route).sort();
   check(
-    'services overview exposes all 148 canonical type links with no duplicates',
+    `services overview exposes all ${SERVICE_TYPE_ROUTES.length} canonical type links with no duplicates`,
     overviewTypeRoutes.size === canonicalTypeRouteList.length &&
       canonicalTypeRouteList.every((route) => overviewTypeRoutes.has(route)),
     `overview=${overviewTypeRoutes.size} canonical=${canonicalTypeRouteList.length}`,
@@ -1210,6 +1236,53 @@ try {
     taxonomyFailures.join(' | '),
   );
 
+  // SEM keeps all 15 reference chart entries under its own service.
+  const semService = SERVICE_REGISTRY.find((service) => service.id === 'search-engine-marketing');
+  await taxonomyPage.goto(`${BASE}/services/search-engine-marketing`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('#service-types-title');
+  const semPageNames = await taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__name').allInnerTexts();
+  for (let index = 1; index < semService.taxonomy.categories.length; index += 1) {
+    await taxonomyPage.locator('.taxonomy-group__trigger').nth(index).click();
+    await taxonomyPage.waitForSelector(`#category-panel-${semService.taxonomy.categories[index].id}`);
+    semPageNames.push(...(await taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__name').allInnerTexts()));
+  }
+  const semPageCount = await taxonomyPage.locator('.taxonomy-availability__count').innerText();
+  check(
+    'Search Engine Marketing page shows all 15 chart entries, including display, shopping, video search and performance-based SEM',
+    semPageNames.length === 15 &&
+      ['Display Advertising', 'Remarketing / Retargeting Ads', 'Shopping Ads', 'Video Search Advertising', 'Performance-Based SEM', 'Voice Search Advertising'].every((name) => semPageNames.includes(name)) &&
+      /15 sub-services/.test(semPageCount.replace(/\s+/g, ' ')),
+    `count=${semPageNames.length} label=${semPageCount.replace(/\s+/g, ' ').trim()}`,
+  );
+
+  // Social Media Marketing shows 13 reference types, 8 platforms and 2 mapped dedicated services.
+  await taxonomyPage.goto(`${BASE}/services/social-media-marketing`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('#service-types-title');
+  await taxonomyPage.locator('.taxonomy-group').filter({ hasText: 'Platforms we handle' }).locator('.taxonomy-group__trigger').click();
+  await taxonomyPage.waitForSelector('#category-panel-platforms-we-handle');
+  const socialPage = await taxonomyPage.evaluate(() => ({
+    mappings: Array.from(document.querySelectorAll('.taxonomy-mappings li a')).map((link) => ({
+      name: link.querySelector('.taxonomy-mappings__name')?.textContent?.trim() || '',
+      href: link.getAttribute('href') || '',
+    })),
+    platforms: Array.from(document.querySelectorAll('#category-panel-platforms-we-handle .taxonomy-type__name')).map((el) => el.textContent?.trim() || ''),
+    count: (document.querySelector('.taxonomy-availability__count')?.textContent || '').replace(/\s+/g, ' ').trim(),
+    categories: document.querySelectorAll('.taxonomy-group').length,
+  }));
+  const socialMappingOk =
+    socialPage.mappings.length === 2 &&
+    socialPage.mappings.some((item) => item.name === 'Video Marketing' && item.href === '/services/video-marketing') &&
+    socialPage.mappings.some((item) => item.name === 'Influencer Marketing' && item.href === '/services/influencer-marketing');
+  check(
+    'Social Media Marketing page lists all 15 reference names (13 types, 2 mapped services) and all 8 platforms',
+    socialMappingOk &&
+      socialPage.platforms.length === 8 &&
+      ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X (Twitter)', 'Pinterest', 'Snapchat', 'WhatsApp'].every((name) => socialPage.platforms.includes(name)) &&
+      socialPage.categories === 5 &&
+      /21 sub-services/.test(socialPage.count),
+    `mappings=${JSON.stringify(socialPage.mappings)} platforms=${socialPage.platforms.length} label=${socialPage.count}`,
+  );
+
   await taxonomyPage.goto(`${BASE}/services/search-engine-optimization`, { waitUntil: 'networkidle' });
   await taxonomyPage.waitForSelector('#service-types-title');
   const secondCategory = SERVICE_REGISTRY[0].taxonomy.categories[1];
@@ -1252,8 +1325,8 @@ try {
   );
   const badTypeRoutes = typeRouteResponses.filter((item) => item.status !== 200 || !item.html.includes('<div id="root">'));
   check(
-    'all 148 service type routes return 200 on direct load',
-    SERVICE_TYPE_ROUTES.length === 148 && badTypeRoutes.length === 0,
+    `all ${SERVICE_TYPE_ROUTES.length} service type routes return 200 on direct load`,
+    SERVICE_TYPE_ROUTES.length === 162 && badTypeRoutes.length === 0,
     `routes=${SERVICE_TYPE_ROUTES.length} bad=${badTypeRoutes.length}`,
   );
 
@@ -1276,6 +1349,8 @@ try {
       breadcrumbParent: document.querySelector('.breadcrumb a[href^="/services/"]')?.getAttribute('href') || '',
       availability: document.querySelector('.taxonomy-availability')?.textContent?.replace(/\s+/g, ' ').trim() || '',
       atAGlance: document.querySelector('.service-type-hero__card dl')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+      breadcrumbGroup: document.querySelector('.breadcrumb__group')?.textContent?.trim() || '',
+      source: Array.from(document.querySelectorAll('.service-type-hero__card dl div')).find((row) => row.querySelector('dt')?.textContent?.trim() === 'Source')?.querySelector('dd')?.textContent?.trim() || '',
       preselected: document.querySelector('#enquiry-serviceSlug')?.value || '',
       form: Boolean(document.querySelector('#type-enquiry-form')),
       cta: document.querySelector('.service-hero__actions a[href="#type-enquiry"]')?.textContent?.trim() || '',
@@ -1292,6 +1367,8 @@ try {
       info.breadcrumbParent === service.route &&
       info.availability.includes(service.statusLabel) &&
       info.atAGlance.includes(`${service.statusLabel} (inherited)`) &&
+      info.breadcrumbGroup === category.name &&
+      info.source === (item.source === 'reference' ? 'Reference sub-service' : 'Brandzy addition') &&
       info.preselected === serviceSlug &&
       info.form &&
       info.cta.length > 0 &&
@@ -1299,7 +1376,7 @@ try {
       taxonomyErrors.length === 0;
     if (!ok) {
       typePageFailures.push(
-        `${route}: h1=${info.h1} offerings=${info.offerings}/${item.offerings.length} context=${info.contextLinks}/${category.types.length} related=${info.relatedCards} parent=${info.breadcrumbParent} inherited=${info.atAGlance.includes('(inherited)')} preselect=${info.preselected} form=${info.form} cta=${info.cta} overflow=${!info.overflow} errors=${taxonomyErrors.join('|')}`,
+        `${route}: h1=${info.h1} offerings=${info.offerings}/${item.offerings.length} context=${info.contextLinks}/${category.types.length} related=${info.relatedCards} parent=${info.breadcrumbParent} group=${info.breadcrumbGroup} source=${info.source} inherited=${info.atAGlance.includes('(inherited)')} preselect=${info.preselected} form=${info.form} cta=${info.cta} overflow=${!info.overflow} errors=${taxonomyErrors.join('|')}`,
       );
     }
   }
@@ -1307,6 +1384,27 @@ try {
     'every service has a working type page with offerings, sibling links, related services, inherited status and enquiry form',
     typePageFailures.length === 0,
     typePageFailures.join(' | '),
+  );
+
+  taxonomyErrors.length = 0;
+  await taxonomyPage.goto(`${BASE}/services/search-engine-marketing/voice-search-advertising`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('#type-title');
+  const voiceType = await taxonomyPage.evaluate(() => ({
+    h1: document.querySelector('h1')?.textContent?.trim() || '',
+    source: Array.from(document.querySelectorAll('.service-type-hero__card dl div')).find((row) => row.querySelector('dt')?.textContent?.trim() === 'Source')?.querySelector('dd')?.textContent?.trim() || '',
+    inherited: (document.querySelector('.service-type-hero__card dl')?.textContent || '').includes('Planned (inherited)'),
+    group: document.querySelector('.breadcrumb__group')?.textContent?.trim() || '',
+    offerings: document.querySelectorAll('.offering-list > li').length,
+  }));
+  check(
+    'the 15th SEM entry is clearly marked as a Brandzy addition and inherits Planned status',
+    voiceType.h1 === 'Voice Search Advertising' &&
+      voiceType.source === 'Brandzy addition' &&
+      voiceType.inherited &&
+      voiceType.group === 'Local, mobile and voice' &&
+      voiceType.offerings === 2 &&
+      taxonomyErrors.length === 0,
+    JSON.stringify(voiceType),
   );
 
   taxonomyErrors.length = 0;

@@ -5,7 +5,7 @@
 **Previous checkpoint:** `a62ecd8` (the deployment changes are committed after this checkpoint)  
 **Status:** Live and published on Freebuff Sites at commit `e5696a8`
 
-> **Not yet deployed (2026-12-28):** the `wix-headless` working tree now contains the service taxonomy (148 types), typography and brand colour pass. It passed local checks (`npm test` 16/16, `node scripts/verify-ui.mjs` 117/117, clean build) but **production was not redeployed** and still runs `e5696a8`. No deployment tool was available in that session. See [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md). When approved, deploy with the same `build:deploy` command and production variables below, then re-run the live suite.
+> **Not yet deployed (2026-12-28):** the `wix-headless` working tree now contains the exhaustive service taxonomy (162 types), typography and brand colour pass. It passed local checks (`npm test` 17/17, `node scripts/verify-ui.mjs` 121/121, clean build) but **production was not redeployed** and still runs `e5696a8`. No deployment tool was available in that session. See [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md) and [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md). When approved, deploy with the same `build:deploy` command and production variables below, then re-run the live suite.
 
 ---
 
@@ -89,7 +89,7 @@ There is no leads admin UI. Leads are stored in the production D1 `leads` table.
 
 | Check | Result |
 | --- | --- |
-| `npm test` (Node unit/integration tests, 2026-12-24) | **13/13 passed** (16/16 after the 2026-12-28 taxonomy pass) |
+| `npm test` (Node unit/integration tests, 2026-12-24) | **13/13 passed** (17/17 after the 2026-12-28 taxonomy pass and re-audit) |
 | Production build (`build:deploy`) | **Passed** |
 | Live production browser suite against `https://brandzy-owdhuw.freebuff.site` | **56/56 passed** |
 | Prior local browser suite (before deployment changes, commit `a62ecd8`) | 99/99 passed |
