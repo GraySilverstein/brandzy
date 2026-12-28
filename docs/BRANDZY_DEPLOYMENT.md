@@ -5,7 +5,7 @@
 **Previous checkpoint:** `a62ecd8` (the deployment changes are committed after this checkpoint)  
 **Status:** Live and published on Freebuff Sites at commit `e5696a8`
 
-> **Not yet deployed (2026-12-28):** the `wix-headless` working tree now contains the exhaustive service taxonomy (162 types), typography and brand colour pass. It passed local checks (`npm test` 18/18, `node scripts/verify-ui.mjs` 126/126, clean build) but **production was not redeployed** and still runs `e5696a8`. No deployment tool was available in that session. See [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md) and [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md). When approved, deploy with the same `build:deploy` command and production variables below, then re-run the live suite.
+> **Not yet deployed (2026-12-28):** the `wix-headless` working tree now contains the exhaustive service taxonomy (162 types), typography and brand colour pass. It passed local checks (`npm test` 18/18, `node scripts/verify-ui.mjs` 127/127, clean build) but **production was not redeployed** and still runs `e5696a8`. No deployment tool was available in that session. See [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](BRANDZY_SERVICE_HIERARCHY_DISPLAY.md) and [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md). When approved, deploy with the same `build:deploy` command and production variables below, then re-run the live suite.
 
 ---
 

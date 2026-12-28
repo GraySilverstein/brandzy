@@ -1178,138 +1178,248 @@ try {
     await taxonomyPage.goto(`${BASE}${service.route}`, { waitUntil: 'networkidle' });
     await taxonomyPage.waitForSelector('#service-types-title');
     const info = await taxonomyPage.evaluate(() => {
-      const openGroup = document.querySelector('.taxonomy-group.is-open');
-      const openPanel = openGroup?.querySelector('.taxonomy-group__panel');
+      const isVisible = (el) => {
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return (
+          el.offsetParent !== null &&
+          style.display !== 'none' &&
+          style.visibility !== 'hidden' &&
+          rect.width > 0 &&
+          rect.height > 0
+        );
+      };
+      const groups = Array.from(document.querySelectorAll('.taxonomy-group'));
       const anchorLinks = Array.from(document.querySelectorAll('.service-taxonomy-section a[href^="#"]'));
       const missingAnchors = anchorLinks
         .map((a) => a.getAttribute('href'))
         .filter((href) => href && href.length > 1 && !document.querySelector(href));
       return {
-        categories: document.querySelectorAll('.taxonomy-group').length,
-        openGroups: document.querySelectorAll('.taxonomy-group.is-open').length,
-        openPanelId: openPanel?.id || '',
-        openTypes: openPanel ? openPanel.querySelectorAll('.taxonomy-type').length : 0,
-        openTypePanels: document.querySelectorAll('.taxonomy-type__panel').length,
-        firstTypeLinks: openPanel
-          ? Array.from(openPanel.querySelectorAll('.taxonomy-type__link')).map((a) => a.getAttribute('href'))
-          : [],
+        categories: groups.length,
+        allExpanded: groups.every((group) => group.querySelector('.taxonomy-group__trigger')?.getAttribute('aria-expanded') === 'true'),
+        panels: document.querySelectorAll('.taxonomy-group__panel').length,
+        groups: groups.map((group) => ({
+          id: group.id,
+          name: group.querySelector('.taxonomy-group__title > span')?.textContent?.trim() || '',
+          summary: group.querySelector('.taxonomy-group__summary')?.textContent?.trim() || '',
+          summaryVisible: isVisible(group.querySelector('.taxonomy-group__summary')),
+          types: Array.from(group.querySelectorAll('.taxonomy-type')).map((type) => {
+            const nameEl = type.querySelector('.taxonomy-type__name');
+            const descEl = type.querySelector('.taxonomy-type__description');
+            const tagEls = Array.from(type.querySelectorAll('.taxonomy-type__offering-tags li'));
+            return {
+              name: nameEl?.textContent?.trim() || '',
+              nameVisible: isVisible(nameEl),
+              description: descEl?.textContent?.trim() || '',
+              descriptionVisible: isVisible(descEl),
+              offerings: tagEls.map((li) => li.textContent?.trim() || ''),
+              offeringsVisible: tagEls.length > 0 && tagEls.every(isVisible),
+              href: type.querySelector('.taxonomy-type__link')?.getAttribute('href') || '',
+              source: type.querySelector('.taxonomy-type__source')?.textContent?.trim() || '',
+            };
+          }),
+        })),
         availability: document.querySelector('.taxonomy-availability p')?.textContent?.replace(/\s+/g, ' ').trim() || '',
         count: document.querySelector('.taxonomy-availability__count')?.textContent?.replace(/\s+/g, ' ').trim() || '',
         missingAnchors,
         overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
       };
     });
-    const firstCategory = service.taxonomy.categories[0];
-    const secondCategory = service.taxonomy.categories[1];
+    const expectedGroups = service.taxonomy.categories.map((group) => ({
+      id: `category-${group.id}`,
+      name: group.name,
+      summary: group.summary,
+      types: group.types.map((item) => ({
+        name: item.name,
+        description: item.description,
+        offerings: item.offerings.map((offering) => offering.name),
+        href: `${service.route}/${item.id}`,
+        source: item.source === 'reference' ? 'Reference sub-service' : 'Brandzy addition',
+      })),
+    }));
+    const renderedGroups = info.groups.map((group) => ({
+      id: group.id,
+      name: group.name,
+      summary: group.summary,
+      types: group.types.map((type) => ({
+        name: type.name,
+        description: type.description,
+        offerings: type.offerings,
+        href: type.href,
+        source: type.source,
+      })),
+    }));
+    const expectedTypeCount = service.taxonomy.categories.reduce((total, group) => total + group.types.length, 0);
+    const renderedTypeCount = info.groups.reduce((total, group) => total + group.types.length, 0);
+    const expectedOfferingCount = service.taxonomy.categories.reduce(
+      (total, group) => total + group.types.reduce((sum, item) => sum + item.offerings.length, 0),
+      0,
+    );
+    const renderedOfferingCount = info.groups.reduce(
+      (total, group) => total + group.types.reduce((sum, type) => sum + type.offerings.length, 0),
+      0,
+    );
+    const inventoryOk = JSON.stringify(renderedGroups) === JSON.stringify(expectedGroups);
+    const visibleOk =
+      info.allExpanded &&
+      info.panels === service.categoryCount &&
+      info.groups.every(
+        (group) =>
+          group.summaryVisible &&
+          group.types.every((type) => type.nameVisible && type.descriptionVisible && type.offeringsVisible),
+      );
     const baseOk =
       info.categories === service.categoryCount &&
-      info.openGroups === 1 &&
-      info.openPanelId === `category-panel-${firstCategory.id}` &&
-      info.openTypes === firstCategory.types.length &&
-      info.openTypePanels === 1 &&
-      info.firstTypeLinks.length === firstCategory.types.length &&
-      info.firstTypeLinks.every((href, index) => href === `${service.route}/${firstCategory.types[index].id}`) &&
+      visibleOk &&
+      inventoryOk &&
+      renderedTypeCount === expectedTypeCount &&
+      renderedOfferingCount === expectedOfferingCount &&
       info.availability.includes(service.statusLabel) &&
       info.count.includes(`every type inherits ${service.statusLabel}`) &&
       info.missingAnchors.length === 0 &&
       info.overflow;
-    let accordionOk = true;
-    if (secondCategory) {
-      await taxonomyPage.locator('.taxonomy-group__trigger').nth(1).click();
-      await taxonomyPage.waitForSelector(`#category-panel-${secondCategory.id}`);
-      const afterSwitch = await taxonomyPage.evaluate(() => ({
-        openGroups: document.querySelectorAll('.taxonomy-group.is-open').length,
-        openPanelId: document.querySelector('.taxonomy-group__panel')?.id || '',
-        openTypes: document.querySelectorAll('.taxonomy-group__panel .taxonomy-type').length,
-      }));
-      const typeTrigger = taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__trigger').first();
-      await typeTrigger.click();
-      await taxonomyPage.waitForFunction(() => !document.querySelector('.taxonomy-type__panel'));
-      const closed = await typeTrigger.getAttribute('aria-expanded');
-      await typeTrigger.click();
-      await taxonomyPage.waitForSelector('.taxonomy-type__panel');
-      const opened = await typeTrigger.getAttribute('aria-expanded');
-      accordionOk =
-        afterSwitch.openGroups === 1 &&
-        afterSwitch.openPanelId === `category-panel-${secondCategory.id}` &&
-        afterSwitch.openTypes === secondCategory.types.length &&
-        opened === 'true' &&
-        closed === 'false';
-    }
-    if (!baseOk || !accordionOk || taxonomyErrors.length > 0) {
+
+    // Detail expansion on an entry in the LAST category, with no parent to open first.
+    const lastGroup = service.taxonomy.categories.at(-1);
+    const lastType = lastGroup.types.at(-1);
+    const panelId = `type-panel-${lastType.id}`;
+    const trigger = taxonomyPage
+      .locator(`#category-panel-${lastGroup.id} .taxonomy-type__trigger`)
+      .last();
+    await trigger.click();
+    await taxonomyPage.waitForSelector(`#${panelId}`);
+    const detailOpen = await taxonomyPage.evaluate((id) => {
+      const panel = document.getElementById(id);
+      return {
+        offerings: panel ? panel.querySelectorAll('.taxonomy-offerings > li').length : 0,
+        text: panel?.textContent || '',
+        visible: Boolean(panel && panel.getBoundingClientRect().height > 0),
+      };
+    }, panelId);
+    const detailExpanded = await trigger.getAttribute('aria-expanded');
+    const detailOk =
+      detailExpanded === 'true' &&
+      detailOpen.visible &&
+      detailOpen.offerings === lastType.offerings.length &&
+      lastType.offerings.every(
+        (offering) => detailOpen.text.includes(offering.name) && detailOpen.text.includes(offering.description),
+      );
+    await trigger.click();
+    await taxonomyPage.waitForFunction((id) => !document.getElementById(id), panelId);
+    const detailClosed = await trigger.getAttribute('aria-expanded');
+
+    // Navigation through the visible "Open page" link.
+    await taxonomyPage
+      .locator(`#category-panel-${lastGroup.id} .taxonomy-type__link`)
+      .last()
+      .click();
+    await taxonomyPage.waitForFunction((path) => window.location.pathname === path, `${service.route}/${lastType.id}`);
+    await taxonomyPage.waitForSelector('#type-title');
+    const navTitle = (await taxonomyPage.locator('#type-title').innerText()).trim();
+    const navigationOk = navTitle === lastType.name && taxonomyErrors.length === 0;
+
+    if (!baseOk || !detailOk || detailClosed !== 'false' || !navigationOk) {
       taxonomyFailures.push(
-        `${service.num} ${service.id}: categories=${info.categories}/${service.categoryCount} open=${info.openGroups}/${info.openPanelId} types=${info.openTypes} anchors=${info.missingAnchors.join(',')} accordion=${accordionOk} overflow=${!info.overflow} errors=${taxonomyErrors.join('|')}`,
+        `${service.num} ${service.id}: categories=${info.categories}/${service.categoryCount} expanded=${info.allExpanded} panels=${info.panels}/${service.categoryCount} visible=${visibleOk} inventory=${inventoryOk} types=${renderedTypeCount}/${expectedTypeCount} offerings=${renderedOfferingCount}/${expectedOfferingCount} anchors=${info.missingAnchors.join(',')} detail=${detailOk} closed=${detailClosed} nav=${navigationOk}${navTitle ? `(${navTitle})` : ''} overflow=${!info.overflow} errors=${taxonomyErrors.join('|')}`,
       );
     }
   }
   check(
-    'all 12 service pages show canonical categories and types, inherited availability, valid anchors and working accordions',
+    'all 12 service pages show every category expanded on load with every sub-service, description, offering name and link visible and matching the inventory, plus working detail toggles and navigation',
     taxonomyFailures.length === 0,
     taxonomyFailures.join(' | '),
   );
 
-  // SEM keeps all 15 reference chart entries under its own service.
+  // SEM keeps all 15 reference chart entries under its own service, visible at once.
   const semService = SERVICE_REGISTRY.find((service) => service.id === 'search-engine-marketing');
+  const semExpectedNames = semService.taxonomy.categories.flatMap((group) => group.types.map((item) => item.name));
   await taxonomyPage.goto(`${BASE}/services/search-engine-marketing`, { waitUntil: 'networkidle' });
   await taxonomyPage.waitForSelector('#service-types-title');
-  const semPageNames = await taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__name').allInnerTexts();
-  for (let index = 1; index < semService.taxonomy.categories.length; index += 1) {
-    await taxonomyPage.locator('.taxonomy-group__trigger').nth(index).click();
-    await taxonomyPage.waitForSelector(`#category-panel-${semService.taxonomy.categories[index].id}`);
-    semPageNames.push(...(await taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__name').allInnerTexts()));
-  }
+  const semPageNames = (await taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__name').allInnerTexts()).map((name) => name.trim());
   const semPageCount = await taxonomyPage.locator('.taxonomy-availability__count').innerText();
+  const semVisible = await taxonomyPage.evaluate(() => ({
+    expanded: Array.from(document.querySelectorAll('.taxonomy-group__trigger')).map((button) => button.getAttribute('aria-expanded')),
+    panels: document.querySelectorAll('.taxonomy-group__panel').length,
+    visibleTypes: Array.from(document.querySelectorAll('.taxonomy-type__name')).filter((el) => {
+      const rect = el.getBoundingClientRect();
+      return el.offsetParent !== null && rect.width > 0 && rect.height > 0;
+    }).length,
+    visibleOfferings: Array.from(document.querySelectorAll('.taxonomy-type__offering-tags li')).filter((el) => el.offsetParent !== null).length,
+    overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+  }));
   check(
-    'Search Engine Marketing page shows all 15 chart entries, including display, shopping, video search and performance-based SEM',
-    semPageNames.length === 15 &&
+    'Search Engine Marketing page immediately shows all 15 chart entries across 4 expanded categories with 30 offering names, before any click',
+    semVisible.expanded.length === 4 &&
+      semVisible.expanded.every((value) => value === 'true') &&
+      semVisible.panels === 4 &&
+      semVisible.visibleTypes === 15 &&
+      semVisible.visibleOfferings === 30 &&
+      semVisible.overflow &&
+      JSON.stringify(semPageNames) === JSON.stringify(semExpectedNames) &&
       ['Display Advertising', 'Remarketing / Retargeting Ads', 'Shopping Ads', 'Video Search Advertising', 'Performance-Based SEM', 'Voice Search Advertising'].every((name) => semPageNames.includes(name)) &&
       /15 sub-services/.test(semPageCount.replace(/\s+/g, ' ')),
-    `count=${semPageNames.length} label=${semPageCount.replace(/\s+/g, ' ').trim()}`,
+    `count=${semPageNames.length} orderMatch=${JSON.stringify(semPageNames) === JSON.stringify(semExpectedNames)} expanded=${JSON.stringify(semVisible.expanded)} panels=${semVisible.panels} visible=${semVisible.visibleTypes} offerings=${semVisible.visibleOfferings} overflow=${!semVisible.overflow} label=${semPageCount.replace(/\s+/g, ' ').trim()}`,
   );
 
-  // Social Media Marketing shows 13 reference types, 8 platforms and 2 mapped dedicated services.
+  // Social Media Marketing shows 13 reference types, 8 platforms and 2 mapped dedicated services, all visible at once.
   await taxonomyPage.goto(`${BASE}/services/social-media-marketing`, { waitUntil: 'networkidle' });
   await taxonomyPage.waitForSelector('#service-types-title');
-  await taxonomyPage.locator('.taxonomy-group').filter({ hasText: 'Platforms we handle' }).locator('.taxonomy-group__trigger').click();
-  await taxonomyPage.waitForSelector('#category-panel-platforms-we-handle');
-  const socialPage = await taxonomyPage.evaluate(() => ({
-    mappings: Array.from(document.querySelectorAll('.taxonomy-mappings li a')).map((link) => ({
-      name: link.querySelector('.taxonomy-mappings__name')?.textContent?.trim() || '',
-      href: link.getAttribute('href') || '',
-    })),
-    platforms: Array.from(document.querySelectorAll('#category-panel-platforms-we-handle .taxonomy-type__name')).map((el) => el.textContent?.trim() || ''),
-    count: (document.querySelector('.taxonomy-availability__count')?.textContent || '').replace(/\s+/g, ' ').trim(),
-    categories: document.querySelectorAll('.taxonomy-group').length,
-  }));
+  const socialPage = await taxonomyPage.evaluate(() => {
+    const platformGroup = Array.from(document.querySelectorAll('.taxonomy-group')).find(
+      (group) => group.querySelector('.taxonomy-group__title > span')?.textContent?.trim() === 'Platforms we handle',
+    );
+    const isVisible = (el) => {
+      const rect = el.getBoundingClientRect();
+      return el.offsetParent !== null && rect.width > 0 && rect.height > 0;
+    };
+    return {
+      mappings: Array.from(document.querySelectorAll('.taxonomy-mappings li a')).map((link) => ({
+        name: link.querySelector('.taxonomy-mappings__name')?.textContent?.trim() || '',
+        href: link.getAttribute('href') || '',
+      })),
+      platforms: Array.from(document.querySelectorAll('#category-panel-platforms-we-handle .taxonomy-type__name'))
+        .filter(isVisible)
+        .map((el) => el.textContent?.trim() || ''),
+      platformExpanded: platformGroup?.querySelector('.taxonomy-group__trigger')?.getAttribute('aria-expanded') === 'true',
+      count: (document.querySelector('.taxonomy-availability__count')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      categories: document.querySelectorAll('.taxonomy-group').length,
+      expanded: Array.from(document.querySelectorAll('.taxonomy-group__trigger')).every((button) => button.getAttribute('aria-expanded') === 'true'),
+    };
+  });
   const socialMappingOk =
     socialPage.mappings.length === 2 &&
     socialPage.mappings.some((item) => item.name === 'Video Marketing' && item.href === '/services/video-marketing') &&
     socialPage.mappings.some((item) => item.name === 'Influencer Marketing' && item.href === '/services/influencer-marketing');
   check(
-    'Social Media Marketing page lists all 15 reference names (13 types, 2 mapped services) and all 8 platforms',
+    'Social Media Marketing page lists all 15 reference names (13 types, 2 mapped services) and all 8 platforms in 5 expanded categories without any click',
     socialMappingOk &&
+      socialPage.platformExpanded &&
+      socialPage.expanded &&
       socialPage.platforms.length === 8 &&
       ['Facebook', 'Instagram', 'LinkedIn', 'YouTube', 'X (Twitter)', 'Pinterest', 'Snapchat', 'WhatsApp'].every((name) => socialPage.platforms.includes(name)) &&
       socialPage.categories === 5 &&
       /21 sub-services/.test(socialPage.count),
-    `mappings=${JSON.stringify(socialPage.mappings)} platforms=${socialPage.platforms.length} label=${socialPage.count}`,
+    `mappings=${JSON.stringify(socialPage.mappings)} platforms=${socialPage.platforms.length} expanded=${socialPage.expanded} platformExpanded=${socialPage.platformExpanded} label=${socialPage.count}`,
   );
 
   await taxonomyPage.goto(`${BASE}/services/search-engine-optimization`, { waitUntil: 'networkidle' });
   await taxonomyPage.waitForSelector('#service-types-title');
   const secondCategory = SERVICE_REGISTRY[0].taxonomy.categories[1];
   const seoSecondTrigger = taxonomyPage.locator('.taxonomy-group__trigger').nth(1);
+  const secondPanelId = `category-panel-${secondCategory.id}`;
+  const keyboardCategoryInitial = await seoSecondTrigger.getAttribute('aria-expanded');
   await seoSecondTrigger.focus();
   await taxonomyPage.keyboard.press('Enter');
-  await taxonomyPage.waitForSelector(`#category-panel-${secondCategory.id}`);
-  const keyboardCategoryOpen = await seoSecondTrigger.getAttribute('aria-expanded');
+  await taxonomyPage.waitForFunction((id) => !document.getElementById(id), secondPanelId);
+  const keyboardCategoryClosed = await seoSecondTrigger.getAttribute('aria-expanded');
   await seoSecondTrigger.focus();
   await taxonomyPage.keyboard.press('Space');
-  await taxonomyPage.waitForFunction(() => !document.querySelector('.taxonomy-group.is-open'));
-  const keyboardCategoryClosed = await seoSecondTrigger.getAttribute('aria-expanded');
-  await seoSecondTrigger.click();
-  await taxonomyPage.waitForSelector(`#category-panel-${secondCategory.id}`);
-  const firstTypeTrigger = taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__trigger[aria-expanded="false"]').first();
+  await taxonomyPage.waitForSelector(`#${secondPanelId}`);
+  const keyboardCategoryOpen = await seoSecondTrigger.getAttribute('aria-expanded');
+  const firstTypeTrigger = taxonomyPage
+    .locator(`#${secondPanelId} .taxonomy-type__trigger[aria-expanded="false"]`)
+    .first();
   const targetTypePanel = await firstTypeTrigger.getAttribute('aria-controls');
   const targetTypeTrigger = taxonomyPage.locator(`.taxonomy-type__trigger[aria-controls="${targetTypePanel}"]`);
   await firstTypeTrigger.focus();
@@ -1321,12 +1431,13 @@ try {
   await taxonomyPage.waitForFunction((id) => !(id && document.getElementById(id)), targetTypePanel);
   const keyboardTypeClosed = await targetTypeTrigger.getAttribute('aria-expanded');
   check(
-    'service category and type accordions work with Enter and Space',
-    keyboardCategoryOpen === 'true' &&
+    'service category controls start expanded and collapse or reopen with Enter and Space; type detail toggles work with Enter and Space',
+    keyboardCategoryInitial === 'true' &&
       keyboardCategoryClosed === 'false' &&
+      keyboardCategoryOpen === 'true' &&
       keyboardTypeOpen === 'true' &&
       keyboardTypeClosed === 'false',
-    `category=${keyboardCategoryOpen}/${keyboardCategoryClosed} type=${keyboardTypeOpen}/${keyboardTypeClosed}`,
+    `category=${keyboardCategoryInitial}/${keyboardCategoryClosed}/${keyboardCategoryOpen} type=${keyboardTypeOpen}/${keyboardTypeClosed}`,
   );
 
   const typeRouteResponses = await Promise.all(
@@ -1442,6 +1553,77 @@ try {
     narrowType.scrollWidth <= narrowType.clientWidth + 1 && narrowType.h1 === 'Predictive Analytics' && narrowType.offerings >= 2,
     JSON.stringify(narrowType),
   );
+
+  const mobileHierarchyFailures = [];
+  for (const service of SERVICE_REGISTRY) {
+    taxonomyErrors.length = 0;
+    await taxonomyPage.goto(`${BASE}${service.route}`, { waitUntil: 'networkidle' });
+    await taxonomyPage.waitForSelector('#service-types-title');
+    const mobileInfo = await taxonomyPage.evaluate(() => {
+      const isVisible = (el) => {
+        const rect = el.getBoundingClientRect();
+        return el.offsetParent !== null && rect.width > 0 && rect.height > 0;
+      };
+      const names = Array.from(document.querySelectorAll('.taxonomy-type__name'));
+      return {
+        categories: document.querySelectorAll('.taxonomy-group').length,
+        expanded: Array.from(document.querySelectorAll('.taxonomy-group__trigger')).every((button) => button.getAttribute('aria-expanded') === 'true'),
+        panels: document.querySelectorAll('.taxonomy-group__panel').length,
+        types: names.length,
+        visibleTypes: names.filter(isVisible).length,
+        offerings: document.querySelectorAll('.taxonomy-type__offering-tags li').length,
+        visibleOfferings: Array.from(document.querySelectorAll('.taxonomy-type__offering-tags li')).filter(isVisible).length,
+        overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+      };
+    });
+    const expectedOfferings = service.taxonomy.categories.reduce(
+      (total, group) => total + group.types.reduce((sum, item) => sum + item.offerings.length, 0),
+      0,
+    );
+    if (
+      mobileInfo.categories !== service.categoryCount ||
+      !mobileInfo.expanded ||
+      mobileInfo.panels !== service.categoryCount ||
+      mobileInfo.types !== service.typeCount ||
+      mobileInfo.visibleTypes !== service.typeCount ||
+      mobileInfo.offerings !== expectedOfferings ||
+      mobileInfo.visibleOfferings !== expectedOfferings ||
+      !mobileInfo.overflow ||
+      taxonomyErrors.length > 0
+    ) {
+      mobileHierarchyFailures.push(
+        `${service.num} ${service.id}: cats=${mobileInfo.categories}/${service.categoryCount} expanded=${mobileInfo.expanded} panels=${mobileInfo.panels} types=${mobileInfo.visibleTypes}/${service.typeCount} offerings=${mobileInfo.visibleOfferings}/${expectedOfferings} overflow=${!mobileInfo.overflow} errors=${taxonomyErrors.join('|')}`,
+      );
+    }
+  }
+  await taxonomyPage.goto(`${BASE}/services/search-engine-marketing`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('#service-types-title');
+  const mobileSemTrigger = taxonomyPage
+    .locator('#category-panel-commerce-search .taxonomy-type__trigger')
+    .last();
+  const mobileSemPanelId = await mobileSemTrigger.getAttribute('aria-controls');
+  await mobileSemTrigger.scrollIntoViewIfNeeded();
+  await mobileSemTrigger.click();
+  await taxonomyPage.waitForSelector(`#${mobileSemPanelId}`);
+  const mobileSemDetail = await taxonomyPage.evaluate((id) => {
+    const panel = document.getElementById(id);
+    const rect = panel?.getBoundingClientRect();
+    return {
+      visible: Boolean(panel && rect && rect.width > 0 && rect.height > 0),
+      offerings: panel ? panel.querySelectorAll('.taxonomy-offerings > li').length : 0,
+      overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+      expanded: panel?.parentElement?.querySelector('.taxonomy-type__trigger')?.getAttribute('aria-expanded') || '',
+    };
+  }, mobileSemPanelId);
+  check(
+    'all 12 service pages at 390px start with every category and sub-service visible without opening anything, with no horizontal overflow',
+    mobileHierarchyFailures.length === 0 &&
+      mobileSemDetail.visible &&
+      mobileSemDetail.expanded === 'true' &&
+      mobileSemDetail.offerings === 2 &&
+      mobileSemDetail.overflow,
+    `${mobileHierarchyFailures.join(' | ')} semDetail=${JSON.stringify(mobileSemDetail)}`,
+  );
   await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
 
   const readabilityRoutes = [
@@ -1479,6 +1661,9 @@ try {
     metadata: 13,
     formHelper: 13.5,
     menuHint: 14,
+    typeSource: 13,
+    typeOffering: 13.5,
+    typeToggle: 14,
   };
   const readabilitySelectors = {
     kicker: '.kicker',
@@ -1502,6 +1687,9 @@ try {
     metadata: '.index-row__types, .page-intro__edition, .page-intro__facts, .journal-meta, .journal-card__footer, .footer__meta dt, .work-empty__note, .service-hero__card dt, .taxonomy-availability__count, .breadcrumb',
     formHelper: '.enquiry-form__note, .field__optional',
     menuHint: '.services-dropdown__hint, .services-mega__count, .services-mega__category-name, .mobile-drawer__type-category',
+    typeSource: '.taxonomy-type__source, .taxonomy-group__title small, .taxonomy-group__state',
+    typeOffering: '.taxonomy-type__offering-tags li, .taxonomy-type__offerings-label',
+    typeToggle: '.taxonomy-type__trigger',
   };
   const readabilityIssues = [];
   for (const width of [1440, 390]) {

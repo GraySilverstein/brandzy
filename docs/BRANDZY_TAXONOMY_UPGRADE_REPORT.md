@@ -7,7 +7,7 @@
 
 Companion documents: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md) (full 162-type mapping, descriptions, offerings and routes), [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md) (exhaustive reference extraction inventory, before/after comparison table, source labels and anomaly notes), [`BRANDZY_DEPLOYMENT.md`](BRANDZY_DEPLOYMENT.md), [`editorial/README.md`](../editorial/README.md).
 
-> **Update — exhaustive reference re-audit (2026-12-28, same branch):** a second pass re-extracted every reference chart and corrected the taxonomy below to **162 types**: 104 reference-sourced type entries, 58 Brandzy-authored types, plus 2 reference names (Video Marketing, Influencer Marketing) mapped as links to dedicated services 09 and 12 (106 reference-listed entries in total: 98 named sub-services + 8 platforms). All 14 labelled SEM items now sit under 11 Search Engine Marketing, with one Brandzy-authored 15th entry (Voice Search Advertising); 07 Performance Marketing is Brandzy-defined; 06 Social Media Marketing carries 13 reference sub-services, 8 reference platform types and 2 mapped links. The tables and counts in this report are updated to the 162-type model. Local results after the re-audit and the visual/typography overhaul: `npm test` 18/18, `node scripts/verify-ui.mjs` 126/126, clean build passed. See [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md). Still **not deployed**.
+> **Update — exhaustive reference re-audit (2026-12-28, same branch):** a second pass re-extracted every reference chart and corrected the taxonomy below to **162 types**: 104 reference-sourced type entries, 58 Brandzy-authored types, plus 2 reference names (Video Marketing, Influencer Marketing) mapped as links to dedicated services 09 and 12 (106 reference-listed entries in total: 98 named sub-services + 8 platforms). All 14 labelled SEM items now sit under 11 Search Engine Marketing, with one Brandzy-authored 15th entry (Voice Search Advertising); 07 Performance Marketing is Brandzy-defined; 06 Social Media Marketing carries 13 reference sub-services, 8 reference platform types and 2 mapped links. The tables and counts in this report are updated to the 162-type model. Local results after the re-audit and the visual/typography overhaul: `npm test` 18/18, `node scripts/verify-ui.mjs` 127/127, clean build passed. Service pages now show every category expanded on load, with all 162 types visible through scrolling; see [`BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](BRANDZY_SERVICE_HIERARCHY_DISPLAY.md). See also [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md). Still **not deployed**.
 
 ---
 
@@ -173,11 +173,11 @@ Remaining small text below 14px is metadata, folios, status pills and captions a
 | --- | --- | --- |
 | Clean production build | `VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build` (`tsc --noEmit` + Vite build) | **Passed**. Vite warning only: main chunk 500.62 kB, above the 500 kB warning limit. |
 | Node tests | `npm test` | **18/18 passed** |
-| Local browser suite | `node scripts/verify-ui.mjs` (Edge, `playwright-core`, `http://127.0.0.1:4173`) | **126/126 passed** |
+| Local browser suite | `node scripts/verify-ui.mjs` (Edge, `playwright-core`, `http://127.0.0.1:4173`) | **127/127 passed** |
 
 The browser suite uses the local production build served by `server/index.mjs` with `FRAME_ANCESTORS="'self' http://127.0.0.1:4180 https://*.wixsite.com"`. The build for the iframe checks uses `VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180"`.
 
-What the 126 checks cover (the previous 99 are preserved; 18 taxonomy checks from the first pass, 4 from the re-audit and 5 from the visual/typography overhaul):
+What the 127 checks cover (the previous 99 are preserved; 18 taxonomy checks from the first pass, 4 from the re-audit, 5 from the visual/typography overhaul and 1 expanded-hierarchy check):
 
 - **Existing baseline:** server headers/CSP, SPA fallback, 404s, API validation, palette-only CSS, 12 routes at 390, 768, 1024, 1440 and 1920 widths (no overflow, fonts, images, logo, reveals, no errors), canonical 12-service order everywhere, filters, contact details in footer/Contact/closing/mobile drawer, contact validation, valid submit, duplicate, disclosure, iframe harness, motion states, reduced motion, touch, keyboard, skip link.
 - **New taxonomy checks:**

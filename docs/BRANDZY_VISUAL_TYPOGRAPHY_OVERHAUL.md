@@ -169,7 +169,7 @@ Visual review of the after screenshots found one layout defect: the six-colour p
 | --- | --- | --- |
 | Production build | `VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build` | Passed (`tsc --noEmit` + Vite build) |
 | Node tests | `npm test` | **18/18 passed** (new test: unique artwork per service, responsive WebP files present, legacy JPEGs removed) |
-| Browser suite | `node scripts/verify-ui.mjs` | **126/126 passed** (5 new checks: responsive WebP/priority artwork; 12 unique service plates; interior ribbons and figures; journal category artwork; interior pages at five widths) |
+| Browser suite | `node scripts/verify-ui.mjs` | **127/127 passed** on the final build (5 new checks: responsive WebP/priority artwork; 12 unique service plates; interior ribbons and figures; journal category artwork; interior pages at five widths) |
 
 The browser suite now audits readability and contrast on 24 routes at 1440 px and 390 px (Home, Services, About, Our Work, Resources, Journal article, Contact, all 12 service pages and three type pages), checks all 12 service pages at five widths, checks seven interior pages at five widths, and checks palette purity in built CSS.
 
