@@ -3,7 +3,7 @@
 **Date:** 2026-12-28  
 **Branch:** `wix-headless`  
 **Exact commit:** the commit that adds this report. Run `git log -1 --format=%H -- docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`.  
-**Status:** Built and verified locally. **Not deployed to production.** Production still runs `e5696a8`. Wix, `main` and PR #1 were not changed.
+**Status:** Built, verified locally and **deployed to production** on 2026-12-28 at commit `2b5f1c6f70f6659373c63fc290021b5a7ef22f41` (`brandzy-production-deploy-04`, operation `a073d7af-f494-4766-8f19-e5c8251b2151`; live suites 29/29 preview and production). Wix, `main` and PR #1 were not changed.
 
 Related documents: [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md), [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md), [`BRANDZY_EDITORIAL_APP.md`](BRANDZY_EDITORIAL_APP.md), [`editorial/README.md`](../editorial/README.md).
 
@@ -187,5 +187,5 @@ The browser suite now audits readability and contrast on 24 routes at 1440 px an
 
 - **No photographic imagery.** The image generation service reached its limit and reported that it was busy. The new imagery is original, code-built editorial vector artwork, not stock or AI photography. It fits the requested bold graphic/abstract/geometric direction and is not presented as photography or client work. If real editorial photography is wanted later, it can be added inside the same `EditorialArt` frames.
 - **Our Work stays empty.** No client work is published. The archive plate is still an honest empty-frame composition, now in Brandzy colours.
-- **Not deployed.** Production still runs `e5696a8`. Local build and browser verification only.
+- **Deployed 2026-12-28.** Production runs commit `2b5f1c6` (`brandzy-production-deploy-04`). Local build and browser verification plus 29/29 live preview and production suites passed.
 - **Browser and network coverage.** Checks ran in headless Microsoft Edge on the local network. Other browsers and real mobile connections were not tested. File sizes are measured from the built assets; loading on a throttled connection was not simulated.

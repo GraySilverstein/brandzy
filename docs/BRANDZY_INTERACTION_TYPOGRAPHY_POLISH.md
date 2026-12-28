@@ -3,7 +3,7 @@
 **Date:** 2026-12-28  
 **Branch:** `wix-headless`  
 **Exact commit:** the commit that adds this report. Run `git log -1 --format=%H -- docs/BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md`.  
-**Status:** Built and verified locally. **Not deployed to production.** Wix, `main` and PR #1 were not changed.
+**Status:** Built, verified locally and **deployed to production** on 2026-12-28 at commit `2b5f1c6f70f6659373c63fc290021b5a7ef22f41` (`brandzy-production-deploy-04`, operation `a073d7af-f494-4766-8f19-e5c8251b2151`; live suites 29/29 preview and production). Wix, `main` and PR #1 were not changed.
 
 Related: [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](BRANDZY_SERVICE_HIERARCHY_DISPLAY.md), [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
 
@@ -123,6 +123,6 @@ Checks added to `editorial/scripts/verify-ui.mjs` (existing 127 checks preserved
 ## 7. Limitations
 
 - Checks ran in headless Microsoft Edge on the local machine. Safari, Firefox, real touch devices and slow network conditions were not tested.
-- Local build and screenshots only; production (`https://brandzy-owdhuw.freebuff.site`, old commit `e5696a8`) was not redeployed and Wix was not touched.
+- Built and verified locally, then deployed to production on 2026-12-28 (`https://brandzy-owdhuw.freebuff.site`, commit `2b5f1c6`). Production was previously on `e5696a8`; rollback tag `production-checkpoint-2026-12-28` points to `e5696a8`. Wix was not touched.
 - Hover travel and image zoom are disabled for `prefers-reduced-motion: reduce` and for `hover: none`; visual hover screenshots were captured with normal motion in desktop Edge.
 - `.service-card__num` is a large transparent outline numeral; its `aria-hidden` removal from text contrast checks is intentional because it is decorative, matching the existing art labels.

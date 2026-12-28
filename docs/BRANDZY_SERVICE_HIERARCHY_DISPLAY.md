@@ -110,4 +110,4 @@ All in `docs/screenshots/hierarchy/` and captured from the local build. Each fil
 ## 8. Limitations
 
 - Inline offering descriptions stay behind the per-entry "Offering details" toggle. Offering names are always visible. Showing every description at once would add about 324 paragraphs to service pages (Analytics and Reporting alone has 70 offerings) and is not needed to discover what Brandzy offers.
-- Checks ran in headless Microsoft Edge on the local network. Other browsers were not tested. Production is not deployed.
+- Checks ran in headless Microsoft Edge on the local network. Other browsers were not tested. Deployed to production on 2026-12-28 at commit `2b5f1c6` (`brandzy-production-deploy-04`); live suites 29/29 preview and production.

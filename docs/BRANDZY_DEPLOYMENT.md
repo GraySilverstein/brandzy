@@ -1,11 +1,11 @@
 # Brandzy Production Deployment — Freebuff Sites
 
-**Date:** 2026-12-24 (deployment record); updated 2026-12-28  
-**Branch:** `wix-headless`  
-**Previous checkpoint:** `a62ecd8` (the deployment changes are committed after this checkpoint)  
-**Status:** Live and published on Freebuff Sites at commit `e5696a8`
+**Date:** 2026-12-24 (first deployment record); updated 2026-12-28 (production redeployment)
+**Branch:** `wix-headless`
+**Previous checkpoint:** `production-checkpoint-2026-12-28` at `e5696a8` (previous production release; rollback tag)
+**Status:** Live and published on Freebuff Sites at commit `2b5f1c6f70f6659373c63fc290021b5a7ef22f41`
 
-> **Not yet deployed (2026-12-28):** the `wix-headless` working tree now contains the exhaustive service taxonomy (162 types), typography and brand colour pass, plus the interaction and typography polish. It passed local checks (`npm test` 18/18, `node scripts/verify-ui.mjs` 130/130, clean build) but **production was not redeployed** and still runs `e5696a8`. No deployment tool was available in that session. See [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](BRANDZY_SERVICE_HIERARCHY_DISPLAY.md), [`BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md`](BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md) and [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md). When approved, deploy with the same `build:deploy` command and production variables below, then re-run the live suite.
+> **Deployed 2026-12-28:** the exhaustive 162-type service taxonomy, typography and brand colour pass, expanded-by-default hierarchy and interaction/typography polish are live at https://brandzy-owdhuw.freebuff.site. Local checks passed (`npm test` 18/18, `node scripts/verify-ui.mjs` 130/130, clean build); preview live suite 29/29; production live suite 29/29. Production deployment `brandzy-production-deploy-04` (operation `a073d7af-f494-4766-8f19-e5c8251b2151`) succeeded at `2026-12-28T16:31:28.076Z` and the site is published. Brevo email delivery is still not configured; Privacy and Terms are still draft `noindex` pages. See [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](BRANDZY_SERVICE_HIERARCHY_DISPLAY.md), [`BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md`](BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md) and [`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
 
 ---
 
@@ -22,10 +22,10 @@
 | Production D1 binding `DB` | resource `96b2c6e1-002b-44b9-84d9-adef18867509` |
 | Preview D1 binding `DB` | resource `cfed818c-4361-4208-98e9-85c87555f996` |
 | Production published | `true` (`brandzy-production-publish-01`) |
-| Latest production deploy | `brandzy-production-deploy-03`, completed `2026-12-24T16:32:11.236Z` |
-| Latest preview deploy | `brandzy-preview-deploy-05`, completed `2026-12-24T16:32:02.742Z` |
+| Latest production deploy | `brandzy-production-deploy-04`, operation `a073d7af-f494-4766-8f19-e5c8251b2151`, completed `2026-12-28T16:31:28.076Z` (`deployed_at` `2026-12-28T16:31:28.064Z`) |
+| Latest preview deploy | `brandzy-preview-deploy-06`, operation `0d5f7a6b-13fd-42b0-836c-dab641f30368`, completed `2026-12-28T15:59:29.205Z` |
 
-The deployed build is the `wix-headless` working tree based on `a62ecd8`; the exact deployed source commit is the commit that contains this document (see `git log -1 --oneline wix-headless`). No change was made to `main`, PR #1 was not merged, and the Wix site was not modified.
+The deployed build is commit `2b5f1c6f70f6659373c63fc290021b5a7ef22f41` on `wix-headless` (five commits after the previous production commit `e5696a8`: `db3a0bc`, `5ab2e44`, `606eb86`, `be8dc23`, `2b5f1c6`). A local annotated rollback tag `production-checkpoint-2026-12-28` points at `e5696a8`; the prior production deployment was `brandzy-production-deploy-03` / `d5bbddf5-28b5-4e58-baea-6a4e022afa10` (published). No change was made to `main`, PR #1 was not merged, and the Wix site was not modified.
 
 ---
 
@@ -57,12 +57,13 @@ npm run build:deploy
 
 `build:deploy` runs `tsc --noEmit`, the Vite production build, and the Worker bundle. Deploy uses the Freebuff Sites tool with site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`, environment `production` or `preview`, `manifestPath: "brandzy/deploy.json"`, and a unique `requestId`.
 
-Production build output observed:
+Production build output observed (2026-12-28, commit `2b5f1c6`):
 
 - TypeScript check: passed (no errors).
-- Vite build: passed; main JS `dist/assets/index-DKzIEzfD.js` (441.28 kB, gzip 140.09 kB), CSS `dist/assets/index-CPgtRmSQ.css`, main entry chunk loaded; form chunk `dist/assets/EnquiryForm-CMTBpqgR.js`.
-- Worker bundle: `worker-dist/worker.mjs` (27.0 kB).
-- Bundle scan: verified Instagram URL and production/Wix origins are present; the only localhost/127.0.0.1 strings are inside the framework's embed-origin helper (declines messaging on HTTP localhost), not a dependency on localhost.
+- Vite build: passed; main JS `dist/assets/index-CUxa1rTQ.js` (509.14 kB, gzip 160.74 kB), CSS `dist/assets/index-28foUrQh.css` (190,281 bytes). Vite reported a non-blocking chunk-size warning for the main JS chunk (over 500 kB).
+- Worker bundle: `worker-dist/worker.mjs` (101.1 kB / 103,536 bytes; bundled taxonomy data included).
+- Secret scan: `node scripts/scan-secrets.mjs` passed.
+- Bundle/live check: live JS and CSS bytes matched the local production build byte-for-byte on both preview and production; live HTML no longer references the old `index-DKzIEzfD.js` / `index-CPgtRmSQ.css` bundles (old asset path returns 404).
 
 ---
 
@@ -81,7 +82,7 @@ Freebuff Sites inspect shows `variableQuota.used: 0`; no production environment 
 
 Optional Brevo Worker secrets: `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_INTERNAL_EMAIL`, `BREVO_SENDER_NAME`. Keep values out of git and chat. With no Brevo secrets, enquiries are stored in D1 and the contact form clearly states that email delivery is not configured; it never claims an email was sent.
 
-There is no leads admin UI. Leads are stored in the production D1 `leads` table. Two QA leads from live form verification remain there (name `Production Verification`, `.example` email addresses); one duplicate attempt correctly did not create another lead.
+There is no leads admin UI. Leads are stored in the production D1 `leads` table. Two earlier QA leads from 24 December live form verification remain there, plus one new marked QA lead from the 2026-12-28 production verification (`Production Readiness Audit`, `production-readiness-audit-2026-12-28@example.com`); the duplicate resubmit was blocked and did not add another lead. No production data was removed.
 
 ---
 
@@ -89,13 +90,28 @@ There is no leads admin UI. Leads are stored in the production D1 `leads` table.
 
 | Check | Result |
 | --- | --- |
-| `npm test` (Node unit/integration tests, 2026-12-24) | **13/13 passed** (18/18 after the 2026-12-28 taxonomy pass, re-audit and visual/typography overhaul) |
-| Production build (`build:deploy`) | **Passed** |
-| Live production browser suite against `https://brandzy-owdhuw.freebuff.site` | **56/56 passed** |
-| Prior local browser suite (before deployment changes, commit `a62ecd8`) | 99/99 passed |
-| Secret scan | See `editorial/scripts/scan-secrets.mjs` run before commit |
+| `npm test` (Node unit/integration tests, 2026-12-28) | **18/18 passed** |
+| Local browser suite (`node scripts/verify-ui.mjs`, 2026-12-28) | **130/130 passed** |
+| Production build (`build:deploy`, 2026-12-28, commit `2b5f1c6`) | **Passed** |
+| Preview live suite (2026-12-28, `brandzy-preview-deploy-06`) | **29/29 passed** |
+| Live production browser suite against `https://brandzy-owdhuw.freebuff.site` (2026-12-28, commit `2b5f1c6`) | **29/29 passed** |
+| Previous live production suite (2026-12-24, commit `e5696a8`) | 56/56 passed |
+| Secret scan (`node scripts/scan-secrets.mjs`) | Passed — no committed key material matched |
 
-The 56-check live suite covered:
+The 2026-12-28 live suite (29 checks, passed on preview and production) covered:
+
+- HTTP/availability: HTTPS 200 app shell; CSP exact Wix `frame-ancestors` and analytics hosts; no `X-Frame-Options`; HSTS/nosniff/referrer/permissions headers; Brotli compression; HTML revalidation and Cloudflare edge; fingerprinted JS/CSS immutable cache and MIME types; WebP artwork and official PNG logo caching; missing asset real 404; unknown API JSON 404; health `not_configured`; 400 invalid-enquiry validation and 415 non-JSON rejection; robots and sitemap on the production host.
+- New-build identity: live HTML serves the new hashed JS/CSS bundles; live JS and CSS match the local production build byte-for-byte; HTTP redirects to HTTPS (301) and trailing-slash route redirects (308); old asset path returns 404.
+- Direct routes: 9 primary routes, all 12 service URLs and all 162 individual type routes return HTTP 200 SPA shell.
+- Responsive sweep: 11 routes (home, about, services, our-work, resources, article, contact, privacy, terms, SEO service, SEO audit type) at **390×844, 768×1024, 1024×768, 1440×900, 1920×1080** = 55 page loads; single H1, Manrope font, official masthead/footer logo, images, no horizontal overflow, no hidden reveals, no console/page/same-origin request errors; Privacy and Terms `noindex` verified at all widths.
+- Service hierarchy: all 12 service pages at 1440 and 390 show all 40 categories expanded with 162 types and 324 offering names, descriptions visible, offering tags, source labels, routes and summary; counts per service 01:19, 02:35, 03:15, 04:10, 05:9, 06:21, 07:9, 08:6, 09:8, 10:8, 11:15, 12:7.
+- Type pages: all 162 type routes loaded in the browser with correct H1, offerings count, source label, enquiry form pre-selection and no overflow.
+- Interactions: hover/focus/pressed states on nav, CTA, index row, service cards, category header, type entry, offering detail toggle, type page link and journal card; mega-menu lists all 12 services and Analytics 35 types; mobile drawer lists 12 services, expands Analytics types, closes and fits at 390.
+- Contact: confirmed email, phone, WhatsApp and Instagram links in footer, closing feature, Contact page and mobile drawer; WhatsApp (302) and Instagram (200) destinations checked externally.
+- Contact form on production: live disclosure says email is not configured and offers direct links; empty submit shows client validation with zero API calls; one marked QA lead stored; duplicate resubmit shows already-received and makes no extra lead; WhatsApp/email disclosure remains on success.
+- Privacy and Terms: draft `noindex` pages confirmed in the browser and not presented as legally reviewed.
+
+The previous 56-check live suite (2026-12-24, commit `e5696a8`) covered:
 
 - HTTP/availability: HTTPS 200 app shell; CSP exact Wix `frame-ancestors`; no `X-Frame-Options`; HSTS/nosniff; Brotli compression; HTML revalidation; Cloudflare edge; fingerprinted JS immutable cache and JavaScript MIME; image MIME/cache; WOFF2 MIME/cache; missing asset 404; API JSON 404; health `not_configured`; robots and sitemap on the production host.
 - Direct routes: all 12 routes and all 12 service URLs return HTTP 200 HTML.
@@ -144,7 +160,7 @@ Known limitations:
 - The live Wix editor embed is not tested; only the exact-origin production harness and headers were verified.
 - No custom domain or DNS changes.
 - Privacy and Terms remain draft `noindex` pages needing legal review.
-- Two QA leads remain in production D1; there is no admin UI.
+- Three known QA leads remain in production D1 (two from 24 December, one marked lead from 28 December); there is no admin UI.
 - Our Work remains an honest empty state; editorial images are original generated art.
 - Freebuff Sites quota is active; usage is low at deployment time.
 
@@ -153,5 +169,5 @@ Actions requiring owner approval:
 - Add Brevo credentials and approve a real email delivery test.
 - Embed the production URL in the official Wix site (and publish it) — not done in this task.
 - Connect a custom domain and change DNS records — not done in this task.
-- Decide whether to delete the two QA leads from production D1.
+- Decide whether to delete the three known QA leads from production D1.
 - Complete legal review of Privacy and Terms before launch.

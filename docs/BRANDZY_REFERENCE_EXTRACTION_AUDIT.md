@@ -308,4 +308,4 @@ The module load validation rejects unknown source values and rejects any type th
 - `npm run build` — passed.
 - Screenshots of the expanded hierarchy: `docs/screenshots/taxonomy/after-hierarchy-sem-display-1440.jpg`, `after-hierarchy-sem-voice-1440.jpg`, `after-hierarchy-social-mappings-1440.jpg`, `after-hierarchy-social-platforms-1440.jpg`, `after-hierarchy-voice-type-1440.jpg`, `after-hierarchy-voice-type-390.jpg`. The full set of after screenshots was re-captured from the 162-type local build.
 
-Not deployed. Production still runs `e5696a8`. Wix was not modified. `main` and PR #1 were not touched.
+Deployed to production on 2026-12-28 at commit `2b5f1c6` (`brandzy-production-deploy-04`, operation `a073d7af-f494-4766-8f19-e5c8251b2151`; preview and production live suites 29/29 each). Wix was not modified. `main` and PR #1 were not touched.

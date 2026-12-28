@@ -2,9 +2,9 @@
 
 A complete, portable React + Vite + TypeScript application for Brandzy. It can run as a standalone website and can be embedded in a Wix host page through an HTTPS iframe.
 
-**Status (2026-12-28):** The production build is live on Freebuff Sites at **https://brandzy-owdhuw.freebuff.site** (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`) at commit `e5696a8`. It passed **56/56 live production checks** on 2026-12-24, including all 12 routes at 390, 768, 1024, 1440 and 1920 widths, direct route/refresh, services order, contact links, D1 enquiry storage with honest delivery disclosure, and an iframe harness on the exact official Wix origin. **It has not been embedded and tested inside the live Wix editor yet.** Wix integration is handled separately. Brevo email delivery is not configured; enquiries are stored in D1 and the form discloses this. See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md), “Verified”, and “Wix embedding” below.
+**Status (2026-12-28, production deployment):** The production build is live on Freebuff Sites at **https://brandzy-owdhuw.freebuff.site** (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`) at commit `2b5f1c6f70f6659373c63fc290021b5a7ef22f41`. Production deployment `brandzy-production-deploy-04` (operation `a073d7af-f494-4766-8f19-e5c8251b2151`) completed at `2026-12-28T16:31:28.076Z`; the environment is published and the live HTML serves the new bundles (`assets/index-CUxa1rTQ.js`, `assets/index-28foUrQh.css`). It passed **29/29 live production checks** and **29/29 live preview checks** on 2026-12-28, after local checks (`npm test` 18/18, `node scripts/verify-ui.mjs` 130/130, clean production build). **It has not been embedded and tested inside the live Wix editor yet.** Wix integration is handled separately. Brevo email delivery is not configured; enquiries are stored in D1 and the form discloses this. Privacy and Terms remain draft `noindex` pages. See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md), “Verified”, and “Wix embedding” below.
 
-**Working tree on `wix-headless` (not yet deployed):** adds an exhaustive 162-type service taxonomy across the 12 services (from the 28 December 2026 reference re-audit), a visual asset and typography overhaul, an expanded-by-default service hierarchy (all categories and 162 type names visible on load), a stronger six-colour Brandzy palette presence, a typography/contrast pass, and an interaction/typography polish pass (visible hover, focus, pressed states and readable subtext). Verified locally: clean build passed, `npm test` 18/18, `node scripts/verify-ui.mjs` 130/130. See [`docs/BRANDZY_SERVICE_TAXONOMY.md`](../docs/BRANDZY_SERVICE_TAXONOMY.md), [`docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](../docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](../docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`docs/BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](../docs/BRANDZY_SERVICE_HIERARCHY_DISPLAY.md), [`docs/BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md`](../docs/BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md) and [`docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](../docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
+**Deployed implementation on `wix-headless`:** adds an exhaustive 162-type service taxonomy across the 12 services (from the 28 December 2026 reference re-audit), a visual asset and typography overhaul, an expanded-by-default service hierarchy (all categories and 162 type names visible on load), a stronger six-colour Brandzy palette presence, a typography/contrast pass, and an interaction/typography polish pass (visible hover, focus, pressed states and readable subtext). See [`docs/BRANDZY_SERVICE_TAXONOMY.md`](../docs/BRANDZY_SERVICE_TAXONOMY.md), [`docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](../docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](../docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`docs/BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`](../docs/BRANDZY_SERVICE_HIERARCHY_DISPLAY.md), [`docs/BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md`](../docs/BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md) and [`docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](../docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
 
 ---
 
@@ -259,20 +259,22 @@ Remaining manual actions after standalone deployment:
 ### Automated checks run in this pass
 
 ```bash
-# Taxonomy, typography and colour pass (2026-12-28, local; not deployed)
+# Taxonomy, typography and colour pass (2026-12-28, deployed at commit 2b5f1c6)
 npm run build       # tsc --noEmit + vite build — passed
 npm test            # node --test tests/*.test.mjs — 18/18 passed
 VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build
 node scripts/verify-ui.mjs   # local Edge via playwright-core — 130/130 passed
 
-# Previous production deployment (2026-12-24, commit e5696a8)
+# Production deployment (2026-12-28, commit 2b5f1c6, deploy requestId brandzy-production-deploy-04)
 VITE_SITE_URL="https://brandzy-owdhuw.freebuff.site" \
   VITE_WIX_PARENT_ORIGINS="https://smartyadnan686.wixsite.com" \
   npm run build:deploy      # production build + Worker bundle — passed
-# Live production suite against https://brandzy-owdhuw.freebuff.site — 56/56 passed
+# Live preview suite against https://brandzy-owdhuw-preview.freebuff.site — 29/29 passed
+# Live production suite against https://brandzy-owdhuw.freebuff.site — 29/29 passed
+# Previous production deployment (2026-12-24, commit e5696a8) — 56/56 live checks passed
 ```
 
-The live production suite is recorded in [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md) §5: HTTP/headers/assets/404/API, 12 routes at five widths, service order, contact details, form validation/valid/duplicate against production D1, mobile drawer, refresh, motion states and the exact-Wix-origin iframe harness.
+The 2026-12-28 live suite is recorded in [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md) §5: HTTPS/headers/CSP/cache/MIME/404/API, byte-identical new JS/CSS bundles, 9 primary routes + 12 services + 162 type routes HTTP 200, 55-load responsive sweep at 390/768/1024/1440/1920, all 12 expanded service hierarchies (40 categories, 162 types, 324 offerings), all 162 type pages in the browser, all key hover/focus/pressed interactions, mega-menu and mobile drawer, contact links and externally checked WhatsApp/Instagram, live form validation/storage/disclosure/duplicate against production D1, and draft `noindex` Privacy/Terms. The exact-Wix-origin iframe harness was verified in the prior 56/56 suite and locally in the 130-check suite; it was not re-run against the new production build.
 
 `scripts/verify-ui.mjs` expects:
 
