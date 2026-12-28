@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { site } from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ContactGrid } from '../components/ContactGrid';
+import { EditorialArt } from '../components/EditorialArt';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { PageIntro } from '../components/PageIntro';
 
@@ -46,6 +47,10 @@ export default function ContactPage() {
             <p className="kicker">Before you write</p>
             <h2 id="contact-form-title">{homeContact.title}</h2>
             <p>{homeContact.body}</p>
+            <figure className="contact-figure">
+              <EditorialArt variant="contact" sizes="(max-width: 900px) 92vw, 520px" />
+              <figcaption>Studio desk / Issue 01</figcaption>
+            </figure>
             <ul className="contact-points">
               {homeContact.points.map((point) => (
                 <li key={point}>{point}</li>

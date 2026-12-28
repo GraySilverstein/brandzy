@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 
-import { getResource, readMinutes, resources, site } from '../content';
+import { getResource, getResourceArt, readMinutes, resources, site } from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
+import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
 import { Reveal } from '../components/Reveal';
 import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
@@ -56,6 +57,14 @@ export default function ResourceDetailPage() {
             </Link>
           </aside>
           <Reveal>
+            <figure className="article-figure" data-accent={getResourceArt(resource).accent}>
+              <EditorialArt
+                variant={getResourceArt(resource).variant}
+                priority
+                sizes="(max-width: 900px) 92vw, 720px"
+              />
+              <figcaption>Journal artwork / {resource.category}</figcaption>
+            </figure>
             <div className="prose" dangerouslySetInnerHTML={{ __html: resource.body }} />
           </Reveal>
         </div>

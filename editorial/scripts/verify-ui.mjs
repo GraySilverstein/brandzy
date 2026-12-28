@@ -67,7 +67,12 @@ function trackPage(page, errors) {
     if (msg.type() === 'error') errors.push(`console: ${msg.text().slice(0, 300)}`);
   });
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
-  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()} ${req.failure()?.errorText || ''}`));
+  page.on('requestfailed', (req) => {
+    const failure = req.failure()?.errorText || '';
+    // A health probe that is still in flight when the test navigates away is cancelled by the browser.
+    if (req.url().endsWith('/api/health') && failure.includes('ERR_ABORTED')) return;
+    errors.push(`requestfailed: ${req.url()} ${failure}`);
+  });
   page.on('response', (res) => {
     if (res.status() >= 400) errors.push(`http ${res.status()}: ${res.url()}`);
   });
@@ -92,6 +97,13 @@ async function readContactColumns(page, selector) {
 async function inspectPage(page) {
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(async () => {
+    // Lazy artwork loads as each section approaches the viewport, so step
+    // through the page instead of jumping straight to the bottom.
+    const step = Math.max(400, window.innerHeight * 0.8);
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 90));
+    }
     window.scrollTo(0, document.documentElement.scrollHeight);
     await new Promise((resolve) => setTimeout(resolve, 180));
     await Promise.all(
@@ -1435,32 +1447,38 @@ try {
   const readabilityRoutes = [
     ['/', 'Home'],
     ['/services', 'Services overview'],
-    ['/services/search-engine-optimization', 'Service page'],
-    ['/services/search-engine-optimization/seo-audit', 'Type page'],
     ['/contact', 'Contact'],
     ['/about', 'About'],
-    ['/resources/prepare-for-an-seo-audit', 'Journal article'],
     ['/our-work', 'Our Work'],
+    ['/resources', 'Journal index'],
+    ['/resources/prepare-for-an-seo-audit', 'Journal article'],
+    ...SERVICE_REGISTRY.map((service) => [service.route, `Service ${service.num} ${service.name}`]),
+    ['/services/search-engine-optimization/seo-audit', 'Type page (SEO)'],
+    ['/services/search-engine-marketing/voice-search-advertising', 'Type page (SEM addition)'],
+    ['/services/social-media-marketing/facebook', 'Type page (Social platform)'],
   ];
   const minTargets = {
-    kicker: 12,
-    kickerLabel: 12,
-    textLink: 14,
+    kicker: 13,
+    textLink: 14.5,
     button: 14,
-    status: 12,
-    breadcrumb: 12,
-    nav: 14,
-    footerLink: 14,
-    contactLink: 14,
+    status: 13,
+    breadcrumb: 14,
+    nav: 15,
+    footerLink: 15,
+    contactLink: 15,
     cardSummary: 16,
-    cardCategorySummary: 14,
-    typeName: 16,
+    cardCategorySummary: 15,
+    typeName: 15,
     typeDesc: 16,
     offeringName: 15,
-    offeringDesc: 14,
-    typeContext: 14,
-    fieldLabel: 14,
+    offeringDesc: 15,
+    typeContext: 14.5,
+    fieldLabel: 15,
     footerColophon: 14,
+    caption: 14,
+    metadata: 13,
+    formHelper: 13.5,
+    menuHint: 14,
   };
   const readabilitySelectors = {
     kicker: '.kicker',
@@ -1475,11 +1493,15 @@ try {
     cardCategorySummary: '.service-card__category-summary',
     typeName: '.taxonomy-type__name',
     typeDesc: '.taxonomy-type__description',
-    offeringName: '.taxonomy-offerings strong',
-    offeringDesc: '.taxonomy-offerings span',
+    offeringName: '.taxonomy-offerings strong, .offering-list h3',
+    offeringDesc: '.taxonomy-offerings span, .offering-list p',
     typeContext: '.type-context__links a, .type-context__current',
     fieldLabel: '.field label',
     footerColophon: '.footer__colophon',
+    caption: '.cover-plate__caption, .behind__figure figcaption, .feature-story__label, .journal-card__visual > span, .article-figure figcaption, .about-figure figcaption, .contact-figure figcaption',
+    metadata: '.index-row__types, .page-intro__edition, .page-intro__facts, .journal-meta, .journal-card__footer, .footer__meta dt, .work-empty__note, .service-hero__card dt, .taxonomy-availability__count, .breadcrumb',
+    formHelper: '.enquiry-form__note, .field__optional',
+    menuHint: '.services-dropdown__hint, .services-mega__count, .services-mega__category-name, .mobile-drawer__type-category',
   };
   const readabilityIssues = [];
   for (const width of [1440, 390]) {
@@ -1653,6 +1675,149 @@ try {
     brandTokenCounts.blue > Math.max(...['cyan', 'green', 'yellow', 'orange', 'red'].map((token) => brandTokenCounts[token])),
     JSON.stringify(brandTokenCounts),
   );
+  // ── Visual asset and typography overhaul checks ──────────────────────────
+  await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
+  await taxonomyPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const homeArt = await taxonomyPage.evaluate(() => ({
+    arts: Array.from(document.querySelectorAll('.editorial-art')).map((art) => {
+      const img = art.querySelector('img');
+      const source = art.querySelector('source');
+      return {
+        variant: (String(art.className).match(/editorial-art--([a-z-]+)/) || [])[1] || '',
+        hidden: art.getAttribute('aria-hidden'),
+        alt: img?.getAttribute('alt'),
+        width: img?.getAttribute('width'),
+        height: img?.getAttribute('height'),
+        loading: img?.getAttribute('loading'),
+        fetchpriority: img?.getAttribute('fetchpriority'),
+        webp: source?.getAttribute('type') === 'image/webp' && (source?.getAttribute('srcset') || '').split(',').length >= 3,
+        legacyJpg: (img?.getAttribute('src') || '').includes('.jpg'),
+      };
+    }),
+    ribbons: document.querySelectorAll('.colour-ribbon').length,
+  }));
+  check(
+    'homepage artwork uses responsive WebP, vector fallback, fixed dimensions and one eager hero image',
+    homeArt.arts.length >= 7 &&
+      homeArt.arts.every((art) => art.hidden === 'true' && art.alt === '' && art.webp && !art.legacyJpg && art.width && art.height) &&
+      homeArt.arts.filter((art) => art.loading === 'eager').length === 1 &&
+      homeArt.arts.find((art) => art.variant === 'cover')?.fetchpriority === 'high' &&
+      homeArt.arts.filter((art) => art.loading === 'lazy').length === homeArt.arts.length - 1,
+    JSON.stringify(homeArt.arts),
+  );
+
+  const serviceArt = {};
+  for (const service of SERVICE_REGISTRY) {
+    await taxonomyPage.goto(`${BASE}${service.route}`, { waitUntil: 'networkidle' });
+    const info = await taxonomyPage.evaluate(() => {
+      const img = document.querySelector('.service-hero__art img');
+      return {
+        src: img?.getAttribute('src') || '',
+        current: img?.currentSrc || '',
+        natural: img?.naturalWidth || 0,
+        heroEager: img?.getAttribute('loading') === 'eager' && img?.getAttribute('fetchpriority') === 'high',
+        ledger: document.querySelectorAll('.taxonomy-ledger__visual .editorial-art img').length,
+      };
+    });
+    serviceArt[service.id] = info;
+  }
+  const serviceArtSrcs = Object.values(serviceArt).map((item) => item.src);
+  check(
+    'all 12 service pages show distinct service-specific artwork with a prioritised hero and a compact ledger plate',
+    SERVICE_REGISTRY.every(
+      (service) =>
+        serviceArt[service.id].src === `/editorial/art-${service.artVariant}.svg` &&
+        serviceArt[service.id].natural > 0 &&
+        serviceArt[service.id].heroEager &&
+        serviceArt[service.id].ledger === 1,
+    ) && new Set(serviceArtSrcs).size === 12,
+    JSON.stringify(serviceArt),
+  );
+
+  const interior = {};
+  for (const [route, key] of [['/about', 'about'], ['/resources', 'resources'], ['/our-work', 'ourWork'], ['/contact', 'contact']]) {
+    await taxonomyPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+    interior[key] = await taxonomyPage.evaluate(() => ({
+      ribbon: Array.from(document.querySelectorAll('.page-intro .colour-ribbon span')).map((el) => getComputedStyle(el).backgroundColor),
+      figure: document.querySelectorAll('.about-figure, .contact-figure, .article-figure, .work-empty').length,
+      arts: Array.from(document.querySelectorAll('.editorial-art img')).map((img) => img.getAttribute('src') || ''),
+    }));
+  }
+  const ribbonColours = [
+    'rgb(0, 98, 245)',
+    'rgb(0, 155, 249)',
+    'rgb(42, 182, 37)',
+    'rgb(253, 197, 3)',
+    'rgb(253, 115, 3)',
+    'rgb(249, 37, 20)',
+  ];
+  check(
+    'interior pages carry the six-colour ribbon and editorial figures on About, Contact, Journal and Work pages',
+    ['about', 'resources', 'ourWork', 'contact'].every((key) => JSON.stringify(interior[key].ribbon) === JSON.stringify(ribbonColours) && (key === 'resources' || interior[key].figure >= 1)) &&
+      interior.about.arts.includes('/editorial/art-about.svg') &&
+      interior.contact.arts.includes('/editorial/art-contact.svg') &&
+      interior.resources.arts.length === 3 &&
+      new Set(interior.resources.arts).size === 3,
+    JSON.stringify(interior),
+  );
+
+  await taxonomyPage.goto(`${BASE}/resources`, { waitUntil: 'networkidle' });
+  const journalCards = await taxonomyPage.evaluate(() =>
+    Array.from(document.querySelectorAll('.journal-card')).map((card) => ({
+      accent: card.getAttribute('data-accent') || '',
+      variant: (String(card.querySelector('.editorial-art')?.className || '').match(/editorial-art--([a-z-]+)/) || [])[1] || '',
+      categoryColour: getComputedStyle(card).borderTopColor,
+      img: card.querySelector('.editorial-art img')?.getAttribute('src') || '',
+    })),
+  );
+  check(
+    'journal cards carry distinct category artwork and accent markers',
+    journalCards.length === 3 &&
+      new Set(journalCards.map((card) => card.variant)).size === 3 &&
+      new Set(journalCards.map((card) => card.img)).size === 3 &&
+      journalCards.map((card) => card.accent).join(',') === 'blue,orange,green' &&
+      journalCards[0].categoryColour === 'rgb(0, 98, 245)' &&
+      journalCards[1].categoryColour === 'rgb(253, 115, 3)' &&
+      journalCards[2].categoryColour === 'rgb(42, 182, 37)',
+    JSON.stringify(journalCards),
+  );
+
+  // Readability and overflow of the interior pages at five widths.
+  const interiorRouteList = ['/', '/services', '/about', '/our-work', '/resources', '/resources/prepare-for-an-seo-audit', '/contact'];
+  const interiorLayoutIssues = [];
+  for (const width of [390, 768, 1024, 1440, 1920]) {
+    await taxonomyPage.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const route of interiorRouteList) {
+      await taxonomyPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+      const info = await taxonomyPage.evaluate(async () => {
+        await document.fonts.ready;
+        const step = Math.max(400, window.innerHeight * 0.8);
+        for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) => setTimeout(resolve, 70));
+        }
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        await new Promise((resolve) => setTimeout(resolve, 150));
+        return {
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+          broken: Array.from(document.images).filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.getAttribute('src')),
+          cropped: Array.from(document.querySelectorAll('.editorial-art img')).filter((img) => {
+            const rect = img.getBoundingClientRect();
+            return rect.width < 40 || rect.height < 40;
+          }).length,
+        };
+      });
+      if (info.overflow || info.broken.length > 0 || info.cropped > 0) {
+        interiorLayoutIssues.push(`${width} ${route}: overflow=${info.overflow} broken=${info.broken.join(',')} cropped=${info.cropped}`);
+      }
+    }
+  }
+  check(
+    'all major interior pages render cleanly at 390, 768, 1024, 1440 and 1920 with loaded artwork and no overflow',
+    interiorLayoutIssues.length === 0,
+    interiorLayoutIssues.slice(0, 6).join(' | '),
+  );
+
   check('no console or network errors during taxonomy, type and audit checks', taxonomyErrors.length === 0, taxonomyErrors.join(' | '));
   await taxonomyContext.close();
 
@@ -1784,12 +1949,16 @@ try {
   let appFrame = framePage.frames().find((frame) => frame.url().startsWith(`${BASE}/`));
   check('cross-origin iframe loads under CSP frame-ancestors', Boolean(appFrame));
   if (appFrame) {
-    // Lazy images in a cross-origin iframe load when the top-level page scrolls near them.
+    // Lazy images in a cross-origin iframe load when the top-level page scrolls
+    // near them, one viewport at a time (a single jump skips the load margin).
     await framePage.evaluate(async () => {
-      window.scrollTo(0, document.documentElement.scrollHeight);
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      const step = Math.max(300, Math.floor(window.innerHeight * 0.6));
+      for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 180));
+      }
       window.scrollTo(0, 0);
-      await new Promise((resolve) => setTimeout(resolve, 200));
+      await new Promise((resolve) => setTimeout(resolve, 250));
     });
     const frameInfo = await inspectPage(appFrame);
     check('iframe app reports a loaded page, font and images at its own viewport', frameInfo.h1 === 'Your brand deserves to be seen.' && frameInfo.manropeLoaded && frameInfo.brokenImages.length === 0 && frameInfo.hiddenRevealCount === 0 && frameInfo.scrollWidth <= frameInfo.clientWidth + 1, `h1=${frameInfo.h1} fonts=${frameInfo.manropeLoaded} overflow=${frameInfo.scrollWidth}/${frameInfo.clientWidth} images=${frameInfo.imageCount}/${frameInfo.brokenImages.length} hidden=${frameInfo.hiddenRevealCount} broken=${JSON.stringify(frameInfo.brokenImages)}`);

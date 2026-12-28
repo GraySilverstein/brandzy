@@ -35,6 +35,14 @@ export function PageIntro({ kicker, title, deck, folio = '01', children }: PageI
           </div>
         </Reveal>
       </div>
+      <div className="colour-ribbon page-intro__ribbon" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
     </section>
   );
 }

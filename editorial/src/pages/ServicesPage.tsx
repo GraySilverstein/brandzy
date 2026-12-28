@@ -11,6 +11,7 @@ import {
 import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
+import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
 import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
 import { StatusPill } from '../components/StatusPill';
@@ -103,6 +104,15 @@ export default function ServicesPage() {
                     {getServiceGroupLabel(service.group)}
                     {service.featured && <span> · Featured</span>}
                   </p>
+                  <div className="service-card__visual">
+                    <EditorialArt
+                      variant={service.artVariant}
+                      sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 420px"
+                    />
+                    <span className="service-card__visual-num" aria-hidden="true">
+                      {service.num}
+                    </span>
+                  </div>
                   <h2>
                     <Link to={service.route}>{service.name}</Link>
                   </h2>

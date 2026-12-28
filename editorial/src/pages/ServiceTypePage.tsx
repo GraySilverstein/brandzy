@@ -93,7 +93,11 @@ export default function ServiceTypePage() {
 
             <aside className="service-type-hero__card" aria-label={`${type.name} at a glance`}>
               <div className="service-hero__art">
-                <EditorialArt variant={service.artVariant} />
+                <EditorialArt
+                  variant={service.artVariant}
+                  priority
+                  sizes="(max-width: 900px) 92vw, 420px"
+                />
                 <span className="service-hero__art-label">
                   Type {service.num} / {category.name}
                 </span>
@@ -179,7 +183,7 @@ export default function ServiceTypePage() {
 
           <aside className="service-type-aside">
             <div className="service-type-aside__visual">
-              <EditorialArt variant={service.artVariant} />
+              <EditorialArt variant={service.artVariant} sizes="(max-width: 900px) 92vw, 360px" />
               <span>Service file {service.num}</span>
             </div>
             <div className="service-type-aside__card">

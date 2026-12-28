@@ -94,7 +94,11 @@ export default function ServiceDetailPage() {
 
             <aside className="service-hero__card" aria-label={`${service.name} at a glance`}>
               <div className="service-hero__art">
-                <EditorialArt variant={service.artVariant} />
+                <EditorialArt
+                  variant={service.artVariant}
+                  priority
+                  sizes="(max-width: 900px) 92vw, 480px"
+                />
                 <span className="service-hero__art-label">Service file {service.num}</span>
               </div>
               <div className="service-hero__card-top">
@@ -265,7 +269,7 @@ export default function ServiceDetailPage() {
                 ))}
               </ol>
               <div className="taxonomy-ledger__visual">
-                <EditorialArt variant={service.artVariant} />
+                <EditorialArt variant={service.artVariant} sizes="(max-width: 900px) 60vw, 260px" />
                 <span>Service file {service.num} / Taxonomy</span>
               </div>
             </aside>

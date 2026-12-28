@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 832" preserveAspectRatio="xMidYMid slice" role="presentation">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0e"/><stop offset="0.55" stop-color="#070708"/><stop offset="1" stop-color="#020203"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2AB625" stop-opacity="0.5"/><stop offset="0.55" stop-color="#2AB625" stop-opacity="0.16"/><stop offset="1" stop-color="#2AB625" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#009BF9" stop-opacity="0.36"/><stop offset="0.6" stop-color="#009BF9" stop-opacity="0.1"/><stop offset="1" stop-color="#009BF9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd0ff"/><stop offset="0.28" stop-color="#0062F5"/><stop offset="0.7" stop-color="#003aa8"/><stop offset="1" stop-color="#001a52"/>
+    </linearGradient>
+    <linearGradient id="glassCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c6f3ff"/><stop offset="0.3" stop-color="#009BF9"/><stop offset="0.75" stop-color="#005d9c"/><stop offset="1" stop-color="#00263f"/>
+    </linearGradient>
+    <linearGradient id="glassGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8ffb9"/><stop offset="0.32" stop-color="#2AB625"/><stop offset="0.78" stop-color="#136a10"/><stop offset="1" stop-color="#062b05"/>
+    </linearGradient>
+    <linearGradient id="glassYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/><stop offset="0.32" stop-color="#FDC503"/><stop offset="0.78" stop-color="#b58900"/><stop offset="1" stop-color="#4d3a00"/>
+    </linearGradient>
+    <linearGradient id="glassOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0a3"/><stop offset="0.32" stop-color="#FD7303"/><stop offset="0.78" stop-color="#a84700"/><stop offset="1" stop-color="#451c00"/>
+    </linearGradient>
+    <linearGradient id="glassRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3ac"/><stop offset="0.32" stop-color="#F92514"/><stop offset="0.78" stop-color="#9c1107"/><stop offset="1" stop-color="#3f0602"/>
+    </linearGradient>
+    <linearGradient id="paperDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22242b"/><stop offset="1" stop-color="#0c0d11"/>
+    </linearGradient>
+    <linearGradient id="paperLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f7f5"/><stop offset="1" stop-color="#bfc4cc"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur28" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="blur12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="190%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"/>
+    </filter>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#f5f5f5" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0V52" fill="none" stroke="#f5f5f5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1248" height="832" fill="url(#bg)"/>
+  <rect width="1248" height="832" fill="url(#grid)"/>
+
+  <ellipse cx="380" cy="300" rx="430" ry="380" fill="url(#glowA)"/>
+  <ellipse cx="880" cy="520" rx="420" ry="340" fill="url(#glowB)"/>
+  <path d="M240 240 L500 200" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M500 200 L760 290" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M760 290 L980 200" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M240 240 L360 520" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M500 200 L360 520" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M500 200 L640 540" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M760 290 L640 540" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M760 290 L940 540" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M640 540 L940 540" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M360 520 L640 540" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M940 540 L1090 650" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M360 520 L180 660" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M640 540 L820 710" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M940 540 L820 710" stroke="#009BF9" stroke-opacity="0.45" stroke-width="2.5"/>
+  <g filter="url(#shadow)">
+        <circle cx="240" cy="240" r="96" fill="none" stroke="url(#glassGreen)" stroke-width="32.64"/>
+        <path d="M172.8 184.32 A 96 96 0 0 1 259.2 149.76" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="240" cy="240" r="53.760000000000005" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="500" cy="200" r="74" fill="none" stroke="url(#glassCyan)" stroke-width="25.16"/>
+        <path d="M448.2 157.08 A 74 74 0 0 1 514.8 130.44" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="500" cy="200" r="41.440000000000005" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="760" cy="290" r="112" fill="none" stroke="url(#glassBlue)" stroke-width="38.080000000000005"/>
+        <path d="M681.6 225.04000000000002 A 112 112 0 0 1 782.4 184.72" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="760" cy="290" r="62.720000000000006" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="980" cy="200" r="62" fill="none" stroke="url(#glassYellow)" stroke-width="21.080000000000002"/>
+        <path d="M936.6 164.04 A 62 62 0 0 1 992.4 141.72" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="980" cy="200" r="34.720000000000006" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="360" cy="520" r="82" fill="none" stroke="url(#glassCyan)" stroke-width="27.880000000000003"/>
+        <path d="M302.6 472.44 A 82 82 0 0 1 376.4 442.92" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="360" cy="520" r="45.92" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="640" cy="540" r="104" fill="none" stroke="url(#glassGreen)" stroke-width="35.36"/>
+        <path d="M567.2 479.68 A 104 104 0 0 1 660.8 442.24" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="640" cy="540" r="58.24000000000001" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="940" cy="540" r="86" fill="none" stroke="url(#glassOrange)" stroke-width="29.240000000000002"/>
+        <path d="M879.8 490.12 A 86 86 0 0 1 957.2 459.16" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="940" cy="540" r="48.160000000000004" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="1090" cy="650" r="52" fill="none" stroke="url(#glassRed)" stroke-width="17.68"/>
+        <path d="M1053.6 619.84 A 52 52 0 0 1 1100.4 601.12" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="1090" cy="650" r="29.120000000000005" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="180" cy="660" r="60" fill="none" stroke="url(#glassBlue)" stroke-width="20.400000000000002"/>
+        <path d="M138.0 625.2 A 60 60 0 0 1 192.0 603.6" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="180" cy="660" r="33.6" fill="#050505" fill-opacity="0.55"/>
+      </g><g filter="url(#shadow)">
+        <circle cx="820" cy="710" r="58" fill="none" stroke="url(#glassCyan)" stroke-width="19.720000000000002"/>
+        <path d="M779.4 676.36 A 58 58 0 0 1 831.6 655.48" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="820" cy="710" r="32.480000000000004" fill="#050505" fill-opacity="0.55"/>
+      </g>
+  <g fill="#009BF9"><circle cx="380" cy="236" r="7"/><circle cx="620" cy="374" r="7"/><circle cx="880" cy="416" r="7"/></g>
+  <path d="M120 760 H1130" stroke="#2AB625" stroke-opacity="0.35" stroke-width="2"/>
+
+  <rect width="1248" height="832" filter="url(#grain)" opacity="0.10"/>
+
+  <g opacity="0.95">
+    <rect x="54" y="778" width="22" height="6" fill="#0062F5"/><rect x="80" y="778" width="22" height="6" fill="#009BF9"/><rect x="106" y="778" width="22" height="6" fill="#2AB625"/><rect x="132" y="778" width="22" height="6" fill="#FDC503"/><rect x="158" y="778" width="22" height="6" fill="#FD7303"/><rect x="184" y="778" width="22" height="6" fill="#F92514"/>
+    <rect x="54" y="54" width="34" height="2" fill="#f5f5f5" opacity="0.5"/>
+    <rect x="54" y="54" width="2" height="34" fill="#f5f5f5" opacity="0.5"/>
+    <rect x="1160" y="776" width="34" height="2" fill="#f5f5f5" opacity="0.5"/>
+    <rect x="1192" y="744" width="2" height="34" fill="#f5f5f5" opacity="0.5"/>
+  </g>
+</svg>

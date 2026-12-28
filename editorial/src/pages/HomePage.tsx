@@ -4,6 +4,7 @@ import {
   editorsNote,
   featureStories,
   getRemainingServices,
+  getResourceArt,
   getService,
   issue,
   readMinutes,
@@ -76,7 +77,7 @@ export default function HomePage() {
 
             <figure className="cover-plate">
               <div className="cover-plate__frame">
-                <EditorialArt variant="cover" />
+                <EditorialArt variant="cover" priority sizes="(max-width: 900px) 92vw, 480px" />
                 <span className="cover-plate__issue" aria-hidden="true">
                   01
                 </span>
@@ -213,7 +214,7 @@ export default function HomePage() {
           <div className="behind__layout">
             <figure className="behind__figure">
               <div className="behind__visual">
-                <EditorialArt variant="process" />
+                <EditorialArt variant="process" sizes="(max-width: 900px) 92vw, 640px" />
               </div>
               <figcaption>
                 <span>Studio file / 03</span>
@@ -270,7 +271,10 @@ export default function HomePage() {
                   style={staggerItemStyle(index)}
                 >
                   <div className="feature-story__visual">
-                    <EditorialArt variant={service.artVariant} />
+                    <EditorialArt
+                      variant={service.artVariant}
+                      sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 420px"
+                    />
                     <span className="feature-story__num" aria-hidden="true">
                       {service.num}
                     </span>
@@ -356,8 +360,12 @@ export default function HomePage() {
                   to={`/resources/${leadStory.slug}`}
                   className="journal-lead__visual"
                   aria-label={leadStory.title}
+                  data-accent={getResourceArt(leadStory).accent}
                 >
-                  <EditorialArt variant="journal" />
+                  <EditorialArt
+                    variant={getResourceArt(leadStory).variant}
+                    sizes="(max-width: 900px) 92vw, 520px"
+                  />
                   <span className="journal-lead__brand">The Journal</span>
                   <span className="journal-lead__category">{leadStory.category}</span>
                   <span className="journal-lead__index" aria-hidden="true">

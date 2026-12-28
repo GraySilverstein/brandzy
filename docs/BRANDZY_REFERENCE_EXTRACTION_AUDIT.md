@@ -297,14 +297,14 @@ The module load validation rejects unknown source values and rejects any type th
 
 ## 7. Verification
 
-- `npm test` — **17/17 passed**. New tests compare `reference-inventory.mjs` with the implemented taxonomy entry by entry:
+- `npm test` — **18/18 passed** (the added visual test checks unique artwork per service, responsive WebP files and removal of legacy JPEGs). New tests compare `reference-inventory.mjs` with the implemented taxonomy entry by entry:
   - every extracted reference name exists under its reference service (or in the recorded dedicated-service mapping);
   - every type that claims `source: 'reference'` exists in the extracted inventory;
   - counts for all 12 services match the reviewed numbers;
   - Social has 21 types (13 + 8 platforms) and 2 mappings; SEM has 15 types (14 reference + 1 Brandzy); Performance Marketing has no reference items and no duplicated SEM names;
   - empty pages and missing services are Brandzy-authored and say so;
   - 162 unique type routes and no duplicate type names.
-- `node scripts/verify-ui.mjs` — local Edge suite, **121/121 passed**: previous 117 checks plus SEM 15-entry page check, Social 15-name + 8-platform page check, mega-menu SEM/Social disclosure check, and the Voice Search Advertising type-page source check. Type-page checks also verify the category in the breadcrumb and the source label.
+- `node scripts/verify-ui.mjs` — local Edge suite, **126/126 passed**: previous 117 checks plus SEM 15-entry page check, Social 15-name + 8-platform page check, mega-menu SEM/Social disclosure check, the Voice Search Advertising type-page source check, and 5 visual-overhaul checks (responsive WebP and priority artwork, 12 unique service plates, interior ribbons and figures, journal category artwork, interior pages at five widths). Type-page checks also verify the category in the breadcrumb and the source label.
 - `npm run build` — passed.
 - Screenshots of the expanded hierarchy: `docs/screenshots/taxonomy/after-hierarchy-sem-display-1440.jpg`, `after-hierarchy-sem-voice-1440.jpg`, `after-hierarchy-social-mappings-1440.jpg`, `after-hierarchy-social-platforms-1440.jpg`, `after-hierarchy-voice-type-1440.jpg`, `after-hierarchy-voice-type-390.jpg`. The full set of after screenshots was re-captured from the 162-type local build.
 

@@ -4,6 +4,7 @@ import { site } from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
+import { EditorialArt } from '../components/EditorialArt';
 import { PageIntro } from '../components/PageIntro';
 import { Reveal } from '../components/Reveal';
 import { RevealGroup, staggerItemStyle } from '../components/RevealGroup';
@@ -44,6 +45,10 @@ export default function AboutPage() {
           </aside>
 
           <div className="about-story__body">
+            <figure className="about-figure">
+              <EditorialArt variant="about" sizes="(max-width: 900px) 92vw, 760px" />
+              <figcaption>Studio plates / the working wall</figcaption>
+            </figure>
             <h2 id="about-story-title" className="visually-hidden">
               About the studio
             </h2>

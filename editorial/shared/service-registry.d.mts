@@ -1,6 +1,18 @@
 export type ServiceStatus = 'available' | 'key_pending' | 'planned';
 export type ServiceAccent = 'blue' | 'green' | 'orange' | 'cyan' | 'yellow' | 'red' | 'digital';
-export type ServiceArtVariant = 'search' | 'process' | 'brand' | 'web' | 'content' | 'journal';
+export type ServiceArtVariant =
+  | 'seo'
+  | 'analytics'
+  | 'content'
+  | 'branding'
+  | 'website'
+  | 'social'
+  | 'performance'
+  | 'affiliate'
+  | 'video'
+  | 'email'
+  | 'sem'
+  | 'influencer';
 
 export type EntrySource = 'reference' | 'brandzy';
 export type DetailSource = 'expanded' | 'brandzy';

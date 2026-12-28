@@ -321,3 +321,37 @@ test('type routes are unique, inherit availability and stay attached to their pa
   assert.equal(SERVICE_TYPE_ROUTES.filter((entry) => entry.serviceId === 'search-engine-marketing').length, 15);
   assert.equal(SERVICE_TYPE_ROUTES.filter((entry) => entry.serviceId === 'social-media-marketing').length, 21);
 });
+
+test('every service has its own artwork with responsive WebP variants and a vector fallback', async () => {
+  const variants = SERVICE_REGISTRY.map((service) => service.artVariant);
+  assert.equal(new Set(variants).size, 12, 'each service must have distinct artwork');
+  for (const service of SERVICE_REGISTRY) {
+    assert.match(service.artVariant, /^[a-z]+$/);
+    for (const file of [
+      `art-${service.artVariant}.svg`,
+      `art-${service.artVariant}-480.webp`,
+      `art-${service.artVariant}-800.webp`,
+      `art-${service.artVariant}-1248.webp`,
+    ]) {
+      const stat = await fs.stat(new URL(`../public/editorial/${file}`, import.meta.url));
+      assert.ok(stat.size > 1000, `${file} must exist and not be empty`);
+    }
+  }
+  for (const file of [
+    'art-cover.svg',
+    'art-cover-480.webp',
+    'art-cover-800.webp',
+    'art-cover-1200.webp',
+    'art-process.svg',
+    'art-about.svg',
+    'art-contact.svg',
+    'art-journal-seo.svg',
+    'art-journal-brand.svg',
+    'art-journal-strategy.svg',
+  ]) {
+    const stat = await fs.stat(new URL(`../public/editorial/${file}`, import.meta.url));
+    assert.ok(stat.size > 1000, `${file} must exist`);
+  }
+  const editorialDir = await fs.readdir(new URL('../public/editorial', import.meta.url));
+  assert.equal(editorialDir.some((name) => name.endsWith('.jpg')), false, 'legacy generic JPEG art is removed');
+});

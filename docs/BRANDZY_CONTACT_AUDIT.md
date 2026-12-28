@@ -112,8 +112,8 @@ The existing form and server path are preserved:
 
 ```text
 npm run build (tsc --noEmit + vite build) ......... passed (test build and clean build)
-npm test ........................................... 13/13 passed (17/17 after the 2026-12-28 taxonomy pass and re-audit)
-node scripts/verify-ui.mjs ........................ 99/99 passed (121/121 after the 2026-12-28 taxonomy pass and re-audit; contact checks unchanged and passing)
+npm test ........................................... 13/13 passed (18/18 after the 2026-12-28 taxonomy pass, re-audit and visual/typography overhaul)
+node scripts/verify-ui.mjs ........................ 99/99 passed (126/126 after the 2026-12-28 taxonomy pass, re-audit and visual/typography overhaul; contact checks unchanged and passing)
 built CSS approved palette ........................ passed (14 colours)
 live curl: WhatsApp destination ................... 302 to correct api.whatsapp.com/send phone number
 live curl: Instagram destination .................. 200 at https://www.instagram.com/brandzy_marketingagency/

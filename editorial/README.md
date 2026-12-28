@@ -4,7 +4,7 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
 
 **Status (2026-12-28):** The production build is live on Freebuff Sites at **https://brandzy-owdhuw.freebuff.site** (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`) at commit `e5696a8`. It passed **56/56 live production checks** on 2026-12-24, including all 12 routes at 390, 768, 1024, 1440 and 1920 widths, direct route/refresh, services order, contact links, D1 enquiry storage with honest delivery disclosure, and an iframe harness on the exact official Wix origin. **It has not been embedded and tested inside the live Wix editor yet.** Wix integration is handled separately. Brevo email delivery is not configured; enquiries are stored in D1 and the form discloses this. See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md), “Verified”, and “Wix embedding” below.
 
-**Working tree on `wix-headless` (not yet deployed):** adds an exhaustive 162-type service taxonomy across the 12 services (from the 28 December 2026 reference re-audit), a stronger six-colour Brandzy palette presence, and a typography/contrast pass. Verified locally: clean build passed, `npm test` 17/17, `node scripts/verify-ui.mjs` 121/121. See [`docs/BRANDZY_SERVICE_TAXONOMY.md`](../docs/BRANDZY_SERVICE_TAXONOMY.md), [`docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](../docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md) and [`docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](../docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
+**Working tree on `wix-headless` (not yet deployed):** adds an exhaustive 162-type service taxonomy across the 12 services (from the 28 December 2026 reference re-audit), a visual asset and typography overhaul, a stronger six-colour Brandzy palette presence, and a typography/contrast pass. Verified locally: clean build passed, `npm test` 18/18, `node scripts/verify-ui.mjs` 126/126. See [`docs/BRANDZY_SERVICE_TAXONOMY.md`](../docs/BRANDZY_SERVICE_TAXONOMY.md), [`docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](../docs/BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](../docs/BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md) and [`docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](../docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
 
 ---
 
@@ -261,9 +261,9 @@ Remaining manual actions after standalone deployment:
 ```bash
 # Taxonomy, typography and colour pass (2026-12-28, local; not deployed)
 npm run build       # tsc --noEmit + vite build — passed
-npm test            # node --test tests/*.test.mjs — 17/17 passed
+npm test            # node --test tests/*.test.mjs — 18/18 passed
 VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build
-node scripts/verify-ui.mjs   # local Edge via playwright-core — 121/121 passed
+node scripts/verify-ui.mjs   # local Edge via playwright-core — 126/126 passed
 
 # Previous production deployment (2026-12-24, commit e5696a8)
 VITE_SITE_URL="https://brandzy-owdhuw.freebuff.site" \

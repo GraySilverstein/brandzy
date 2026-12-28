@@ -230,6 +230,23 @@ export function getResource(slug: string | undefined): Resource | undefined {
   return resources.find((resource) => resource.slug === slug);
 }
 
+/** Journal artwork and accent colour per category. */
+const resourceArtByCategory: Record<
+  string,
+  { variant: 'journal-seo' | 'journal-brand' | 'journal-strategy'; accent: ServiceAccent }
+> = {
+  SEO: { variant: 'journal-seo', accent: 'blue' },
+  Branding: { variant: 'journal-brand', accent: 'orange' },
+  Strategy: { variant: 'journal-strategy', accent: 'green' },
+};
+
+export function getResourceArt(resource: Resource): {
+  variant: 'journal-seo' | 'journal-brand' | 'journal-strategy';
+  accent: ServiceAccent;
+} {
+  return resourceArtByCategory[resource.category] || { variant: 'journal-strategy', accent: 'green' };
+}
+
 /** Two equal menu columns in canonical sequence: 01–06 and 07–12. */
 export function getServiceMenuColumns(): { label: string; items: Service[] }[] {
   const midpoint = Math.ceil(services.length / 2);

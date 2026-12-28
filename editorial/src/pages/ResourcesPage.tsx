@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { readMinutes, resources, site } from '../content';
+import { getResourceArt, readMinutes, resources, site } from '../content';
 import { usePageMeta } from '../lib/seo';
 import { ArrowUpRight } from '../components/Icons';
 import { ClosingFeature } from '../components/ClosingFeature';
@@ -43,14 +43,17 @@ export default function ResourcesPage() {
               <article
                 key={resource.slug}
                 className={`journal-card${index === 0 ? ' journal-card--lead' : ''}`}
+                data-accent={getResourceArt(resource).accent}
                 style={staggerItemStyle(index)}
               >
-                {index === 0 && (
-                  <div className="journal-card__visual">
-                    <EditorialArt variant="journal" />
-                    <span>Journal file / 01</span>
-                  </div>
-                )}
+                <div className="journal-card__visual">
+                  <EditorialArt
+                    variant={getResourceArt(resource).variant}
+                    priority={index === 0}
+                    sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 560px"
+                  />
+                  <span>Journal file / {String(index + 1).padStart(2, '0')}</span>
+                </div>
                 <div className="journal-card__top">
                   <span className="journal-card__num">{String(index + 1).padStart(2, '0')}</span>
                   <span className="journal-card__category">{resource.category}</span>
