@@ -20,6 +20,8 @@ export function Masthead() {
   const location = useLocation();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedServiceId, setExpandedServiceId] = useState<string | null>(null);
+  const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
 
   const servicesWrapRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
@@ -32,6 +34,8 @@ export function Masthead() {
   useEffect(() => {
     setServicesOpen(false);
     setMenuOpen(false);
+    setExpandedServiceId(null);
+    setExpandedMobileId(null);
   }, [location.pathname, location.search, location.hash]);
 
   // Desktop services dropdown: outside click, Escape and arrow keys.
@@ -115,6 +119,18 @@ export function Masthead() {
     window.requestAnimationFrame(() => menuToggleRef.current?.focus());
   };
 
+  const toggleServices = () => {
+    setServicesOpen((value) => {
+      if (value) setExpandedServiceId(null);
+      return !value;
+    });
+  };
+
+  const toggleMenu = () => {
+    setExpandedMobileId(null);
+    setMenuOpen(true);
+  };
+
   return (
     <header className="site-header">
       <div className="issue-bar">
@@ -174,7 +190,7 @@ export function Masthead() {
                 aria-expanded={servicesOpen}
                 aria-controls="services-dropdown"
                 aria-current={servicesActive ? 'page' : undefined}
-                onClick={() => setServicesOpen((value) => !value)}
+                onClick={toggleServices}
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowDown') {
                     event.preventDefault();
@@ -202,16 +218,57 @@ export function Masthead() {
                     {dropdownColumns.map((column) => (
                       <div key={column.label} className="services-dropdown__group">
                         <p className="services-dropdown__label">{column.label}</p>
-                        <ul>
-                          {column.items.map((service) => (
-                            <li key={service.id}>
-                              <Link to={service.route}>
-                                <span className="services-dropdown__num">{service.num}</span>
-                                <span>{service.name}</span>
-                                <span className="services-dropdown__status">{service.statusLabel}</span>
-                              </Link>
-                            </li>
-                          ))}
+                        <ul className="services-mega__list">
+                          {column.items.map((service) => {
+                            const expanded = expandedServiceId === service.id;
+                            return (
+                              <li
+                                key={service.id}
+                                className={`services-mega__item${expanded ? ' is-expanded' : ''}`}
+                                data-accent={service.accent}
+                              >
+                                <div className="services-mega__row">
+                                  <Link to={service.route} className="services-mega__link">
+                                    <span className="services-dropdown__num">{service.num}</span>
+                                    <span className="services-dropdown__name">{service.name}</span>
+                                    <span className="services-dropdown__status">{service.statusLabel}</span>
+                                  </Link>
+                                  <button
+                                    type="button"
+                                    className="services-mega__toggle"
+                                    aria-expanded={expanded}
+                                    aria-controls={`mega-types-${service.id}`}
+                                    aria-label={`${expanded ? 'Hide' : 'Show'} ${service.typeCount} ${service.name} types`}
+                                    onClick={() => setExpandedServiceId(expanded ? null : service.id)}
+                                  >
+                                    <span className="services-mega__count">{service.typeCount}</span>
+                                    <span className="services-mega__chevron" aria-hidden="true">
+                                      {expanded ? '−' : '+'}
+                                    </span>
+                                  </button>
+                                </div>
+                                {expanded && (
+                                  <div id={`mega-types-${service.id}`} className="services-mega__types">
+                                    {service.taxonomy.categories.map((group) => (
+                                      <div key={group.id} className="services-mega__category">
+                                        <p className="services-mega__category-name">{group.name}</p>
+                                        <div className="services-mega__type-links">
+                                          {group.types.map((item) => (
+                                            <Link key={item.id} to={`${service.route}/${item.id}`}>
+                                              {item.name}
+                                            </Link>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    ))}
+                                    <Link to={service.route} className="services-mega__all">
+                                      Explore {service.name} <ArrowUpRight />
+                                    </Link>
+                                  </div>
+                                )}
+                              </li>
+                            );
+                          })}
                         </ul>
                       </div>
                     ))}
@@ -220,6 +277,7 @@ export function Masthead() {
                     <Link to="/services">
                       View all 12 services <ArrowUpRight />
                     </Link>
+                    <span className="services-dropdown__hint">Use + to reveal service types</span>
                   </div>
                 </div>
               )}
@@ -246,7 +304,7 @@ export function Masthead() {
               className="menu-toggle"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              onClick={() => setMenuOpen(true)}
+              onClick={toggleMenu}
             >
               <MenuIcon />
               <span>Menu</span>
@@ -281,13 +339,55 @@ export function Masthead() {
             ))}
             <div className="mobile-drawer__services">
               <p className="kicker kicker--light">Services</p>
-              <div className="mobile-drawer__service-grid">
-                {services.map((service) => (
-                  <Link key={service.id} to={service.route} className="mobile-drawer__service">
-                    <span>{service.num}</span>
-                    {service.name}
-                  </Link>
-                ))}
+              <div className="mobile-drawer__service-list">
+                {services.map((service) => {
+                  const expanded = expandedMobileId === service.id;
+                  return (
+                    <div
+                      key={service.id}
+                      className={`mobile-drawer__service-item${expanded ? ' is-expanded' : ''}`}
+                      data-accent={service.accent}
+                    >
+                      <div className="mobile-drawer__service-row">
+                        <Link to={service.route} className="mobile-drawer__service">
+                          <span>{service.num}</span>
+                          {service.name}
+                        </Link>
+                        <button
+                          type="button"
+                          className="mobile-drawer__service-toggle"
+                          aria-expanded={expanded}
+                          aria-controls={`mobile-types-${service.id}`}
+                          aria-label={`${expanded ? 'Hide' : 'Show'} ${service.typeCount} ${service.name} types`}
+                          onClick={() => setExpandedMobileId(expanded ? null : service.id)}
+                        >
+                          <span>{service.typeCount}</span>
+                          <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+                        </button>
+                      </div>
+                      {expanded && (
+                        <div id={`mobile-types-${service.id}`} className="mobile-drawer__types">
+                          <p className="mobile-drawer__types-status">{service.statusLabel} · {service.typeCount} types</p>
+                          {service.taxonomy.categories.map((group) => (
+                            <div key={group.id} className="mobile-drawer__type-group">
+                              <p className="mobile-drawer__type-category">{group.name}</p>
+                              <div className="mobile-drawer__type-links">
+                                {group.types.map((item) => (
+                                  <Link key={item.id} to={`${service.route}/${item.id}`}>
+                                    {item.name}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                          <Link to={service.route} className="mobile-drawer__type-all">
+                            Explore {service.name} <ArrowUpRight />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
               <Link to="/services" className="mobile-drawer__all">
                 View all services <ArrowUpRight />

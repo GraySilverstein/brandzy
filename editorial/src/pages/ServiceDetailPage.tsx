@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import {
@@ -19,10 +20,26 @@ import NotFoundPage from './NotFoundPage';
 
 const whatNext = site.pages.contact.whatNext;
 
+function availabilityNote(status: 'available' | 'key_pending' | 'planned'): string {
+  if (status === 'available') {
+    return 'Available now. Every type listed below is delivered as part of this service.';
+  }
+  if (status === 'key_pending') {
+    return 'Ready · Key Pending. Every type below can be planned and scoped while platform access is completed.';
+  }
+  return 'Planned. Every type below is not yet delivered. Early scoping enquiries are welcome.';
+}
+
 export default function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const service = getService(slug);
   const heroRef = usePointerGlow<HTMLElement>();
+  const [openCategoryId, setOpenCategoryId] = useState<string | null>(
+    () => service?.taxonomy.categories[0]?.id ?? null,
+  );
+  const [openTypeId, setOpenTypeId] = useState<string | null>(
+    () => service?.taxonomy.categories[0]?.types[0]?.id ?? null,
+  );
 
   usePageMeta({
     title: service ? service.seoTitle : 'Service not found — Brandzy',
@@ -47,7 +64,7 @@ export default function ServiceDetailPage() {
         aria-labelledby="service-title"
         data-accent={service.accent}
       >
-        <ContourLines className="service-hero__contours" />
+        <ContourLines className="service-hero__contours" prism />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link to="/services">Services</Link>
@@ -67,6 +84,9 @@ export default function ServiceDetailPage() {
                   {service.ctaLabel} <ArrowRight />
                 </a>
                 <StatusPill status={service.status} label={service.statusLabel} />
+                <span className="service-hero__count">
+                  {service.typeCount} types in {service.categoryCount} categories
+                </span>
               </div>
             </div>
 
@@ -91,6 +111,12 @@ export default function ServiceDetailPage() {
                   <dd>{getServiceGroupLabel(service.group)}</dd>
                 </div>
                 <div>
+                  <dt>Service types</dt>
+                  <dd>
+                    {service.typeCount} in {service.categoryCount} categories
+                  </dd>
+                </div>
+                <div>
                   <dt>Short name</dt>
                   <dd>{service.shortName}</dd>
                 </div>
@@ -101,7 +127,7 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
-      <section className="section section--raised service-body" aria-label={`${service.name} details`}>
+      <section className="section section--raised service-body service-body--intro" aria-label={`${service.name} details`}>
         <div className="container service-layout">
           <div className="service-content">
             <Reveal className="service-section">
@@ -129,9 +155,209 @@ export default function ServiceDetailPage() {
                 ))}
               </ul>
             </Reveal>
+          </div>
 
+          <aside className="service-aside">
+            <div className="service-aside__sticky">
+              <div className="service-aside__card">
+                <p className="kicker">At a glance</p>
+                <StatusPill status={service.status} label={service.statusLabel} />
+                <dl>
+                  <div>
+                    <dt>Service</dt>
+                    <dd>{service.name}</dd>
+                  </div>
+                  <div>
+                    <dt>Group</dt>
+                    <dd>{getServiceGroupLabel(service.group)}</dd>
+                  </div>
+                  <div>
+                    <dt>Types</dt>
+                    <dd>
+                      {service.typeCount} in {service.categoryCount} categories
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Next step</dt>
+                    <dd>{service.ctaLabel}</dd>
+                  </div>
+                </dl>
+                <a href="#enquiry" className="btn btn--ink">
+                  {service.ctaLabel} <ArrowUpRight />
+                </a>
+              </div>
+              <Link to="/services" className="text-link service-aside__back">
+                All 12 services <ArrowUpRight />
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section
+        className="section section--paper service-taxonomy-section"
+        id="types"
+        aria-labelledby="service-types-title"
+        data-accent={service.accent}
+      >
+        <div className="container">
+          <div className="service-taxonomy__head">
+            <div>
+              <p className="kicker">04 / Types and categories</p>
+              <h2 id="service-types-title">Explore the {service.name} service.</h2>
+            </div>
+            <p className="service-taxonomy__deck">
+              Choose a category to see its service types. Open any type to read what it involves and the
+              specific offerings included.
+            </p>
+          </div>
+
+          <div className={`taxonomy-availability taxonomy-availability--${service.status}`} role="note">
+            <StatusPill status={service.status} label={service.statusLabel} />
+            <p>{availabilityNote(service.status)}</p>
+            <p className="taxonomy-availability__count">
+              {service.categoryCount} categories · {service.typeCount} types · every type inherits{' '}
+              {service.statusLabel}.
+            </p>
+          </div>
+
+          <div className="service-taxonomy__layout">
+            <aside className="taxonomy-ledger" aria-label={`${service.name} categories`}>
+              <div className="taxonomy-ledger__stamp" aria-hidden="true">
+                <span>{service.num}</span>
+                <small>{service.typeCount} types</small>
+              </div>
+              <ol className="taxonomy-ledger__list">
+                {service.taxonomy.categories.map((group, index) => (
+                  <li key={group.id}>
+                    <a href={`#category-${group.id}`} data-accent={service.accent}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      {group.name}
+                      <em>{group.types.length}</em>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <div className="taxonomy-ledger__visual">
+                <EditorialArt variant={service.artVariant} />
+                <span>Service file {service.num} / Taxonomy</span>
+              </div>
+            </aside>
+
+            <div className="taxonomy-groups">
+              {service.taxonomy.categories.map((group, groupIndex) => {
+                const categoryOpen = openCategoryId === group.id;
+                return (
+                  <article
+                    key={group.id}
+                    id={`category-${group.id}`}
+                    className={`taxonomy-group${categoryOpen ? ' is-open' : ''}`}
+                    data-accent={service.accent}
+                  >
+                    <h3 className="taxonomy-group__heading">
+                      <button
+                        type="button"
+                        className="taxonomy-group__trigger"
+                        aria-expanded={categoryOpen}
+                        aria-controls={`category-panel-${group.id}`}
+                        onClick={() => {
+                          if (categoryOpen) {
+                            setOpenCategoryId(null);
+                            setOpenTypeId(null);
+                          } else {
+                            setOpenCategoryId(group.id);
+                            setOpenTypeId(group.types[0]?.id ?? null);
+                          }
+                        }}
+                      >
+                        <span className="taxonomy-group__index">
+                          {String(groupIndex + 1).padStart(2, '0')}
+                        </span>
+                        <span className="taxonomy-group__title">
+                          <span>{group.name}</span>
+                          <small>{group.types.length} types</small>
+                        </span>
+                        <span className="taxonomy-group__mark" aria-hidden="true">
+                          {categoryOpen ? '−' : '+'}
+                        </span>
+                      </button>
+                    </h3>
+
+                    {categoryOpen && (
+                      <div id={`category-panel-${group.id}`} className="taxonomy-group__panel">
+                        <p className="taxonomy-group__summary">{group.summary}</p>
+                        <div className="taxonomy-type-list">
+                          {group.types.map((item) => {
+                            const typeOpen = openTypeId === item.id;
+                            return (
+                              <div
+                                key={item.id}
+                                className={`taxonomy-type${typeOpen ? ' is-open' : ''}`}
+                              >
+                                <div className="taxonomy-type__row">
+                                  <button
+                                    type="button"
+                                    className="taxonomy-type__trigger"
+                                    aria-expanded={typeOpen}
+                                    aria-controls={`type-panel-${item.id}`}
+                                    onClick={() => setOpenTypeId(typeOpen ? null : item.id)}
+                                  >
+                                    <span className="taxonomy-type__name">{item.name}</span>
+                                    <span className="taxonomy-type__mark" aria-hidden="true">
+                                      {typeOpen ? '−' : '+'}
+                                    </span>
+                                  </button>
+                                  <Link
+                                    to={`${service.route}/${item.id}`}
+                                    className="taxonomy-type__link"
+                                    aria-label={`Open the ${item.name} page`}
+                                  >
+                                    Open page <ArrowUpRight />
+                                  </Link>
+                                </div>
+                                {typeOpen && (
+                                  <div id={`type-panel-${item.id}`} className="taxonomy-type__panel">
+                                    <p className="taxonomy-type__description">{item.description}</p>
+                                    <p className="taxonomy-type__offerings-label">Specific offerings</p>
+                                    <ul className="taxonomy-offerings">
+                                      {item.offerings.map((offering) => (
+                                        <li key={offering.name}>
+                                          <strong>{offering.name}</strong>
+                                          <span>{offering.description}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                    <Link
+                                      to={`${service.route}/${item.id}`}
+                                      className="text-link taxonomy-type__more"
+                                    >
+                                      Read the full {item.name} page <ArrowUpRight />
+                                    </Link>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="section section--raised service-body"
+        aria-label={`${service.name} deliverables and process`}
+        data-accent={service.accent}
+      >
+        <div className="container service-layout">
+          <div className="service-content">
             <Reveal className="service-section">
-              <p className="kicker">04 / The output</p>
+              <p className="kicker">05 / The output</p>
               <h2>What we deliver</h2>
               <ul className="editorial-list editorial-list--numbered">
                 {service.deliverables.map((item, index) => (
@@ -144,7 +370,7 @@ export default function ServiceDetailPage() {
             </Reveal>
 
             <Reveal className="service-section">
-              <p className="kicker">05 / The rhythm</p>
+              <p className="kicker">06 / The rhythm</p>
               <h2>How the work moves</h2>
               <ol className="service-process">
                 {service.process.map((step, index) => (
@@ -160,7 +386,7 @@ export default function ServiceDetailPage() {
             </Reveal>
 
             <Reveal className="service-section">
-              <p className="kicker">06 / What changes</p>
+              <p className="kicker">07 / What changes</p>
               <h2>Expected outcomes</h2>
               <ul className="editorial-list">
                 {service.outcomes.map((item) => (
@@ -182,23 +408,10 @@ export default function ServiceDetailPage() {
 
           <aside className="service-aside">
             <div className="service-aside__sticky">
-              <div className="service-aside__card">
-                <p className="kicker">At a glance</p>
-                <StatusPill status={service.status} label={service.statusLabel} />
-                <dl>
-                  <div>
-                    <dt>Service</dt>
-                    <dd>{service.name}</dd>
-                  </div>
-                  <div>
-                    <dt>Group</dt>
-                    <dd>{getServiceGroupLabel(service.group)}</dd>
-                  </div>
-                  <div>
-                    <dt>Next step</dt>
-                    <dd>{service.ctaLabel}</dd>
-                  </div>
-                </dl>
+              <div className="service-aside__card service-aside__card--accent">
+                <p className="kicker">Next step</p>
+                <h3>{service.ctaLabel}</h3>
+                <p>{service.summary}</p>
                 <a href="#enquiry" className="btn btn--ink">
                   {service.ctaLabel} <ArrowUpRight />
                 </a>
@@ -232,6 +445,9 @@ export default function ServiceDetailPage() {
                 </div>
                 <h3>{item.name}</h3>
                 <p>{item.summary}</p>
+                <span className="related-card__meta">
+                  {item.typeCount} types · {item.categoryCount} categories
+                </span>
                 <span className="related-card__link">
                   Read the service <ArrowUpRight />
                 </span>

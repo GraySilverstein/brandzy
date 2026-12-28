@@ -42,7 +42,7 @@ export default function HomePage() {
   return (
     <>
       <article ref={coverRef} className="cover surface-dark" aria-labelledby="cover-title">
-        <ContourLines className="cover__contours" />
+        <ContourLines className="cover__contours" prism />
         <div className="container">
           <div className="cover__mastline">
             <p className="kicker">Cover story</p>
@@ -129,7 +129,7 @@ export default function HomePage() {
       </article>
 
       <section
-        className="section section--raised editors-note"
+        className="section section--paper editors-note"
         id="editors-note"
         aria-labelledby="editors-note-title"
       >
@@ -187,6 +187,9 @@ export default function HomePage() {
                 <span className="index-row__body">
                   <span className="index-row__title">{service.name}</span>
                   <span className="index-row__summary">{service.summary}</span>
+                  <span className="index-row__types">
+                    {service.categoryCount} categories · {service.typeCount} types
+                  </span>
                 </span>
                 <StatusPill status={service.status} label={service.statusLabel} />
                 <ArrowUpRight className="index-row__arrow" />

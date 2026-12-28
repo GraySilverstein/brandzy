@@ -9,8 +9,12 @@
  *
  * Do not sort this list anywhere else. To change the order, move the
  * entries here. Routes and stable IDs stay attached to their entries.
+ * Each entry also carries its nested taxonomy (categories, types,
+ * offerings) from service-taxonomy.mjs, keyed by the same stable ID.
  */
-export const SERVICE_REGISTRY = [
+import { SERVICE_TAXONOMY, flattenServiceTypes } from './service-taxonomy.mjs';
+
+const BASE_SERVICE_REGISTRY = [
   {
     id: 'seo',
     num: '01',
@@ -104,7 +108,7 @@ export const SERVICE_REGISTRY = [
     status: 'key_pending',
     statusLabel: 'Ready · Key Pending',
     summary: 'Planning, measurement and continuous improvement across paid channels, ready for live ad-account access.',
-    accent: 'green',
+    accent: 'red',
     artVariant: 'process',
     group: 'additional',
     featured: false,
@@ -132,7 +136,7 @@ export const SERVICE_REGISTRY = [
     status: 'planned',
     statusLabel: 'Planned',
     summary: 'A planned service for short-form and brand video planning, scripting and campaign distribution.',
-    accent: 'digital',
+    accent: 'orange',
     artVariant: 'content',
     group: 'core',
     featured: false,
@@ -181,6 +185,23 @@ export const SERVICE_REGISTRY = [
   },
 ];
 
+const taxonomyIds = Object.keys(SERVICE_TAXONOMY).sort();
+const registryIds = BASE_SERVICE_REGISTRY.map((service) => service.id).sort();
+if (JSON.stringify(taxonomyIds) !== JSON.stringify(registryIds)) {
+  throw new Error('The service taxonomy keys must match the canonical service IDs exactly.');
+}
+
+export const SERVICE_REGISTRY = BASE_SERVICE_REGISTRY.map((service) => {
+  const taxonomy = SERVICE_TAXONOMY[service.id];
+  const typeCount = flattenServiceTypes(taxonomy).length;
+  return {
+    ...service,
+    taxonomy,
+    typeCount,
+    categoryCount: taxonomy.categories.length,
+  };
+});
+
 /** Stable URL slug for a registry entry, derived from its canonical route. */
 export function getServiceSlug(service) {
   return service.route.split('/').filter(Boolean).pop() || '';
@@ -188,6 +209,22 @@ export function getServiceSlug(service) {
 
 /** All canonical service slugs, in registry order. */
 export const SERVICE_SLUGS = SERVICE_REGISTRY.map(getServiceSlug);
+
+/** Canonical route for one service type. Type ids are unique across all services. */
+export function getTypeRoute(service, typeId) {
+  return `${service.route}/${typeId}`;
+}
+
+/** Flat list of every type route in canonical service order. */
+export const SERVICE_TYPE_ROUTES = SERVICE_REGISTRY.flatMap((service) =>
+  flattenServiceTypes(service.taxonomy).map((item) => ({
+    serviceId: service.id,
+    serviceRoute: service.route,
+    typeId: item.id,
+    name: item.name,
+    route: getTypeRoute(service, item.id),
+  })),
+);
 
 /** Map of route slug to canonical display name, used by enquiry validation. */
 export const SERVICE_TITLES = Object.fromEntries(

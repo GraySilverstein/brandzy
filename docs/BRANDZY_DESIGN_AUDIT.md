@@ -49,7 +49,7 @@ All colours are declared once in `editorial/src/styles/tokens.css`. A scan of th
 | `--bg-elevated-2` | `#202020` | Reserved elevated surface token (grid/blueprint details) |
 | `--text` | `#F5F5F5` | Headlines, body emphasis, primary text |
 | `--text-muted` | `#A3A3A3` | Supporting copy, captions and metadata |
-| `--text-dim` | `#737373` | Folios, annotations and secondary metadata |
+| `--text-dim` | `#737373` | Token kept for palette completeness; no longer used for body or secondary text after the 2026-12-28 typography pass (see `BRANDZY_TAXONOMY_UPGRADE_REPORT.md`) |
 | `--line` | `#292929` | Borders, rules and dividers |
 
 Service accents are assigned through `data-accent` in `src/content/index.ts`: strategy/SEO → blue; analytics/growth → green; branding/creative → orange; content/social → cyan and yellow; digital experiences → blue with restrained cyan. They appear only in small numerals, labels, rules and art markers — never as full-page surfaces.

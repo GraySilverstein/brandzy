@@ -2,7 +2,9 @@
 
 A complete, portable React + Vite + TypeScript application for Brandzy. It can run as a standalone website and can be embedded in a Wix host page through an HTTPS iframe.
 
-**Status (2026-12-24):** The production build is live on Freebuff Sites at **https://brandzy-owdhuw.freebuff.site** (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`). It passed **56/56 live production checks**, including all 12 routes at 390, 768, 1024, 1440 and 1920 widths, direct route/refresh, services order, contact links, D1 enquiry storage with honest delivery disclosure, and an iframe harness on the exact official Wix origin. **It has not been embedded and tested inside the live Wix editor yet.** Wix integration is handled separately. Brevo email delivery is not configured; enquiries are stored in D1 and the form discloses this. See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md), “Verified”, and “Wix embedding” below.
+**Status (2026-12-28):** The production build is live on Freebuff Sites at **https://brandzy-owdhuw.freebuff.site** (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`) at commit `e5696a8`. It passed **56/56 live production checks** on 2026-12-24, including all 12 routes at 390, 768, 1024, 1440 and 1920 widths, direct route/refresh, services order, contact links, D1 enquiry storage with honest delivery disclosure, and an iframe harness on the exact official Wix origin. **It has not been embedded and tested inside the live Wix editor yet.** Wix integration is handled separately. Brevo email delivery is not configured; enquiries are stored in D1 and the form discloses this. See [`docs/BRANDZY_DEPLOYMENT.md`](../docs/BRANDZY_DEPLOYMENT.md), “Verified”, and “Wix embedding” below.
+
+**Working tree on `wix-headless` (not yet deployed):** adds a 148-type service taxonomy across the 12 services, a stronger six-colour Brandzy palette presence, and a typography/contrast pass. Verified locally: clean build passed, `npm test` 16/16, `node scripts/verify-ui.mjs` 117/117. See [`docs/BRANDZY_SERVICE_TAXONOMY.md`](../docs/BRANDZY_SERVICE_TAXONOMY.md) and [`docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`](../docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md).
 
 ---
 
@@ -14,10 +16,11 @@ A complete, portable React + Vite + TypeScript application for Brandzy. It can r
 - Routes:
   - `/` — editorial homepage: masthead + issue label, cover-story hero, Editor's Note, The Index, Behind the Work, Featured Stories, The Journal, The Next Edition (blue closing contact feature with four contact links), The Colophon (magazine footer with four-column contact band).
   - `/about`, `/services`, `/our-work`, `/resources`, `/resources/:slug`, `/contact`.
-  - `/services/:slug` — editorial detail page for all 12 services with honest status labels, deliverables, process, limits and an inline enquiry form.
+  - `/services/:slug` — editorial detail page for all 12 services with honest status labels, deliverables, process, limits, an expandable taxonomy of categories and types, and an inline enquiry form.
+  - `/services/:slug/:typeId` — page for each of the 148 service types: offerings, sibling types, related types, related services, inherited availability and a preselected enquiry form.
   - `/privacy-policy`, `/terms-of-service` — draft legal pages marked `noindex`.
   - catch-all 404 page.
-- Canonical service registry: `shared/service-registry.mjs` is the single source of truth for service IDs, order (01–12), display names, routes, availability labels, summaries and accents. The services mega-menu (two balanced columns, 01–06 and 07–12), homepage The Index, Services overview, footer service links, mobile drawer, related-service cards, sitemap order, enquiry form options and server validation all derive from this registry. Long-form detail copy lives in `src/content/services.json`, keyed by stable service ID. Existing service URLs are unchanged.
+- Canonical service registry: `shared/service-registry.mjs` is the single source of truth for service IDs, order (01–12), display names, routes, availability labels, summaries and accents, and it now carries the 148-type taxonomy. The taxonomy data lives in `shared/taxonomy-reference.mjs` (100 reference-grounded types) and `shared/taxonomy-brandzy.mjs` (48 Brandzy-defined types), validated by `shared/service-taxonomy.mjs`. The services mega-menu (two balanced columns, 01–06 and 07–12), homepage The Index, Services overview, service detail taxonomy, type pages (`/services/:slug/:typeId`), footer service links, mobile drawer, related-service cards, sitemap order, enquiry form options and server validation all derive from this registry. Every type inherits the availability of its parent service. Existing service URLs are unchanged. Long-form detail copy lives in `src/content/services.json`, keyed by stable service ID.
 - Central contact configuration: `shared/contact-config.mjs` is the single source for email `brandzy26@gmail.com`, phone `+91 9573749378`, WhatsApp `https://wa.me/919573749378`, Instagram and the four footer columns **INQUIRIES / CONNECT / STUDIO / REACH OUT**. The footer, Contact page, The Next Edition, mobile drawer and enquiry form disclosure all use `ContactGrid` / this config.
 - The footer keeps its brand and navigation columns and adds the four-column contact band with editorial dividers and spacing.
 - The enquiry form reads `/api/health` and discloses when email delivery is not configured. It never claims an email was sent; without Brevo credentials it states that enquiries are stored for manual review and provides direct email and WhatsApp links.
@@ -53,7 +56,9 @@ All colours are declared once in `src/styles/tokens.css`:
 - Text: primary `#F5F5F5`, secondary `#A3A3A3`, muted `#737373`.
 - Borders: `#292929`.
 
-Blue is the dominant accent. Cyan is secondary. Green, yellow, orange and red appear only as meaningful editorial details: service accents (analytics/growth green, branding orange, content/social cyan and yellow, digital blue with restrained cyan), status dots and form errors. The Next Edition closing feature uses `#0062F5` with `#F5F5F5` text.
+Blue is the dominant accent. Cyan is secondary. Green, yellow, orange and red appear throughout in deliberate roles: service accents (01 blue, 02 green, 03 cyan, 04 orange, 05 digital blue-green, 06 yellow, 07 red, 08 green, 09 orange, 10 cyan, 11 blue, 12 yellow), status dots, the six-colour ribbon on the Services page and footer, light paper spreads, prism contour lines, the blue Behind the Work quote block and form errors. Blue remains the most used brand token in the built CSS. The Next Edition closing feature uses `#0062F5` with `#F5F5F5` text.
+
+Secondary text now uses `--text-muted` (`#A3A3A3`) instead of `--text-dim` (`#737373`) for readable contrast on dark surfaces. `src/styles/enhancements.css` (loaded after `global.css`) carries the taxonomy layouts, paper spreads and typography increases: body 16–18px, service summaries 16px, type and offering descriptions 16px, nav and buttons 14–16px, captions and metadata 12–13px, with white text on artwork moved onto dark chips.
 
 The official logo source `https://static.wixstatic.com/media/309992_9f03eb70458a482092638ea28a545678~mv2.png` is copied unchanged to `public/brand/brandzy-logo-official.png`. The supplied WebP URL resolves to a Wix page screenshot, not a logo, so it is not used. The PNG is placed on `#050505` with `mix-blend-mode: lighten`; original proportions and colours are preserved.
 
@@ -254,9 +259,13 @@ Remaining manual actions after standalone deployment:
 ### Automated checks run in this pass
 
 ```bash
+# Taxonomy, typography and colour pass (2026-12-28, local; not deployed)
 npm run build       # tsc --noEmit + vite build — passed
-npm test            # node --test tests/*.test.mjs — 13/13 passed
-node scripts/verify-ui.mjs   # local Edge via playwright-core — 99/99 passed before deployment changes
+npm test            # node --test tests/*.test.mjs — 16/16 passed
+VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build
+node scripts/verify-ui.mjs   # local Edge via playwright-core — 117/117 passed
+
+# Previous production deployment (2026-12-24, commit e5696a8)
 VITE_SITE_URL="https://brandzy-owdhuw.freebuff.site" \
   VITE_WIX_PARENT_ORIGINS="https://smartyadnan686.wixsite.com" \
   npm run build:deploy      # production build + Worker bundle — passed
@@ -287,7 +296,8 @@ What the browser check covered:
 - Contact: client validation blocks empty submit with no API call; the form and success state disclose that email delivery is not configured without claiming an email was sent; valid submit stores a lead; duplicate submit returns already-received and does not add another lead; query and service-page preselection; honeypot off-screen/untabbable.
 - Server: CSP headers, no `X-Frame-Options`, SPA fallback, 404 for missing assets, API validation, content-type rejection, health status.
 - Local cross-origin iframe harness: CSP framing allowed for the exact origin; fonts, images, no overflow; height messages with exact origin; iframe resized to content so no nested scrollbar; navigation works without moving the parent URL; height updates after route change; 390px iframe resize; direct route + refresh; contact form submission inside the iframe.
-- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. The audit screenshots are stored in `docs/audit/` and embedded in `docs/BRANDZY_DESIGN_AUDIT.md`. Motion before/after screenshots and silent WebM recordings are in `docs/audit/motion/` and described in `docs/BRANDZY_MOTION_AUDIT.md`. Browser screenshots and recordings are not a substitute for live Wix verification.
+- Taxonomy pass (18 new checks, total 117/117): mega-menu progressive type disclosure, one open service, 19 SEO and 35 Analytics types, Enter/Space toggles; all 12 overview cards expand and collapse; all 148 type links on the overview with no duplicates; mobile drawer type accordion; all 12 service pages show canonical categories, types, inherited availability, valid anchors and working category/type accordions; keyboard category and type accordions; all 148 type routes return 200 on direct load; one type page per service with offerings, sibling links, related cards, related services, breadcrumb, inherited status, preselected form and CTA; unknown type 404; 390px type page overflow; readability audit on 8 routes at 1440 and 390 (minimum sizes, 4.5:1 contrast, paragraph sizes, body 16px); six-colour ribbon, all six accents on cards, paper spreads, blue quote block, nav underline and blue-dominant built CSS.
+- Visual review screenshots were taken at 390, 768, 1024, 1440 and 1920 widths for key pages/sections. The audit screenshots are stored in `docs/audit/` and embedded in `docs/BRANDZY_DESIGN_AUDIT.md`. Motion before/after screenshots and silent WebM recordings are in `docs/audit/motion/` and described in `docs/BRANDZY_MOTION_AUDIT.md`. Taxonomy before/after screenshots are in `docs/screenshots/taxonomy/` and described in `docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`. Browser screenshots and recordings are not a substitute for live Wix verification.
 
 ### What was not verified
 
@@ -311,17 +321,17 @@ editorial/
     components/    Masthead, Footer, ClosingFeature, EnquiryForm, EditorialArt, ContourLines, Reveal, RevealGroup, icons, status pills
       content/       site.json, services.json (long-form service copy), resources.json + typed helpers
   lib/           contact client, iframe height messaging, SEO metadata, error boundary, reveal observer, pointer glow
-  pages/         Home, About, Services, ServiceDetail, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
-  styles/        tokens.css + global.css (layout, components, responsive, container queries)
+  pages/         Home, About, Services, ServiceDetail, ServiceType, OurWork, Resources, ResourceDetail, Contact, Legal, NotFound
+  styles/        tokens.css + global.css (layout, components, responsive, container queries) + enhancements.css (taxonomy, paper spreads, typography and colour pass)
   server/          index.mjs (local/self-host static + API), contact-service.mjs (validation/dupe/rate limit/store/Brevo)
   worker/          index.mjs (production Freebuff Sites Worker: assets, SPA fallback, API, D1, Brevo)
-  shared/          service-registry.mjs (canonical services), contact-config.mjs (central contact details), lead-validation.mjs + typings
+  shared/          service-registry.mjs (canonical services + taxonomy), taxonomy-reference.mjs, taxonomy-brandzy.mjs, service-taxonomy.mjs, contact-config.mjs (central contact details), lead-validation.mjs + typings
   public/          brand logos/icons, editorial art, _headers, _redirects, robots.txt, sitemap.xml, manifest
   tests/           contact.test.mjs, services.test.mjs (Node test runner)
-  scripts/         verify-ui.mjs (99 local checks), build-worker.mjs
+  scripts/         verify-ui.mjs (117 local checks), capture-screenshots.mjs, build-worker.mjs
   .env.example
 ```
 
-Repository docs live in `../docs/`: deployment record (`BRANDZY_DEPLOYMENT.md`), contact audit (`BRANDZY_CONTACT_AUDIT.md`), design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), and before/after media in `../docs/audit/` and `../docs/audit/motion/`.
+Repository docs live in `../docs/`: deployment record (`BRANDZY_DEPLOYMENT.md`), contact audit (`BRANDZY_CONTACT_AUDIT.md`), design audit (`BRANDZY_DESIGN_AUDIT.md`), motion audit (`BRANDZY_MOTION_AUDIT.md`), service taxonomy (`BRANDZY_SERVICE_TAXONOMY.md`), taxonomy upgrade report (`BRANDZY_TAXONOMY_UPGRADE_REPORT.md`), and before/after media in `../docs/audit/`, `../docs/audit/motion/` and `../docs/screenshots/taxonomy/`.
 
 Brand source assets remain in `../brand-assets/`; the app uses the official logo copy in `public/brand/brandzy-logo-official.png` and original editorial art in `public/editorial/`. Design audit: [`docs/BRANDZY_DESIGN_AUDIT.md`](../docs/BRANDZY_DESIGN_AUDIT.md). Motion audit: [`docs/BRANDZY_MOTION_AUDIT.md`](../docs/BRANDZY_MOTION_AUDIT.md).

@@ -14,6 +14,14 @@ export function Footer() {
 
   return (
     <footer className="site-footer surface-dark">
+      <div className="colour-ribbon" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="container">
         <div className="footer__statement">
           <div>

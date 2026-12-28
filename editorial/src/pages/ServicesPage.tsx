@@ -25,6 +25,7 @@ export default function ServicesPage() {
   });
 
   const [filter, setFilter] = useState<StatusFilter>('all');
+  const [openServiceId, setOpenServiceId] = useState<string | null>(null);
   const visible = filter === 'all' ? services : services.filter((service) => service.status === filter);
 
   return (
@@ -40,7 +41,16 @@ export default function ServicesPage() {
         </div>
       </PageIntro>
 
-      <section className="section section--raised services-catalogue" aria-labelledby="catalogue-title">
+      <div className="colour-ribbon" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+
+      <section className="section section--paper services-catalogue" aria-labelledby="catalogue-title">
         <div className="container">
           <div className="services-toolbar">
             <div className="filter-group" role="group" aria-label="Filter services by availability">
@@ -72,40 +82,96 @@ export default function ServicesPage() {
           </h2>
 
           <RevealGroup className="services-grid" stagger={45}>
-            {visible.map((service, index) => (
-              <article
-                key={service.id}
-                className={`service-card${service.featured ? ' service-card--featured' : ''}`}
-                data-accent={service.accent}
-                style={staggerItemStyle(index)}
-              >
-                <div className="service-card__top">
-                  <span className="service-card__num">{service.num}</span>
-                  <StatusPill status={service.status} label={service.statusLabel} />
-                </div>
-                <p className="service-card__group">
-                  {getServiceGroupLabel(service.group)}
-                  {service.featured && <span> · Featured</span>}
-                </p>
-                <h2>
-                  <Link to={service.route}>{service.name}</Link>
-                </h2>
-                <p className="service-card__summary">{service.summary}</p>
-                <div className="service-card__footer">
-                  <Link to={service.route} className="text-link">
-                    Explore service <ArrowUpRight />
-                  </Link>
-                  <span className="service-card__short">{service.shortName}</span>
-                </div>
-              </article>
-            ))}
+            {visible.map((service, index) => {
+              const expanded = openServiceId === service.id;
+              const isLead = service.id === 'seo';
+              return (
+                <article
+                  key={service.id}
+                  className={`service-card${service.featured ? ' service-card--featured' : ''}${
+                    isLead ? ' service-card--lead' : ''
+                  }${expanded ? ' is-expanded' : ''}`}
+                  data-accent={service.accent}
+                  style={staggerItemStyle(index)}
+                >
+                  <div className="service-card__top">
+                    <span className="service-card__num">{service.num}</span>
+                    <span className="service-card__swatch" aria-hidden="true" />
+                    <StatusPill status={service.status} label={service.statusLabel} />
+                  </div>
+                  <p className="service-card__group">
+                    {getServiceGroupLabel(service.group)}
+                    {service.featured && <span> · Featured</span>}
+                  </p>
+                  <h2>
+                    <Link to={service.route}>{service.name}</Link>
+                  </h2>
+                  <p className="service-card__summary">{service.summary}</p>
+
+                  <div className="service-card__taxonomy-meta">
+                    <span>{service.categoryCount} categories</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{service.typeCount} types</span>
+                  </div>
+                  <div className="service-card__categories" aria-label={`${service.name} categories`}>
+                    {service.taxonomy.categories.map((group) => (
+                      <span key={group.id}>{group.name}</span>
+                    ))}
+                  </div>
+
+                  <div className="service-card__actions">
+                    <button
+                      type="button"
+                      className="service-card__toggle"
+                      aria-expanded={expanded}
+                      aria-controls={`service-types-${service.id}`}
+                      onClick={() => setOpenServiceId(expanded ? null : service.id)}
+                    >
+                      {expanded ? 'Hide types' : 'Explore types'}
+                      <span className="service-card__toggle-mark" aria-hidden="true">
+                        {expanded ? '−' : '+'}
+                      </span>
+                    </button>
+                    <span className="service-card__short">{service.shortName}</span>
+                  </div>
+
+                  {expanded && (
+                    <div id={`service-types-${service.id}`} className="service-card__taxonomy">
+                      {service.taxonomy.categories.map((group) => (
+                        <div key={group.id} className="service-card__category">
+                          <p className="service-card__category-name">{group.name}</p>
+                          <p className="service-card__category-summary">{group.summary}</p>
+                          <div className="service-card__type-links">
+                            {group.types.map((item) => (
+                              <Link key={item.id} to={`${service.route}/${item.id}`}>
+                                {item.name}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                      <Link to={service.route} className="text-link service-card__open">
+                        Open the {service.shortName} service <ArrowUpRight />
+                      </Link>
+                    </div>
+                  )}
+
+                  <div className="service-card__footer">
+                    <Link to={service.route} className="text-link">
+                      Explore service <ArrowUpRight />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </RevealGroup>
 
           <div className="catalogue-note">
             <p className="kicker">A note on availability</p>
             <p>
-              Status labels describe what is ready now, not what we hope to offer later. If a service is marked
-              planned, we will say so before any work begins.
+              Status labels describe what is ready now, not what we hope to offer later. Every service type
+              inherits the availability of its parent service. If a service is marked planned, we will say so
+              before any work begins.
             </p>
             <Link to="/contact" className="text-link">
               Ask which service fits <ArrowUpRight />

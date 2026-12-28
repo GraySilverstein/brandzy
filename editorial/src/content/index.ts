@@ -1,15 +1,28 @@
 import siteData from './site.json';
 import serviceDetailsData from './services.json';
 import resourcesData from './resources.json';
-import { SERVICE_REGISTRY, getServiceSlug } from '../../shared/service-registry.mjs';
+import { SERVICE_REGISTRY, getServiceSlug, getTypeRoute } from '../../shared/service-registry.mjs';
 import type {
   ServiceAccent,
   ServiceArtVariant,
+  ServiceCategory,
+  ServiceOffering,
   ServiceRegistryEntry,
   ServiceStatus,
+  ServiceTaxonomy,
+  ServiceType,
 } from '../../shared/service-registry.mjs';
 
-export type { ServiceAccent, ServiceArtVariant, ServiceRegistryEntry, ServiceStatus };
+export type {
+  ServiceAccent,
+  ServiceArtVariant,
+  ServiceCategory,
+  ServiceOffering,
+  ServiceRegistryEntry,
+  ServiceStatus,
+  ServiceTaxonomy,
+  ServiceType,
+};
 
 export interface ProcessStep {
   title: string;
@@ -142,6 +155,75 @@ export const featureStories: FeatureStory[] = featureStoryConfig.map((config) =>
 
 export function getService(slug: string | undefined): Service | undefined {
   return services.find((service) => service.slug === slug);
+}
+
+/** A service type with its parent category and canonical route attached. */
+export interface ServiceTypeView extends ServiceType {
+  categoryId: string;
+  categoryName: string;
+  route: string;
+}
+
+/** All types of a service in canonical order, with routes derived from the registry. */
+export function getServiceTypes(service: Service): ServiceTypeView[] {
+  return service.taxonomy.categories.flatMap((group) =>
+    group.types.map((item) => ({
+      ...item,
+      categoryId: group.id,
+      categoryName: group.name,
+      route: getTypeRoute(service, item.id),
+    })),
+  );
+}
+
+export interface ServiceTypeRecord {
+  service: Service;
+  category: ServiceCategory;
+  type: ServiceTypeView;
+}
+
+/** Resolve a type route (/services/:slug/:typeId) to its canonical records. */
+export function getServiceTypeRecord(
+  slug: string | undefined,
+  typeId: string | undefined,
+): ServiceTypeRecord | undefined {
+  const service = getService(slug);
+  if (!service || !typeId) return undefined;
+  for (const category of service.taxonomy.categories) {
+    const type = category.types.find((item) => item.id === typeId);
+    if (type) {
+      return {
+        service,
+        category,
+        type: {
+          ...type,
+          categoryId: category.id,
+          categoryName: category.name,
+          route: getTypeRoute(service, type.id),
+        },
+      };
+    }
+  }
+  return undefined;
+}
+
+/** Nearby types in the same service, starting after the current type. */
+export function getRelatedTypes(service: Service, typeId: string, count = 4): ServiceTypeView[] {
+  const all = getServiceTypes(service);
+  const index = all.findIndex((item) => item.id === typeId);
+  if (index === -1) return [];
+  const total = Math.min(count, all.length - 1);
+  return Array.from({ length: total }, (_, offset) => all[(index + offset + 1) % all.length]);
+}
+
+/** Type links for one category, used by menus and overview previews. */
+export function getCategoryTypeLinks(service: Service, category: ServiceCategory): ServiceTypeView[] {
+  return category.types.map((item) => ({
+    ...item,
+    categoryId: category.id,
+    categoryName: category.name,
+    route: getTypeRoute(service, item.id),
+  }));
 }
 
 export function getResource(slug: string | undefined): Resource | undefined {

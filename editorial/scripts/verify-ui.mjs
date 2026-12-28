@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core';
+import { SERVICE_REGISTRY, SERVICE_TYPE_ROUTES } from '../shared/service-registry.mjs';
 import http from 'node:http';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
@@ -481,7 +482,12 @@ try {
   });
   check('skip link is off-screen before keyboard focus', skipBefore.bottom <= 0 && !skipBefore.active, JSON.stringify(skipBefore));
   await navPage.keyboard.press('Tab');
-  await navPage.waitForTimeout(300);
+  await navPage
+    .waitForFunction(() => {
+      const el = document.querySelector('.skip-link');
+      return el && el.getBoundingClientRect().top >= 0;
+    }, { timeout: 2000 })
+    .catch(() => {});
   const skipAfter = await navPage.locator('.skip-link').evaluate((el) => {
     const rect = el.getBoundingClientRect();
     return { top: rect.top, active: document.activeElement === el };
@@ -562,6 +568,42 @@ try {
       menuStructure[0].style.dividers === 5 &&
       menuStructure[1].style.dividers === 5,
     JSON.stringify(menuStructure.map((column) => column.style)),
+  );
+
+  const firstMegaToggle = navPage.locator('#services-dropdown .services-mega__toggle').first();
+  await firstMegaToggle.click();
+  await navPage.waitForSelector('#mega-types-seo');
+  const seoMega = await navPage.evaluate(() => ({
+    count: document.querySelectorAll('#mega-types-seo a[href^="/services/search-engine-optimization/"]').length,
+    names: Array.from(document.querySelectorAll('#mega-types-seo a[href^="/services/search-engine-optimization/"]')).map((a) => a.textContent.trim()),
+    expanded: document.querySelector('#services-dropdown .services-mega__toggle')?.getAttribute('aria-expanded'),
+  }));
+  check(
+    'mega-menu reveals the 19 SEO types progressively',
+    seoMega.count === 19 && seoMega.expanded === 'true' && seoMega.names.includes('On-Page SEO') && seoMega.names.includes('Agentic AI SEO'),
+    `count=${seoMega.count} expanded=${seoMega.expanded}`,
+  );
+  const secondMegaToggle = navPage.locator('#services-dropdown .services-mega__toggle').nth(1);
+  await secondMegaToggle.click();
+  await navPage.waitForSelector('#mega-types-analytics-reporting');
+  const megaSwitch = await navPage.evaluate(() => ({
+    seoOpen: Boolean(document.getElementById('mega-types-seo')),
+    analyticsLinks: document.querySelectorAll('#mega-types-analytics-reporting a[href^="/services/analytics-and-reporting/"]').length,
+  }));
+  check(
+    'mega-menu accordion keeps one service open and shows all 35 analytics and reporting types',
+    !megaSwitch.seoOpen && megaSwitch.analyticsLinks === 35,
+    JSON.stringify(megaSwitch),
+  );
+  await secondMegaToggle.focus();
+  await navPage.keyboard.press('Enter');
+  const megaKeyboardClosed = await secondMegaToggle.getAttribute('aria-expanded');
+  await navPage.keyboard.press('Space');
+  const megaKeyboardOpen = await secondMegaToggle.getAttribute('aria-expanded');
+  check(
+    'mega-menu type accordion toggles with Enter and Space',
+    megaKeyboardClosed === 'false' && megaKeyboardOpen === 'true',
+    `closed=${megaKeyboardClosed} open=${megaKeyboardOpen}`,
   );
 
   await navPage.locator('#services-dropdown a[href="/services/search-engine-optimization"]').click();
@@ -656,6 +698,45 @@ try {
     JSON.stringify(menuItems) === JSON.stringify(overviewOrder),
   );
 
+  const overviewTypeRoutes = new Set();
+  const overviewToggleFailures = [];
+  for (let index = 0; index < SERVICE_REGISTRY.length; index += 1) {
+    const service = SERVICE_REGISTRY[index];
+    const card = navPage.locator('.service-card').nth(index);
+    const toggle = card.locator('.service-card__toggle');
+    await toggle.click();
+    await card.locator('.service-card__taxonomy').waitFor({ state: 'visible' });
+    const opened = await card.evaluate((node) => ({
+      expanded: node.querySelector('.service-card__toggle')?.getAttribute('aria-expanded'),
+      categories: node.querySelectorAll('.service-card__category').length,
+      links: Array.from(node.querySelectorAll('.service-card__type-links a')).map((a) => a.getAttribute('href')),
+    }));
+    opened.links.forEach((href) => overviewTypeRoutes.add(href));
+    await toggle.click();
+    await card.locator('.service-card__taxonomy').waitFor({ state: 'detached' });
+    const closed = await toggle.getAttribute('aria-expanded');
+    if (
+      opened.expanded !== 'true' ||
+      opened.categories !== service.taxonomy.categories.length ||
+      opened.links.length !== service.typeCount ||
+      closed !== 'false'
+    ) {
+      overviewToggleFailures.push(`${service.num} ${service.id}: expanded=${opened.expanded} categories=${opened.categories} links=${opened.links.length} closed=${closed}`);
+    }
+  }
+  check(
+    'every services overview card expands and collapses its categories and types',
+    overviewToggleFailures.length === 0,
+    overviewToggleFailures.join(' | '),
+  );
+  const canonicalTypeRouteList = SERVICE_TYPE_ROUTES.map((entry) => entry.route).sort();
+  check(
+    'services overview exposes all 148 canonical type links with no duplicates',
+    overviewTypeRoutes.size === canonicalTypeRouteList.length &&
+      canonicalTypeRouteList.every((route) => overviewTypeRoutes.has(route)),
+    `overview=${overviewTypeRoutes.size} canonical=${canonicalTypeRouteList.length}`,
+  );
+
   await navPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   const homeIndexOrder = await navPage.evaluate(() =>
     Array.from(document.querySelectorAll('.index-row')).map((row) => ({
@@ -732,6 +813,21 @@ try {
     JSON.stringify(menuState.serviceOrder) ===
       JSON.stringify(CANONICAL_SERVICES.map(({ num, name, route }) => ({ num, name, route }))),
     menuState.serviceOrder.map((item) => `${item.num} ${item.name}`).join('; '),
+  );
+  const mobileSeoToggle = mobilePage.locator('#mobile-menu .mobile-drawer__service-toggle').first();
+  await mobileSeoToggle.click();
+  await mobilePage.waitForSelector('#mobile-types-seo');
+  const mobileSeoState = await mobilePage.evaluate(() => ({
+    count: document.querySelectorAll('#mobile-types-seo a[href^="/services/search-engine-optimization/"]').length,
+    expanded: document.querySelector('#mobile-menu .mobile-drawer__service-toggle')?.getAttribute('aria-expanded'),
+  }));
+  await mobileSeoToggle.click();
+  await mobilePage.waitForFunction(() => !document.getElementById('mobile-types-seo'));
+  const mobileSeoCollapsed = await mobileSeoToggle.getAttribute('aria-expanded');
+  check(
+    'mobile drawer service accordion reveals and collapses 19 SEO types on touch',
+    mobileSeoState.count === 19 && mobileSeoState.expanded === 'true' && mobileSeoCollapsed === 'false',
+    `count=${mobileSeoState.count} expanded=${mobileSeoState.expanded} collapsed=${mobileSeoCollapsed}`,
   );
   await mobilePage.keyboard.press('Escape');
   const afterEscape = await mobilePage.evaluate(() => ({
@@ -970,6 +1066,8 @@ try {
   const reduceErrors = [];
   trackPage(reducePage, reduceErrors);
   await reducePage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await reducePage.waitForSelector('.cover .closing-feature, .cover');
+  await reducePage.waitForSelector('.closing-feature');
   await reducePage.waitForTimeout(250);
   const reducedInfo = await reducePage.evaluate(() => {
     const cover = document.querySelector('.cover');
@@ -1029,6 +1127,436 @@ try {
   );
   check('no console or network errors on touch or desktop motion checks', touchErrors.length === 0 && motionErrors.length === 0, [...motionErrors, ...touchErrors].join(' | '));
   await touchContext.close();
+
+  // ── Service taxonomy pages, type routes, readability and colour audits ────
+  const taxonomyContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const taxonomyPage = await taxonomyContext.newPage();
+  const taxonomyErrors = [];
+  trackPage(taxonomyPage, taxonomyErrors);
+
+  const taxonomyFailures = [];
+  for (const service of SERVICE_REGISTRY) {
+    taxonomyErrors.length = 0;
+    await taxonomyPage.goto(`${BASE}${service.route}`, { waitUntil: 'networkidle' });
+    await taxonomyPage.waitForSelector('#service-types-title');
+    const info = await taxonomyPage.evaluate(() => {
+      const openGroup = document.querySelector('.taxonomy-group.is-open');
+      const openPanel = openGroup?.querySelector('.taxonomy-group__panel');
+      const anchorLinks = Array.from(document.querySelectorAll('.service-taxonomy-section a[href^="#"]'));
+      const missingAnchors = anchorLinks
+        .map((a) => a.getAttribute('href'))
+        .filter((href) => href && href.length > 1 && !document.querySelector(href));
+      return {
+        categories: document.querySelectorAll('.taxonomy-group').length,
+        openGroups: document.querySelectorAll('.taxonomy-group.is-open').length,
+        openPanelId: openPanel?.id || '',
+        openTypes: openPanel ? openPanel.querySelectorAll('.taxonomy-type').length : 0,
+        openTypePanels: document.querySelectorAll('.taxonomy-type__panel').length,
+        firstTypeLinks: openPanel
+          ? Array.from(openPanel.querySelectorAll('.taxonomy-type__link')).map((a) => a.getAttribute('href'))
+          : [],
+        availability: document.querySelector('.taxonomy-availability p')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+        count: document.querySelector('.taxonomy-availability__count')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+        missingAnchors,
+        overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+      };
+    });
+    const firstCategory = service.taxonomy.categories[0];
+    const secondCategory = service.taxonomy.categories[1];
+    const baseOk =
+      info.categories === service.categoryCount &&
+      info.openGroups === 1 &&
+      info.openPanelId === `category-panel-${firstCategory.id}` &&
+      info.openTypes === firstCategory.types.length &&
+      info.openTypePanels === 1 &&
+      info.firstTypeLinks.length === firstCategory.types.length &&
+      info.firstTypeLinks.every((href, index) => href === `${service.route}/${firstCategory.types[index].id}`) &&
+      info.availability.includes(service.statusLabel) &&
+      info.count.includes(`every type inherits ${service.statusLabel}`) &&
+      info.missingAnchors.length === 0 &&
+      info.overflow;
+    let accordionOk = true;
+    if (secondCategory) {
+      await taxonomyPage.locator('.taxonomy-group__trigger').nth(1).click();
+      await taxonomyPage.waitForSelector(`#category-panel-${secondCategory.id}`);
+      const afterSwitch = await taxonomyPage.evaluate(() => ({
+        openGroups: document.querySelectorAll('.taxonomy-group.is-open').length,
+        openPanelId: document.querySelector('.taxonomy-group__panel')?.id || '',
+        openTypes: document.querySelectorAll('.taxonomy-group__panel .taxonomy-type').length,
+      }));
+      const typeTrigger = taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__trigger').first();
+      await typeTrigger.click();
+      await taxonomyPage.waitForFunction(() => !document.querySelector('.taxonomy-type__panel'));
+      const closed = await typeTrigger.getAttribute('aria-expanded');
+      await typeTrigger.click();
+      await taxonomyPage.waitForSelector('.taxonomy-type__panel');
+      const opened = await typeTrigger.getAttribute('aria-expanded');
+      accordionOk =
+        afterSwitch.openGroups === 1 &&
+        afterSwitch.openPanelId === `category-panel-${secondCategory.id}` &&
+        afterSwitch.openTypes === secondCategory.types.length &&
+        opened === 'true' &&
+        closed === 'false';
+    }
+    if (!baseOk || !accordionOk || taxonomyErrors.length > 0) {
+      taxonomyFailures.push(
+        `${service.num} ${service.id}: categories=${info.categories}/${service.categoryCount} open=${info.openGroups}/${info.openPanelId} types=${info.openTypes} anchors=${info.missingAnchors.join(',')} accordion=${accordionOk} overflow=${!info.overflow} errors=${taxonomyErrors.join('|')}`,
+      );
+    }
+  }
+  check(
+    'all 12 service pages show canonical categories and types, inherited availability, valid anchors and working accordions',
+    taxonomyFailures.length === 0,
+    taxonomyFailures.join(' | '),
+  );
+
+  await taxonomyPage.goto(`${BASE}/services/search-engine-optimization`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('#service-types-title');
+  const secondCategory = SERVICE_REGISTRY[0].taxonomy.categories[1];
+  const seoSecondTrigger = taxonomyPage.locator('.taxonomy-group__trigger').nth(1);
+  await seoSecondTrigger.focus();
+  await taxonomyPage.keyboard.press('Enter');
+  await taxonomyPage.waitForSelector(`#category-panel-${secondCategory.id}`);
+  const keyboardCategoryOpen = await seoSecondTrigger.getAttribute('aria-expanded');
+  await seoSecondTrigger.focus();
+  await taxonomyPage.keyboard.press('Space');
+  await taxonomyPage.waitForFunction(() => !document.querySelector('.taxonomy-group.is-open'));
+  const keyboardCategoryClosed = await seoSecondTrigger.getAttribute('aria-expanded');
+  await seoSecondTrigger.click();
+  await taxonomyPage.waitForSelector(`#category-panel-${secondCategory.id}`);
+  const firstTypeTrigger = taxonomyPage.locator('.taxonomy-group__panel .taxonomy-type__trigger[aria-expanded="false"]').first();
+  const targetTypePanel = await firstTypeTrigger.getAttribute('aria-controls');
+  const targetTypeTrigger = taxonomyPage.locator(`.taxonomy-type__trigger[aria-controls="${targetTypePanel}"]`);
+  await firstTypeTrigger.focus();
+  await taxonomyPage.keyboard.press('Enter');
+  await taxonomyPage.waitForFunction((id) => Boolean(id && document.getElementById(id)), targetTypePanel);
+  const keyboardTypeOpen = await targetTypeTrigger.getAttribute('aria-expanded');
+  await targetTypeTrigger.focus();
+  await taxonomyPage.keyboard.press('Space');
+  await taxonomyPage.waitForFunction((id) => !(id && document.getElementById(id)), targetTypePanel);
+  const keyboardTypeClosed = await targetTypeTrigger.getAttribute('aria-expanded');
+  check(
+    'service category and type accordions work with Enter and Space',
+    keyboardCategoryOpen === 'true' &&
+      keyboardCategoryClosed === 'false' &&
+      keyboardTypeOpen === 'true' &&
+      keyboardTypeClosed === 'false',
+    `category=${keyboardCategoryOpen}/${keyboardCategoryClosed} type=${keyboardTypeOpen}/${keyboardTypeClosed}`,
+  );
+
+  const typeRouteResponses = await Promise.all(
+    SERVICE_TYPE_ROUTES.map(async (entry) => {
+      const res = await fetch(`${BASE}${entry.route}`);
+      return { route: entry.route, status: res.status, html: res.ok ? await res.text() : '' };
+    }),
+  );
+  const badTypeRoutes = typeRouteResponses.filter((item) => item.status !== 200 || !item.html.includes('<div id="root">'));
+  check(
+    'all 148 service type routes return 200 on direct load',
+    SERVICE_TYPE_ROUTES.length === 148 && badTypeRoutes.length === 0,
+    `routes=${SERVICE_TYPE_ROUTES.length} bad=${badTypeRoutes.length}`,
+  );
+
+  const typePageFailures = [];
+  for (const service of SERVICE_REGISTRY) {
+    const category = service.taxonomy.categories[0];
+    const item = category.types[0];
+    const route = `${service.route}/${item.id}`;
+    const serviceSlug = service.route.replace('/services/', '');
+    taxonomyErrors.length = 0;
+    await taxonomyPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+    await taxonomyPage.waitForSelector('#type-title');
+    const info = await taxonomyPage.evaluate(() => ({
+      h1: document.querySelector('h1')?.textContent?.trim() || '',
+      offerings: document.querySelectorAll('.offering-list > li').length,
+      contextLinks: document.querySelectorAll('.type-context__links a, .type-context__links .type-context__current').length,
+      relatedCards: document.querySelectorAll('.related-services__grid .related-card').length,
+      relatedServices: document.querySelectorAll('.service-related-strip__grid a').length,
+      breadcrumbServices: document.querySelector('.breadcrumb a')?.getAttribute('href') || '',
+      breadcrumbParent: document.querySelector('.breadcrumb a[href^="/services/"]')?.getAttribute('href') || '',
+      availability: document.querySelector('.taxonomy-availability')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+      atAGlance: document.querySelector('.service-type-hero__card dl')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+      preselected: document.querySelector('#enquiry-serviceSlug')?.value || '',
+      form: Boolean(document.querySelector('#type-enquiry-form')),
+      cta: document.querySelector('.service-hero__actions a[href="#type-enquiry"]')?.textContent?.trim() || '',
+      overflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+    }));
+    const expectedRelated = Math.min(4, service.typeCount - 1);
+    const ok =
+      info.h1 === item.name &&
+      info.offerings === item.offerings.length &&
+      info.contextLinks === category.types.length &&
+      info.relatedCards === expectedRelated &&
+      info.relatedServices >= 2 &&
+      info.breadcrumbServices === '/services' &&
+      info.breadcrumbParent === service.route &&
+      info.availability.includes(service.statusLabel) &&
+      info.atAGlance.includes(`${service.statusLabel} (inherited)`) &&
+      info.preselected === serviceSlug &&
+      info.form &&
+      info.cta.length > 0 &&
+      info.overflow &&
+      taxonomyErrors.length === 0;
+    if (!ok) {
+      typePageFailures.push(
+        `${route}: h1=${info.h1} offerings=${info.offerings}/${item.offerings.length} context=${info.contextLinks}/${category.types.length} related=${info.relatedCards} parent=${info.breadcrumbParent} inherited=${info.atAGlance.includes('(inherited)')} preselect=${info.preselected} form=${info.form} cta=${info.cta} overflow=${!info.overflow} errors=${taxonomyErrors.join('|')}`,
+      );
+    }
+  }
+  check(
+    'every service has a working type page with offerings, sibling links, related services, inherited status and enquiry form',
+    typePageFailures.length === 0,
+    typePageFailures.join(' | '),
+  );
+
+  taxonomyErrors.length = 0;
+  await taxonomyPage.goto(`${BASE}/services/search-engine-optimization/not-a-real-type`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('h1');
+  check(
+    'unknown service type shows the 404 page',
+    (await taxonomyPage.locator('h1').innerText()) === 'This page missed the edition.' && taxonomyErrors.length === 0,
+    taxonomyErrors.join(' | '),
+  );
+
+  await taxonomyPage.setViewportSize({ width: 390, height: 844 });
+  await taxonomyPage.goto(`${BASE}/services/analytics-and-reporting/predictive-analytics`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('#type-title');
+  const narrowType = await taxonomyPage.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+    h1: document.querySelector('h1')?.textContent?.trim() || '',
+    offerings: document.querySelectorAll('.offering-list > li').length,
+  }));
+  check(
+    'type page has no horizontal overflow at 390px',
+    narrowType.scrollWidth <= narrowType.clientWidth + 1 && narrowType.h1 === 'Predictive Analytics' && narrowType.offerings >= 2,
+    JSON.stringify(narrowType),
+  );
+  await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
+
+  const readabilityRoutes = [
+    ['/', 'Home'],
+    ['/services', 'Services overview'],
+    ['/services/search-engine-optimization', 'Service page'],
+    ['/services/search-engine-optimization/seo-audit', 'Type page'],
+    ['/contact', 'Contact'],
+    ['/about', 'About'],
+    ['/resources/prepare-for-an-seo-audit', 'Journal article'],
+    ['/our-work', 'Our Work'],
+  ];
+  const minTargets = {
+    kicker: 12,
+    kickerLabel: 12,
+    textLink: 14,
+    button: 14,
+    status: 12,
+    breadcrumb: 12,
+    nav: 14,
+    footerLink: 14,
+    contactLink: 14,
+    cardSummary: 16,
+    cardCategorySummary: 14,
+    typeName: 16,
+    typeDesc: 16,
+    offeringName: 15,
+    offeringDesc: 14,
+    typeContext: 14,
+    fieldLabel: 14,
+    footerColophon: 14,
+  };
+  const readabilitySelectors = {
+    kicker: '.kicker',
+    textLink: '.text-link',
+    button: '.btn',
+    status: '.status-pill',
+    breadcrumb: '.breadcrumb',
+    nav: '.nav-link',
+    footerLink: '.footer__column a',
+    contactLink: '.contact-grid__link',
+    cardSummary: '.service-card__summary',
+    cardCategorySummary: '.service-card__category-summary',
+    typeName: '.taxonomy-type__name',
+    typeDesc: '.taxonomy-type__description',
+    offeringName: '.taxonomy-offerings strong',
+    offeringDesc: '.taxonomy-offerings span',
+    typeContext: '.type-context__links a, .type-context__current',
+    fieldLabel: '.field label',
+    footerColophon: '.footer__colophon',
+  };
+  const readabilityIssues = [];
+  for (const width of [1440, 390]) {
+    await taxonomyPage.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const [route, label] of readabilityRoutes) {
+      await taxonomyPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+      const audit = await taxonomyPage.evaluate((selectors) => {
+        const nums = (value) => (value.match(/[\d.]+/g) || []).map(Number);
+        const luminance = ([r, g, b]) => {
+          const channel = (v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          };
+          return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+        };
+        const contrast = (a, b) => {
+          const l1 = luminance(a);
+          const l2 = luminance(b);
+          const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
+          return (hi + 0.05) / (lo + 0.05);
+        };
+        const findBackground = (el) => {
+          let node = el;
+          while (node && node !== document.documentElement) {
+            const st = getComputedStyle(node);
+            const raw = st.backgroundColor;
+            if (raw && raw !== 'transparent') {
+              const n = nums(raw);
+              const alpha = raw.startsWith('rgba') ? n[3] : 1;
+              if (alpha >= 0.85) return n.slice(0, 3);
+            }
+            if (st.backgroundImage && st.backgroundImage !== 'none') return null;
+            node = node.parentElement;
+          }
+          return [5, 5, 5];
+        };
+        const tiny = [];
+        const contrastIssues = [];
+        const seenTiny = new Set();
+        const seenContrast = new Set();
+        for (const el of document.querySelectorAll('main *, header *, footer *, nav *')) {
+          if (el.closest('.hp-field, .visually-hidden, [aria-hidden="true"], script, style, noscript')) continue;
+          const hasText = Array.from(el.childNodes).some((node) => node.nodeType === 3 && node.textContent.trim().length > 0);
+          if (!hasText) continue;
+          const st = getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          if (st.display === 'none' || st.visibility === 'hidden' || rect.width === 0 || rect.height === 0) continue;
+          const size = parseFloat(st.fontSize);
+          const weight = parseInt(st.fontWeight, 10) || 400;
+          if (size < 11.95) {
+            const key = `${el.tagName}.${String(el.className)}`;
+            if (!seenTiny.has(key)) {
+              seenTiny.add(key);
+              tiny.push(`${key}=${size.toFixed(1)}`);
+            }
+          }
+          const background = findBackground(el);
+          if (!background) continue;
+          const foreground = nums(st.color).slice(0, 3);
+          const minimum = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5;
+          const ratio = contrast(foreground, background);
+          if (ratio + 0.05 < minimum) {
+            const key = `${el.tagName}.${String(el.className)}`;
+            if (!seenContrast.has(key)) {
+              seenContrast.add(key);
+              contrastIssues.push(`${key} ${size}px ${ratio.toFixed(2)} ${st.color} on rgb(${background.join(', ')})`);
+            }
+          }
+        }
+        const minimums = {};
+        for (const [key, selector] of Object.entries(selectors)) {
+          const nodes = Array.from(document.querySelectorAll(selector)).filter((el) => {
+            const st = getComputedStyle(el);
+            const rect = el.getBoundingClientRect();
+            return st.display !== 'none' && st.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+          });
+          if (nodes.length > 0) minimums[key] = Math.min(...nodes.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+        }
+        const longParagraphs = Array.from(document.querySelectorAll('main p'))
+          .filter((el) => {
+            const st = getComputedStyle(el);
+            const rect = el.getBoundingClientRect();
+            return (
+              st.display !== 'none' &&
+              st.visibility !== 'hidden' &&
+              rect.width > 0 &&
+              rect.height > 0 &&
+              (el.textContent || '').trim().length > 70 &&
+              !/(meta|caption|legend|note|privacy|status|folio|label)/i.test(String(el.className))
+            );
+          })
+          .map((el) => ({ cls: String(el.className), size: parseFloat(getComputedStyle(el).fontSize) }))
+          .filter((item) => item.size < 14);
+        return { tiny, contrastIssues, minimums, longParagraphs, bodySize: parseFloat(getComputedStyle(document.body).fontSize) };
+      }, readabilitySelectors);
+      if (audit.tiny.length > 0) readabilityIssues.push(`${width} ${label}: text under 12px ${audit.tiny.slice(0, 5).join(', ')}`);
+      if (audit.contrastIssues.length > 0) readabilityIssues.push(`${width} ${label}: contrast ${audit.contrastIssues.slice(0, 5).join(', ')}`);
+      if (audit.bodySize < 16) readabilityIssues.push(`${width} ${label}: body=${audit.bodySize}`);
+      if (audit.longParagraphs.length > 0) readabilityIssues.push(`${width} ${label}: long paragraphs under 14px ${JSON.stringify(audit.longParagraphs.slice(0, 3))}`);
+      for (const [key, target] of Object.entries(minTargets)) {
+        if (audit.minimums[key] !== undefined && audit.minimums[key] + 0.01 < target) {
+          readabilityIssues.push(`${width} ${label}: ${key}=${audit.minimums[key]} < ${target}`);
+        }
+      }
+    }
+  }
+  check(
+    'typography audit passes at 1440px and 390px: sizes, text contrast and paragraph readability',
+    readabilityIssues.length === 0,
+    readabilityIssues.slice(0, 10).join(' | '),
+  );
+
+  await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
+  await taxonomyPage.goto(`${BASE}/services`, { waitUntil: 'networkidle' });
+  const servicesColour = await taxonomyPage.evaluate(() => ({
+    ribbon: Array.from(document.querySelectorAll('.colour-ribbon span')).slice(0, 6).map((el) => getComputedStyle(el).backgroundColor),
+    swatches: Array.from(document.querySelectorAll('.service-card__swatch')).map((el) => getComputedStyle(el).backgroundColor),
+    paper: getComputedStyle(document.querySelector('.services-catalogue')).backgroundColor,
+    paperText: getComputedStyle(document.querySelector('.services-catalogue')).color,
+  }));
+  const approvedBrandRgb = [
+    'rgb(0, 98, 245)',
+    'rgb(0, 155, 249)',
+    'rgb(42, 182, 37)',
+    'rgb(253, 197, 3)',
+    'rgb(253, 115, 3)',
+    'rgb(249, 37, 20)',
+  ];
+  check(
+    'services page shows the six-colour ribbon in approved order on a light paper spread',
+    JSON.stringify(servicesColour.ribbon) === JSON.stringify(approvedBrandRgb) &&
+      servicesColour.paper === 'rgb(245, 245, 245)' &&
+      servicesColour.paperText === 'rgb(5, 5, 5)',
+    JSON.stringify(servicesColour.ribbon),
+  );
+  check(
+    '12 service cards use all six brand accent colours',
+    approvedBrandRgb.every((colour) => servicesColour.swatches.includes(colour)),
+    Array.from(new Set(servicesColour.swatches)).join('; '),
+  );
+
+  await taxonomyPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const homeColour = await taxonomyPage.evaluate(() => {
+    const nav = document.querySelector('.nav-link');
+    const before = nav ? getComputedStyle(nav, '::after') : null;
+    return {
+      paper: getComputedStyle(document.querySelector('.editors-note')).backgroundColor,
+      paperText: getComputedStyle(document.querySelector('.editors-note')).color,
+      blue: getComputedStyle(document.querySelector('.closing-feature')).backgroundColor,
+      quote: getComputedStyle(document.querySelector('.behind__quote')).backgroundColor,
+      dark: getComputedStyle(document.querySelector('.cover')).backgroundColor,
+      navUnderline: before ? `${before.backgroundImage} ${before.backgroundColor}` : '',
+    };
+  });
+  check(
+    'homepage alternates dark, light paper, strong blue and colour-blocked spreads',
+    homeColour.paper === 'rgb(245, 245, 245)' &&
+      homeColour.paperText === 'rgb(5, 5, 5)' &&
+      homeColour.blue === 'rgb(0, 98, 245)' &&
+      homeColour.quote === 'rgb(0, 98, 245)' &&
+      homeColour.dark === 'rgb(5, 5, 5)' &&
+      (homeColour.navUnderline.includes('0, 98, 245') || homeColour.navUnderline.includes('0, 155, 249')),
+    JSON.stringify(homeColour),
+  );
+  const brandTokenCounts = {};
+  for (const token of ['blue', 'cyan', 'green', 'yellow', 'orange', 'red']) {
+    brandTokenCounts[token] = (builtCss.match(new RegExp(`var\\(--${token}\\)`, 'g')) || []).length;
+  }
+  check(
+    'blue remains the most used brand colour in the built CSS',
+    brandTokenCounts.blue > Math.max(...['cyan', 'green', 'yellow', 'orange', 'red'].map((token) => brandTokenCounts[token])),
+    JSON.stringify(brandTokenCounts),
+  );
+  check('no console or network errors during taxonomy, type and audit checks', taxonomyErrors.length === 0, taxonomyErrors.join(' | '));
+  await taxonomyContext.close();
 
   // ── Contact flow: validation, success, duplicate protection ──────────────
   const contactContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });

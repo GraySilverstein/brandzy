@@ -440,7 +440,7 @@ main:focus {
 .status-pill[data-status='planned'] {
   border-style: dashed;
   border-color: var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .status-pill[data-status='planned'] .status-pill__dot {
@@ -645,7 +645,7 @@ main:focus {
 }
 
 .masthead__edition-label {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -700,7 +700,7 @@ main:focus {
 }
 
 .nav-bar__mark-muted {
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .nav-desktop {
@@ -792,7 +792,7 @@ main:focus {
 
 .services-dropdown__label {
   margin-bottom: 10px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -836,7 +836,7 @@ main:focus {
 }
 
 .services-dropdown__status {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1079,7 +1079,7 @@ main:focus {
 }
 
 .cover__folio {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1114,7 +1114,7 @@ main:focus {
 }
 
 .cover__dateline span {
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .cover__title {
@@ -1199,7 +1199,7 @@ main:focus {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1238,7 +1238,7 @@ main:focus {
 }
 
 .cover__facts dt {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1296,7 +1296,7 @@ main:focus {
 
 .cover__caption {
   margin-top: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.5;
 }
@@ -1312,7 +1312,7 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 22px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1417,7 +1417,7 @@ main:focus {
 }
 
 .editors-note__meta {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.5;
   letter-spacing: 0.04em;
@@ -1465,7 +1465,7 @@ main:focus {
   margin-top: 30px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1567,7 +1567,7 @@ main:focus {
 
 .index-legend {
   margin-top: 20px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10.5px;
   line-height: 1.65;
   letter-spacing: 0.02em;
@@ -1602,7 +1602,7 @@ main:focus {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1791,7 +1791,7 @@ main:focus {
 }
 
 .feature-story__top > span:last-child {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -2039,7 +2039,7 @@ main:focus {
 
 .journal-meta {
   margin-top: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -2097,7 +2097,7 @@ main:focus {
   justify-content: space-between;
   gap: 10px;
   margin-top: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -2249,7 +2249,7 @@ main:focus {
 
 .contact-grid__heading {
   margin: 0 0 11px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -2455,7 +2455,7 @@ main:focus {
 }
 
 .footer__meta dt {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -2509,7 +2509,7 @@ main:focus {
 
 .footer__colophon {
   margin-top: 22px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.7;
   letter-spacing: 0.03em;
@@ -2523,7 +2523,7 @@ main:focus {
 
 .footer__heading {
   margin-bottom: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -2559,7 +2559,7 @@ main:focus {
   gap: 10px 24px;
   padding-block: 20px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -2585,7 +2585,7 @@ main:focus {
 }
 
 .footer__issue {
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 /* ── Interior page introduction ───────────────────────────────────────────── */
@@ -2669,7 +2669,7 @@ main:focus {
   margin-top: 6px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -2877,7 +2877,7 @@ main:focus {
 }
 
 .filter-button span {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
 }
 
@@ -2897,7 +2897,7 @@ main:focus {
 }
 
 .services-toolbar__count {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -2982,7 +2982,7 @@ main:focus {
 
 .service-card__group {
   margin-top: 14px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -3034,7 +3034,7 @@ main:focus {
 }
 
 .service-card__short {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3090,7 +3090,7 @@ main:focus {
   align-items: center;
   gap: 8px;
   margin-bottom: clamp(24px, 3.4vw, 42px);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -3216,7 +3216,7 @@ main:focus {
 }
 
 .service-hero__card dt {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -3428,7 +3428,7 @@ main:focus {
 }
 
 .service-aside__card dt {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -3822,7 +3822,7 @@ main:focus {
 }
 
 .journal-card__category {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -3867,7 +3867,7 @@ main:focus {
   gap: 10px;
   margin-top: auto;
   padding-top: 22px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3925,7 +3925,7 @@ main:focus {
   gap: 10px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 11.5px;
   line-height: 1.55;
 }
@@ -4070,7 +4070,7 @@ main:focus {
   gap: 9px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 11.5px;
   line-height: 1.55;
 }
@@ -4190,7 +4190,7 @@ main:focus {
 
 .contact-note {
   margin-top: 22px;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 11px;
   line-height: 1.65;
 }
@@ -4227,7 +4227,7 @@ main:focus {
 }
 
 .enquiry-form__note {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.5;
 }
@@ -4299,7 +4299,7 @@ main:focus {
 }
 
 .field__optional {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0;
@@ -4323,7 +4323,7 @@ main:focus {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .field input:hover,
@@ -4424,7 +4424,7 @@ main:focus {
 
 .enquiry-form__privacy {
   max-width: 42ch;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 10px;
   line-height: 1.55;
 }

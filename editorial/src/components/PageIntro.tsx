@@ -15,7 +15,7 @@ interface PageIntroProps {
 export function PageIntro({ kicker, title, deck, folio = '01', children }: PageIntroProps) {
   return (
     <section className="page-intro surface-dark">
-      <ContourLines className="page-intro__contours" />
+      <ContourLines className="page-intro__contours" prism />
       <span className="page-intro__folio" aria-hidden="true">
         {folio}
       </span>

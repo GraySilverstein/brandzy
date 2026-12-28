@@ -25,7 +25,7 @@ export function ClosingFeature({
 
   return (
     <section ref={sectionRef} className="closing-feature" aria-labelledby="closing-feature-title">
-      <ContourLines className="closing-feature__contours" />
+      <ContourLines className="closing-feature__contours" prism />
       <div className="container closing-feature__inner">
         <div className="closing-feature__top">
           <p className="kicker kicker--on-blue">{kicker}</p>

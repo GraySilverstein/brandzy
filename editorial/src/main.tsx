@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/manrope';
 import './styles/tokens.css';
 import './styles/global.css';
+import './styles/enhancements.css';
 
 import App from './App';
 
