@@ -41,7 +41,7 @@ Key files:
 - Iframe height messaging: `editorial/src/lib/embed.ts`
 - Editorial art and contours: `editorial/src/components/EditorialArt.tsx`, `ContourLines.tsx`
 - Motion primitives: `editorial/src/components/Reveal.tsx`, `RevealGroup.tsx`, `editorial/src/lib/reveal.ts`, `editorial/src/lib/pointerGlow.ts`
-- Verification script: `editorial/scripts/verify-ui.mjs` (127 checks)
+- Verification script: `editorial/scripts/verify-ui.mjs` (130 checks)
 - Taxonomy: `docs/BRANDZY_SERVICE_TAXONOMY.md`, upgrade report `docs/BRANDZY_TAXONOMY_UPGRADE_REPORT.md`, screenshots in `docs/screenshots/taxonomy/`
 - Contact audit: `docs/BRANDZY_CONTACT_AUDIT.md`
 - Design audit: `docs/BRANDZY_DESIGN_AUDIT.md` + screenshots in `docs/audit/`
@@ -55,7 +55,7 @@ Key files:
 | --- | --- |
 | `npm run build` (`tsc --noEmit` + Vite production build, 2026-12-28 taxonomy pass) | Passed |
 | `npm test` (18 Node tests: validation, duplicate, concurrency, rate limit, Brevo configured/failure, config, canonical service order/routes/IDs, central contact config, conflicting-contact scan, taxonomy completeness, entry-by-entry reference inventory comparison with source labels, Brandzy/empty/missing reference honesty, unique type routes) | 18/18 passed |
-| `node scripts/verify-ui.mjs` (local Edge via `playwright-core`, 2026-12-28 exhaustive re-audit pass; build with `VITE_WIX_PARENT_ORIGINS=http://127.0.0.1:4180`) | 127/127 passed |
+| `node scripts/verify-ui.mjs` (local Edge via `playwright-core`, 2026-12-28 exhaustive re-audit pass; build with `VITE_WIX_PARENT_ORIGINS=http://127.0.0.1:4180`) | 130/130 passed |
 | `npm run build:deploy` with production `VITE_SITE_URL` and exact Wix `VITE_WIX_PARENT_ORIGINS` (2026-12-24 deployment, commit `e5696a8`) | Passed |
 | Live production browser suite against `https://brandzy-owdhuw.freebuff.site` (2026-12-24, commit `e5696a8`) | 56/56 passed |
 | Production deployment of the 2026-12-28 taxonomy pass | **Not done** — production still runs `e5696a8` |
@@ -86,7 +86,7 @@ Iframe harness results:
 
 ## 3. Not verified / current limitations
 
-- **The 2026-12-28 taxonomy pass, re-audit, visual/typography overhaul and expanded hierarchy display are not deployed.** Production runs `e5696a8`. The local suite (127/127) and local iframe harness passed on the new build; live production checks were not re-run.
+- **The 2026-12-28 taxonomy pass, re-audit, visual/typography overhaul and expanded hierarchy display are not deployed.** Production runs `e5696a8`. The local suite (130/130) and local iframe harness passed on the new build; live production checks were not re-run.
 - **Not tested inside the live Wix editor.** The production URL was tested in an iframe harness on the exact origin `https://smartyadnan686.wixsite.com`; the Wix site was not modified, and the embed has not been added or published in the live Wix editor. That separate integration requires approval and live verification at all five widths.
 - **Live and published on Freebuff Sites.** Production URL: `https://brandzy-owdhuw.freebuff.site` (site ID `c8d45489-0cd1-4d96-8382-1bd84f276bcf`). No custom domain is configured; see [`BRANDZY_DEPLOYMENT.md`](BRANDZY_DEPLOYMENT.md).
 - **Brevo is not configured.** In production, leads are stored in D1 and `/api/health` reports `email: "not_configured"`. Live Brevo delivery was not tested; mock-transport tests pass. The enquiry form and success state disclose that email delivery is not configured and never claim an email was sent.

@@ -5,7 +5,7 @@
 **Exact commit:** the commit that adds this report. Run `git log -1 --format=%H -- docs/BRANDZY_SERVICE_HIERARCHY_DISPLAY.md`.  
 **Status:** Built and verified locally. **Not deployed to production.** Wix, `main` and PR #1 were not changed.
 
-Related: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md), [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md).
+Related: [`BRANDZY_SERVICE_TAXONOMY.md`](BRANDZY_SERVICE_TAXONOMY.md), [`BRANDZY_REFERENCE_EXTRACTION_AUDIT.md`](BRANDZY_REFERENCE_EXTRACTION_AUDIT.md), [`BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md`](BRANDZY_VISUAL_TYPOGRAPHY_OVERHAUL.md), [`BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md`](BRANDZY_INTERACTION_TYPOGRAPHY_POLISH.md).
 
 ---
 
@@ -88,7 +88,7 @@ At 390 px, all 12 services are loaded fresh and checked: every category expanded
 | --- | --- | --- |
 | Production build | `VITE_WIX_PARENT_ORIGINS="http://127.0.0.1:4180" npm run build` | Passed |
 | Node tests | `npm test` | **18/18 passed** |
-| Browser suite | `node scripts/verify-ui.mjs` | **127/127 passed** |
+| Browser suite | `node scripts/verify-ui.mjs` | **130/130 passed** after the subsequent interaction and typography polish pass |
 
 ## 6. Screenshots
 

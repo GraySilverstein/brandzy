@@ -96,7 +96,7 @@ export default function ServicesPage() {
                   style={staggerItemStyle(index)}
                 >
                   <div className="service-card__top">
-                    <span className="service-card__num">{service.num}</span>
+                    <span className="service-card__num" aria-hidden="true">{service.num}</span>
                     <span className="service-card__swatch" aria-hidden="true" />
                     <StatusPill status={service.status} label={service.statusLabel} />
                   </div>

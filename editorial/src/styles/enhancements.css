@@ -3913,3 +3913,1675 @@ main p,
     padding: 2px 14px 16px;
   }
 }
+/* ═══════════════════════════════════════════════════════════════════════════
+   INTERACTION & TYPOGRAPHY POLISH (28 December 2026)
+   One cohesive interaction system and a readable secondary type scale.
+   Layout, hierarchy, content, palette and functionality stay unchanged.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Subtext weight: body 400–500, descriptions 500, labels 500–600 ──── */
+:where(main, header, footer) :where(p, li, dd, dt, small) {
+  font-weight: 500;
+}
+
+main :where(a, span):not([class]),
+header :where(a, span):not([class]),
+footer :where(a, span):not([class]) {
+  font-weight: 500;
+}
+
+.issue-bar__muted {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.contact-grid--closing .contact-grid__heading {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.closing-feature__points,
+.closing-feature__copy p,
+.closing-feature__copy .closing-feature__points {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.masthead__strap {
+  color: var(--text-supporting);
+  font-weight: 500;
+}
+
+/* Dark surfaces: secondary copy is lighter than muted metadata. */
+.cover__deck,
+.page-intro__deck,
+.service-hero__deck,
+.service-section__lead,
+.feature-story__summary,
+.index-row__summary,
+.index-legend,
+.journal-lead__body > p:not(.kicker),
+.journal-list__item p:not(.kicker),
+.journal-card > p:not(.kicker),
+.journal-next-card p:not(.kicker),
+.journal-index__head > p:not(.kicker),
+.work-empty__copy > p:not(.kicker):not(.work-empty__note),
+.contact-main__intro > p:not(.kicker):not(.contact-note),
+.contact-direct__head > p:not(.kicker),
+.enquiry-section__intro > p:not(.kicker),
+.about-story__body > p:not(.kicker),
+.about-story__aside > p:not(.kicker),
+.article-body__aside p,
+.editors-note__first,
+.editors-note__content > p,
+.prose p,
+.prose li {
+  font-weight: 500;
+}
+
+.cover__deck,
+.page-intro__deck,
+.service-hero__deck,
+.feature-story__summary,
+.index-row__summary,
+.index-legend,
+.journal-lead__body > p:not(.kicker),
+.journal-list__item p,
+.journal-list__item p:not(.kicker),
+.journal-card > p,
+.journal-next-card p:not(.kicker),
+.journal-index__head > p,
+.work-empty__copy > p:not(.kicker),
+.contact-main__intro > p:not(.kicker):not(.contact-note),
+.contact-direct__head > p:not(.kicker),
+.enquiry-section__intro > p:not(.kicker),
+.about-story__body > p:not(.kicker),
+.about-story__aside > p:not(.kicker),
+.article-body__aside p,
+.service-section__lead,
+.service-process p,
+.service-limits li {
+  color: var(--text-secondary);
+}
+
+.service-limits li {
+  color: var(--text);
+}
+
+/* Dark surfaces: classless supporting copy and links (footer, lists, notes). */
+:where(.section--dark, .section--raised, .surface-dark, .page-intro, .service-hero, .site-footer, .site-header, .cover, .closing-feature, .mobile-drawer) :where(p, li, dd, dt, small, figcaption):not([class]) {
+  color: var(--text-supporting);
+}
+
+:where(.section--dark, .section--raised, .surface-dark, .page-intro, .service-hero, .site-footer, .site-header, .cover, .closing-feature, .mobile-drawer) :where(a:not([class])) {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.editorial-list li,
+.next-steps li,
+.contact-points li,
+.editors-note__content > p,
+.prose p,
+.prose li {
+  color: inherit;
+}
+
+.section--raised .editorial-list li,
+.section--raised .next-steps li,
+.section--raised .contact-points li,
+.section--dark .editorial-list li,
+.section--dark .next-steps li,
+.section--dark .contact-points li {
+  color: var(--text-supporting);
+}
+
+.editors-note.section--paper .editors-note__first,
+.editors-note.section--paper .editors-note__content > p {
+  color: var(--bg);
+}
+
+.prose p,
+.prose li,
+.article-body__aside p,
+.editors-note__content > p {
+  font-weight: 500;
+}
+
+/* Light paper surfaces: strong ink and readable secondary descriptions. */
+.section--paper .service-card__summary,
+.section--paper .service-card__category-summary,
+.section--paper .cta-card__summary,
+.section--paper .taxonomy-group__summary,
+.section--paper .taxonomy-type__description,
+.section--paper .taxonomy-offerings span,
+.section--paper .service-taxonomy__deck,
+.section--paper .service-type-offerings__lead,
+.section--paper .catalogue-note > p:not(.kicker),
+.section--paper .about-story__body p,
+.section--paper .service-card__short {
+  font-weight: 500;
+}
+
+.section--paper .service-card__short {
+  color: var(--bg-elevated-2);
+}
+
+.section--paper .service-card__summary,
+.section--paper .taxonomy-type__description,
+.section--paper .taxonomy-group__summary,
+.section--paper .taxonomy-offerings span,
+.section--paper .service-taxonomy__deck,
+.section--paper .service-type-offerings__lead {
+  color: var(--bg-elevated-2);
+}
+
+/* Footer and header supporting copy. */
+.site-footer .footer__blurb,
+.site-footer .footer__colophon,
+.site-footer .footer__meta dd,
+.site-footer .footer__bottom p,
+.site-footer .footer__issue {
+  color: var(--text-supporting);
+  font-weight: 500;
+}
+
+.site-footer .footer__meta a,
+.site-footer .footer__column a,
+.site-footer .footer__legal a {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.site-footer .footer__meta dt {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Availability, helper copy and small labels. */
+.taxonomy-availability p,
+.service-taxonomy-section .taxonomy-availability p {
+  color: var(--text-supporting);
+  font-weight: 500;
+}
+
+.taxonomy-availability__count {
+  color: var(--text-supporting);
+  font-weight: 600;
+}
+
+.enquiry-form__note,
+.enquiry-form__privacy,
+.enquiry-delivery,
+.field__hint,
+.field__optional,
+.services-dropdown__hint,
+.contact-note {
+  font-weight: 500;
+}
+
+.enquiry-form__note,
+.enquiry-form__privacy,
+.enquiry-delivery,
+.contact-note {
+  color: var(--text-supporting);
+}
+
+.field label,
+.field__label,
+.checkbox {
+  font-weight: 600;
+}
+
+.cover__caption,
+.cover-plate__caption,
+.cover__dateline,
+.cover__folio,
+.page-intro__edition,
+.page-intro__facts span,
+.journal-meta,
+.journal-card__footer > span,
+.journal-list__index,
+.index-row__types,
+.feature-story__label,
+.work-empty__note,
+.service-hero__card dt,
+.taxonomy-type__source,
+.taxonomy-ledger__meta,
+.taxonomy-mappings__meta {
+  font-weight: 500;
+}
+
+.taxonomy-type__offering-tags li,
+.taxonomy-type__trigger,
+.taxonomy-type__link,
+.services-mega__count,
+.services-dropdown__status {
+  font-weight: 600;
+}
+
+/* Fix low contrast on blue surfaces and gradient buttons. */
+.btn--blue,
+.btn--ink {
+  background: var(--blue);
+}
+
+.btn--blue:hover,
+.btn--ink:hover,
+.btn--blue:focus-visible,
+.btn--ink:focus-visible {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+}
+
+@media (max-width: 640px) {
+  .issue-bar__muted {
+    color: var(--text);
+  }
+}
+
+/* ── 2. Reusable interaction tokens and focus language ───────────────────── */
+:where(.index-row, .service-card, .journal-card, .feature-story, .related-card, .journal-next-card, .not-found__card, .taxonomy-type, .service-related-strip__grid > a, .taxonomy-group__trigger, .services-mega__link, .services-mega__toggle, .services-dropdown .services-mega__type-links a, .mobile-drawer__link, .mobile-drawer__service, .mobile-drawer__service-toggle, .mobile-drawer__type-links a, .contact-grid__link, .footer__column a, .footer__meta a, .footer__legal a, .filter-button, .service-card__toggle, .taxonomy-type__trigger, .taxonomy-type__link, .taxonomy-mappings li a, .type-context__links a, .text-link, .btn) {
+  transition-timing-function: var(--interaction-ease);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.section--paper :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--blue);
+}
+
+.skip-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── 3. Cards: lift, depth, accent ring and image reveal ────────────────── */
+.index-row {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    padding 0ms 0ms;
+}
+
+.index-row:hover,
+.index-row:focus-visible {
+  padding-inline: 16px 4px;
+  background: var(--bg-elevated);
+  transform: translate(0, -2px);
+  box-shadow: var(--interaction-shadow-dark);
+  border-bottom-color: rgba(0, 155, 249, 0.55);
+  z-index: 2;
+}
+
+.index-row:hover .index-row__title,
+.index-row:focus-visible .index-row__title {
+  color: var(--text);
+}
+
+.index-row:hover .index-row__arrow,
+.index-row:focus-visible .index-row__arrow {
+  opacity: 1;
+  transform: translate(4px, -4px);
+  filter: drop-shadow(0 0 8px rgba(0, 155, 249, 0.8));
+}
+
+.index-row:active {
+  transform: translate(0, 0) scale(0.994);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition-duration: 80ms;
+}
+
+@media (max-width: 640px) {
+  .index-row:hover,
+  .index-row:focus-visible {
+    padding-inline: 16px 2px;
+  }
+}
+
+.section--paper .service-card {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease);
+  z-index: 1;
+}
+
+.section--paper .service-card:hover,
+.section--paper .service-card:focus-within {
+  transform: translateY(-4px);
+  background: var(--accent-soft);
+  box-shadow: var(--interaction-shadow-paper);
+  border-color: rgba(0, 98, 245, 0.55);
+  z-index: 3;
+}
+
+.section--paper .service-card:hover .service-card__num,
+.section--paper .service-card:focus-within .service-card__num {
+  color: var(--accent, var(--blue));
+  -webkit-text-stroke-color: transparent;
+}
+
+.section--paper .service-card:hover .editorial-art img,
+.section--paper .service-card:focus-within .editorial-art img,
+.journal-card:hover .editorial-art img,
+.journal-card:focus-within .editorial-art img,
+.feature-story:hover .editorial-art img,
+.feature-story:focus-within .editorial-art img,
+.related-card:hover .editorial-art img,
+.related-card:focus-within .editorial-art img,
+.journal-next-card:hover .editorial-art img,
+.journal-next-card:focus-within .editorial-art img,
+.related-card:hover .service-card__visual img,
+.behind__visual:hover .editorial-art img,
+.work-empty__visual:hover .editorial-art img,
+.cover-plate:hover .editorial-art img,
+.service-hero__card:hover .editorial-art img,
+.contact-figure:hover .editorial-art img,
+.journal-lead__visual:hover .editorial-art img {
+  transform: scale(1.055);
+  filter: saturate(1.08) brightness(1.05);
+}
+
+.section--paper .service-card:hover .service-card__visual,
+.section--paper .service-card:focus-within .service-card__visual {
+  box-shadow: 0 0 0 1px rgba(0, 98, 245, 0.35);
+}
+
+.journal-card,
+.feature-story,
+.related-card,
+.journal-next-card,
+.not-found__card {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease);
+}
+
+.journal-card:hover,
+.journal-card:focus-within,
+.feature-story:hover,
+.feature-story:focus-within {
+  transform: translateY(-5px);
+  box-shadow:
+    0 24px 48px -28px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 155, 249, 0.45),
+    0 0 34px -16px rgba(0, 98, 245, 0.6);
+  z-index: 2;
+}
+
+.journal-card:hover .journal-card__visual,
+.journal-card:focus-within .journal-card__visual,
+.feature-story:hover .feature-story__visual,
+.feature-story:focus-within .feature-story__visual {
+  box-shadow: 0 0 0 2px rgba(0, 155, 249, 0.55), 0 16px 34px -24px rgba(0, 98, 245, 0.7);
+}
+
+.journal-card:hover h3 a,
+.journal-card:focus-within h3 a,
+.feature-story:hover h3 a,
+.feature-story:focus-within h3 a,
+.journal-next-card:hover > span,
+.journal-next-card:focus-visible > span {
+  color: var(--cyan);
+}
+
+.journal-card:hover h3 a,
+.journal-card:focus-within h3 a,
+.feature-story:hover h3 a,
+.feature-story:focus-within h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--cyan);
+}
+
+.journal-card:hover .text-link svg,
+.journal-card:focus-within .text-link svg,
+.feature-story:hover .text-link svg,
+.feature-story:focus-within .text-link svg,
+.related-card:hover .related-card__link svg,
+.related-card:focus-within .related-card__link svg,
+.journal-next-card:hover > span svg,
+.journal-next-card:focus-visible > span svg {
+  transform: translate(3px, -3px);
+}
+
+.journal-card:active,
+.feature-story:active {
+  transform: translateY(-2px) scale(0.996);
+  transition-duration: 80ms;
+}
+
+.related-card:hover,
+.related-card:focus-within {
+  transform: translateY(-4px);
+  background: var(--bg-elevated);
+  box-shadow:
+    0 20px 42px -26px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 155, 249, 0.5),
+    0 0 30px -14px rgba(0, 98, 245, 0.55);
+}
+
+.related-card:hover .related-card__link,
+.related-card:focus-within .related-card__link {
+  color: var(--cyan);
+}
+
+.journal-next-card:hover,
+.journal-next-card:focus-visible {
+  transform: translateY(-4px);
+  border-top-color: var(--cyan);
+  box-shadow: 0 18px 36px -26px rgba(0, 98, 245, 0.7);
+}
+
+.not-found__card:hover,
+.not-found__card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--interaction-shadow-dark);
+}
+
+.service-card:active,
+.journal-card a:active,
+.feature-story a:active,
+.related-card a:active,
+.journal-next-card:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.service-related-strip__grid > a {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease);
+}
+
+.service-related-strip__grid > a:hover,
+.service-related-strip__grid > a:focus-visible {
+  transform: translateY(-4px);
+  background: var(--bg-elevated);
+  border-top-color: var(--accent, var(--cyan));
+  box-shadow:
+    0 20px 44px -28px var(--accent-glow, rgba(0, 98, 245, 0.8)),
+    0 0 0 1px rgba(0, 155, 249, 0.35);
+}
+
+.service-related-strip__grid > a:active {
+  transform: translateY(-1px) scale(0.994);
+}
+
+/* Editorial artwork, covers and non-clickable image cards. */
+.behind__visual,
+.work-empty__visual,
+.cover-plate__frame,
+.service-hero__art,
+.contact-figure,
+.journal-lead__visual {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease);
+}
+
+.behind__visual:hover,
+.work-empty__visual:hover,
+.cover-plate:hover .cover-plate__frame,
+.service-hero__card:hover .service-hero__art,
+.contact-figure:hover,
+.journal-lead__visual:hover {
+  box-shadow:
+    0 22px 46px -28px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(0, 155, 249, 0.5),
+    0 0 34px -14px rgba(0, 98, 245, 0.55);
+}
+
+.work-empty__visual:hover,
+.behind__visual:hover {
+  transform: translateY(-3px);
+}
+
+.cover-plate:hover .cover-plate__frame {
+  transform: translateY(-3px);
+}
+
+.service-card__visual img,
+.journal-card__visual img,
+.feature-story__visual img,
+.related-card .editorial-art img,
+.behind__visual img,
+.work-empty__visual img,
+.cover-plate__frame img,
+.service-hero__art img,
+.contact-figure img,
+.journal-lead__visual img {
+  transition:
+    transform 520ms var(--ease),
+    filter 320ms var(--interaction-ease);
+}
+
+/* ── 4. Buttons, CTAs and text links ─────────────────────────────────────── */
+.btn {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 70ms;
+}
+
+.btn--blue,
+.btn--ink {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 10px 28px -18px rgba(0, 98, 245, 0.95);
+}
+
+.btn--blue:hover,
+.btn--ink:hover,
+.btn--blue:focus-visible,
+.btn--ink:focus-visible {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+  box-shadow:
+    0 0 0 1px rgba(0, 155, 249, 0.5),
+    0 18px 38px -18px rgba(0, 155, 249, 0.95),
+    0 0 32px -12px rgba(0, 155, 249, 0.65);
+}
+
+.btn--blue:active,
+.btn--ink:active {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+  box-shadow: inset 0 3px 8px rgba(5, 5, 5, 0.35), 0 4px 12px -8px rgba(0, 155, 249, 0.8);
+}
+
+.btn--ghost-light:hover,
+.btn--ghost-light:focus-visible {
+  background: rgba(0, 98, 245, 0.18);
+  border-color: var(--cyan);
+  color: var(--text);
+  box-shadow: 0 0 28px -10px rgba(0, 155, 249, 0.7);
+}
+
+.btn--ghost-light:active {
+  background: rgba(0, 155, 249, 0.28);
+  box-shadow: inset 0 2px 8px rgba(5, 5, 5, 0.0);
+}
+
+.btn--paper:hover,
+.btn--paper:focus-visible {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 0 28px -10px rgba(0, 155, 249, 0.75);
+}
+
+.btn--paper:active {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: inset 0 2px 8px rgba(5, 5, 5, 0.3);
+}
+
+.btn--paper-on-blue:hover,
+.btn--paper-on-blue:focus-visible {
+  background: var(--bg);
+  border-color: var(--bg);
+  color: var(--text);
+}
+
+.btn--paper-on-blue:active {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+}
+
+.btn svg {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.btn:hover svg,
+.btn:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.text-link {
+  transition:
+    color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.text-link svg {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
+.text-link:hover svg,
+.text-link:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+.text-link:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.section--paper .text-link:hover,
+.section--paper .text-link:focus-visible {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+.section--paper .text-link:active {
+  color: var(--bg);
+}
+
+.related-card__link {
+  transition: color var(--interaction-fast) var(--interaction-ease);
+}
+
+.related-card__link svg,
+.journal-next-card > span svg,
+.journal-card .text-link svg,
+.feature-story .text-link svg {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+/* ── 5. Navigation, mega-menu and mobile drawer ─────────────────────────── */
+.nav-link {
+  color: var(--text-supporting);
+  transition:
+    color var(--interaction-fast) var(--interaction-ease),
+    transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.nav-link::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--blue) 65%, var(--green));
+  box-shadow: 0 0 12px rgba(0, 155, 249, 0.65);
+  transition: transform var(--interaction-base) var(--interaction-ease);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+  color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.nav-services__chevron {
+  transition: transform var(--interaction-base) var(--interaction-ease);
+}
+
+.nav-services__trigger:hover .nav-services__chevron,
+.nav-services__trigger:focus-visible .nav-services__chevron {
+  transform: rotate(45deg) scale(1.1);
+}
+
+.nav-bar__mark,
+.masthead__logo {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    filter var(--interaction-base) var(--interaction-ease);
+}
+
+.masthead__logo:hover,
+.masthead__logo:focus-visible,
+.nav-bar__mark:hover {
+  transform: translateY(-1px) scale(1.025);
+  filter: drop-shadow(0 0 16px rgba(0, 155, 249, 0.45));
+}
+
+.nav-cta {
+  box-shadow: 0 8px 22px -14px rgba(0, 98, 245, 0.95);
+}
+
+.menu-toggle {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--cyan);
+  background: rgba(0, 155, 249, 0.14);
+  color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px -10px rgba(0, 155, 249, 0.7);
+}
+
+.menu-toggle:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.services-dropdown .services-mega__link {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    padding 0ms 0ms;
+}
+
+.services-dropdown .services-mega__link:hover,
+.services-dropdown .services-mega__link:focus-visible {
+  padding-left: 6px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  transform: translateX(3px);
+  box-shadow: inset 3px 0 0 var(--accent, var(--cyan)), 0 10px 24px -20px rgba(0, 155, 249, 0.75);
+}
+
+.services-dropdown .services-mega__link:active {
+  transform: translateX(2px) scale(0.995);
+  transition-duration: 70ms;
+}
+
+.services-dropdown .services-mega__link:hover .services-dropdown__status,
+.services-dropdown .services-mega__link:focus-visible .services-dropdown__status {
+  color: var(--text-secondary);
+}
+
+.services-mega__toggle {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.services-mega__toggle:hover,
+.services-mega__toggle:focus-visible,
+.services-mega__toggle[aria-expanded='true'] {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--bg);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 0 0 3px rgba(0, 155, 249, 0.22), 0 10px 22px -14px rgba(0, 155, 249, 0.8);
+}
+
+.services-mega__toggle:active {
+  transform: translateY(0) scale(0.93);
+  transition-duration: 70ms;
+}
+
+.services-mega__chevron {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.services-mega__toggle:hover .services-mega__chevron,
+.services-mega__toggle:focus-visible .services-mega__chevron {
+  transform: rotate(90deg);
+}
+
+.services-dropdown .services-mega__type-links a {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.services-dropdown .services-mega__type-links a:hover,
+.services-dropdown .services-mega__type-links a:focus-visible {
+  padding-left: 10px;
+  border-color: var(--accent, var(--cyan));
+  background: var(--bg-elevated-2);
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -12px rgba(0, 155, 249, 0.75);
+}
+
+.services-dropdown .services-mega__type-links a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.services-dropdown .services-mega__all {
+  transition:
+    color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.services-dropdown .services-mega__all svg,
+.services-dropdown__footer a svg {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.services-dropdown .services-mega__all:hover,
+.services-dropdown .services-mega__all:focus-visible {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.services-dropdown .services-mega__all:hover svg,
+.services-dropdown .services-mega__all:focus-visible svg,
+.services-dropdown__footer a:hover svg,
+.services-dropdown__footer a:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.services-dropdown .services-mega__all:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.services-dropdown__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition:
+    color var(--interaction-fast) var(--interaction-ease),
+    transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.services-dropdown__footer a:hover,
+.services-dropdown__footer a:focus-visible {
+  color: var(--cyan);
+}
+
+.services-dropdown__footer a:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Mobile drawer entries. */
+.mobile-drawer__close,
+.mobile-drawer__link,
+.mobile-drawer__service,
+.mobile-drawer__service-toggle,
+.mobile-drawer__type-links a,
+.mobile-drawer__type-all {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.mobile-drawer__close:hover,
+.mobile-drawer__close:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.mobile-drawer__close:active {
+  transform: scale(0.94);
+}
+
+.mobile-drawer__link:hover,
+.mobile-drawer__link:focus-visible {
+  color: var(--cyan);
+  transform: translateX(5px);
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+.mobile-drawer__link:active {
+  transform: translateX(2px) scale(0.995);
+}
+
+.mobile-drawer__service:hover,
+.mobile-drawer__service:focus-visible {
+  background: var(--bg-elevated);
+  transform: translateX(4px);
+  box-shadow: inset 3px 0 0 var(--accent, var(--cyan));
+}
+
+.mobile-drawer__service:active {
+  transform: translateX(2px) scale(0.995);
+}
+
+.mobile-drawer__service-toggle:hover,
+.mobile-drawer__service-toggle:focus-visible,
+.mobile-drawer__service-toggle[aria-expanded='true'] {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--bg);
+  transform: scale(1.04);
+}
+
+.mobile-drawer__service-toggle:active {
+  transform: scale(0.93);
+}
+
+.mobile-drawer__type-links a:hover,
+.mobile-drawer__type-links a:focus-visible {
+  border-color: var(--accent, var(--cyan));
+  background: var(--bg-elevated-2);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.mobile-drawer__type-links a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.mobile-drawer__type-all:hover,
+.mobile-drawer__type-all:focus-visible {
+  color: var(--cyan);
+  transform: translateX(3px);
+}
+
+/* ── 6. Service hierarchy: category headers, type entries, controls ─────── */
+.taxonomy-group__trigger {
+  transition:
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    transform var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease);
+}
+
+.taxonomy-group__trigger:hover,
+.taxonomy-group__trigger:focus-visible {
+  background: rgba(0, 98, 245, 0.075);
+  box-shadow: inset 0 0 0 1px rgba(0, 98, 245, 0.35), inset 5px 0 0 var(--accent, var(--blue));
+  transform: translateX(3px);
+}
+
+.taxonomy-group__trigger:active {
+  background: rgba(0, 98, 245, 0.12);
+  transform: translateX(2px) scale(0.996);
+  transition-duration: 80ms;
+}
+
+.taxonomy-group__mark {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.taxonomy-group__trigger:hover .taxonomy-group__mark,
+.taxonomy-group__trigger:focus-visible .taxonomy-group__mark {
+  border-color: var(--accent, var(--blue));
+  background: var(--accent, var(--blue));
+  color: var(--text);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(0, 98, 245, 0.16), 0 0 20px -6px rgba(0, 98, 245, 0.7);
+}
+
+.taxonomy-group__trigger:active .taxonomy-group__mark {
+  transform: scale(0.94);
+}
+
+.taxonomy-group__trigger:hover .taxonomy-group__title,
+.taxonomy-group__trigger:focus-visible .taxonomy-group__title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent, var(--blue));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.taxonomy-type {
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease);
+}
+
+.taxonomy-type:hover,
+.taxonomy-type:focus-within {
+  background: rgba(0, 98, 245, 0.07);
+  box-shadow: inset 4px 0 0 var(--accent, var(--blue)), 0 12px 26px -22px rgba(5, 5, 5, 0.55);
+  transform: translateX(4px);
+  border-bottom-color: rgba(0, 98, 245, 0.4);
+}
+
+.taxonomy-type__trigger {
+  transition:
+    color var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-type__trigger:hover .taxonomy-type__name,
+.taxonomy-type__trigger:focus-visible .taxonomy-type__name {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--blue);
+}
+
+.taxonomy-type__trigger:hover .taxonomy-type__mark,
+.taxonomy-type__trigger:focus-visible .taxonomy-type__mark {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--text);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px rgba(0, 98, 245, 0.14), 0 0 18px -6px rgba(0, 98, 245, 0.65);
+}
+
+.taxonomy-type__trigger:active .taxonomy-type__mark {
+  transform: scale(0.93);
+}
+
+.taxonomy-type__trigger:active {
+  transform: scale(0.995);
+}
+
+.taxonomy-type__mark {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-type__link {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-type__link:hover,
+.taxonomy-type__link:focus-visible {
+  background: var(--bg);
+  border-color: var(--blue);
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(0, 98, 245, 0.35), 0 10px 20px -12px rgba(0, 98, 245, 0.65);
+}
+
+.taxonomy-type__link:hover svg,
+.taxonomy-type__link:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.taxonomy-type__link:active {
+  transform: translateY(0) scale(0.96);
+  background: var(--blue);
+  color: var(--text);
+}
+
+.taxonomy-type__link svg {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-type__offering-tags li {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-type__offering-tags li:hover {
+  border-color: var(--blue);
+  background: rgba(0, 98, 245, 0.1);
+  color: var(--bg);
+  transform: translateY(-1px);
+}
+
+.taxonomy-offerings li {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-offerings li:hover {
+  background: rgba(0, 98, 245, 0.09);
+  border-left-color: var(--blue);
+  transform: translateX(3px);
+  box-shadow: 0 8px 18px -16px rgba(5, 5, 5, 0.55);
+}
+
+.offering-list li {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.offering-list li:hover {
+  background: rgba(0, 98, 245, 0.09);
+  border-left-color: var(--blue);
+  transform: translateX(3px);
+  box-shadow: 0 8px 18px -16px rgba(5, 5, 5, 0.55);
+}
+
+.taxonomy-mappings li a {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.taxonomy-mappings li a:hover,
+.taxonomy-mappings li a:focus-visible {
+  border-color: var(--blue);
+  background: var(--bg);
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -14px rgba(0, 98, 245, 0.6);
+}
+
+.taxonomy-mappings li a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.taxonomy-type__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.taxonomy-type__more a:hover,
+.taxonomy-type__more a:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.type-context__links a {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.type-context__links a:hover,
+.type-context__links a:focus-visible {
+  border-color: var(--blue);
+  background: rgba(0, 98, 245, 0.07);
+  color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -12px rgba(0, 98, 245, 0.55);
+}
+
+.type-context__links a:hover svg,
+.type-context__links a:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.type-context__links a svg {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.type-context__links a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Catalogue filters and service card detail controls. */
+.filter-button {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.section--paper .filter-button:hover,
+.section--paper .filter-button:focus-visible {
+  border-color: var(--blue);
+  background: rgba(0, 98, 245, 0.08);
+  color: var(--bg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -12px rgba(5, 5, 5, 0.45);
+}
+
+.section--paper .filter-button:active {
+  transform: translateY(0) scale(0.96);
+  background: rgba(0, 98, 245, 0.16);
+}
+
+.section--paper .filter-button.is-active,
+.section--paper .filter-button.is-active:hover,
+.section--paper .filter-button.is-active:focus-visible {
+  border-color: var(--bg);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--blue), 0 8px 18px -12px rgba(5, 5, 5, 0.5);
+}
+
+.section--paper .filter-button.is-active span {
+  color: var(--text);
+}
+
+.service-card__toggle {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.service-card__toggle:hover,
+.service-card__toggle:focus-visible,
+.service-card__toggle[aria-expanded='true'] {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--bg);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(0, 155, 249, 0.2), 0 10px 20px -14px rgba(0, 155, 249, 0.75);
+}
+
+.service-card__toggle:active {
+  transform: translateY(0) scale(0.95);
+  transition-duration: 70ms;
+}
+
+.service-card__toggle-mark {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.service-card__toggle:hover .service-card__toggle-mark,
+.service-card__toggle:focus-visible .service-card__toggle-mark {
+  transform: rotate(90deg);
+}
+
+.section--paper .service-card__type-links a {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    box-shadow var(--interaction-fast) var(--interaction-ease);
+}
+
+.section--paper .service-card__type-links a:hover,
+.section--paper .service-card__type-links a:focus-visible {
+  background: var(--bg);
+  border-color: var(--blue);
+  color: var(--text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -12px rgba(0, 98, 245, 0.6);
+}
+
+.section--paper .service-card__type-links a:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ── 7. Contact links, footer, forms and utility controls ────────────────── */
+.contact-grid__link {
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-base) var(--interaction-ease),
+    border-color var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.contact-grid__link:hover,
+.contact-grid__link:focus-visible {
+  color: var(--cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -16px rgba(0, 155, 249, 0.65);
+}
+
+.contact-grid__link:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.contact-grid__link svg,
+.contact-grid__arrow {
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.contact-grid__link:hover svg,
+.contact-grid__link:focus-visible svg,
+.contact-grid__link:hover .contact-grid__arrow,
+.contact-grid__link:focus-visible .contact-grid__arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-grid--closing .contact-grid__link:hover,
+.contact-grid--closing .contact-grid__link:focus-visible {
+  box-shadow: 0 10px 24px -14px rgba(5, 5, 5, 0.6);
+}
+
+.footer__column a,
+.footer__meta a,
+.footer__legal a {
+  position: relative;
+  display: inline-block;
+  transition:
+    transform var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease),
+    border-color var(--interaction-fast) var(--interaction-ease),
+    opacity var(--interaction-fast) var(--interaction-ease);
+}
+
+.footer__column a {
+  text-decoration: none;
+}
+
+.footer__column a::after,
+.footer__legal a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--interaction-fast) var(--interaction-ease);
+}
+
+.footer__column a:hover,
+.footer__column a:focus-visible,
+.footer__legal a:hover,
+.footer__legal a:focus-visible {
+  color: var(--cyan);
+  transform: translateX(3px);
+  text-decoration: none;
+}
+
+.footer__column a:hover::after,
+.footer__column a:focus-visible::after,
+.footer__legal a:hover::after,
+.footer__legal a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.footer__column a:active,
+.footer__legal a:active,
+.footer__meta a:active {
+  transform: translateX(2px) scale(0.98);
+  transition-duration: 70ms;
+}
+
+.footer__meta a:hover,
+.footer__meta a:focus-visible {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.footer__logo-link {
+  display: inline-block;
+  transition:
+    transform var(--interaction-base) var(--interaction-ease),
+    filter var(--interaction-base) var(--interaction-ease);
+}
+
+.footer__logo-link:hover,
+.footer__logo-link:focus-visible {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 18px rgba(0, 155, 249, 0.4));
+}
+
+.footer__logo-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Form fields: hover and focus states that stay readable. */
+.field input,
+.field select,
+.field textarea,
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  transition:
+    border-color var(--interaction-base) var(--interaction-ease),
+    background-color var(--interaction-base) var(--interaction-ease),
+    box-shadow var(--interaction-base) var(--interaction-ease);
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover,
+.enquiry-form input:hover,
+.enquiry-form select:hover,
+.enquiry-form textarea:hover {
+  border-color: var(--line-hover);
+  background: var(--bg-elevated);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible,
+.enquiry-form input:focus-visible,
+.enquiry-form select:focus-visible,
+.enquiry-form textarea:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0, 155, 249, 0.22);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.checkbox,
+.field--check label {
+  transition:
+    border-color var(--interaction-fast) var(--interaction-ease),
+    background-color var(--interaction-fast) var(--interaction-ease),
+    color var(--interaction-fast) var(--interaction-ease);
+}
+
+.checkbox:hover,
+.field--check label:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.filter-button,
+.checkbox input,
+[type='checkbox'],
+[type='radio'] {
+  accent-color: var(--blue);
+}
+
+/* Reduced motion: keep feedback, remove travel and scale. */
+@media (prefers-reduced-motion: reduce) {
+  .index-row:hover,
+  .index-row:focus-visible,
+  .index-row:active,
+  .section--paper .service-card:hover,
+  .section--paper .service-card:focus-within,
+  .journal-card:hover,
+  .journal-card:focus-within,
+  .journal-card:active,
+  .feature-story:hover,
+  .feature-story:focus-within,
+  .feature-story:active,
+  .related-card:hover,
+  .related-card:focus-within,
+  .journal-next-card:hover,
+  .journal-next-card:focus-visible,
+  .not-found__card:hover,
+  .not-found__card:focus-within,
+  .service-related-strip__grid > a:hover,
+  .service-related-strip__grid > a:focus-visible,
+  .service-related-strip__grid > a:active,
+  .behind__visual:hover,
+  .work-empty__visual:hover,
+  .cover-plate:hover .cover-plate__frame,
+  .btn:hover,
+  .btn:focus-visible,
+  .btn:active,
+  .text-link:active,
+  .nav-link:active,
+  .nav-services__trigger:hover .nav-services__chevron,
+  .nav-services__trigger:focus-visible .nav-services__chevron,
+  .masthead__logo:hover,
+  .masthead__logo:focus-visible,
+  .menu-toggle:hover,
+  .menu-toggle:focus-visible,
+  .menu-toggle:active,
+  .services-dropdown .services-mega__link:hover,
+  .services-dropdown .services-mega__link:focus-visible,
+  .services-dropdown .services-mega__link:active,
+  .services-mega__toggle:hover,
+  .services-mega__toggle:focus-visible,
+  .services-mega__toggle[aria-expanded='true'],
+  .services-mega__toggle:active,
+  .services-mega__toggle:hover .services-mega__chevron,
+  .services-mega__toggle:focus-visible .services-mega__chevron,
+  .services-dropdown .services-mega__type-links a:hover,
+  .services-dropdown .services-mega__type-links a:focus-visible,
+  .services-dropdown .services-mega__type-links a:active,
+  .services-dropdown .services-mega__all:active,
+  .services-dropdown__footer a:active,
+  .mobile-drawer__close:hover,
+  .mobile-drawer__close:focus-visible,
+  .mobile-drawer__close:active,
+  .mobile-drawer__link:hover,
+  .mobile-drawer__link:focus-visible,
+  .mobile-drawer__link:active,
+  .mobile-drawer__service:hover,
+  .mobile-drawer__service:focus-visible,
+  .mobile-drawer__service:active,
+  .mobile-drawer__service-toggle:hover,
+  .mobile-drawer__service-toggle:focus-visible,
+  .mobile-drawer__service-toggle:active,
+  .mobile-drawer__type-links a:hover,
+  .mobile-drawer__type-links a:focus-visible,
+  .mobile-drawer__type-links a:active,
+  .mobile-drawer__type-all:hover,
+  .mobile-drawer__type-all:focus-visible,
+  .taxonomy-group__trigger:hover,
+  .taxonomy-group__trigger:focus-visible,
+  .taxonomy-group__trigger:active,
+  .taxonomy-group__trigger:hover .taxonomy-group__mark,
+  .taxonomy-group__trigger:focus-visible .taxonomy-group__mark,
+  .taxonomy-type:hover,
+  .taxonomy-type:focus-within,
+  .taxonomy-type__trigger:active,
+  .taxonomy-type__trigger:hover .taxonomy-type__mark,
+  .taxonomy-type__trigger:focus-visible .taxonomy-type__mark,
+  .taxonomy-type__link:hover,
+  .taxonomy-type__link:focus-visible,
+  .taxonomy-type__link:active,
+  .taxonomy-type__offering-tags li:hover,
+  .taxonomy-offerings li:hover,
+  .taxonomy-mappings li a:hover,
+  .taxonomy-mappings li a:focus-visible,
+  .taxonomy-mappings li a:active,
+  .type-context__links a:hover,
+  .type-context__links a:focus-visible,
+  .type-context__links a:active,
+  .section--paper .filter-button:hover,
+  .section--paper .filter-button:focus-visible,
+  .section--paper .filter-button:active,
+  .service-card__toggle:hover,
+  .service-card__toggle:focus-visible,
+  .service-card__toggle:active,
+  .service-card__toggle:hover .service-card__toggle-mark,
+  .service-card__toggle:focus-visible .service-card__toggle-mark,
+  .section--paper .service-card__type-links a:hover,
+  .section--paper .service-card__type-links a:focus-visible,
+  .section--paper .service-card__type-links a:active,
+  .contact-grid__link:hover,
+  .contact-grid__link:focus-visible,
+  .contact-grid__link:active,
+  .footer__column a:hover,
+  .footer__column a:focus-visible,
+  .footer__column a:active,
+  .footer__legal a:hover,
+  .footer__legal a:focus-visible,
+  .footer__legal a:active,
+  .footer__meta a:active,
+  .footer__logo-link:hover,
+  .footer__logo-link:focus-visible,
+  .footer__logo-link:active {
+    transform: none !important;
+  }
+
+  .section--paper .service-card:hover .editorial-art img,
+  .section--paper .service-card:focus-within .editorial-art img,
+  .journal-card:hover .editorial-art img,
+  .journal-card:focus-within .editorial-art img,
+  .feature-story:hover .editorial-art img,
+  .feature-story:focus-within .editorial-art img,
+  .related-card:hover .editorial-art img,
+  .related-card:focus-within .editorial-art img,
+  .journal-next-card:hover .editorial-art img,
+  .journal-next-card:focus-within .editorial-art img,
+  .behind__visual:hover .editorial-art img,
+  .work-empty__visual:hover .editorial-art img,
+  .cover-plate:hover .editorial-art img,
+  .service-hero__card:hover .editorial-art img,
+  .contact-figure:hover .editorial-art img,
+  .journal-lead__visual:hover .editorial-art img,
+  .text-link:hover svg,
+  .text-link:focus-visible svg,
+  .btn:hover svg,
+  .btn:focus-visible svg,
+  .journal-card:hover .text-link svg,
+  .feature-story:hover .text-link svg,
+  .related-card:hover .related-card__link svg,
+  .contact-grid__link:hover svg,
+  .contact-grid__link:hover .contact-grid__arrow,
+  .footer__column a:hover::after,
+  .footer__legal a:hover::after {
+    transform: none !important;
+  }
+}
+
+@media (hover: none) {
+  .index-row:hover,
+  .section--paper .service-card:hover,
+  .journal-card:hover,
+  .feature-story:hover,
+  .related-card:hover,
+  .journal-next-card:hover,
+  .service-related-strip__grid > a:hover,
+  .behind__visual:hover,
+  .work-empty__visual:hover,
+  .cover-plate:hover .cover-plate__frame,
+  .services-dropdown .services-mega__link:hover,
+  .taxonomy-type:hover {
+    transform: none;
+  }
+}

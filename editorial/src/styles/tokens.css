@@ -5,7 +5,7 @@
  *   Brand: primary blue #0062F5, secondary cyan #009BF9,
  *          green #2AB625, yellow #FDC503, orange #FD7303, red #F92514.
  *   Surfaces: background #050505, raised #0D0D0D, elevated #171717 / #202020.
- *   Text: primary #F5F5F5, secondary #A3A3A3, muted #737373.
+ *   Text: primary #F5F5F5, secondary #D0D0D0, supporting #C0C0C0, muted #A3A3A3.
  *   Borders: #292929.
  *
  * Typography: Manrope (self-hosted variable font), only.
@@ -32,6 +32,8 @@
 
   /* Text */
   --text: #f5f5f5;
+  --text-secondary: #d0d0d0;
+  --text-supporting: #c0c0c0;
   --text-muted: #a3a3a3;
   --text-dim: #737373;
 
@@ -82,4 +84,15 @@
   --glow-cyan: rgba(0, 155, 249, 0.26);
 
   --focus: var(--cyan);
+
+  /* Interaction: one shared lift, depth, timing and easing language */
+  --interaction-fast: 180ms;
+  --interaction-base: 240ms;
+  --interaction-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --interaction-shadow-dark:
+    0 18px 38px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 155, 249, 0.4),
+    0 0 30px -12px rgba(0, 98, 245, 0.5);
+  --interaction-shadow-paper:
+    0 16px 34px -20px rgba(5, 5, 5, 0.38), 0 0 0 1px rgba(0, 98, 245, 0.28),
+    0 0 26px -12px rgba(0, 98, 245, 0.3);
 }

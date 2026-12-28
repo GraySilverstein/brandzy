@@ -274,7 +274,7 @@ try {
     : '';
   const approvedPalette = new Set([
     '#0062f5', '#009bf9', '#2ab625', '#fdc503', '#fd7303', '#f92514',
-    '#050505', '#0d0d0d', '#171717', '#202020', '#f5f5f5', '#a3a3a3', '#737373', '#292929',
+    '#050505', '#0d0d0d', '#171717', '#202020', '#f5f5f5', '#d0d0d0', '#c0c0c0', '#a3a3a3', '#737373', '#292929',
   ]);
   const builtHexes = Array.from(new Set((builtCss.match(/#[0-9a-fA-F]{6}\b/g) || []).map((hex) => hex.toLowerCase())));
   const outsidePalette = builtHexes.filter((hex) => !approvedPalette.has(hex));
@@ -1800,6 +1800,550 @@ try {
     'typography audit passes at 1440px and 390px: sizes, text contrast and paragraph readability',
     readabilityIssues.length === 0,
     readabilityIssues.slice(0, 10).join(' | '),
+  );
+  // ── Interaction and typography polish checks ─────────────────────────────
+  const polishRoutes = [
+    ['/', 'Home'],
+    ['/services', 'Services'],
+    ['/resources', 'Resources'],
+    ['/resources/prepare-for-an-seo-audit', 'Article'],
+    ['/our-work', 'Our Work'],
+    ['/contact', 'Contact'],
+    ['/services/search-engine-optimization', 'Service SEO'],
+    ['/services/search-engine-marketing/voice-search-advertising', 'Type page'],
+  ];
+  const polishAuditIssues = [];
+  for (const width of [1440, 390]) {
+    await taxonomyPage.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const [route, label] of polishRoutes) {
+      await taxonomyPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+      const audit = await taxonomyPage.evaluate(() => {
+        const parse = (value) => {
+          const nums = (value.match(/[\d.]+/g) || []).map(Number);
+          return { r: nums[0] ?? 0, g: nums[1] ?? 0, b: nums[2] ?? 0, a: nums[3] ?? 1 };
+        };
+        const lum = ({ r, g, b }) => {
+          const channel = (v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          };
+          return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+        };
+        const blend = (fg, bg) => ({
+          r: fg.r * fg.a + bg.r * (1 - fg.a),
+          g: fg.g * fg.a + bg.g * (1 - fg.a),
+          b: fg.b * fg.a + bg.b * (1 - fg.a),
+          a: 1,
+        });
+        const findBackground = (el) => {
+          const layers = [];
+          let node = el;
+          while (node && node !== document.documentElement) {
+            const st = getComputedStyle(node);
+            const own = parse(st.backgroundColor);
+            if (st.backgroundImage && st.backgroundImage !== 'none' && own.a < 0.99) return null;
+            if (own.a > 0) layers.push(own);
+            if (own.a >= 0.99) break;
+            node = node.parentElement;
+          }
+          let base = parse(getComputedStyle(document.body).backgroundColor);
+          if (base.a < 0.99) base = { r: 5, g: 5, b: 5, a: 1 };
+          for (let i = layers.length - 1; i >= 0; i -= 1) base = blend(layers[i], base);
+          return base;
+        };
+        const contrastIssues = new Set();
+        const weightIssues = new Set();
+        const visible = (el) => {
+          const st = getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          return st.display !== 'none' && st.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+        };
+        for (const el of document.querySelectorAll('main *, header *, footer *, nav *')) {
+          if (el.closest('.hp-field, .visually-hidden, [aria-hidden="true"], script, style, noscript')) continue;
+          const hasText = Array.from(el.childNodes).some((node) => node.nodeType === 3 && node.textContent.trim().length > 0);
+          if (!hasText || !visible(el)) continue;
+          const st = getComputedStyle(el);
+          const bg = findBackground(el);
+          if (!bg) continue;
+          const fg = blend(parse(st.color), bg);
+          const ratio = (Math.max(lum(fg), lum(bg)) + 0.05) / (Math.min(lum(fg), lum(bg)) + 0.05);
+          const size = parseFloat(st.fontSize);
+          const weight = parseInt(st.fontWeight, 10) || 400;
+          const minimum = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5;
+          if (ratio + 0.05 < minimum) {
+            contrastIssues.add(`${el.tagName}.${String(el.className).slice(0, 48)} ${size}px/${weight} ${ratio.toFixed(2)} on rgb(${Math.round(bg.r)},${Math.round(bg.g)},${Math.round(bg.b)})`);
+          }
+          if (size < 24 && weight < 500 && ['P', 'LI', 'DD', 'DT', 'SMALL'].includes(el.tagName)) {
+            weightIssues.add(`${el.tagName}.${String(el.className).slice(0, 48)} ${size}px/${weight}`);
+          }
+        }
+        const supportSelectors = [
+          '.taxonomy-type__description', '.taxonomy-group__summary', '.service-card__summary',
+          '.journal-card > p', '.index-row__summary', '.cover__deck', '.page-intro__deck',
+          '.service-hero__deck', '.feature-story__summary', '.footer__blurb', '.footer__colophon',
+          '.footer__column a', '.footer__meta dd', '.taxonomy-availability__count', '.issue-bar__muted',
+          '.closing-feature__points', '.contact-direct__head p',
+        ];
+        for (const selector of supportSelectors) {
+          const nodes = Array.from(document.querySelectorAll(selector)).filter(visible);
+          for (const el of nodes) {
+            const weight = parseInt(getComputedStyle(el).fontWeight, 10) || 400;
+            if (weight < 500) weightIssues.add(`${selector} weight=${weight}`);
+          }
+        }
+        const fixedText = [
+          ['.issue-bar__muted', 4.5],
+          ['.closing-feature__points', 4.5],
+          ['.closing-feature__copy p', 4.5],
+          ['.contact-grid--closing .contact-grid__heading', 3],
+          ['.cover__actions .btn', 4.5],
+        ];
+        for (const [selector, min] of fixedText) {
+          for (const el of Array.from(document.querySelectorAll(selector)).filter(visible)) {
+            const st = getComputedStyle(el);
+            const bg = findBackground(el);
+            if (!bg) continue;
+            const fg = blend(parse(st.color), bg);
+            const ratio = (Math.max(lum(fg), lum(bg)) + 0.05) / (Math.min(lum(fg), lum(bg)) + 0.05);
+            if (ratio + 0.05 < min) contrastIssues.add(`${selector} ${ratio.toFixed(2)} < ${min}`);
+          }
+        }
+        const btnBg = document.querySelector('.cover__actions .btn');
+        const btnStyle = btnBg ? getComputedStyle(btnBg) : null;
+        return {
+          contrastIssues: Array.from(contrastIssues),
+          weightIssues: Array.from(weightIssues),
+          solidButton: Boolean(btnStyle && btnStyle.backgroundImage === 'none' && btnStyle.backgroundColor === 'rgb(0, 98, 245)'),
+        };
+      });
+      if (audit.contrastIssues.length) polishAuditIssues.push(`${width} ${label}: contrast ${audit.contrastIssues.slice(0, 4).join('; ')}`);
+      if (audit.weightIssues.length) polishAuditIssues.push(`${width} ${label}: weight ${audit.weightIssues.slice(0, 4).join('; ')}`);
+      if (label === 'Home' && !audit.solidButton) polishAuditIssues.push(`${width} Home: primary blue button is not a solid blue fill`);
+    }
+  }
+  check(
+    'rendered subtext audit passes at 1440px and 390px: alpha-composited contrast, 500–600 supporting weights and solid blue CTA fill',
+    polishAuditIssues.length === 0,
+    polishAuditIssues.slice(0, 10).join(' | '),
+  );
+
+  const interactionContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'no-preference',
+    deviceScaleFactor: 1,
+  });
+  const interactionPage = await interactionContext.newPage();
+  const interactionErrors = [];
+  trackPage(interactionPage, interactionErrors);
+  const settleInteraction = async () => {
+    await scrollThrough(interactionPage);
+    await interactionPage.waitForTimeout(750);
+  };
+  const readStyle = async (locator, props, pseudo = null) =>
+    locator.evaluate(
+      (el, { props, pseudo }) => {
+        const st = getComputedStyle(el, pseudo);
+        return Object.fromEntries(props.map((prop) => [prop, st[prop]]));
+      },
+      { props, pseudo },
+    );
+  const resetPointer = async () => {
+    await interactionPage.mouse.move(1, 1);
+    await interactionPage.waitForTimeout(80);
+  };
+  const readWithHover = async (selector, props, { index = 0, pseudo = null, wait = 340 } = {}) => {
+    await resetPointer();
+    const locator = interactionPage.locator(selector).nth(index);
+    await locator.scrollIntoViewIfNeeded();
+    await interactionPage.waitForTimeout(180);
+    const base = await readStyle(locator, props, pseudo);
+    const layoutBefore = await locator.evaluate((el) => ({
+      height: el.offsetHeight,
+      parentHeight: el.parentElement?.offsetHeight ?? 0,
+      nextTop: el.nextElementSibling ? el.nextElementSibling.getBoundingClientRect().top : null,
+      paddingLeft: getComputedStyle(el).paddingLeft,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    await locator.hover({ force: true });
+    await interactionPage.waitForTimeout(wait);
+    const hover = await readStyle(locator, props, pseudo);
+    const layoutAfter = await locator.evaluate((el) => ({
+      height: el.offsetHeight,
+      parentHeight: el.parentElement?.offsetHeight ?? 0,
+      nextTop: el.nextElementSibling ? el.nextElementSibling.getBoundingClientRect().top : null,
+      paddingLeft: getComputedStyle(el).paddingLeft,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    await resetPointer();
+    await interactionPage.waitForTimeout(wait);
+    const back = await readStyle(locator, props, pseudo);
+    return { locator, base, hover, back, layoutBefore, layoutAfter };
+  };
+  const readWithFocus = async (selector, props, { index = 0, pseudo = null, wait = 320, ancestor = null } = {}) => {
+    await resetPointer();
+    await interactionPage.keyboard.press('Tab');
+    await interactionPage.evaluate(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
+    const locator = interactionPage.locator(selector).nth(index);
+    await locator.scrollIntoViewIfNeeded();
+    await interactionPage.waitForTimeout(140);
+    await locator.focus();
+    await interactionPage.waitForTimeout(wait);
+    const focusVisible = await locator.evaluate((el) => el.matches(':focus-visible'));
+    const style = await readStyle(locator, props, pseudo);
+    const ancestorState = ancestor
+      ? await locator.evaluate((el, selector) => {
+          const node = el.closest(selector);
+          if (!node) return null;
+          const st = getComputedStyle(node);
+          const link = node.querySelector('h3 a');
+          return {
+            transform: st.transform,
+            boxShadow: st.boxShadow,
+            backgroundColor: st.backgroundColor,
+            linkColor: link ? getComputedStyle(link).color : '',
+          };
+        }, ancestor)
+      : null;
+    await interactionPage.evaluate(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
+    await interactionPage.mouse.move(1, 1);
+    return { locator, focusVisible, style, ancestor: ancestorState };
+  };
+  const readWithPress = async (locator, props) => {
+    await resetPointer();
+    await locator.scrollIntoViewIfNeeded();
+    await locator.hover({ force: true });
+    await interactionPage.waitForTimeout(280);
+    const hover = await readStyle(locator, props);
+    await interactionPage.evaluate(() => {
+      window.__polishBlockClick = (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      };
+      document.addEventListener('click', window.__polishBlockClick, true);
+    });
+    await interactionPage.mouse.down();
+    await interactionPage.waitForTimeout(130);
+    const active = await readStyle(locator, props);
+    await interactionPage.mouse.up();
+    await interactionPage.evaluate(() => {
+      document.removeEventListener('click', window.__polishBlockClick, true);
+      delete window.__polishBlockClick;
+    });
+    await resetPointer();
+    return { hover, active };
+  };
+  const changed = (a, b, prop) => a[prop] !== b[prop];
+  const pressed = (hover, active, key) => JSON.stringify(hover[key]) !== JSON.stringify(active[key]);
+  const noLayoutShift = (r) =>
+    r.layoutBefore.height === r.layoutAfter.height &&
+    r.layoutBefore.paddingLeft === r.layoutAfter.paddingLeft &&
+    r.layoutBefore.nextTop === r.layoutAfter.nextTop &&
+    r.layoutAfter.scrollWidth <= r.layoutAfter.clientWidth + 1;
+  const expectHoverAndFocus = (label, r, f, prop) => {
+    if (!changed(r.base, r.hover, prop)) interactionErrors.push(`${label}: hover does not change ${prop} (${r.base[prop]} -> ${r.hover[prop]})`);
+    if (r.back[prop] !== r.base[prop]) interactionErrors.push(`${label}: ${prop} does not settle back`);
+    if (!f.focusVisible) interactionErrors.push(`${label}: keyboard focus-visible does not match`);
+    if (f.style[prop] === r.base[prop]) interactionErrors.push(`${label}: focus-visible does not change ${prop}`);
+  };
+
+  await interactionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const navHover = await readWithHover('.nav-desktop .nav-link:nth-of-type(2)', ['color'], { pseudo: null });
+  const navAfter = await readWithHover('.nav-desktop .nav-link:nth-of-type(2)', ['transform'], { pseudo: '::after' });
+  const navFocus = await readWithFocus('.nav-desktop .nav-link:nth-of-type(2)', ['color']);
+  const navAfterFocus = await readWithFocus('.nav-desktop .nav-link:nth-of-type(2)', ['transform'], { pseudo: '::after' });
+  expectHoverAndFocus('nav link', navHover, navFocus, 'color');
+  if (navAfter.hover.transform === navAfter.base.transform) interactionErrors.push('nav link: hover indicator does not animate');
+  if (navAfterFocus.style.transform === navAfter.base.transform) interactionErrors.push('nav link: focus indicator does not animate');
+  const navPress = await readWithPress(navHover.locator, ['transform']);
+  if (!pressed(navPress.hover, navPress.active, 'transform')) interactionErrors.push('nav link: pressed state is not distinct');
+
+  const polishCtaHover = await readWithHover('.cover__actions .btn', ['backgroundColor', 'transform', 'boxShadow']);
+  const polishCtaFocus = await readWithFocus('.cover__actions .btn', ['backgroundColor', 'transform']);
+  expectHoverAndFocus('hero CTA', polishCtaHover, polishCtaFocus, 'backgroundColor');
+  if (polishCtaHover.hover.transform === 'none') interactionErrors.push('hero CTA: hover does not lift');
+  if (!polishCtaFocus.style.transform || polishCtaFocus.style.transform === 'none') interactionErrors.push('hero CTA: focus does not lift');
+  const polishCtaPress = await readWithPress(polishCtaHover.locator, ['transform', 'boxShadow']);
+  if (!pressed(polishCtaPress.hover, polishCtaPress.active, 'transform')) interactionErrors.push('hero CTA: pressed state is not distinct');
+  if (!noLayoutShift(polishCtaHover)) interactionErrors.push('hero CTA: hover shifts layout');
+
+  const polishIndexHover = await readWithHover('.index-row', ['transform', 'boxShadow', 'backgroundColor']);
+  const polishIndexFocus = await readWithFocus('.index-row', ['transform', 'boxShadow']);
+  expectHoverAndFocus('index row', polishIndexHover, polishIndexFocus, 'transform');
+  if (polishIndexHover.hover.boxShadow === 'none') interactionErrors.push('index row: hover has no depth');
+  if (!noLayoutShift(polishIndexHover)) interactionErrors.push('index row: hover shifts layout or overflows');
+  const polishIndexPress = await readWithPress(polishIndexHover.locator, ['transform']);
+  if (!pressed(polishIndexPress.hover, polishIndexPress.active, 'transform')) interactionErrors.push('index row: pressed state is not distinct');
+
+  await interactionPage.locator('.nav-services__trigger').click();
+  await interactionPage.waitForSelector('#services-dropdown');
+  const megaLinkHover = await readWithHover('#services-dropdown .services-mega__link', ['transform', 'backgroundColor', 'paddingLeft']);
+  if (megaLinkHover.hover.transform === 'none') interactionErrors.push('mega-menu link: hover does not shift');
+  if (megaLinkHover.hover.backgroundColor === megaLinkHover.base.backgroundColor) interactionErrors.push('mega-menu link: hover does not highlight');
+  if (!noLayoutShift(megaLinkHover)) interactionErrors.push('mega-menu link: hover changes padding');
+  const megaLinkFocus = await readWithFocus('#services-dropdown .services-mega__link', ['transform', 'backgroundColor']);
+  if (!megaLinkFocus.focusVisible || megaLinkFocus.style.transform === 'none') interactionErrors.push('mega-menu link: focus-visible feedback missing');
+  const megaToggleHover = await readWithHover('#services-dropdown .services-mega__toggle', ['backgroundColor', 'transform']);
+  if (megaToggleHover.hover.backgroundColor === megaToggleHover.base.backgroundColor) interactionErrors.push('mega-menu toggle: hover does not change colour');
+  await interactionPage.locator('#services-dropdown .services-mega__toggle').first().click();
+  await interactionPage.waitForSelector('.services-mega__types');
+  const megaTypeHover = await readWithHover('#services-dropdown .services-mega__type-links a', ['transform', 'backgroundColor', 'borderColor']);
+  if (megaTypeHover.hover.transform === 'none') interactionErrors.push('mega-menu type link: hover does not move');
+  const megaTypeFocus = await readWithFocus('#services-dropdown .services-mega__type-links a', ['transform']);
+  if (!megaTypeFocus.focusVisible || megaTypeFocus.style.transform === 'none') interactionErrors.push('mega-menu type link: focus-visible feedback missing');
+  await interactionPage.keyboard.press('Escape');
+
+  await interactionPage.goto(`${BASE}/services`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const cardHover = await readWithHover('.service-card:nth-of-type(2)', ['transform', 'boxShadow', 'borderColor']);
+  if (cardHover.hover.transform === 'none') interactionErrors.push('service card: hover does not lift');
+  if (cardHover.hover.boxShadow === 'none') interactionErrors.push('service card: hover has no depth');
+  if (!noLayoutShift(cardHover)) interactionErrors.push('service card: hover shifts layout or overflows');
+  const cardFocus = await readWithFocus('.service-card:nth-of-type(2) .service-card__toggle', ['transform', 'boxShadow'], { ancestor: '.service-card' });
+  if (!cardFocus.ancestor || cardFocus.ancestor.transform === 'none' || cardFocus.ancestor.boxShadow === 'none') interactionErrors.push('service card: focus-within does not match hover');
+  const toggleHover = await readWithHover('.service-card:nth-of-type(2) .service-card__toggle', ['backgroundColor', 'transform']);
+  if (toggleHover.hover.backgroundColor === toggleHover.base.backgroundColor) interactionErrors.push('service card toggle: hover does not change colour');
+  const toggleFocus = await readWithFocus('.service-card:nth-of-type(2) .service-card__toggle', ['backgroundColor']);
+  expectHoverAndFocus('service card toggle', toggleHover, toggleFocus, 'backgroundColor');
+  const togglePress = await readWithPress(toggleHover.locator, ['transform']);
+  if (!pressed(togglePress.hover, togglePress.active, 'transform')) interactionErrors.push('service card toggle: pressed state is not distinct');
+
+  await interactionPage.goto(`${BASE}/services/search-engine-optimization`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const groupHover = await readWithHover('.taxonomy-group__trigger', ['backgroundColor', 'transform', 'boxShadow']);
+  if (groupHover.hover.backgroundColor === groupHover.base.backgroundColor) interactionErrors.push('category header: hover does not highlight');
+  if (groupHover.hover.transform === 'none') interactionErrors.push('category header: hover does not move');
+  const groupFocus = await readWithFocus('.taxonomy-group__trigger', ['backgroundColor', 'boxShadow']);
+  if (!groupFocus.focusVisible || groupFocus.style.boxShadow === 'none') interactionErrors.push('category header: focus-visible feedback missing');
+  const groupPress = await readWithPress(groupHover.locator, ['transform']);
+  if (!pressed(groupPress.hover, groupPress.active, 'transform')) interactionErrors.push('category header: pressed state is not distinct');
+  const markHover = await readWithHover('.taxonomy-group__trigger .taxonomy-group__mark', ['backgroundColor', 'transform']);
+  if (markHover.hover.backgroundColor === markHover.base.backgroundColor || markHover.hover.transform === 'none') interactionErrors.push('category header: mark does not respond');
+
+  const typeHover = await readWithHover('.taxonomy-type:nth-of-type(2)', ['transform', 'backgroundColor', 'boxShadow']);
+  if (typeHover.hover.transform === 'none') interactionErrors.push('service entry: hover does not shift');
+  if (typeHover.hover.backgroundColor === typeHover.base.backgroundColor) interactionErrors.push('service entry: hover does not highlight');
+  const triggerHover = await readWithHover('.taxonomy-type:nth-of-type(2) .taxonomy-type__trigger', ['color']);
+  const triggerMarkHover = await readWithHover('.taxonomy-type:nth-of-type(2) .taxonomy-type__mark', ['backgroundColor', 'transform']);
+  if (triggerMarkHover.hover.backgroundColor === triggerMarkHover.base.backgroundColor || triggerMarkHover.hover.transform === 'none') {
+    interactionErrors.push('type detail toggle: mark does not respond on hover');
+  }
+  const triggerFocus = await readWithFocus('.taxonomy-type:nth-of-type(2) .taxonomy-type__trigger', ['color'], { ancestor: '.taxonomy-type' });
+  if (!triggerFocus.focusVisible || !triggerFocus.ancestor || triggerFocus.ancestor.transform === 'none') interactionErrors.push('type detail toggle: focus-visible does not match');
+  const triggerPress = await readWithPress(triggerHover.locator, ['transform']);
+  if (!pressed(triggerPress.hover, triggerPress.active, 'transform')) interactionErrors.push('type detail toggle: pressed state is not distinct');
+  const typeLinkHover = await readWithHover('.taxonomy-type:nth-of-type(2) .taxonomy-type__link', ['transform', 'backgroundColor', 'color']);
+  if (typeLinkHover.hover.transform === 'none') interactionErrors.push('type-page link: hover does not lift');
+  if (typeLinkHover.hover.backgroundColor === typeLinkHover.base.backgroundColor) interactionErrors.push('type-page link: hover does not change fill');
+  const typeLinkFocus = await readWithFocus('.taxonomy-type:nth-of-type(2) .taxonomy-type__link', ['transform', 'backgroundColor']);
+  if (!typeLinkFocus.focusVisible || typeLinkFocus.style.transform === 'none') interactionErrors.push('type-page link: focus-visible feedback missing');
+  const typeLinkPress = await readWithPress(typeLinkHover.locator, ['transform']);
+  if (!pressed(typeLinkPress.hover, typeLinkPress.active, 'transform')) interactionErrors.push('type-page link: pressed state is not distinct');
+  const relatedHover = await readWithHover('.related-card', ['transform', 'boxShadow']);
+  if (relatedHover.hover.transform === 'none' || relatedHover.hover.boxShadow === 'none') interactionErrors.push('related card: hover does not lift with depth');
+
+  await interactionPage.goto(`${BASE}/services/search-engine-marketing/voice-search-advertising`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const contextHover = await readWithHover('.type-context__links a', ['transform', 'backgroundColor', 'color']);
+  const contextFocus = await readWithFocus('.type-context__links a', ['transform', 'backgroundColor']);
+  expectHoverAndFocus('type context link', contextHover, contextFocus, 'backgroundColor');
+  if (contextHover.hover.transform === 'none') interactionErrors.push('type context link: hover does not lift');
+  const contextPress = await readWithPress(contextHover.locator, ['transform']);
+  if (!pressed(contextPress.hover, contextPress.active, 'transform')) interactionErrors.push('type context link: pressed state is not distinct');
+  const offeringHover = await readWithHover('.offering-list > li', ['transform', 'backgroundColor']);
+  if (offeringHover.hover.transform === 'none' || offeringHover.hover.backgroundColor === offeringHover.base.backgroundColor) {
+    interactionErrors.push('offering item: hover does not shift or highlight');
+  }
+
+  await interactionPage.goto(`${BASE}/resources`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const journalHover = await readWithHover('.journal-card:nth-of-type(2)', ['transform', 'boxShadow']);
+  if (journalHover.hover.transform === 'none' || journalHover.hover.boxShadow === 'none') interactionErrors.push('journal card: hover does not lift with depth');
+  if (!noLayoutShift(journalHover)) interactionErrors.push('journal card: hover shifts layout or overflows');
+  const journalImageHover = await readWithHover('.journal-card:nth-of-type(2) .editorial-art img', ['transform']);
+  const journalMatrix = (journalImageHover.hover.transform.match(/matrix\(([^)]+)\)/) || [null, ''])[1];
+  const journalScale = journalMatrix ? Number(journalMatrix.split(',')[0]) : 1;
+  if (!(journalScale > 1.03)) interactionErrors.push(`journal card image: hover zoom is not visible (${journalScale})`);
+  const journalFocus = await readWithFocus('.journal-card:nth-of-type(2) h3 a', ['transform'], { ancestor: '.journal-card' });
+  if (!journalFocus.ancestor || journalFocus.ancestor.transform === 'none' || journalFocus.ancestor.boxShadow === 'none') {
+    interactionErrors.push('journal card: focus-within does not match hover');
+  }
+  if (journalHover.hover.transform !== journalFocus.ancestor?.transform) interactionErrors.push('journal card: focus transform differs from hover');
+
+  await interactionPage.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const inputHover = await readWithHover('#enquiry-name', ['borderColor', 'backgroundColor']);
+  if (inputHover.hover.borderColor === inputHover.base.borderColor && inputHover.hover.backgroundColor === inputHover.base.backgroundColor) {
+    interactionErrors.push('form input: hover does not change border or background');
+  }
+  const inputFocus = await readWithFocus('#enquiry-name', ['boxShadow', 'borderColor']);
+  if (!inputFocus.focusVisible || inputFocus.style.boxShadow === 'none') interactionErrors.push('form input: focus-visible ring missing');
+  const submitHover = await readWithHover('#contact-form button[type="submit"]', ['backgroundColor', 'transform']);
+  const submitFocus = await readWithFocus('#contact-form button[type="submit"]', ['backgroundColor', 'transform']);
+  expectHoverAndFocus('contact submit', submitHover, submitFocus, 'backgroundColor');
+  const submitPress = await readWithPress(submitHover.locator, ['transform']);
+  if (!pressed(submitPress.hover, submitPress.active, 'transform')) interactionErrors.push('contact submit: pressed state is not distinct');
+
+  await interactionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  const footerHover = await readWithHover('.footer__column a', ['transform', 'color']);
+  const footerFocus = await readWithFocus('.footer__column a', ['transform', 'color']);
+  expectHoverAndFocus('footer link', footerHover, footerFocus, 'color');
+  if (footerHover.hover.transform === 'none') interactionErrors.push('footer link: hover does not shift');
+  const footerAfter = await readWithHover('.footer__column a', ['transform'], { pseudo: '::after' });
+  if (footerAfter.hover.transform === footerAfter.base.transform) interactionErrors.push('footer link: hover indicator does not animate');
+  const footerPress = await readWithPress(footerHover.locator, ['transform']);
+  if (!pressed(footerPress.hover, footerPress.active, 'transform')) interactionErrors.push('footer link: pressed state is not distinct');
+  const socialHover = await readWithHover('.footer__contact .contact-grid__link', ['transform', 'color']);
+  if (socialHover.hover.transform === 'none' || socialHover.hover.color === socialHover.base.color) interactionErrors.push('social link: hover does not respond');
+  const logoHover = await readWithHover('.footer__logo-link', ['transform']);
+  if (logoHover.hover.transform === 'none') interactionErrors.push('footer logo: hover does not respond');
+
+  check(
+    'interactive components show visible hover, equivalent keyboard focus and distinct pressed states',
+    interactionErrors.length === 0,
+    interactionErrors.slice(0, 12).join(' | '),
+  );
+
+  // Hover layout stability and overflow across all five widths.
+  const hoverSweepIssues = [];
+  const hoverSweepTargets = [
+    ['/', '.index-row'],
+    ['/services', '.service-card:nth-of-type(2)'],
+    ['/services/search-engine-optimization', '.taxonomy-type:nth-of-type(2)'],
+    ['/resources', '.journal-card:nth-of-type(2)'],
+  ];
+  for (const width of [390, 768, 1024, 1440, 1920]) {
+    await interactionPage.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    for (const [route, selector] of hoverSweepTargets) {
+      await interactionPage.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+      await resetPointer();
+      const locator = interactionPage.locator(selector).first();
+      if ((await locator.count()) === 0) continue;
+      await locator.scrollIntoViewIfNeeded();
+      await interactionPage.waitForTimeout(180);
+      const before = await locator.evaluate((el) => ({
+        height: el.offsetHeight,
+        paddingLeft: getComputedStyle(el).paddingLeft,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        parentTop: el.parentElement?.getBoundingClientRect().top ?? 0,
+        clipped: (() => {
+          let node = el.parentElement;
+          while (node) {
+            const st = getComputedStyle(node);
+            if (st.overflowX !== 'visible' || st.overflowY !== 'visible') {
+              const r = node.getBoundingClientRect();
+              const er = el.getBoundingClientRect();
+              if (er.top < r.top - 1 || er.bottom > r.bottom + 1 || er.left < r.left - 1 || er.right > r.right + 1) return true;
+            }
+            node = node.parentElement;
+          }
+          return false;
+        })(),
+      }));
+      await locator.hover({ force: true });
+      await interactionPage.waitForTimeout(320);
+      const after = await locator.evaluate((el) => {
+        const st = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        let clipped = false;
+        let node = el.parentElement;
+        while (node) {
+          const nst = getComputedStyle(node);
+          if (nst.overflowX !== 'visible' || nst.overflowY !== 'visible') {
+            const r = node.getBoundingClientRect();
+            if (rect.top < r.top - 1 || rect.bottom > r.bottom + 1 || rect.left < r.left - 1 || rect.right > r.right + 1) clipped = true;
+          }
+          node = node.parentElement;
+        }
+        return {
+          height: el.offsetHeight,
+          paddingLeft: st.paddingLeft,
+          transform: st.transform,
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+          clipped,
+        };
+      });
+      if (after.height !== before.height) hoverSweepIssues.push(`${width} ${route} ${selector}: height shifts ${before.height}->${after.height}`);
+      if (after.paddingLeft !== before.paddingLeft) hoverSweepIssues.push(`${width} ${route} ${selector}: padding shifts ${before.paddingLeft}->${after.paddingLeft}`);
+      if (after.scrollWidth > after.clientWidth + 1) hoverSweepIssues.push(`${width} ${route} ${selector}: horizontal overflow ${after.scrollWidth}/${after.clientWidth}`);
+      if (before.clipped || after.clipped) hoverSweepIssues.push(`${width} ${route} ${selector}: hover clip`);
+      if (width >= 768 && after.transform === 'none') hoverSweepIssues.push(`${width} ${route} ${selector}: hover transform missing`);
+    }
+  }
+
+  await interactionPage.setViewportSize({ width: 390, height: 844 });
+  await interactionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await settleInteraction();
+  await interactionPage.locator('.menu-toggle').click();
+  await interactionPage.waitForSelector('#mobile-menu');
+  const drawerLinkFocus = await readWithFocus('.mobile-drawer__link', ['color', 'transform']);
+  if (!drawerLinkFocus.focusVisible || drawerLinkFocus.style.transform === 'none' || drawerLinkFocus.style.color !== 'rgb(0, 155, 249)') {
+    interactionErrors.push('mobile drawer link: focus-visible feedback missing');
+  }
+  const drawerToggleHover = await readWithHover('.mobile-drawer__service-toggle', ['backgroundColor', 'transform']);
+  if (drawerToggleHover.hover.backgroundColor === drawerToggleHover.base.backgroundColor || drawerToggleHover.hover.transform === 'none') {
+    interactionErrors.push('mobile drawer service toggle: hover does not respond');
+  }
+  const drawerServiceHover = await readWithHover('.mobile-drawer__service', ['transform', 'backgroundColor']);
+  if (drawerServiceHover.hover.transform === 'none' || drawerServiceHover.hover.backgroundColor === drawerServiceHover.base.backgroundColor) {
+    interactionErrors.push('mobile drawer service link: hover does not respond');
+  }
+  const drawerCloseHover = await readWithHover('.mobile-drawer__close', ['transform', 'color']);
+  if (drawerCloseHover.hover.transform === 'none') interactionErrors.push('mobile drawer close: hover does not respond');
+  await interactionPage.locator('.mobile-drawer__close').click();
+  await interactionPage.waitForSelector('#mobile-menu', { state: 'detached' });
+  await interactionPage.setViewportSize({ width: 1440, height: 900 });
+  await interactionContext.close();
+
+  // Reduced motion keeps state feedback but removes travel and zoom.
+  const polishReduceContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+    deviceScaleFactor: 1,
+  });
+  const polishReducePage = await polishReduceContext.newPage();
+  await polishReducePage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  const reduceRow = polishReducePage.locator('.index-row').first();
+  await reduceRow.scrollIntoViewIfNeeded();
+  await polishReducePage.waitForTimeout(180);
+  const reduceBase = await reduceRow.evaluate((el) => ({ shadow: getComputedStyle(el).boxShadow, transform: getComputedStyle(el).transform }));
+  await reduceRow.hover({ force: true });
+  await polishReducePage.waitForTimeout(300);
+  const reduceHover = await reduceRow.evaluate((el) => ({ shadow: getComputedStyle(el).boxShadow, transform: getComputedStyle(el).transform }));
+  await reduceRow.evaluate((el) => el.blur());
+  await polishReducePage.goto(`${BASE}/resources`, { waitUntil: 'networkidle' });
+  const reduceCard = polishReducePage.locator('.journal-card:nth-of-type(2)').first();
+  await reduceCard.scrollIntoViewIfNeeded();
+  await polishReducePage.waitForTimeout(160);
+  await reduceCard.hover({ force: true });
+  await polishReducePage.waitForTimeout(300);
+  const reduceCardState = await reduceCard.evaluate((el) => ({
+    transform: getComputedStyle(el).transform,
+    shadow: getComputedStyle(el).boxShadow,
+    image: (() => {
+      const img = el.querySelector('.editorial-art img');
+      return img ? getComputedStyle(img).transform : 'none';
+    })(),
+  }));
+  await polishReduceContext.close();
+  if (reduceHover.transform !== 'none') hoverSweepIssues.push(`reduced motion: index row still moves (${reduceHover.transform})`);
+  if (reduceHover.shadow === reduceBase.shadow) hoverSweepIssues.push('reduced motion: index row loses hover depth feedback');
+  if (reduceCardState.transform !== 'none' || reduceCardState.image !== 'none') hoverSweepIssues.push(`reduced motion: journal card still moves (${reduceCardState.transform}/${reduceCardState.image})`);
+  if (reduceCardState.shadow === 'none') hoverSweepIssues.push('reduced motion: journal card loses depth feedback');
+  check(
+    'hover stays inside containers with no layout shift or overflow at 390/768/1024/1440/1920; reduced motion removes travel and zoom only',
+    hoverSweepIssues.length === 0,
+    hoverSweepIssues.slice(0, 12).join(' | '),
   );
 
   await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
