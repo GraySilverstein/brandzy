@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.1.0",
-    "framer-motion": "^12.23.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^6.28.0"

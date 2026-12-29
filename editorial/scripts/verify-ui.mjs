@@ -33,7 +33,7 @@ const CANONICAL_SERVICES = [
 ];
 const CANONICAL_ROWS = CANONICAL_SERVICES.map(({ num, name, statusLabel, route }) => ({ num, name, statusLabel, route }));
 const ROUTES = [
-  { path: '/', h1: 'Your brand deserves to be seen.' },
+  { path: '/', h1: 'Your brand deserves more than attention.' },
   { path: '/about', h1: 'A studio built around clear thinking and good craft.' },
   { path: '/services', h1: 'Marketing services, scoped around your goals.' },
   { path: '/services/search-engine-optimization', h1: 'SEO' },
@@ -102,22 +102,28 @@ async function inspectPage(page) {
     const step = Math.max(400, window.innerHeight * 0.8);
     for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
       window.scrollTo(0, y);
-      await new Promise((resolve) => setTimeout(resolve, 90));
+      await new Promise((resolve) => setTimeout(resolve, 130));
     }
     window.scrollTo(0, document.documentElement.scrollHeight);
-    await new Promise((resolve) => setTimeout(resolve, 180));
-    await Promise.all(
-      Array.from(document.images).map((img) =>
-        img.complete
-          ? Promise.resolve()
-          : new Promise((resolve) => {
-              const done = () => resolve(undefined);
-              img.addEventListener('load', done, { once: true });
-              img.addEventListener('error', done, { once: true });
-              window.setTimeout(done, 1200);
-            }),
-      ),
-    );
+    await new Promise((resolve) => setTimeout(resolve, 260));
+    const settle = (img, timeout = 2500) =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            const done = () => resolve(undefined);
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+            window.setTimeout(done, timeout);
+          });
+    await Promise.all(Array.from(document.images).map((img) => settle(img)));
+    // Some lazy images on long pages leave the viewport before their load
+    // finishes. Bring any unfinished image back into view once and wait.
+    for (const img of Array.from(document.images)) {
+      if (img.complete && img.naturalWidth > 0) continue;
+      img.scrollIntoView({ block: 'center' });
+      await new Promise((resolve) => setTimeout(resolve, 180));
+      await settle(img, 2000);
+    }
     window.scrollTo(0, 0);
     await new Promise((resolve) => setTimeout(resolve, 60));
   });
@@ -275,6 +281,7 @@ try {
   const approvedPalette = new Set([
     '#0062f5', '#009bf9', '#2ab625', '#fdc503', '#fd7303', '#f92514',
     '#050505', '#0d0d0d', '#171717', '#202020', '#f5f5f5', '#d0d0d0', '#c0c0c0', '#a3a3a3', '#737373', '#292929',
+    '#f8f6ed', '#111111',
   ]);
   const builtHexes = Array.from(new Set((builtCss.match(/#[0-9a-fA-F]{6}\b/g) || []).map((hex) => hex.toLowerCase())));
   const outsidePalette = builtHexes.filter((hex) => !approvedPalette.has(hex));
@@ -373,19 +380,23 @@ try {
     const legalMeta = await inspectPage(sweepPage);
     await sweepPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     const home = await sweepPage.evaluate(() => {
-      const closing = document.querySelector('.closing-feature');
-      const style = closing ? getComputedStyle(closing) : null;
+      const contact = document.querySelector('.hm-contact');
+      const contactTitle = document.querySelector('.hm-contact__title');
+      const style = contact ? getComputedStyle(contact) : null;
+      const titleStyle = contactTitle ? getComputedStyle(contactTitle) : null;
       const rootStyle = getComputedStyle(document.documentElement);
       const token = (name) => rootStyle.getPropertyValue(name).trim().toLowerCase();
       const logo = document.querySelector('.masthead__logo img');
       return {
-        closingBg: style?.backgroundColor || '',
-        closingColor: style?.color || '',
+        contactBg: style?.backgroundColor || '',
+        contactColor: titleStyle?.color || '',
         containerWidth: document.querySelector('.container')?.getBoundingClientRect().width || 0,
         brandLogo: document.querySelector('.masthead__logo img')?.getAttribute('src') || '',
         brandLogoAlt: document.querySelector('.masthead__logo img')?.getAttribute('alt') || '',
+        brandLogoSrcset: document.querySelector('.masthead__logo img')?.getAttribute('srcset') || '',
         brandLogoNatural: [logo?.naturalWidth || 0, logo?.naturalHeight || 0],
         footerLogo: document.querySelector('.footer__logo')?.getAttribute('src') || '',
+        footerLogoSrcset: document.querySelector('.footer__logo')?.getAttribute('srcset') || '',
         tokens: {
           blue: token('--blue'),
           cyan: token('--cyan'),
@@ -409,19 +420,22 @@ try {
   check('service page sets title, description and canonical metadata', metaInfo.serviceMeta.title.includes('Affiliate Marketing') && metaInfo.serviceMeta.description.length > 40 && metaInfo.serviceMeta.canonical.endsWith('/services/affiliate-marketing'));
   check('legal draft pages are marked noindex', metaInfo.legalMeta.robots === 'noindex, nofollow');
   check(
-    'blue closing contact feature uses approved blue #0062F5 with primary text #F5F5F5',
-    metaInfo.home.closingBg === 'rgb(0, 98, 245)' && metaInfo.home.closingColor === 'rgb(245, 245, 245)',
-    `${metaInfo.home.closingBg} / ${metaInfo.home.closingColor}`,
+    'red contact section uses approved red #F92514 with cream headline #F8F6ED',
+    metaInfo.home.contactBg === 'rgb(249, 37, 20)' && metaInfo.home.contactColor === 'rgb(248, 246, 237)',
+    `${metaInfo.home.contactBg} / ${metaInfo.home.contactColor}`,
   );
   check('container is capped at 1440px on wide desktop', metaInfo.home.containerWidth <= 1440.5, `${metaInfo.home.containerWidth}px`);
+  const logoRatio = metaInfo.home.brandLogoNatural[0] / (metaInfo.home.brandLogoNatural[1] || 1);
   check(
-    'official Brandzy logo PNG is used in masthead and colophon with original dimensions',
+    'official Brandzy logo is used in masthead and colophon, with aspect-preserving responsive copies',
     metaInfo.home.brandLogo === '/brand/brandzy-logo-official.png' &&
       metaInfo.home.footerLogo === '/brand/brandzy-logo-official.png' &&
       metaInfo.home.brandLogoAlt === 'Brandzy — Building Brands' &&
-      metaInfo.home.brandLogoNatural[0] === 1552 &&
-      metaInfo.home.brandLogoNatural[1] === 1013,
-    `${metaInfo.home.brandLogo}; ${metaInfo.home.brandLogoNatural.join('x')}`,
+      metaInfo.home.brandLogoNatural[0] > 0 &&
+      Math.abs(logoRatio - 1552 / 1013) < 0.03 &&
+      metaInfo.home.brandLogoSrcset.includes('brandzy-logo-official-160.png') &&
+      metaInfo.home.footerLogoSrcset.includes('brandzy-logo-official-420.png'),
+    `${metaInfo.home.brandLogo}; ${metaInfo.home.brandLogoNatural.join('x')}; ratio=${logoRatio.toFixed(3)}`,
   );
   const expectedTokens = {
     blue: '#0062f5',
@@ -777,15 +791,15 @@ try {
 
   await navPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   const homeIndexOrder = await navPage.evaluate(() =>
-    Array.from(document.querySelectorAll('.index-row')).map((row) => ({
-      num: (row.querySelector('.index-row__num')?.textContent || '').replace(/\s+/g, ' ').trim(),
-      name: (row.querySelector('.index-row__title')?.textContent || '').replace(/\s+/g, ' ').trim(),
-      statusLabel: (row.querySelector('.status-pill')?.textContent || '').replace(/\s+/g, ' ').trim(),
+    Array.from(document.querySelectorAll('.hm-band')).map((row) => ({
+      num: (row.querySelector('.hm-band__num')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      name: (row.querySelector('.hm-band__title')?.textContent || '').replace(/\s+/g, ' ').trim(),
+      statusLabel: (row.querySelector('.hm-band__status')?.textContent || '').replace(/\s+/g, ' ').trim(),
       route: row.getAttribute('href') || '',
     })),
   );
   check(
-    'homepage service index matches canonical 01–12 order, routes and status labels',
+    'homepage service bands match canonical 01–12 order, routes and status labels',
     JSON.stringify(homeIndexOrder) === JSON.stringify(CANONICAL_ROWS),
     homeIndexOrder.map((item) => `${item.num} ${item.name}`).join('; '),
   );
@@ -807,17 +821,13 @@ try {
     JSON.stringify(footerOrder) === JSON.stringify(expectedFooter),
     footerOrder.map((item) => item.name).join('; '),
   );
-  const motionBefore = await navPage.locator('.closing-feature__title').evaluate((el) => {
-    const wrapper = el.closest('div');
-    return wrapper ? getComputedStyle(wrapper).opacity : getComputedStyle(el).opacity;
-  });
-  await navPage.locator('.closing-feature').scrollIntoViewIfNeeded();
-  await navPage.waitForTimeout(900);
-  const motionAfter = await navPage.locator('.closing-feature__title').evaluate((el) => {
-    const wrapper = el.closest('div');
-    return wrapper ? getComputedStyle(wrapper).opacity : getComputedStyle(el).opacity;
-  });
-  check('scroll reveal starts hidden and becomes visible', Number(motionBefore) < 0.5 && Number(motionAfter) === 1, `${motionBefore} -> ${motionAfter}`);
+  await navPage.evaluate(() => window.scrollTo(0, 0));
+  await navPage.waitForTimeout(220);
+  const motionBefore = await navPage.locator('.hm-hero__word span').evaluate((el) => getComputedStyle(el).transform);
+  await navPage.evaluate(() => window.scrollTo(0, 560));
+  await navPage.waitForTimeout(320);
+  const motionAfter = await navPage.locator('.hm-hero__word span').evaluate((el) => getComputedStyle(el).transform);
+  check('kinetic hero wordmark scales and shifts with scroll', motionBefore !== motionAfter && motionAfter !== 'none', `${motionBefore} -> ${motionAfter}`);
   check('no console or network errors during navigation checks', navErrors.length === 0, navErrors.join(' | '));
   await navContext.close();
 
@@ -902,80 +912,136 @@ try {
   await motionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await motionPage.waitForTimeout(1150);
 
-  const glowInfo = await motionPage.evaluate(() => {
-    const cover = document.querySelector('.cover');
-    const closing = document.querySelector('.closing-feature');
-    const contour = document.querySelector('.cover__contours');
-    const pseudo = (el, which) => getComputedStyle(el, which);
-    const path = contour?.querySelector('path');
+  const motionInfo = await motionPage.evaluate(() => {
+    const anim = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).animationName : '';
+    };
+    const bg = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).backgroundColor : '';
+    };
+    const colours = new Set();
+    for (const sel of ['.hm-hero', '.hm-perspective', '.hm-split__journal', '.hm-contact', '.hm-method']) {
+      const el = document.querySelector(sel);
+      if (el) colours.add(getComputedStyle(el).backgroundColor);
+    }
+    for (const el of document.querySelectorAll('.hm-eco__dot')) colours.add(getComputedStyle(el).backgroundColor);
     return {
       transitionClass: document.querySelector('.page-transition')?.className || '',
-      coverGlow: pseudo(cover, '::before').backgroundImage,
-      coverGlowAnim: pseudo(cover, '::before').animationName,
-      closingGlow: pseudo(closing, '::before').backgroundImage,
-      closingGlowAnim: pseudo(closing, '::before').animationName,
-      contourClass: contour?.getAttribute('class') || '',
-      contourAnim: path ? getComputedStyle(path).animationName : '',
+      wordAnim: anim('.hm-hero__word span'),
+      floatAnim: anim('.hm-collage'),
+      ringAnim: anim('.hm-eco__ring'),
+      heroBg: bg('.hm-hero'),
+      perspectiveBg: bg('.hm-perspective'),
+      contactBg: bg('.hm-contact'),
+      journalBg: bg('.hm-split__journal'),
+      methodBg: bg('.hm-method'),
+      colours: Array.from(colours),
     };
   });
-  const hasBlue = (value) => /rgba?\(0,\s*98,\s*245/.test(value);
-  const hasCyan = (value) => /rgba?\(0,\s*155,\s*249/.test(value);
+  const sixColours = ['rgb(0, 98, 245)', 'rgb(0, 155, 249)', 'rgb(42, 182, 37)', 'rgb(253, 197, 3)', 'rgb(253, 115, 3)', 'rgb(249, 37, 20)'];
   check(
-    'page transition and ambient blue/cyan cover and closing glows are active',
-    glowInfo.transitionClass.includes('page-transition') &&
-      hasBlue(glowInfo.coverGlow) && hasCyan(glowInfo.coverGlow) &&
-      glowInfo.coverGlowAnim.includes('ambient-glow-drift') &&
-      hasBlue(glowInfo.closingGlow) && hasCyan(glowInfo.closingGlow) &&
-      glowInfo.closingGlowAnim.includes('ambient-glow-drift'),
-    `cover=${glowInfo.coverGlowAnim}; closing=${glowInfo.closingGlowAnim}`,
+    'page transition, kinetic wordmark, floating collage and ecosystem orbit animations are active',
+    motionInfo.transitionClass.includes('page-transition') &&
+      motionInfo.wordAnim.includes('hm-word-scroll') &&
+      motionInfo.floatAnim.includes('hm-float') &&
+      motionInfo.ringAnim.includes('hm-spin'),
+    `word=${motionInfo.wordAnim}; float=${motionInfo.floatAnim}; ring=${motionInfo.ringAnim}`,
   );
   check(
-    'contour lines draw once on enter',
-    glowInfo.contourClass.includes('contour-lines--draw') &&
-      glowInfo.contourClass.includes('is-drawn') &&
-      glowInfo.contourAnim.includes('contour-draw'),
-    glowInfo.contourClass,
-  );
-
-  const coverBox = await motionPage.locator('.cover').boundingBox();
-  if (coverBox) {
-    await motionPage.mouse.move(coverBox.x + coverBox.width * 0.72, coverBox.y + coverBox.height * 0.36);
-  }
-  await motionPage.waitForTimeout(450);
-  const pointerGlow = await motionPage.evaluate(() => {
-    const cover = document.querySelector('.cover');
-    return {
-      hasClass: cover.classList.contains('has-pointer-glow'),
-      glowX: getComputedStyle(cover).getPropertyValue('--glow-x').trim(),
-      glowY: getComputedStyle(cover).getPropertyValue('--glow-y').trim(),
-      afterOpacity: getComputedStyle(cover, '::after').opacity,
-      afterPointer: getComputedStyle(cover, '::after').pointerEvents,
-    };
-  });
-  check(
-    'cover pointer glow follows the desktop pointer and stays non-interactive',
-    pointerGlow.hasClass && /%$/.test(pointerGlow.glowX) && /%$/.test(pointerGlow.glowY) && pointerGlow.afterOpacity === '1' && pointerGlow.afterPointer === 'none',
-    JSON.stringify(pointerGlow),
+    'homepage sections use the approved blue, yellow, red, cream and six-colour system',
+    motionInfo.heroBg === 'rgb(0, 98, 245)' &&
+      motionInfo.perspectiveBg === 'rgb(253, 197, 3)' &&
+      motionInfo.contactBg === 'rgb(249, 37, 20)' &&
+      motionInfo.journalBg === 'rgb(0, 98, 245)' &&
+      motionInfo.methodBg === 'rgb(253, 197, 3)' &&
+      sixColours.every((colour) => motionInfo.colours.includes(colour)),
+    JSON.stringify({ hero: motionInfo.heroBg, persp: motionInfo.perspectiveBg, contact: motionInfo.contactBg, colours: motionInfo.colours }),
   );
 
-  await motionPage.locator('.closing-feature').scrollIntoViewIfNeeded();
-  await motionPage.waitForTimeout(850);
-  const cta = motionPage.locator('.closing-feature .btn');
-  const ctaBox = await cta.boundingBox();
-  if (ctaBox) await motionPage.mouse.move(ctaBox.x + ctaBox.width / 2, ctaBox.y + ctaBox.height / 2);
-  await motionPage.waitForTimeout(420);
-  const ctaHover = await cta.evaluate((el) => ({
-    boxShadow: getComputedStyle(el).boxShadow,
-    label: el.textContent?.replace(/\s+/g, ' ').trim() || '',
-    visible: el.offsetWidth > 0 && el.offsetHeight > 0,
+  await motionPage.evaluate(() => window.scrollTo(0, 0));
+  await motionPage.waitForTimeout(280);
+  const magnet = motionPage.locator('.hm-hero__actions .magnetic').first();
+  const magnetBox = await magnet.boundingBox();
+  if (magnetBox) await motionPage.mouse.move(magnetBox.x + magnetBox.width * 0.85, magnetBox.y + magnetBox.height * 0.2);
+  await motionPage.waitForTimeout(360);
+  const magnetState = await magnet.evaluate((el) => ({
+    transform: getComputedStyle(el).transform,
+    mx: el.style.getPropertyValue('--mx'),
+    my: el.style.getPropertyValue('--my'),
   }));
   check(
-    'primary button hover adds a restrained blue/cyan glow while the label stays clear',
-    ctaHover.boxShadow !== 'none' &&
-      (ctaHover.boxShadow.includes('0, 98, 245') || ctaHover.boxShadow.includes('0, 155, 249')) &&
-      ctaHover.visible && ctaHover.label.includes("Let's Talk"),
-    `${ctaHover.boxShadow.slice(0, 110)}; label=${ctaHover.label}`,
+    'magnetic hero CTA follows the desktop pointer',
+    magnetState.transform !== 'none' && magnetState.transform !== 'matrix(1, 0, 0, 1, 0, 0)' && magnetState.mx !== '' && magnetState.my !== '',
+    JSON.stringify(magnetState),
   );
+  await motionPage.mouse.move(8, 8);
+
+  await motionPage.locator('#services').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(500);
+  const firstBand = motionPage.locator('.hm-band').first();
+  const bandMoreBefore = await firstBand.locator('.hm-band__more').evaluate((el) => `${getComputedStyle(el).maxHeight}/${getComputedStyle(el).opacity}`);
+  await firstBand.hover();
+  await motionPage.waitForTimeout(520);
+  const bandState = await firstBand.evaluate((el) => ({
+    transform: getComputedStyle(el).transform,
+    shadow: getComputedStyle(el).boxShadow,
+    more: (() => {
+      const m = el.querySelector('.hm-band__more');
+      return m ? `${getComputedStyle(m).maxHeight}/${getComputedStyle(m).opacity}` : '';
+    })(),
+    label: (el.querySelector('.hm-band__link')?.textContent || '').replace(/\s+/g, ' ').trim(),
+  }));
+  check(
+    'service band hover expands detail and adds 3D depth without hiding the label',
+    bandState.transform.startsWith('matrix3d') && bandState.shadow !== 'none' && bandState.more !== bandMoreBefore && bandState.more.endsWith('/1') && bandState.label.includes('Explore service'),
+    `${bandMoreBefore} -> ${bandState.more}; ${bandState.label}`,
+  );
+  await motionPage.mouse.move(8, 8);
+
+  await motionPage.locator('#ecosystem').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(480);
+  const ecoBefore = await motionPage.locator('.hm-eco__panel-text').textContent();
+  await motionPage.locator('.hm-eco__node').first().hover();
+  await motionPage.waitForTimeout(360);
+  const ecoState = await motionPage.evaluate(() => ({
+    panel: document.querySelector('.hm-eco__panel-text')?.textContent || '',
+    activeLines: document.querySelectorAll('.hm-eco__line.is-on').length,
+    pressed: document.querySelector('.hm-eco__node')?.getAttribute('aria-pressed') || '',
+    text: document.querySelector('.hm-eco__node')?.getAttribute('aria-label') || '',
+  }));
+  check(
+    'ecosystem node hover highlights its connections and updates the panel',
+    ecoState.panel !== ecoBefore && ecoState.activeLines === 1 && ecoState.pressed === 'true' && ecoState.text.length > 10,
+    JSON.stringify({ lines: ecoState.activeLines, pressed: ecoState.pressed, panel: ecoState.panel.slice(0, 44) }),
+  );
+  await motionPage.mouse.move(8, 8);
+
+  await motionPage.locator('#featured-work').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(480);
+  const workCard = motionPage.locator('.hm-work-card').first();
+  await workCard.hover();
+  await motionPage.waitForTimeout(480);
+  const workState = await motionPage.evaluate(() => {
+    const card = document.querySelector('.hm-work-card');
+    const link = card?.querySelector('.hm-text-link');
+    const badge = card?.querySelector('.hm-work-card__badge');
+    const note = card?.querySelector('.hm-work-card__note');
+    return {
+      transform: card ? getComputedStyle(card).transform : '',
+      shadow: card ? getComputedStyle(card).boxShadow : '',
+      badge: badge?.textContent?.trim() || '',
+      note: note?.textContent?.trim() || '',
+      linkVisible: Boolean(link && link.getBoundingClientRect().width > 0),
+    };
+  });
+  check(
+    'featured campaign card lifts on hover and keeps its concept label and note clear',
+    workState.transform !== 'none' && workState.shadow !== 'none' && workState.badge === 'Conceptual study' && workState.note.includes('Not a client project') && workState.linkVisible,
+    JSON.stringify(workState),
+  );
+  await motionPage.mouse.move(8, 8);
 
   await motionPage.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
   await motionPage.keyboard.press('Tab');
@@ -993,67 +1059,65 @@ try {
   );
 
   await motionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  await motionPage.locator('#the-index').scrollIntoViewIfNeeded();
-  await motionPage.waitForTimeout(800);
-  const firstRow = motionPage.locator('.index-row').first();
-  const rowBox = await firstRow.boundingBox();
-  if (rowBox) await motionPage.mouse.move(rowBox.x + rowBox.width * 0.55, rowBox.y + rowBox.height * 0.5);
-  await motionPage.waitForTimeout(450);
-  const indexHover = await firstRow.evaluate((row) => {
-    const arrow = row.querySelector('.index-row__arrow');
-    const pill = row.querySelector('.status-pill');
-    const num = row.querySelector('.index-row__num');
+  await motionPage.locator('#services').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(700);
+  const firstBandLink = motionPage.locator('.hm-band').first();
+  await firstBandLink.focus();
+  await motionPage.waitForTimeout(480);
+  const bandFocus = await firstBandLink.evaluate((el) => {
+    const more = el.querySelector('.hm-band__more');
+    const art = el.querySelector('.hm-band__art .editorial-art');
     return {
-      href: row.getAttribute('href') || '',
-      rowShadow: getComputedStyle(row).boxShadow,
-      arrowTransform: arrow ? getComputedStyle(arrow).transform : '',
-      pillDisplay: pill ? getComputedStyle(pill).display : '',
-      pillText: pill?.textContent?.trim() || '',
-      numShadow: num ? getComputedStyle(num).textShadow : '',
+      href: el.getAttribute('href') || '',
+      focusVisible: el.matches(':focus-visible'),
+      moreHeight: more ? getComputedStyle(more).maxHeight : '',
+      moreOpacity: more ? getComputedStyle(more).opacity : '',
+      artTransform: art ? getComputedStyle(art).transform : '',
+      status: el.querySelector('.hm-band__status')?.textContent?.trim() || '',
     };
   });
   check(
-    'service index hover illuminates the accent and moves the arrow without hiding status',
-    indexHover.href === '/services/search-engine-optimization' &&
-      indexHover.rowShadow !== 'none' &&
-      indexHover.arrowTransform !== 'none' &&
-      indexHover.pillDisplay !== 'none' &&
-      indexHover.pillText.length > 0 &&
-      indexHover.numShadow !== 'none',
-    JSON.stringify(indexHover),
+    'keyboard focus on a service band expands its detail, tilts the art and keeps status visible',
+    bandFocus.href === '/services/search-engine-optimization' &&
+      bandFocus.focusVisible &&
+      parseFloat(bandFocus.moreHeight) > 0 &&
+      bandFocus.moreOpacity === '1' &&
+      bandFocus.artTransform !== 'none' &&
+      bandFocus.status.length > 0,
+    JSON.stringify(bandFocus),
   );
 
-  await motionPage.locator('#features-title').scrollIntoViewIfNeeded();
-  await motionPage.waitForTimeout(750);
-  const featureVisual = motionPage.locator('.feature-story__visual').first();
-  const featureImg = featureVisual.locator('.editorial-art img');
-  const scaleOf = (transform) => {
-    if (!transform || transform === 'none') return 1;
-    const match = transform.match(/matrix\(([^,]+),/);
-    return match ? Number(match[1]) : 1;
-  };
-  const featureBefore = await featureImg.evaluate((el) => getComputedStyle(el).transform);
-  const featureBox = await featureVisual.boundingBox();
-  if (featureBox) await motionPage.mouse.move(featureBox.x + featureBox.width / 2, featureBox.y + featureBox.height / 2);
-  await motionPage.waitForTimeout(1050);
-  const featureHover = await motionPage.evaluate(() => {
-    const visual = document.querySelector('.feature-story__visual');
-    const img = visual?.querySelector('.editorial-art img');
-    const link = document.querySelector('.feature-story .feature-story__bottom .text-link');
+  await motionPage.locator('#ecosystem').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(600);
+  const ecoButton = motionPage.locator('.hm-eco__node').nth(1);
+  await ecoButton.focus();
+  await motionPage.keyboard.press('Enter');
+  await motionPage.waitForTimeout(360);
+  const ecoKeyboard = await motionPage.evaluate(() => ({
+    pressed: document.querySelectorAll('.hm-eco__node')[1]?.getAttribute('aria-pressed') || '',
+    lines: document.querySelectorAll('.hm-eco__line.is-on').length,
+    panel: document.querySelector('.hm-eco__panel-text')?.textContent || '',
+  }));
+  check(
+    'ecosystem nodes work from the keyboard and highlight one connection set',
+    ecoKeyboard.pressed === 'true' && ecoKeyboard.lines === 1 && ecoKeyboard.panel.length > 20,
+    JSON.stringify({ pressed: ecoKeyboard.pressed, lines: ecoKeyboard.lines }),
+  );
+
+  await motionPage.locator('#journal').scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(600);
+  const journalState = await motionPage.evaluate(() => {
+    const cards = Array.from(document.querySelectorAll('.hm-journal-card'));
     return {
-      imgTransform: img ? getComputedStyle(img).transform : '',
-      visualShadow: visual ? getComputedStyle(visual).boxShadow : '',
-      linkVisible: Boolean(link && link.getBoundingClientRect().width > 0 && link.getBoundingClientRect().height > 0),
-      linkLabel: link?.textContent?.replace(/\s+/g, ' ').trim() || '',
+      count: cards.length,
+      links: cards.map((card) => card.querySelector('h3 a')?.getAttribute('href') || ''),
+      hiddenLabels: cards.every((card) => card.querySelector('.editorial-art')?.getAttribute('aria-hidden') === 'true'),
     };
   });
-  const featureBeforeScale = scaleOf(featureBefore);
-  const featureAfterScale = scaleOf(featureHover.imgTransform);
   check(
-    'featured story hover applies a subtle image zoom, frame glow and keeps the link visible',
-    featureAfterScale > 1.005 && featureAfterScale < 1.08 && featureAfterScale > featureBeforeScale &&
-      featureHover.visualShadow !== 'none' && featureHover.linkVisible && featureHover.linkLabel.includes('Read the service'),
-    `scale ${featureBeforeScale.toFixed(3)} -> ${featureAfterScale.toFixed(3)}; shadow=${featureHover.visualShadow.slice(0, 80)}`,
+    'homepage journal shows three linked, labelled editorial thumbnails',
+    journalState.count === 3 && journalState.links.every((href) => href.startsWith('/resources/')) && journalState.hiddenLabels,
+    JSON.stringify(journalState),
   );
 
   await motionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
@@ -1104,35 +1168,36 @@ try {
   const reduceErrors = [];
   trackPage(reducePage, reduceErrors);
   await reducePage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  await reducePage.waitForSelector('.cover .closing-feature, .cover');
-  await reducePage.waitForSelector('.closing-feature');
-  await reducePage.waitForTimeout(250);
+  await reducePage.waitForSelector('.home-v3');
+  await reducePage.waitForSelector('.hm-contact');
+  await reducePage.waitForTimeout(260);
   const reducedInfo = await reducePage.evaluate(() => {
-    const cover = document.querySelector('.cover');
-    const closing = document.querySelector('.closing-feature');
-    const titleWrap = document.querySelector('.closing-feature__title')?.closest('div');
-    const contour = document.querySelector('.cover__contours');
-    const path = contour?.querySelector('path');
-    const img = document.querySelector('.cover-plate .editorial-art img');
+    const anim = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).animationName : 'missing';
+    };
+    const wipe = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el, '::after').content : 'missing';
+    };
     return {
       pending: document.querySelectorAll('.reveal-pending').length,
       pageTransition: document.querySelectorAll('.page-transition').length,
-      closingOpacity: titleWrap ? getComputedStyle(titleWrap).opacity : 'missing',
-      coverGlowAnim: getComputedStyle(cover, '::before').animationName,
-      closingGlowAnim: getComputedStyle(closing, '::before').animationName,
-      contourDrawClass: contour?.classList.contains('contour-lines--draw') || false,
-      contourAnim: path ? getComputedStyle(path).animationName : '',
-      imageTransform: img ? getComputedStyle(img).transform : '',
+      wordAnim: anim('.hm-hero__word span'),
+      floatAnim: anim('.hm-collage'),
+      ringAnim: anim('.hm-eco__ring'),
+      portraitAnim: anim('.hm-portraits'),
+      wipePerspective: wipe('.hm-perspective'),
       scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
-      pointerGlow: cover.classList.contains('has-pointer-glow'),
     };
   });
   check(
-    'reduced motion removes pending reveals, ambient drift, draw effects and pointer glow',
-    reducedInfo.pending === 0 && reducedInfo.pageTransition === 0 && reducedInfo.closingOpacity === '1' &&
-      reducedInfo.coverGlowAnim === 'none' && reducedInfo.closingGlowAnim === 'none' &&
-      !reducedInfo.contourDrawClass && reducedInfo.contourAnim === 'none' &&
-      reducedInfo.imageTransform === 'none' && reducedInfo.scrollBehavior === 'auto' && !reducedInfo.pointerGlow,
+    'reduced motion removes kinetic, float, orbit and wipe animations and page turns',
+    reducedInfo.pending === 0 &&
+      reducedInfo.pageTransition === 0 &&
+      [reducedInfo.wordAnim, reducedInfo.floatAnim, reducedInfo.ringAnim, reducedInfo.portraitAnim].every((value) => value === 'none') &&
+      ['none', '""', ''].includes(reducedInfo.wipePerspective) &&
+      reducedInfo.scrollBehavior === 'auto',
     JSON.stringify(reducedInfo),
   );
   await reducePage.locator('.nav-desktop a[href="/about"]').click();
@@ -1150,18 +1215,19 @@ try {
   trackPage(touchPage, touchErrors);
   await touchPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await touchPage.waitForTimeout(500);
-  const touchGlow = await touchPage.evaluate(() => ({
-    pointerGlow: document.querySelector('.cover').classList.contains('has-pointer-glow'),
+  const touchState = await touchPage.evaluate(() => ({
+    homeHero: Boolean(document.querySelector('.hm-hero')),
     finePointer: window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+    touchBandsExpanded: Array.from(document.querySelectorAll('.hm-band__more')).every((el) => getComputedStyle(el).opacity === '1'),
   }));
   await touchPage.locator('.menu-toggle').tap();
   await touchPage.waitForSelector('#mobile-menu');
   await touchPage.locator('#mobile-menu a[href="/about"]').first().tap();
   await touchPage.waitForFunction(() => window.location.pathname === '/about' && document.querySelector('h1')?.textContent?.includes('A studio built'));
   check(
-    'touch device skips pointer glow and supports tap navigation',
-    !touchGlow.pointerGlow && !touchGlow.finePointer && (await touchPage.locator('h1').innerText()).startsWith('A studio built'),
-    JSON.stringify(touchGlow),
+    'touch device expands service details without hover and supports tap navigation',
+    touchState.homeHero && !touchState.finePointer && touchState.touchBandsExpanded && (await touchPage.locator('h1').innerText()).startsWith('A studio built'),
+    JSON.stringify(touchState),
   );
   check('no console or network errors on touch or desktop motion checks', touchErrors.length === 0 && motionErrors.length === 0, [...motionErrors, ...touchErrors].join(' | '));
   await touchContext.close();
@@ -1879,7 +1945,7 @@ try {
         }
         const supportSelectors = [
           '.taxonomy-type__description', '.taxonomy-group__summary', '.service-card__summary',
-          '.journal-card > p', '.index-row__summary', '.cover__deck', '.page-intro__deck',
+          '.journal-card > p', '.hm-band__text', '.hm-work-card__body > p', '.hm-lead', '.hm-body', '.hm-sec-head__aside', '.page-intro__deck',
           '.service-hero__deck', '.feature-story__summary', '.footer__blurb', '.footer__colophon',
           '.footer__column a', '.footer__meta dd', '.taxonomy-availability__count', '.issue-bar__muted',
           '.closing-feature__points', '.contact-direct__head p',
@@ -1896,7 +1962,9 @@ try {
           ['.closing-feature__points', 4.5],
           ['.closing-feature__copy p', 4.5],
           ['.contact-grid--closing .contact-grid__heading', 3],
-          ['.cover__actions .btn', 4.5],
+          ['.hm-contact .contact-grid__heading', 4.5],
+          ['.hm-hero__actions .hm-btn', 4.5],
+          ['.hm-contact .contact-grid__link', 4.5],
         ];
         for (const [selector, min] of fixedText) {
           for (const el of Array.from(document.querySelectorAll(selector)).filter(visible)) {
@@ -1908,21 +1976,21 @@ try {
             if (ratio + 0.05 < min) contrastIssues.add(`${selector} ${ratio.toFixed(2)} < ${min}`);
           }
         }
-        const btnBg = document.querySelector('.cover__actions .btn');
+        const btnBg = document.querySelector('.hm-hero__actions .hm-btn--light');
         const btnStyle = btnBg ? getComputedStyle(btnBg) : null;
         return {
           contrastIssues: Array.from(contrastIssues),
           weightIssues: Array.from(weightIssues),
-          solidButton: Boolean(btnStyle && btnStyle.backgroundImage === 'none' && btnStyle.backgroundColor === 'rgb(0, 98, 245)'),
+          solidButton: Boolean(btnStyle && btnStyle.backgroundImage === 'none' && btnStyle.backgroundColor === 'rgb(248, 246, 237)'),
         };
       });
       if (audit.contrastIssues.length) polishAuditIssues.push(`${width} ${label}: contrast ${audit.contrastIssues.slice(0, 4).join('; ')}`);
       if (audit.weightIssues.length) polishAuditIssues.push(`${width} ${label}: weight ${audit.weightIssues.slice(0, 4).join('; ')}`);
-      if (label === 'Home' && !audit.solidButton) polishAuditIssues.push(`${width} Home: primary blue button is not a solid blue fill`);
+      if (label === 'Home' && !audit.solidButton) polishAuditIssues.push(`${width} Home: primary hero CTA is not a solid cream fill`);
     }
   }
   check(
-    'rendered subtext audit passes at 1440px and 390px: alpha-composited contrast, 500–600 supporting weights and solid blue CTA fill',
+    'rendered subtext audit passes at 1440px and 390px: alpha-composited contrast, 500–600 supporting weights and solid hero CTA fill',
     polishAuditIssues.length === 0,
     polishAuditIssues.slice(0, 10).join(' | '),
   );
@@ -2064,8 +2132,8 @@ try {
   const navPress = await readWithPress(navHover.locator, ['transform']);
   if (!pressed(navPress.hover, navPress.active, 'transform')) interactionErrors.push('nav link: pressed state is not distinct');
 
-  const polishCtaHover = await readWithHover('.cover__actions .btn', ['backgroundColor', 'transform', 'boxShadow']);
-  const polishCtaFocus = await readWithFocus('.cover__actions .btn', ['backgroundColor', 'transform']);
+  const polishCtaHover = await readWithHover('.hm-hero__actions .hm-btn--light', ['backgroundColor', 'transform', 'boxShadow']);
+  const polishCtaFocus = await readWithFocus('.hm-hero__actions .hm-btn--light', ['backgroundColor', 'transform']);
   expectHoverAndFocus('hero CTA', polishCtaHover, polishCtaFocus, 'backgroundColor');
   if (polishCtaHover.hover.transform === 'none') interactionErrors.push('hero CTA: hover does not lift');
   if (!polishCtaFocus.style.transform || polishCtaFocus.style.transform === 'none') interactionErrors.push('hero CTA: focus does not lift');
@@ -2073,13 +2141,14 @@ try {
   if (!pressed(polishCtaPress.hover, polishCtaPress.active, 'transform')) interactionErrors.push('hero CTA: pressed state is not distinct');
   if (!noLayoutShift(polishCtaHover)) interactionErrors.push('hero CTA: hover shifts layout');
 
-  const polishIndexHover = await readWithHover('.index-row', ['transform', 'boxShadow', 'backgroundColor']);
-  const polishIndexFocus = await readWithFocus('.index-row', ['transform', 'boxShadow']);
-  expectHoverAndFocus('index row', polishIndexHover, polishIndexFocus, 'transform');
-  if (polishIndexHover.hover.boxShadow === 'none') interactionErrors.push('index row: hover has no depth');
-  if (!noLayoutShift(polishIndexHover)) interactionErrors.push('index row: hover shifts layout or overflows');
+  const polishIndexHover = await readWithHover('.hm-work-card', ['transform', 'boxShadow']);
+  const polishIndexFocus = await readWithFocus('.hm-work-card .hm-text-link', ['transform'], { ancestor: '.hm-work-card' });
+  if (polishIndexHover.hover.transform === 'none') interactionErrors.push('work card: hover does not lift');
+  if (polishIndexHover.hover.boxShadow === 'none') interactionErrors.push('work card: hover has no depth');
+  if (!polishIndexFocus.focusVisible || !polishIndexFocus.ancestor || polishIndexFocus.ancestor.transform === 'none') interactionErrors.push('work card: focus-visible does not match hover');
+  if (!noLayoutShift(polishIndexHover)) interactionErrors.push('work card: hover shifts layout or overflows');
   const polishIndexPress = await readWithPress(polishIndexHover.locator, ['transform']);
-  if (!pressed(polishIndexPress.hover, polishIndexPress.active, 'transform')) interactionErrors.push('index row: pressed state is not distinct');
+  if (!pressed(polishIndexPress.hover, polishIndexPress.active, 'transform')) interactionErrors.push('work card: pressed state is not distinct');
 
   await interactionPage.locator('.nav-services__trigger').click();
   await interactionPage.waitForSelector('#services-dropdown');
@@ -2214,7 +2283,7 @@ try {
   // Hover layout stability and overflow across all five widths.
   const hoverSweepIssues = [];
   const hoverSweepTargets = [
-    ['/', '.index-row'],
+    ['/', '.hm-work-card'],
     ['/services', '.service-card:nth-of-type(2)'],
     ['/services/search-engine-optimization', '.taxonomy-type:nth-of-type(2)'],
     ['/resources', '.journal-card:nth-of-type(2)'],
@@ -2313,7 +2382,7 @@ try {
   });
   const polishReducePage = await polishReduceContext.newPage();
   await polishReducePage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  const reduceRow = polishReducePage.locator('.index-row').first();
+  const reduceRow = polishReducePage.locator('.hm-work-card').first();
   await reduceRow.scrollIntoViewIfNeeded();
   await polishReducePage.waitForTimeout(180);
   const reduceBase = await reduceRow.evaluate((el) => ({ shadow: getComputedStyle(el).boxShadow, transform: getComputedStyle(el).transform }));
@@ -2336,8 +2405,8 @@ try {
     })(),
   }));
   await polishReduceContext.close();
-  if (reduceHover.transform !== 'none') hoverSweepIssues.push(`reduced motion: index row still moves (${reduceHover.transform})`);
-  if (reduceHover.shadow === reduceBase.shadow) hoverSweepIssues.push('reduced motion: index row loses hover depth feedback');
+  if (reduceHover.transform !== 'none') hoverSweepIssues.push(`reduced motion: work card still moves (${reduceHover.transform})`);
+  if (reduceHover.shadow === reduceBase.shadow) hoverSweepIssues.push('reduced motion: work card loses hover depth feedback');
   if (reduceCardState.transform !== 'none' || reduceCardState.image !== 'none') hoverSweepIssues.push(`reduced motion: journal card still moves (${reduceCardState.transform}/${reduceCardState.image})`);
   if (reduceCardState.shadow === 'none') hoverSweepIssues.push('reduced motion: journal card loses depth feedback');
   check(
@@ -2348,6 +2417,7 @@ try {
 
   await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
   await taxonomyPage.goto(`${BASE}/services`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('.services-catalogue');
   const servicesColour = await taxonomyPage.evaluate(() => ({
     ribbon: Array.from(document.querySelectorAll('.colour-ribbon span')).slice(0, 6).map((el) => getComputedStyle(el).backgroundColor),
     swatches: Array.from(document.querySelectorAll('.service-card__swatch')).map((el) => getComputedStyle(el).backgroundColor),
@@ -2376,25 +2446,33 @@ try {
   );
 
   await taxonomyPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('.hm-hero');
+  await taxonomyPage.waitForSelector('.hm-contact');
   const homeColour = await taxonomyPage.evaluate(() => {
-    const nav = document.querySelector('.nav-link');
+    const nav = document.querySelector('.home-pill .nav-link:nth-of-type(2)');
     const before = nav ? getComputedStyle(nav, '::after') : null;
+    const bg = (sel) => getComputedStyle(document.querySelector(sel)).backgroundColor;
+    const fg = (sel) => getComputedStyle(document.querySelector(sel)).color;
     return {
-      paper: getComputedStyle(document.querySelector('.editors-note')).backgroundColor,
-      paperText: getComputedStyle(document.querySelector('.editors-note')).color,
-      blue: getComputedStyle(document.querySelector('.closing-feature')).backgroundColor,
-      quote: getComputedStyle(document.querySelector('.behind__quote')).backgroundColor,
-      dark: getComputedStyle(document.querySelector('.cover')).backgroundColor,
+      hero: bg('.hm-hero'),
+      persistent: bg('.hm-perspective'),
+      cream: bg('.hm-eco-section'),
+      creamText: fg('.hm-eco-section .hm-display'),
+      journal: bg('.hm-split__journal'),
+      contact: bg('.hm-contact'),
+      method: bg('.hm-method'),
       navUnderline: before ? `${before.backgroundImage} ${before.backgroundColor}` : '',
     };
   });
   check(
-    'homepage alternates dark, light paper, strong blue and colour-blocked spreads',
-    homeColour.paper === 'rgb(245, 245, 245)' &&
-      homeColour.paperText === 'rgb(5, 5, 5)' &&
-      homeColour.blue === 'rgb(0, 98, 245)' &&
-      homeColour.quote === 'rgb(0, 98, 245)' &&
-      homeColour.dark === 'rgb(5, 5, 5)' &&
+    'homepage alternates electric blue, yellow, warm cream, blue journal and red contact spreads',
+    homeColour.hero === 'rgb(0, 98, 245)' &&
+      homeColour.persistent === 'rgb(253, 197, 3)' &&
+      homeColour.cream === 'rgb(248, 246, 237)' &&
+      homeColour.creamText === 'rgb(17, 17, 17)' &&
+      homeColour.journal === 'rgb(0, 98, 245)' &&
+      homeColour.contact === 'rgb(249, 37, 20)' &&
+      homeColour.method === 'rgb(253, 197, 3)' &&
       (homeColour.navUnderline.includes('0, 98, 245') || homeColour.navUnderline.includes('0, 155, 249')),
     JSON.stringify(homeColour),
   );
@@ -2410,8 +2488,9 @@ try {
   // ── Visual asset and typography overhaul checks ──────────────────────────
   await taxonomyPage.setViewportSize({ width: 1440, height: 900 });
   await taxonomyPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await taxonomyPage.waitForSelector('.hm-journal__list');
   const homeArt = await taxonomyPage.evaluate(() => ({
-    arts: Array.from(document.querySelectorAll('.editorial-art')).map((art) => {
+    arts: Array.from(document.querySelectorAll('.home-v3 .editorial-art')).map((art) => {
       const img = art.querySelector('img');
       const source = art.querySelector('source');
       return {
@@ -2426,16 +2505,17 @@ try {
         legacyJpg: (img?.getAttribute('src') || '').includes('.jpg'),
       };
     }),
-    ribbons: document.querySelectorAll('.colour-ribbon').length,
+    heroInlineSvg: Boolean(document.querySelector('.hm-hero svg.hm-collage')),
+    serviceBands: document.querySelectorAll('.hm-band').length,
   }));
   check(
-    'homepage artwork uses responsive WebP, vector fallback, fixed dimensions and one eager hero image',
-    homeArt.arts.length >= 7 &&
-      homeArt.arts.every((art) => art.hidden === 'true' && art.alt === '' && art.webp && !art.legacyJpg && art.width && art.height) &&
-      homeArt.arts.filter((art) => art.loading === 'eager').length === 1 &&
-      homeArt.arts.find((art) => art.variant === 'cover')?.fetchpriority === 'high' &&
-      homeArt.arts.filter((art) => art.loading === 'lazy').length === homeArt.arts.length - 1,
-    JSON.stringify(homeArt.arts),
+    'homepage artwork uses inline hero SVG, lazy responsive WebP service and journal art with fixed dimensions',
+    homeArt.heroInlineSvg &&
+      homeArt.serviceBands === 12 &&
+      homeArt.arts.length >= 12 &&
+      homeArt.arts.every((art) => art.hidden === 'true' && art.alt === '' && art.webp && !art.legacyJpg && art.width && art.height && art.loading === 'lazy') &&
+      new Set(homeArt.arts.map((art) => art.variant)).size >= 12,
+    JSON.stringify(homeArt.arts.map((art) => `${art.variant}:${art.loading}`)),
   );
 
   const serviceArt = {};
@@ -2577,9 +2657,9 @@ try {
       return grid.children.length === 4 && new Set(tops).size === 1;
     }),
   );
-  const closingContact = await readContactColumns(contactPage, '.closing-feature .contact-grid');
+  const closingContact = await readContactColumns(contactPage, '.hm-contact .contact-grid');
   check(
-    'homepage The Next Edition shows all four contact links',
+    'homepage contact section shows all four verified contact links',
     JSON.stringify(closingContact) === JSON.stringify(EXPECTED_CONTACT_COLUMNS),
     closingContact.map((item) => `${item.heading}=${item.label}`).join('; '),
   );
@@ -2693,7 +2773,7 @@ try {
       await new Promise((resolve) => setTimeout(resolve, 250));
     });
     const frameInfo = await inspectPage(appFrame);
-    check('iframe app reports a loaded page, font and images at its own viewport', frameInfo.h1 === 'Your brand deserves to be seen.' && frameInfo.manropeLoaded && frameInfo.brokenImages.length === 0 && frameInfo.hiddenRevealCount === 0 && frameInfo.scrollWidth <= frameInfo.clientWidth + 1, `h1=${frameInfo.h1} fonts=${frameInfo.manropeLoaded} overflow=${frameInfo.scrollWidth}/${frameInfo.clientWidth} images=${frameInfo.imageCount}/${frameInfo.brokenImages.length} hidden=${frameInfo.hiddenRevealCount} broken=${JSON.stringify(frameInfo.brokenImages)}`);
+    check('iframe app reports a loaded page, font and images at its own viewport', frameInfo.h1 === 'Your brand deserves more than attention.' && frameInfo.manropeLoaded && frameInfo.brokenImages.length === 0 && frameInfo.hiddenRevealCount === 0 && frameInfo.scrollWidth <= frameInfo.clientWidth + 1, `h1=${frameInfo.h1} fonts=${frameInfo.manropeLoaded} overflow=${frameInfo.scrollWidth}/${frameInfo.clientWidth} images=${frameInfo.imageCount}/${frameInfo.brokenImages.length} hidden=${frameInfo.hiddenRevealCount} broken=${JSON.stringify(frameInfo.brokenImages)}`);
     let messages = await framePage.evaluate(() => window.__embedMessages);
     check('iframe sends height messages with strict origin and clamped height', messages.length > 0 && messages.every((msg) => msg.origin === BASE && msg.height >= 320 && msg.height <= 20000), `${messages.length} messages, last=${messages.at(-1)?.height}`);
     const fit = await framePage.evaluate(() => {

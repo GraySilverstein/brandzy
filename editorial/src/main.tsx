@@ -1,9 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/manrope';
 import './styles/tokens.css';
 import './styles/global.css';
 import './styles/enhancements.css';
+import './styles/brandzy-2.css';
+import './styles/home-v3.css';
 
 import App from './App';
 

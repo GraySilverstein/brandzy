@@ -110,8 +110,116 @@ export const issue = {
   year: '2026',
   title: 'The Building Brands Issue',
   journal: 'The Studio Journal',
-  descriptor: 'Digital marketing studio',
+  descriptor: 'Independent Creative Studio',
 };
+
+export interface EcosystemCapability {
+  id: string;
+  label: string;
+  accent: ServiceAccent;
+  role: string;
+}
+
+/** The nine connected capabilities shown in the homepage ecosystem diagram. */
+export const ecosystemCapabilities: EcosystemCapability[] = [
+  { id: 'strategy', label: 'Strategy', accent: 'blue', role: 'Goals, audience and priorities' },
+  { id: 'brand-identity', label: 'Brand identity', accent: 'orange', role: 'Voice, design and recognition' },
+  { id: 'content', label: 'Content', accent: 'cyan', role: 'Stories that answer real questions' },
+  { id: 'social-media', label: 'Social media', accent: 'yellow', role: 'Consistent publishing and community' },
+  { id: 'websites', label: 'Websites', accent: 'green', role: 'Fast, accessible digital experiences' },
+  { id: 'search', label: 'Search', accent: 'blue', role: 'Be found when people look' },
+  { id: 'performance', label: 'Performance', accent: 'red', role: 'Paid growth with clear measurement' },
+  { id: 'analytics', label: 'Analytics', accent: 'cyan', role: 'Tracking that answers questions' },
+  { id: 'growth', label: 'Growth', accent: 'green', role: 'A plan that keeps improving' },
+];
+
+export interface CapabilityLink {
+  id: string;
+  label: string;
+  accent: ServiceAccent;
+  detail: string;
+}
+
+/** Five capabilities for the interactive brand introduction composition. */
+export const capabilityLinks: CapabilityLink[] = [
+  {
+    id: 'strategy',
+    label: 'Strategy',
+    accent: 'blue',
+    detail: 'Clear goals, audience and priorities agreed before anything is produced.',
+  },
+  {
+    id: 'creative',
+    label: 'Creative',
+    accent: 'orange',
+    detail: 'Brand identity, design and art direction that make the work recognisable.',
+  },
+  {
+    id: 'content',
+    label: 'Content',
+    accent: 'cyan',
+    detail: 'Pages, stories and campaigns written around real customer questions.',
+  },
+  {
+    id: 'digital',
+    label: 'Digital experiences',
+    accent: 'green',
+    detail: 'Fast, accessible websites and journeys designed to turn interest into action.',
+  },
+  {
+    id: 'performance',
+    label: 'Performance marketing',
+    accent: 'red',
+    detail: 'Search, social and paid media measured against business outcomes.',
+  },
+];
+
+export interface ConceptStudy {
+  id: string;
+  chapter: string;
+  title: string;
+  discipline: string;
+  accent: ServiceAccent;
+  artVariant: ServiceArtVariant | 'journal-seo' | 'journal-brand' | 'journal-strategy';
+  summary: string;
+}
+
+/**
+ * Clearly labelled conceptual studies. These are illustrative compositions,
+ * not client projects, and they carry no invented names, numbers or logos.
+ */
+export const conceptStudies: ConceptStudy[] = [
+  {
+    id: 'concept-brand-system',
+    chapter: '01',
+    title: 'A brand system for a category newcomer',
+    discipline: 'Brand identity · Strategy',
+    accent: 'orange',
+    artVariant: 'journal-brand',
+    summary:
+      'Conceptual study: how positioning, colour roles and typography can make a new brand feel established from day one.',
+  },
+  {
+    id: 'concept-growth-campaign',
+    chapter: '02',
+    title: 'A measured growth campaign for a service launch',
+    discipline: 'Performance · Analytics',
+    accent: 'red',
+    artVariant: 'performance',
+    summary:
+      'Conceptual study: a launch plan that pairs paid channels with tracking and plain-language reporting from the first week.',
+  },
+  {
+    id: 'concept-content-platform',
+    chapter: '03',
+    title: 'A content platform built around real questions',
+    discipline: 'Content · SEO',
+    accent: 'cyan',
+    artVariant: 'journal-seo',
+    summary:
+      'Conceptual study: an editorial structure that turns common customer questions into findable, useful pages.',
+  },
+];
 
 export const editorsNote = {
   kicker: "Editor's Note",

@@ -70,16 +70,16 @@
     },
     "hero": {
       "eyebrow": "Digital marketing studio",
-      "headline": "Your brand deserves to be seen.",
-      "headlineEmphasis": "seen.",
-      "supporting": "We bring strategy, creativity and digital expertise together to help brands build meaningful connections and grow.",
+      "headline": "Your brand deserves more than attention.",
+      "headlineEmphasis": "more than attention.",
+      "supporting": "Strategy, creativity and digital marketing for brands ready to grow.",
       "primaryCta": {
-        "label": "Let's Talk",
-        "href": "/contact"
+        "label": "Explore our services",
+        "href": "/services"
       },
       "secondaryCta": {
-        "label": "Explore Services",
-        "href": "/services"
+        "label": "Start a conversation",
+        "href": "/contact"
       },
       "logo": "brandzy-logo-official.png",
       "logoAlt": "Brandzy — Building Brands",
@@ -200,7 +200,7 @@
     },
     "process": {
       "eyebrow": "Our process",
-      "title": "Five clear steps from first conversation to lasting improvement.",
+      "title": "Six stages from first question to lasting growth.",
       "steps": [
         {
           "num": "01",
@@ -209,8 +209,8 @@
         },
         {
           "num": "02",
-          "title": "Plan",
-          "text": "We agree the goals, budget, priorities and how we will measure progress."
+          "title": "Strategise",
+          "text": "We agree the goals, audience, budget, priorities and how we will measure progress."
         },
         {
           "num": "03",
@@ -219,13 +219,18 @@
         },
         {
           "num": "04",
-          "title": "Launch",
+          "title": "Execute",
           "text": "We publish, connect and check everything on the channels that matter."
         },
         {
           "num": "05",
+          "title": "Measure",
+          "text": "We review the results against the agreed baseline and share what we learned."
+        },
+        {
+          "num": "06",
           "title": "Improve",
-          "text": "We review results, share what we learned and refine the next round."
+          "text": "We refine the next round from evidence, not guesswork."
         }
       ]
     },

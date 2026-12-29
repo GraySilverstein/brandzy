@@ -1,14 +1,14 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 import { Footer } from './components/Footer';
 import { Masthead } from './components/Masthead';
+import { PageTurn, PageTurnSheet } from './components/PageTurn';
 import { RouteLoader } from './components/RouteLoader';
 import { AppErrorBoundary } from './lib/errors';
 import { useEmbedHeight } from './lib/embed';
 
-const HomePage = lazy(() => import('./pages/HomePage'));
+import HomePage from './pages/HomePage';
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
@@ -49,6 +49,8 @@ function EmbedHeightReporter() {
 
 function RoutedPages() {
   const location = useLocation();
+  const [initialKey] = useState(location.key);
+  const isInitialLoad = location.key === initialKey;
   const [reduceMotion] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -80,15 +82,18 @@ function RoutedPages() {
   }
 
   return (
-    <motion.div
-      key={location.pathname}
-      className="page-shell page-transition"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {routes}
-    </motion.div>
+    <>
+      {!isInitialLoad && (
+        <PageTurnSheet key={`sheet-${location.key}`} token={location.key} reducedMotion={reduceMotion} />
+      )}
+      <PageTurn
+        key={location.pathname}
+        reducedMotion={reduceMotion}
+        animate={!isInitialLoad}
+      >
+        {routes}
+      </PageTurn>
+    </>
   );
 }
 

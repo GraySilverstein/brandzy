@@ -18,6 +18,7 @@ const dropdownColumns = getServiceMenuColumns();
 
 export function Masthead() {
   const location = useLocation();
+  const isHome = location.pathname === '/';
   const [servicesOpen, setServicesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedServiceId, setExpandedServiceId] = useState<string | null>(null);
@@ -131,187 +132,226 @@ export function Masthead() {
     setMenuOpen(true);
   };
 
+  const logo = (
+    <Link to="/" className="masthead__logo" aria-label="Brandzy — home">
+      <img
+        src="/brand/brandzy-logo-official.png"
+        srcSet="/brand/brandzy-logo-official-160.png 160w, /brand/brandzy-logo-official-420.png 420w"
+        sizes="(max-width: 920px) 50px, 44px"
+        alt="Brandzy — Building Brands"
+        width="1552"
+        height="1013"
+        decoding="async"
+      />
+    </Link>
+  );
+
+  const servicesMenu = (
+    <div className="nav-services" ref={servicesWrapRef}>
+      <button
+        ref={servicesTriggerRef}
+        type="button"
+        className={`nav-link nav-services__trigger${servicesActive ? ' is-active' : ''}`}
+        aria-expanded={servicesOpen}
+        aria-controls="services-dropdown"
+        aria-current={servicesActive ? 'page' : undefined}
+        onClick={toggleServices}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setServicesOpen(true);
+            window.requestAnimationFrame(() => {
+              servicesMenuRef.current?.querySelector<HTMLAnchorElement>('a[href]')?.focus();
+            });
+          }
+        }}
+      >
+        Services
+        <span className="nav-services__chevron" aria-hidden="true">
+          +
+        </span>
+      </button>
+
+      {servicesOpen && (
+        <div
+          id="services-dropdown"
+          ref={servicesMenuRef}
+          className="services-dropdown"
+          onKeyDown={onServicesMenuKeyDown}
+        >
+          <div className="services-dropdown__groups">
+            {dropdownColumns.map((column) => (
+              <div key={column.label} className="services-dropdown__group">
+                <p className="services-dropdown__label">{column.label}</p>
+                <ul className="services-mega__list">
+                  {column.items.map((service) => {
+                    const expanded = expandedServiceId === service.id;
+                    return (
+                      <li
+                        key={service.id}
+                        className={`services-mega__item${expanded ? ' is-expanded' : ''}`}
+                        data-accent={service.accent}
+                      >
+                        <div className="services-mega__row">
+                          <Link to={service.route} className="services-mega__link">
+                            <span className="services-dropdown__num">{service.num}</span>
+                            <span className="services-dropdown__name">{service.name}</span>
+                            <span className="services-dropdown__status">{service.statusLabel}</span>
+                          </Link>
+                          <button
+                            type="button"
+                            className="services-mega__toggle"
+                            aria-expanded={expanded}
+                            aria-controls={`mega-types-${service.id}`}
+                            aria-label={`${expanded ? 'Hide' : 'Show'} ${service.typeCount} ${service.name} types`}
+                            onClick={() => setExpandedServiceId(expanded ? null : service.id)}
+                          >
+                            <span className="services-mega__count">{service.typeCount}</span>
+                            <span className="services-mega__chevron" aria-hidden="true">
+                              {expanded ? '−' : '+'}
+                            </span>
+                          </button>
+                        </div>
+                        {expanded && (
+                          <div id={`mega-types-${service.id}`} className="services-mega__types">
+                            {service.taxonomy.categories.map((group) => (
+                              <div key={group.id} className="services-mega__category">
+                                <p className="services-mega__category-name">{group.name}</p>
+                                <div className="services-mega__type-links">
+                                  {group.types.map((item) => (
+                                    <Link key={item.id} to={`${service.route}/${item.id}`}>
+                                      {item.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                            <Link to={service.route} className="services-mega__all">
+                              Explore {service.name} <ArrowUpRight />
+                            </Link>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="services-dropdown__footer">
+            <Link to="/services">
+              View all 12 services <ArrowUpRight />
+            </Link>
+            <span className="services-dropdown__hint">Use + to reveal service types</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const menuToggle = (
+    <button
+      ref={menuToggleRef}
+      type="button"
+      className="menu-toggle"
+      aria-expanded={menuOpen}
+      aria-controls="mobile-menu"
+      onClick={toggleMenu}
+    >
+      <MenuIcon />
+      <span>Menu</span>
+    </button>
+  );
+
   return (
-    <header className="site-header">
-      <div className="issue-bar">
-        <div className="container issue-bar__inner">
-          <span className="issue-bar__issue">
-            {issue.label} <span className="issue-bar__muted">· {issue.year}</span>
-          </span>
-          <span className="issue-bar__title">{issue.title}</span>
-          <span className="issue-bar__muted issue-bar__descriptor">{issue.descriptor}</span>
-        </div>
-      </div>
-
-      <div className="masthead surface-dark">
-        <div className="container masthead__inner">
-          <Link to="/" className="masthead__logo" aria-label="Brandzy — home">
-            <img
-              src="/brand/brandzy-logo-official.png"
-              alt="Brandzy — Building Brands"
-              width="1552"
-              height="1013"
-              decoding="async"
-            />
-          </Link>
-          <div className="masthead__title">
-            <span className="masthead__journal">{issue.journal}</span>
-            <span className="masthead__strap">An editorial view of strategy, craft and digital growth.</span>
-          </div>
-          <div className="masthead__edition">
-            <span className="masthead__edition-label">Issue</span>
-            <span className="masthead__edition-number">{issue.number}</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="nav-bar">
-        <div className="container nav-bar__inner">
-          <Link to="/" className="nav-bar__mark" aria-label={`${issue.journal} — issue ${issue.number}`}>
-            <span className="nav-bar__mark-dot" aria-hidden="true" />
-            <span>
-              {issue.journal} <span className="nav-bar__mark-muted">/ {issue.number}</span>
-            </span>
-          </Link>
-
+    <header className={`site-header${isHome ? ' site-header--home' : ''}`}>
+      {isHome ? (
+        <div className="home-pill">
+          {logo}
           <nav className="nav-desktop" aria-label="Primary">
-            <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
-              Home
+            {servicesMenu}
+            <NavLink to="/our-work" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+              Work
+            </NavLink>
+            <Link to="/#ecosystem" className="nav-link">
+              Ecosystem
+            </Link>
+            <NavLink to="/resources" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+              Journal
             </NavLink>
             <NavLink to="/about" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
               About
             </NavLink>
-
-            <div className="nav-services" ref={servicesWrapRef}>
-              <button
-                ref={servicesTriggerRef}
-                type="button"
-                className={`nav-link nav-services__trigger${servicesActive ? ' is-active' : ''}`}
-                aria-expanded={servicesOpen}
-                aria-controls="services-dropdown"
-                aria-current={servicesActive ? 'page' : undefined}
-                onClick={toggleServices}
-                onKeyDown={(event) => {
-                  if (event.key === 'ArrowDown') {
-                    event.preventDefault();
-                    setServicesOpen(true);
-                    window.requestAnimationFrame(() => {
-                      servicesMenuRef.current?.querySelector<HTMLAnchorElement>('a[href]')?.focus();
-                    });
-                  }
-                }}
-              >
-                Services
-                <span className="nav-services__chevron" aria-hidden="true">
-                  +
-                </span>
-              </button>
-
-              {servicesOpen && (
-                <div
-                  id="services-dropdown"
-                  ref={servicesMenuRef}
-                  className="services-dropdown"
-                  onKeyDown={onServicesMenuKeyDown}
-                >
-                  <div className="services-dropdown__groups">
-                    {dropdownColumns.map((column) => (
-                      <div key={column.label} className="services-dropdown__group">
-                        <p className="services-dropdown__label">{column.label}</p>
-                        <ul className="services-mega__list">
-                          {column.items.map((service) => {
-                            const expanded = expandedServiceId === service.id;
-                            return (
-                              <li
-                                key={service.id}
-                                className={`services-mega__item${expanded ? ' is-expanded' : ''}`}
-                                data-accent={service.accent}
-                              >
-                                <div className="services-mega__row">
-                                  <Link to={service.route} className="services-mega__link">
-                                    <span className="services-dropdown__num">{service.num}</span>
-                                    <span className="services-dropdown__name">{service.name}</span>
-                                    <span className="services-dropdown__status">{service.statusLabel}</span>
-                                  </Link>
-                                  <button
-                                    type="button"
-                                    className="services-mega__toggle"
-                                    aria-expanded={expanded}
-                                    aria-controls={`mega-types-${service.id}`}
-                                    aria-label={`${expanded ? 'Hide' : 'Show'} ${service.typeCount} ${service.name} types`}
-                                    onClick={() => setExpandedServiceId(expanded ? null : service.id)}
-                                  >
-                                    <span className="services-mega__count">{service.typeCount}</span>
-                                    <span className="services-mega__chevron" aria-hidden="true">
-                                      {expanded ? '−' : '+'}
-                                    </span>
-                                  </button>
-                                </div>
-                                {expanded && (
-                                  <div id={`mega-types-${service.id}`} className="services-mega__types">
-                                    {service.taxonomy.categories.map((group) => (
-                                      <div key={group.id} className="services-mega__category">
-                                        <p className="services-mega__category-name">{group.name}</p>
-                                        <div className="services-mega__type-links">
-                                          {group.types.map((item) => (
-                                            <Link key={item.id} to={`${service.route}/${item.id}`}>
-                                              {item.name}
-                                            </Link>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    ))}
-                                    <Link to={service.route} className="services-mega__all">
-                                      Explore {service.name} <ArrowUpRight />
-                                    </Link>
-                                  </div>
-                                )}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="services-dropdown__footer">
-                    <Link to="/services">
-                      View all 12 services <ArrowUpRight />
-                    </Link>
-                    <span className="services-dropdown__hint">Use + to reveal service types</span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <NavLink to="/our-work" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
-              Our Work
-            </NavLink>
-            <NavLink to="/resources" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
-              Resources
-            </NavLink>
-            <NavLink to="/contact" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
-              Contact
+            <NavLink to="/contact" className="nav-link nav-cta">
+              Let&apos;s Talk
             </NavLink>
           </nav>
-
-          <div className="nav-bar__actions">
-            <Link to="/contact" className="btn btn--small btn--blue nav-cta">
-              Let&apos;s Talk
-            </Link>
-            <button
-              ref={menuToggleRef}
-              type="button"
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={toggleMenu}
-            >
-              <MenuIcon />
-              <span>Menu</span>
-            </button>
-          </div>
+          <div className="nav-bar__actions">{menuToggle}</div>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="issue-bar">
+            <div className="container issue-bar__inner">
+              <span className="issue-bar__issue">
+                {issue.label} <span className="issue-bar__muted">· {issue.year}</span>
+              </span>
+              <span className="issue-bar__title">{issue.title}</span>
+              <span className="issue-bar__muted issue-bar__descriptor">{issue.descriptor}</span>
+            </div>
+          </div>
+
+          <div className="masthead surface-dark">
+            <div className="container masthead__inner">
+              {logo}
+              <div className="masthead__title">
+                <span className="masthead__journal">{issue.journal}</span>
+                <span className="masthead__strap">An editorial view of strategy, craft and digital growth.</span>
+              </div>
+              <div className="masthead__edition">
+                <span className="masthead__edition-label">Issue</span>
+                <span className="masthead__edition-number">{issue.number}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="nav-bar">
+            <div className="container nav-bar__inner">
+              <Link to="/" className="nav-bar__mark">
+                <span className="nav-bar__mark-dot" aria-hidden="true" />
+                <span>
+                  {issue.journal} <span className="nav-bar__mark-muted">/ {issue.number}</span>
+                </span>
+              </Link>
+
+              <nav className="nav-desktop" aria-label="Primary">
+                <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+                  Home
+                </NavLink>
+                <NavLink to="/about" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+                  About
+                </NavLink>
+                {servicesMenu}
+                <NavLink to="/our-work" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+                  Our Work
+                </NavLink>
+                <NavLink to="/resources" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+                  Resources
+                </NavLink>
+                <NavLink to="/contact" className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
+                  Contact
+                </NavLink>
+              </nav>
+
+              <div className="nav-bar__actions">
+                <Link to="/contact" className="btn btn--small btn--blue nav-cta">
+                  Let&apos;s Talk
+                </Link>
+                {menuToggle}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
 
       {menuOpen && (
         <div

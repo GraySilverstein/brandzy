@@ -62,9 +62,12 @@ export function Footer() {
               <img
                 className="footer__logo"
                 src="/brand/brandzy-logo-official.png"
+                srcSet="/brand/brandzy-logo-official-160.png 160w, /brand/brandzy-logo-official-420.png 420w"
+                sizes="(max-width: 700px) 200px, 210px"
                 alt="Brandzy — Building Brands"
                 width="1552"
                 height="1013"
+                loading="lazy"
                 decoding="async"
               />
             </Link>
