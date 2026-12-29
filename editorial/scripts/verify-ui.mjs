@@ -804,30 +804,62 @@ try {
     homeIndexOrder.map((item) => `${item.num} ${item.name}`).join('; '),
   );
   const footerOrder = await navPage.evaluate(() => {
-    const column = Array.from(document.querySelectorAll('.site-footer .footer__column')).find(
-      (item) => (item.querySelector('.footer__heading')?.textContent || '').trim() === 'Services',
-    );
+    const column = document.querySelector('.hm-footer .hm-footer__col--services');
     return Array.from(column?.querySelectorAll('a') || []).map((link) => ({
-      name: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+      name: Array.from(link.childNodes)
+        .filter((node) => node.nodeType === 3)
+        .map((node) => node.textContent || '')
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim(),
       route: link.getAttribute('href') || '',
     }));
   });
   const expectedFooter = [
-    ...CANONICAL_SERVICES.slice(0, 5).map((service) => ({ name: service.name, route: service.route })),
+    ...CANONICAL_SERVICES.map((service) => ({ name: service.name, route: service.route })),
     { name: 'All services', route: '/services' },
   ];
   check(
-    'footer service links follow canonical order and names',
+    'compact footer service links follow canonical order and names',
     JSON.stringify(footerOrder) === JSON.stringify(expectedFooter),
     footerOrder.map((item) => item.name).join('; '),
   );
   await navPage.evaluate(() => window.scrollTo(0, 0));
-  await navPage.waitForTimeout(220);
-  const motionBefore = await navPage.locator('.hm-hero__word span').evaluate((el) => getComputedStyle(el).transform);
+  await navPage.waitForTimeout(1250);
+  const wordBase = await navPage.evaluate(() => {
+    const word = document.querySelector('.hm-word3d');
+    const depth = document.querySelector('.hm-word3d .hm-word3d__depth');
+    const bevel = document.querySelector('.hm-word3d .hm-word3d__bevel');
+    const face = document.querySelector('.hm-word3d .hm-word3d__face');
+    const sheen = document.querySelector('.hm-word3d .hm-word3d__sheen');
+    return {
+      transform: word ? getComputedStyle(word).transform : '',
+      depthLayers: depth ? getComputedStyle(depth).textShadow.split(/rgb/).length - 1 : 0,
+      faceGradient: face ? getComputedStyle(face).backgroundImage : '',
+      bevelGradient: bevel ? getComputedStyle(bevel).backgroundImage : '',
+      sheenGradient: sheen ? getComputedStyle(sheen).backgroundImage : '',
+      faceOpacity: face ? getComputedStyle(face).opacity : '',
+      letters: document.querySelectorAll('.hm-word3d__char').length,
+    };
+  });
+  check(
+    'hero wordmark is dimensional 3D lettering with extruded sides, bevel, polished face and light sweep',
+    wordBase.letters === 7 &&
+      wordBase.depthLayers >= 12 &&
+      wordBase.faceGradient.includes('linear-gradient') &&
+      wordBase.bevelGradient.includes('linear-gradient') &&
+      wordBase.sheenGradient.includes('linear-gradient') &&
+      wordBase.faceOpacity === '1',
+    `letters=${wordBase.letters}; depth layers=${wordBase.depthLayers}`,
+  );
   await navPage.evaluate(() => window.scrollTo(0, 560));
-  await navPage.waitForTimeout(320);
-  const motionAfter = await navPage.locator('.hm-hero__word span').evaluate((el) => getComputedStyle(el).transform);
-  check('kinetic hero wordmark scales and shifts with scroll', motionBefore !== motionAfter && motionAfter !== 'none', `${motionBefore} -> ${motionAfter}`);
+  await navPage.waitForTimeout(360);
+  const wordAfterScroll = await navPage.locator('.hm-word3d').evaluate((el) => getComputedStyle(el).transform);
+  check(
+    '3D hero wordmark holds a stable, readable pose after its entrance while scrolling',
+    wordBase.transform !== 'none' && wordBase.transform === wordAfterScroll,
+    `${wordBase.transform} -> ${wordAfterScroll}`,
+  );
   check('no console or network errors during navigation checks', navErrors.length === 0, navErrors.join(' | '));
   await navContext.close();
 
@@ -929,7 +961,7 @@ try {
     for (const el of document.querySelectorAll('.hm-eco__dot')) colours.add(getComputedStyle(el).backgroundColor);
     return {
       transitionClass: document.querySelector('.page-transition')?.className || '',
-      wordAnim: anim('.hm-hero__word span'),
+      wordAnim: anim('.hm-word3d__char'),
       floatAnim: anim('.hm-collage'),
       ringAnim: anim('.hm-eco__ring'),
       heroBg: bg('.hm-hero'),
@@ -942,9 +974,9 @@ try {
   });
   const sixColours = ['rgb(0, 98, 245)', 'rgb(0, 155, 249)', 'rgb(42, 182, 37)', 'rgb(253, 197, 3)', 'rgb(253, 115, 3)', 'rgb(249, 37, 20)'];
   check(
-    'page transition, kinetic wordmark, floating collage and ecosystem orbit animations are active',
+    'page transition, 3D wordmark entrance, floating collage and ecosystem orbit animations are active',
     motionInfo.transitionClass.includes('page-transition') &&
-      motionInfo.wordAnim.includes('hm-word-scroll') &&
+      motionInfo.wordAnim.includes('hm-char-in') &&
       motionInfo.floatAnim.includes('hm-float') &&
       motionInfo.ringAnim.includes('hm-spin'),
     `word=${motionInfo.wordAnim}; float=${motionInfo.floatAnim}; ring=${motionInfo.ringAnim}`,
@@ -962,6 +994,22 @@ try {
 
   await motionPage.evaluate(() => window.scrollTo(0, 0));
   await motionPage.waitForTimeout(280);
+  const wordTiltBase = await motionPage.locator('.hm-word3d').evaluate((el) => getComputedStyle(el).transform);
+  const heroRect = await motionPage.locator('.hm-hero').boundingBox();
+  if (heroRect) await motionPage.mouse.move(heroRect.x + heroRect.width * 0.82, heroRect.y + 150);
+  await motionPage.waitForTimeout(420);
+  const wordTilt = await motionPage.locator('.hm-word3d').evaluate((el) => ({
+    transform: getComputedStyle(el).transform,
+    px: el.closest('.hm-hero')?.style.getPropertyValue('--px') || '',
+    py: el.closest('.hm-hero')?.style.getPropertyValue('--py') || '',
+  }));
+  check(
+    '3D wordmark tilts with the desktop pointer for responsive depth and light',
+    wordTilt.transform !== wordTiltBase && wordTilt.px !== '' && wordTilt.py !== '',
+    `${wordTiltBase} -> ${wordTilt.transform}; px=${wordTilt.px} py=${wordTilt.py}`,
+  );
+  await motionPage.mouse.move(8, 8);
+  await motionPage.waitForTimeout(360);
   const magnet = motionPage.locator('.hm-hero__actions .magnetic').first();
   const magnetBox = await magnet.boundingBox();
   if (magnetBox) await motionPage.mouse.move(magnetBox.x + magnetBox.width * 0.85, magnetBox.y + magnetBox.height * 0.2);
@@ -1196,7 +1244,7 @@ try {
     return {
       pending: document.querySelectorAll('.reveal-pending').length,
       pageTransition: document.querySelectorAll('.page-transition').length,
-      wordAnim: anim('.hm-hero__word span'),
+      wordAnim: anim('.hm-word3d__char'),
       floatAnim: anim('.hm-collage'),
       ringAnim: anim('.hm-eco__ring'),
       portraitAnim: anim('.hm-portraits'),
@@ -1751,7 +1799,7 @@ try {
     status: '.status-pill',
     breadcrumb: '.breadcrumb',
     nav: '.nav-link',
-    footerLink: '.footer__column a',
+    footerLink: '.hm-footer__col a',
     contactLink: '.contact-grid__link',
     cardSummary: '.service-card__summary',
     cardCategorySummary: '.service-card__category-summary',
@@ -1761,7 +1809,7 @@ try {
     offeringDesc: '.taxonomy-offerings span, .offering-list p',
     typeContext: '.type-context__links a, .type-context__current',
     fieldLabel: '.field label',
-    footerColophon: '.footer__colophon',
+    footerColophon: '.hm-footer__blurb',
     caption: '.cover-plate__caption, .behind__figure figcaption, .feature-story__label, .journal-card__visual > span, .article-figure figcaption, .about-figure figcaption, .contact-figure figcaption',
     metadata: '.index-row__types, .page-intro__edition, .page-intro__facts, .journal-meta, .journal-card__footer, .footer__meta dt, .work-empty__note, .service-hero__card dt, .taxonomy-availability__count, .breadcrumb',
     formHelper: '.enquiry-form__note, .field__optional',
@@ -1960,7 +2008,9 @@ try {
           '.taxonomy-type__description', '.taxonomy-group__summary', '.service-card__summary',
           '.journal-card > p', '.hm-band__text', '.hm-work-card__body > p', '.hm-lead', '.hm-body', '.hm-sec-head__aside', '.page-intro__deck',
           '.service-hero__deck', '.feature-story__summary', '.footer__blurb', '.footer__colophon',
-          '.footer__column a', '.footer__meta dd', '.taxonomy-availability__count', '.issue-bar__muted',
+          '.footer__column a', '.footer__meta dd', '.hm-footer__blurb', '.hm-footer__col a',
+          '.hm-footer__social a', '.hm-footer__legal a', '.hm-footer__bottom p',
+          '.taxonomy-availability__count', '.issue-bar__muted',
           '.closing-feature__points', '.contact-direct__head p',
         ];
         for (const selector of supportSelectors) {
@@ -2274,17 +2324,17 @@ try {
 
   await interactionPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await settleInteraction();
-  const footerHover = await readWithHover('.footer__column a', ['transform', 'color']);
-  const footerFocus = await readWithFocus('.footer__column a', ['transform', 'color']);
+  const footerHover = await readWithHover('.hm-footer__col a', ['transform', 'color']);
+  const footerFocus = await readWithFocus('.hm-footer__col a', ['transform', 'color']);
   expectHoverAndFocus('footer link', footerHover, footerFocus, 'color');
   if (footerHover.hover.transform === 'none') interactionErrors.push('footer link: hover does not shift');
-  const footerAfter = await readWithHover('.footer__column a', ['transform'], { pseudo: '::after' });
+  const footerAfter = await readWithHover('.hm-footer__col a', ['transform'], { pseudo: '::after' });
   if (footerAfter.hover.transform === footerAfter.base.transform) interactionErrors.push('footer link: hover indicator does not animate');
   const footerPress = await readWithPress(footerHover.locator, ['transform']);
   if (!pressed(footerPress.hover, footerPress.active, 'transform')) interactionErrors.push('footer link: pressed state is not distinct');
-  const socialHover = await readWithHover('.footer__contact .contact-grid__link', ['transform', 'color']);
+  const socialHover = await readWithHover('.hm-footer__social a', ['transform', 'color']);
   if (socialHover.hover.transform === 'none' || socialHover.hover.color === socialHover.base.color) interactionErrors.push('social link: hover does not respond');
-  const logoHover = await readWithHover('.footer__logo-link', ['transform']);
+  const logoHover = await readWithHover('.hm-footer .footer__logo-link', ['transform']);
   if (logoHover.hover.transform === 'none') interactionErrors.push('footer logo: hover does not respond');
 
   check(
@@ -2694,18 +2744,66 @@ try {
   trackPage(contactPage, contactErrors);
 
   await contactPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
-  const footerContact = await readContactColumns(contactPage, '.site-footer .contact-grid');
+  const footerAudit = await contactPage.evaluate(() => {
+    const footer = document.querySelector('footer.site-footer');
+    const text = footer?.textContent || '';
+    const links = Array.from(footer?.querySelectorAll('a') || []).map((link) => ({
+      href: link.getAttribute('href') || '',
+      label: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+      ariaLabel: link.getAttribute('aria-label') || '',
+      target: link.getAttribute('target') || '',
+      rel: link.getAttribute('rel') || '',
+    }));
+    return {
+      footerCount: document.querySelectorAll('footer').length,
+      compact: Boolean(footer?.classList.contains('hm-footer')),
+      legacyInFooter: Boolean(
+        footer?.querySelector(
+          '.footer__statement, .footer__meta, .footer__contact, .footer__columns, .footer__top, .footer__bottom, .footer__colophon, .footer__issue, .contact-grid, .colour-ribbon + .container > .footer__top',
+        ),
+      ),
+      legacyCopy: /End of Issue|Colophon|Edition/i.test(text),
+      height: footer ? Math.round(footer.getBoundingClientRect().height) : 0,
+      logo: footer?.querySelector('.footer__logo')?.getAttribute('src') || '',
+      links,
+    };
+  });
   check(
-    'footer shows the four required contact columns with exact values and link types',
-    JSON.stringify(footerContact) === JSON.stringify(EXPECTED_CONTACT_COLUMNS),
-    footerContact.map((item) => `${item.heading}=${item.label}`).join('; '),
+    'homepage renders one compact footer and the legacy Colophon footer is removed from the DOM',
+    footerAudit.footerCount === 1 &&
+      footerAudit.compact &&
+      !footerAudit.legacyInFooter &&
+      !footerAudit.legacyCopy &&
+      footerAudit.height > 0 &&
+      footerAudit.height < 620 &&
+      footerAudit.logo === '/brand/brandzy-logo-official.png',
+    `footer=${footerAudit.footerCount}; h=${footerAudit.height}px; legacy=${footerAudit.legacyInFooter}/${footerAudit.legacyCopy}`,
   );
+  const footerHrefs = footerAudit.links.map((link) => link.href);
+  const requiredFooterHrefs = [
+    '/',
+    '/about',
+    '/our-work',
+    '/#ecosystem',
+    '/#journal',
+    '/contact',
+    ...CANONICAL_SERVICES.map((service) => service.route),
+    '/services',
+    'mailto:brandzy26@gmail.com',
+    'tel:+919573749378',
+    'https://www.instagram.com/brandzy_marketingagency/',
+    'https://wa.me/919573749378',
+    '/privacy-policy',
+    '/terms-of-service',
+  ];
   check(
-    'footer contact grid keeps four columns at desktop width',
-    await contactPage.locator('.site-footer .contact-grid').evaluate((grid) => {
-      const tops = Array.from(grid.children).map((column) => Math.round(column.getBoundingClientRect().top));
-      return grid.children.length === 4 && new Set(tops).size === 1;
-    }),
+    'compact footer includes branding, navigation, all 12 services, verified contact details, social links and legal links',
+    footerAudit.compact &&
+      requiredFooterHrefs.every((href) => footerHrefs.includes(href)) &&
+      footerAudit.links
+        .filter((link) => /\.com|wa\.me/.test(link.href) && !link.href.startsWith('mailto:'))
+        .every((link) => link.target === '_blank' && link.rel === 'noopener noreferrer'),
+    `links=${footerAudit.links.length}`,
   );
   const closingContact = await readContactColumns(contactPage, '.hm-contact .contact-grid');
   check(

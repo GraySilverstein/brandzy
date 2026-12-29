@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 import { Footer } from './components/Footer';
+import { HomeFooter } from './components/HomeFooter';
 import { Masthead } from './components/Masthead';
 import { PageTurn, PageTurnSheet } from './components/PageTurn';
 import { RouteLoader } from './components/RouteLoader';
@@ -97,6 +98,11 @@ function RoutedPages() {
   );
 }
 
+function SiteFooter() {
+  const location = useLocation();
+  return location.pathname === '/' ? <HomeFooter /> : <Footer />;
+}
+
 export default function App() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const basename = base || '/';
@@ -113,7 +119,7 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           <RoutedPages />
         </main>
-        <Footer />
+        <SiteFooter />
       </BrowserRouter>
     </AppErrorBoundary>
   );

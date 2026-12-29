@@ -9,6 +9,7 @@ import { EditorialArt } from '../components/EditorialArt';
 import { EcosystemOrbit } from '../components/EcosystemOrbit';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { HeroCollage, PerspectiveCollage, WorkArtwork, type WorkVariant } from '../components/HomeArt';
+import { HeroWordmark } from '../components/HeroWordmark';
 import { Magnetic } from '../components/Magnetic';
 import { ServiceGlyph } from '../components/ServiceGlyph';
 
@@ -225,9 +226,7 @@ export default function HomePage() {
           <p className="hm-hero__hex" aria-hidden="true">
             #0062F5
           </p>
-          <div className="hm-hero__word" aria-hidden="true">
-            <span>BRANDZY</span>
-          </div>
+          <HeroWordmark />
 
           <div className="hm-hero__grid">
             <div className="hm-hero__copy">
