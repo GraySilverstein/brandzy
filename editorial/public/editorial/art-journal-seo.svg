@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 832" preserveAspectRatio="xMidYMid slice" role="presentation">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0e"/><stop offset="0.55" stop-color="#070708"/><stop offset="1" stop-color="#020203"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0062F5" stop-opacity="0.5"/><stop offset="0.55" stop-color="#0062F5" stop-opacity="0.16"/><stop offset="1" stop-color="#0062F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#009BF9" stop-opacity="0.36"/><stop offset="0.6" stop-color="#009BF9" stop-opacity="0.1"/><stop offset="1" stop-color="#009BF9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd0ff"/><stop offset="0.28" stop-color="#0062F5"/><stop offset="0.7" stop-color="#003aa8"/><stop offset="1" stop-color="#001a52"/>
+    </linearGradient>
+    <linearGradient id="glassCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c6f3ff"/><stop offset="0.3" stop-color="#009BF9"/><stop offset="0.75" stop-color="#005d9c"/><stop offset="1" stop-color="#00263f"/>
+    </linearGradient>
+    <linearGradient id="glassGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8ffb9"/><stop offset="0.32" stop-color="#2AB625"/><stop offset="0.78" stop-color="#136a10"/><stop offset="1" stop-color="#062b05"/>
+    </linearGradient>
+    <linearGradient id="glassYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/><stop offset="0.32" stop-color="#FDC503"/><stop offset="0.78" stop-color="#b58900"/><stop offset="1" stop-color="#4d3a00"/>
+    </linearGradient>
+    <linearGradient id="glassOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0a3"/><stop offset="0.32" stop-color="#FD7303"/><stop offset="0.78" stop-color="#a84700"/><stop offset="1" stop-color="#451c00"/>
+    </linearGradient>
+    <linearGradient id="glassRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3ac"/><stop offset="0.32" stop-color="#F92514"/><stop offset="0.78" stop-color="#9c1107"/><stop offset="1" stop-color="#3f0602"/>
+    </linearGradient>
+    <linearGradient id="paperDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22242b"/><stop offset="1" stop-color="#0c0d11"/>
+    </linearGradient>
+    <linearGradient id="paperLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f7f5"/><stop offset="1" stop-color="#bfc4cc"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur28" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="blur12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="190%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"/>
+    </filter>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#f5f5f5" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M52 0H0V52" fill="none" stroke="#f5f5f5" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1248" height="832" fill="url(#bg)"/>
+  <rect width="1248" height="832" fill="url(#grid)"/>
+
+  <ellipse cx="420" cy="380" rx="440" ry="380" fill="url(#glowA)"/>
+  <ellipse cx="930" cy="520" rx="380" ry="320" fill="url(#glowB)"/>
+  <g transform="translate(170 76) rotate(-4)" filter="url(#shadow)">
+    <rect width="540" height="660" rx="16" fill="url(#paperLight)"/>
+    <rect x="40" y="42" width="210" height="28" rx="7" fill="#0062F5"/>
+    <rect x="40" y="92" width="420" height="14" rx="7" fill="#050505" opacity="0.62"/>
+    <rect x="40" y="120" width="300" height="12" rx="6" fill="#050505" opacity="0.36"/>
+    <rect x="40" y="166" width="460" height="4" fill="#009BF9"/>
+    <g>
+        <circle cx="286" cy="214" r="20" fill="#2AB625"/>
+        <path d="M276 214 l8 9 l15 -17" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="330" y="202" width="290" height="12" rx="6" fill="#050505" opacity="0.62"/>
+        <rect x="330" y="226" width="200" height="10" rx="5" fill="#050505" opacity="0.34"/>
+      </g><g>
+        <circle cx="286" cy="292" r="20" fill="#2AB625"/>
+        <path d="M276 292 l8 9 l15 -17" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="330" y="280" width="256" height="12" rx="6" fill="#050505" opacity="0.62"/>
+        <rect x="330" y="304" width="178" height="10" rx="5" fill="#050505" opacity="0.34"/>
+      </g><g>
+        <circle cx="286" cy="370" r="20" fill="#2AB625"/>
+        <path d="M276 370 l8 9 l15 -17" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="330" y="358" width="222" height="12" rx="6" fill="#050505" opacity="0.62"/>
+        <rect x="330" y="382" width="156" height="10" rx="5" fill="#050505" opacity="0.34"/>
+      </g><g>
+        <circle cx="286" cy="448" r="20" fill="#2AB625"/>
+        <path d="M276 448 l8 9 l15 -17" fill="none" stroke="#050505" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="330" y="436" width="188" height="12" rx="6" fill="#050505" opacity="0.62"/>
+        <rect x="330" y="460" width="134" height="10" rx="5" fill="#050505" opacity="0.34"/>
+      </g>
+    <rect x="40" y="552" width="460" height="4" fill="#0062F5" opacity="0.5"/>
+    <rect x="40" y="582" width="240" height="14" rx="7" fill="#FDC503"/>
+    <rect x="40" y="610" width="170" height="12" rx="6" fill="#050505" opacity="0.32"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="880" cy="350" r="178" fill="none" stroke="url(#glassCyan)" stroke-width="34"/>
+    <circle cx="880" cy="350" r="160" fill="#009BF9" fill-opacity="0.12"/>
+    <path d="M762 290 A 178 178 0 0 1 952 192" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="7" stroke-linecap="round"/>
+    <rect x="846" y="506" width="196" height="34" rx="17" fill="url(#glassBlue)" transform="rotate(42 846 506)"/>
+  </g>
+  <g transform="translate(760 590) rotate(7)" filter="url(#shadow)">
+    <rect width="120" height="120" rx="12" fill="#FD7303"/>
+    <rect x="18" y="18" width="84" height="26" rx="8" fill="#ffffff" opacity="0.3"/>
+  </g>
+  <circle cx="1130" cy="150" r="22" fill="#FDC503"/>
+  <circle cx="640" cy="700" r="26" fill="#F92514"/>
+  <rect x="1040" y="720" width="90" height="24" rx="12" fill="#2AB625"/>
+
+  <rect width="1248" height="832" filter="url(#grain)" opacity="0.10"/>
+
+  <g opacity="0.95">
+    <rect x="54" y="778" width="22" height="6" fill="#0062F5"/><rect x="80" y="778" width="22" height="6" fill="#009BF9"/><rect x="106" y="778" width="22" height="6" fill="#2AB625"/><rect x="132" y="778" width="22" height="6" fill="#FDC503"/><rect x="158" y="778" width="22" height="6" fill="#FD7303"/><rect x="184" y="778" width="22" height="6" fill="#F92514"/>
+    <rect x="54" y="54" width="34" height="2" fill="#f5f5f5" opacity="0.5"/>
+    <rect x="54" y="54" width="2" height="34" fill="#f5f5f5" opacity="0.5"/>
+    <rect x="1160" y="776" width="34" height="2" fill="#f5f5f5" opacity="0.5"/>
+    <rect x="1192" y="744" width="2" height="34" fill="#f5f5f5" opacity="0.5"/>
+  </g>
+</svg>

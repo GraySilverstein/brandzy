@@ -1,0 +1,8 @@
+node_modules/
+dist/
+worker-dist/
+data/
+.env
+.env.*
+!.env.example
+*.log

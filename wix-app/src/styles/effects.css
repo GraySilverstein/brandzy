@@ -1,0 +1,190 @@
+/* ─── Brandzy Motion & Scrims (Pure #000000 Ground) ───────────────────────────
+ * Zero colored ambient glows, zero blue/violet/purple radial washes.
+ * The pure #000000 ground lets the neutral white/ivory/stone WebGL2 Flux Lines
+ * stand out cleanly with subtle pure-black feathered text scrims only.
+ */
+
+/* ── Feathered Hero Readability Scrims (pure black only, zero cards) ─────── */
+.bz-hero-scrim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.32) 18%, rgba(0, 0, 0, 0) 34%),
+    radial-gradient(48% 46% at 24% 38%, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0) 86%),
+    radial-gradient(44% 42% at 74% 40%, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.38) 55%, rgba(0, 0, 0, 0) 86%),
+    radial-gradient(72% 30% at 50% 28%, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0) 85%);
+}
+
+@media (max-width: 992px) {
+  .bz-hero-scrim::before {
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0) 28%),
+      radial-gradient(92% 48% at 50% 34%, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5) 58%, rgba(0, 0, 0, 0) 88%),
+      radial-gradient(78% 36% at 50% 62%, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0) 88%);
+  }
+}
+
+/* ── Subtle Pure-Black Lower Fade (no tint or lightening) ────────────────── */
+.bz-section-vignette {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.48) 14%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+/* ── Scroll Reveal Choreography ──────────────────────────────────────────── */
+.bz-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--bz-dur-reveal) var(--bz-ease-out),
+    transform var(--bz-dur-reveal) var(--bz-ease-out);
+  will-change: opacity, transform;
+}
+
+.bz-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bz-delay-1 { transition-delay: 0.08s; }
+.bz-delay-2 { transition-delay: 0.16s; }
+.bz-delay-3 { transition-delay: 0.24s; }
+.bz-delay-4 { transition-delay: 0.32s; }
+
+/* ── Shared Subtle Ambient Hover Glow Utilities (Neutral Palette Only) ─────
+ * Soft white rgba(255,255,255,0.08), warm ivory rgba(245,242,236,0.10),
+ * muted stone rgba(222,217,208,0.07). Nearly invisible at rest; gently
+ * illuminates on hover (fine-pointer devices only) and keyboard focus.
+ */
+.bz-glow-card,
+.bz-glow-panel,
+.bz-glow-subtle {
+  position: relative;
+  transition:
+    box-shadow 0.3s var(--bz-ease-out),
+    border-color 0.28s var(--bz-ease-out),
+    background-color 0.28s var(--bz-ease-out),
+    transform 0.3s var(--bz-ease-out);
+}
+
+.bz-glow-card::after,
+.bz-glow-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    80% 60% at 50% 0%,
+    rgba(245, 242, 236, 0.065),
+    rgba(255, 255, 255, 0) 72%
+  );
+  transition: opacity 0.32s var(--bz-ease-out);
+}
+
+.bz-glow-icon {
+  transition:
+    box-shadow 0.26s var(--bz-ease-out),
+    border-color 0.26s var(--bz-ease-out),
+    background-color 0.26s var(--bz-ease-out),
+    color 0.26s var(--bz-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bz-glow-card:hover {
+    border-color: rgba(245, 242, 236, 0.24);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 0 28px rgba(245, 242, 236, 0.07),
+      0 18px 40px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .bz-glow-card:hover::after {
+    opacity: 1;
+  }
+
+  .bz-glow-card:hover .bz-glow-icon {
+    border-color: rgba(245, 242, 236, 0.34);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 18px rgba(245, 242, 236, 0.1);
+  }
+
+  .bz-glow-panel:hover {
+    border-color: rgba(245, 242, 236, 0.22);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 0 42px rgba(245, 242, 236, 0.08),
+      0 32px 90px rgba(0, 0, 0, 0.88),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .bz-glow-panel:hover::after {
+    opacity: 1;
+  }
+
+  .bz-glow-subtle:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 20px rgba(222, 217, 208, 0.07);
+  }
+}
+
+.bz-glow-card:focus-visible,
+.bz-glow-panel:focus-visible,
+.bz-glow-subtle:focus-visible {
+  outline: none;
+  border-color: rgba(245, 242, 236, 0.38);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.42),
+    0 0 26px rgba(245, 242, 236, 0.1);
+}
+
+.bz-glow-card:focus-visible::after,
+.bz-glow-panel:focus-visible::after {
+  opacity: 1;
+}
+
+/* ── Focus Ring ──────────────────────────────────────────────────────────── */
+.bz-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: var(--glass-focus-ring);
+}
+
+/* ── Backdrop-Filter Fallback (pure neutral black) ───────────────────────── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .brandzy-glass,
+  .brandzy-glass-soft,
+  .bz-nav-pill {
+    background: #0d0d0d !important;
+  }
+  .brandzy-input {
+    background: #000000 !important;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .bz-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+
+  .bz-header {
+    transform: none !important;
+  }
+
+  .bz-glow-card::after,
+  .bz-glow-panel::after {
+    transition: none !important;
+  }
+}
