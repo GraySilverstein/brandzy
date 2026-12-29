@@ -5,6 +5,7 @@ import './styles/global.css';
 import './styles/enhancements.css';
 import './styles/brandzy-2.css';
 import './styles/home-v3.css';
+import './styles/intro.css';
 
 import App from './App';
 

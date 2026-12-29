@@ -494,6 +494,134 @@ try {
   );
   await sweepContext.close();
 
+  // ── Brandzy logo opening introduction ────────────────────────────────────
+  const introContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const introPage = await introContext.newPage();
+  const introErrors = [];
+  trackPage(introPage, introErrors);
+  await introPage.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await introPage.waitForSelector('.bz-intro', { timeout: 3000 });
+  const introStarted = Date.now();
+  const introState = await introPage.evaluate(() => {
+    const root = document.querySelector('.bz-intro');
+    const svg = root?.querySelector('.bz-intro__logo');
+    const image = svg?.querySelector('image');
+    const slices = Array.from(root?.querySelectorAll('.bz-intro__slice') || []);
+    const wipe = root?.querySelector('.bz-intro__wipe');
+    const bar = root?.querySelector('.bz-intro__bar');
+    const settle = root?.querySelector('.bz-intro__settle');
+    const header = document.querySelector('.site-header');
+    const headerLogo = document.querySelector('.masthead__logo img');
+    const time = (value) => parseFloat(value) || 0;
+    return {
+      present: Boolean(root),
+      ariaHidden: root?.getAttribute('aria-hidden') || '',
+      pointerEvents: root ? getComputedStyle(root).pointerEvents : '',
+      position: root ? getComputedStyle(root).position : '',
+      logoHref: image?.getAttribute('href') || '',
+      viewBox: svg?.getAttribute('viewBox') || '',
+      blend: svg ? getComputedStyle(svg).mixBlendMode : '',
+      slices: slices.length,
+      sliceAnims: slices.map((group) => getComputedStyle(group).animationName),
+      sliceDelays: slices.map((group) => time(getComputedStyle(group).animationDelay)),
+      settleDelay: settle ? time(getComputedStyle(settle).animationDelay) : -1,
+      wipeAnim: wipe ? getComputedStyle(wipe).animationName : '',
+      wipeDelay: wipe ? time(getComputedStyle(wipe).animationDelay) : -1,
+      wipeColour: wipe ? getComputedStyle(wipe).backgroundColor : '',
+      barColour: bar ? getComputedStyle(bar).backgroundColor : '',
+      barHeight: bar ? Math.round(bar.getBoundingClientRect().height) : 0,
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+      hasRule: Boolean(root?.querySelector('.bz-intro__rule')),
+      heroLetters: document.querySelectorAll('.hm-word3d__char').length,
+      headerLogo: headerLogo?.getAttribute('src') || '',
+      headerLogoSrcset: headerLogo?.getAttribute('srcset') || '',
+    };
+  });
+  const introStaggered = introState.sliceDelays.length > 1 && introState.sliceDelays.every((delay, index) => index === 0 || delay > introState.sliceDelays[index - 1]);
+  check(
+    'logo intro uses the official Brandzy asset with a staggered letter build, settled mark and blue wipe over the header height',
+    introState.present &&
+      introState.ariaHidden === 'true' &&
+      introState.pointerEvents === 'none' &&
+      introState.position === 'fixed' &&
+      introState.logoHref === '/brand/brandzy-logo-official.png' &&
+      introState.viewBox === '0 150 1552 640' &&
+      introState.blend === 'lighten' &&
+      introState.slices === 7 &&
+      introState.sliceAnims.every((name) => name === 'bz-slice-in') &&
+      introStaggered &&
+      introState.settleDelay > introState.sliceDelays[introState.sliceDelays.length - 1] &&
+      introState.wipeAnim === 'bz-wipe' &&
+      introState.wipeDelay > introState.settleDelay &&
+      introState.wipeColour === 'rgb(0, 98, 245)' &&
+      introState.barColour === 'rgb(17, 17, 17)' &&
+      introState.barHeight === introState.headerHeight &&
+      introState.hasRule &&
+      introState.heroLetters === 7 &&
+      introState.headerLogo === '/brand/brandzy-logo-official.png' &&
+      introState.headerLogoSrcset.includes('brandzy-logo-official-160.png') &&
+      introState.headerLogoSrcset.includes('brandzy-logo-official-420.png'),
+    `asset=${introState.logoHref}; slices=${introState.slices}; bar=${introState.barHeight}/${introState.headerHeight}; wipe=${introState.wipeColour}`,
+  );
+  const introRemoved = await introPage
+    .waitForFunction(() => !document.querySelector('.bz-intro'), { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  const introElapsed = Date.now() - introStarted;
+  const introHandoff = await introPage.evaluate(() => ({
+    headerLogo: document.querySelector('.masthead__logo img')?.getAttribute('src') || '',
+    headerLogoLoaded: (() => {
+      const img = document.querySelector('.masthead__logo img');
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    })(),
+    heroLetters: document.querySelectorAll('.hm-word3d__char').length,
+    footerCount: document.querySelectorAll('.hm-footer').length,
+  }));
+  check(
+    'logo intro completes in its reference window and hands over to the settled homepage without blocking use',
+    introRemoved &&
+      introElapsed > 500 &&
+      introElapsed < 4000 &&
+      introHandoff.headerLogo === '/brand/brandzy-logo-official.png' &&
+      introHandoff.headerLogoLoaded &&
+      introHandoff.heroLetters === 7 &&
+      introHandoff.footerCount === 1 &&
+      introErrors.length === 0,
+    `removed=${introRemoved}; ${introElapsed}ms; hero letters=${introHandoff.heroLetters}; errors=${introErrors.join(' | ')}`,
+  );
+  const introMobile = await introContext.newPage();
+  await introMobile.setViewportSize({ width: 390, height: 844 });
+  await introMobile.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
+  await introMobile.waitForSelector('.bz-intro', { timeout: 3000 });
+  const introMobileState = await introMobile.evaluate(() => {
+    const root = document.querySelector('.bz-intro');
+    const image = root?.querySelector('.bz-intro__logo image');
+    const bar = root?.querySelector('.bz-intro__bar');
+    const header = document.querySelector('.site-header');
+    const visible = root ? getComputedStyle(root).display !== 'none' && getComputedStyle(root).visibility !== 'hidden' : false;
+    const logo = root?.querySelector('.bz-intro__logo');
+    const rect = logo?.getBoundingClientRect();
+    return {
+      visible,
+      logoHref: image?.getAttribute('href') || '',
+      barHeight: bar ? Math.round(bar.getBoundingClientRect().height) : 0,
+      headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      logoFits: Boolean(rect && rect.left >= 0 && rect.right <= window.innerWidth + 1),
+    };
+  });
+  check(
+    'mobile logo intro uses the responsive official asset, fits the viewport and matches the mobile header height',
+    introMobileState.visible &&
+      introMobileState.logoHref === '/brand/brandzy-logo-official-420.png' &&
+      introMobileState.barHeight === introMobileState.headerHeight &&
+      introMobileState.headerHeight === 66 &&
+      !introMobileState.overflow &&
+      introMobileState.logoFits,
+    JSON.stringify(introMobileState),
+  );
+  await introContext.close();
+
   // ── Standalone navigation, focus, filters, refresh ───────────────────────
   const navContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const navPage = await navContext.newPage();
@@ -1244,6 +1372,7 @@ try {
     return {
       pending: document.querySelectorAll('.reveal-pending').length,
       pageTransition: document.querySelectorAll('.page-transition').length,
+      introPresent: Boolean(document.querySelector('.bz-intro')),
       wordAnim: anim('.hm-word3d__char'),
       floatAnim: anim('.hm-collage'),
       ringAnim: anim('.hm-eco__ring'),
@@ -1256,6 +1385,7 @@ try {
     'reduced motion removes kinetic, float, orbit and wipe animations and page turns',
     reducedInfo.pending === 0 &&
       reducedInfo.pageTransition === 0 &&
+      reducedInfo.introPresent === false &&
       [reducedInfo.wordAnim, reducedInfo.floatAnim, reducedInfo.ringAnim, reducedInfo.portraitAnim].every((value) => value === 'none') &&
       ['none', '""', ''].includes(reducedInfo.wipePerspective) &&
       reducedInfo.scrollBehavior === 'auto',
@@ -2992,6 +3122,7 @@ try {
     });
     await visualPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
     await visualPage.evaluate(() => document.fonts.ready);
+    await visualPage.waitForFunction(() => !document.querySelector('.bz-intro'), { timeout: 4000 }).catch(() => {});
     await scrollThrough(visualPage);
     await visualPage.screenshot({ path: path.join(SHOTS, `verify-home-${size}.png`), fullPage: false });
   }

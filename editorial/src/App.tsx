@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 import { Footer } from './components/Footer';
 import { HomeFooter } from './components/HomeFooter';
+import { LogoIntro } from './components/LogoIntro';
 import { Masthead } from './components/Masthead';
 import { PageTurn, PageTurnSheet } from './components/PageTurn';
 import { RouteLoader } from './components/RouteLoader';
@@ -103,6 +104,37 @@ function SiteFooter() {
   return location.pathname === '/' ? <HomeFooter /> : <Footer />;
 }
 
+function AppFrame() {
+  const location = useLocation();
+  // The logo introduction belongs to the opening homepage load only; it
+  // never replays on client-side route changes.
+  const [initialHome] = useState(location.pathname === '/');
+  const [introOpen, setIntroOpen] = useState(
+    () =>
+      initialHome &&
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const finishIntro = useCallback(() => setIntroOpen(false), []);
+
+  return (
+    <>
+      <ScrollManager />
+      <EmbedHeightReporter />
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <Masthead />
+      <main id="main-content" tabIndex={-1}>
+        <RoutedPages />
+      </main>
+      <SiteFooter />
+      {introOpen && <LogoIntro onDone={finishIntro} />}
+    </>
+  );
+}
+
 export default function App() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const basename = base || '/';
@@ -110,16 +142,7 @@ export default function App() {
   return (
     <AppErrorBoundary>
       <BrowserRouter basename={basename}>
-        <ScrollManager />
-        <EmbedHeightReporter />
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <Masthead />
-        <main id="main-content" tabIndex={-1}>
-          <RoutedPages />
-        </main>
-        <SiteFooter />
+        <AppFrame />
       </BrowserRouter>
     </AppErrorBoundary>
   );
