@@ -954,7 +954,7 @@ try {
     motionInfo.heroBg === 'rgb(0, 98, 245)' &&
       motionInfo.perspectiveBg === 'rgb(253, 197, 3)' &&
       motionInfo.contactBg === 'rgb(249, 37, 20)' &&
-      motionInfo.journalBg === 'rgb(0, 98, 245)' &&
+      motionInfo.journalBg === 'rgb(248, 246, 237)' &&
       motionInfo.methodBg === 'rgb(253, 197, 3)' &&
       sixColours.every((colour) => motionInfo.colours.includes(colour)),
     JSON.stringify({ hero: motionInfo.heroBg, persp: motionInfo.perspectiveBg, contact: motionInfo.contactBg, colours: motionInfo.colours }),
@@ -983,6 +983,12 @@ try {
   const firstBand = motionPage.locator('.hm-band').first();
   const bandMoreBefore = await firstBand.locator('.hm-band__more').evaluate((el) => `${getComputedStyle(el).maxHeight}/${getComputedStyle(el).opacity}`);
   await firstBand.hover();
+  await motionPage
+    .waitForFunction(() => {
+      const more = document.querySelector('.hm-band .hm-band__more');
+      return Boolean(more) && parseFloat(getComputedStyle(more).maxHeight) > 0;
+    }, { timeout: 3000 })
+    .catch(() => {});
   await motionPage.waitForTimeout(520);
   const bandState = await firstBand.evaluate((el) => ({
     transform: getComputedStyle(el).transform,
@@ -1063,6 +1069,13 @@ try {
   await motionPage.waitForTimeout(700);
   const firstBandLink = motionPage.locator('.hm-band').first();
   await firstBandLink.focus();
+  // Wait for the focus transition to actually start; a cold load can delay the first frame.
+  await motionPage
+    .waitForFunction(() => {
+      const more = document.querySelector('.hm-band .hm-band__more');
+      return Boolean(more) && parseFloat(getComputedStyle(more).maxHeight) > 0;
+    }, { timeout: 3000 })
+    .catch(() => {});
   await motionPage.waitForTimeout(480);
   const bandFocus = await firstBandLink.evaluate((el) => {
     const more = el.querySelector('.hm-band__more');
@@ -2465,12 +2478,12 @@ try {
     };
   });
   check(
-    'homepage alternates electric blue, yellow, warm cream, blue journal and red contact spreads',
+    'homepage alternates electric blue, yellow, warm cream, cream journal and red contact spreads',
     homeColour.hero === 'rgb(0, 98, 245)' &&
       homeColour.persistent === 'rgb(253, 197, 3)' &&
       homeColour.cream === 'rgb(248, 246, 237)' &&
       homeColour.creamText === 'rgb(17, 17, 17)' &&
-      homeColour.journal === 'rgb(0, 98, 245)' &&
+      homeColour.journal === 'rgb(248, 246, 237)' &&
       homeColour.contact === 'rgb(249, 37, 20)' &&
       homeColour.method === 'rgb(253, 197, 3)' &&
       (homeColour.navUnderline.includes('0, 98, 245') || homeColour.navUnderline.includes('0, 155, 249')),
@@ -2642,6 +2655,11 @@ try {
         }
         window.scrollTo(0, document.documentElement.scrollHeight);
         await new Promise((resolve) => setTimeout(resolve, 150));
+        // Lazy artwork can still be in flight on a busy run; wait for it (bounded) before calling it broken.
+        const artworkDeadline = Date.now() + 5000;
+        while (Date.now() < artworkDeadline && Array.from(document.images).some((img) => !img.complete)) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
         return {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
           broken: Array.from(document.images).filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.getAttribute('src')),

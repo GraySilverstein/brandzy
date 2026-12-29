@@ -7,23 +7,25 @@ import { ArrowUpRight } from '../components/Icons';
 import { ContactGrid } from '../components/ContactGrid';
 import { EditorialArt } from '../components/EditorialArt';
 import { EcosystemOrbit } from '../components/EcosystemOrbit';
+import { EnquiryForm } from '../components/EnquiryForm';
 import { HeroCollage, PerspectiveCollage, WorkArtwork, type WorkVariant } from '../components/HomeArt';
 import { Magnetic } from '../components/Magnetic';
+import { ServiceGlyph } from '../components/ServiceGlyph';
 
 const home = site.homepage;
 
 const BAND_STYLES: Record<string, { bg: string; ink: string; accent: string }> = {
-  seo: { bg: '#2ab625', ink: '#111111', accent: '#111111' },
+  'seo': { bg: '#2ab625', ink: '#111111', accent: '#fdc503' },
   'analytics-reporting': { bg: '#009bf9', ink: '#111111', accent: '#0062f5' },
   'content-marketing': { bg: '#fd7303', ink: '#111111', accent: '#f92514' },
   'branding-creative-design': { bg: '#fdc503', ink: '#111111', accent: '#0062f5' },
   'website-design-development': { bg: '#f92514', ink: '#111111', accent: '#fdc503' },
-  'social-media-marketing': { bg: '#009bf9', ink: '#111111', accent: '#f92514' },
-  'performance-marketing': { bg: '#009bf9', ink: '#111111', accent: '#2ab625' },
-  'affiliate-marketing': { bg: '#009bf9', ink: '#111111', accent: '#2ab625' },
+  'social-media-marketing': { bg: '#f92514', ink: '#111111', accent: '#0062f5' },
+  'performance-marketing': { bg: '#0062f5', ink: '#f8f6ed', accent: '#fdc503' },
+  'affiliate-marketing': { bg: '#0062f5', ink: '#f8f6ed', accent: '#2ab625' },
   'video-marketing': { bg: '#2ab625', ink: '#111111', accent: '#0062f5' },
   'email-marketing': { bg: '#fdc503', ink: '#111111', accent: '#fd7303' },
-  'search-engine-marketing': { bg: '#fd7303', ink: '#111111', accent: '#0062f5' },
+  'search-engine-marketing': { bg: '#fdc503', ink: '#111111', accent: '#0062f5' },
   'influencer-marketing': { bg: '#f92514', ink: '#111111', accent: '#fdc503' },
 };
 
@@ -215,7 +217,14 @@ export default function HomePage() {
     <div className="home-v3" ref={rootRef}>
       {/* ── 1. HERO ─────────────────────────────────────────────────────── */}
       <section className="hm-hero" id="hero" aria-labelledby="hm-hero-title">
+        <span className="hm-hero__shape hm-hero__shape--ring" aria-hidden="true" />
+        <span className="hm-hero__shape hm-hero__shape--burst" aria-hidden="true" />
+        <span className="hm-hero__shape hm-hero__shape--dots" aria-hidden="true" />
+        <span className="hm-hero__shape hm-hero__shape--tile" aria-hidden="true" />
         <div className="hm-wrap hm-hero__inner">
+          <p className="hm-hero__hex" aria-hidden="true">
+            #0062F5
+          </p>
           <div className="hm-hero__word" aria-hidden="true">
             <span>BRANDZY</span>
           </div>
@@ -333,7 +342,7 @@ export default function HomePage() {
               Interactive marketing ecosystem
             </h2>
             <p className="hm-lead hm-sec-head__deck" data-reveal style={{ ['--reveal-delay' as string]: '150ms' }}>
-              Eight connected capabilities. Pick a node to see how it links to the rest of the system.
+              Eight connected capabilities in one interactive installation. Choose a module to light its paths.
             </p>
           </div>
           <EcosystemOrbit />
@@ -374,17 +383,21 @@ export default function HomePage() {
                     ['--band' as string]: band.bg,
                     ['--band-ink' as string]: band.ink,
                     ['--band-accent' as string]: band.accent,
+                    ['--art-rot' as string]: `${[-6, 5, -4, 6, 4, -5, 5, -6, 4, -4, 6, -5][index]}deg`,
                     ['--reveal-delay' as string]: `${Math.min(index, 5) * 45}ms`,
                   }}
                 >
+                  <span className="hm-band__watermark" aria-hidden="true">
+                    {service.num}
+                  </span>
                   <div className="hm-band__body">
                     <div className="hm-band__top">
                       <span className="hm-band__num">{service.num}</span>
                       <span className="hm-band__status">{service.statusLabel}</span>
                     </div>
                     <h3 className="hm-band__title">{service.name}</h3>
-                    <p className="hm-band__text">{service.summary}</p>
                     <div className="hm-band__more">
+                      <p className="hm-band__text">{service.summary}</p>
                       <ul className="hm-band__tags">
                         {service.taxonomy.categories.slice(0, 3).map((category) => (
                           <li key={category.id}>{category.name}</li>
@@ -400,6 +413,9 @@ export default function HomePage() {
                       variant={service.artVariant}
                       sizes="(max-width: 700px) 42vw, (max-width: 1100px) 30vw, 260px"
                     />
+                    <span className="hm-band__sticker">
+                      <ServiceGlyph id={service.id} />
+                    </span>
                   </div>
                 </Link>
               );
@@ -461,6 +477,11 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+          <div className="hm-work__more" data-reveal style={{ ['--reveal-delay' as string]: '160ms' }}>
+            <Link to="/our-work" className="hm-btn hm-btn--ink">
+              View all work <ArrowUpRight />
+            </Link>
           </div>
         </div>
       </section>
@@ -551,10 +572,10 @@ export default function HomePage() {
 
         <div className="hm-split__journal" id="journal">
           <div className="hm-split__inner">
-            <p className="hm-kicker hm-kicker--light" data-reveal>
+            <p className="hm-kicker hm-kicker--ink" data-reveal>
               <span>07</span> / The Journal
             </p>
-            <h2 className="hm-display hm-display--light" data-reveal style={{ ['--reveal-delay' as string]: '80ms' }}>
+            <h2 className="hm-display" data-reveal style={{ ['--reveal-delay' as string]: '80ms' }}>
               The Journal
             </h2>
             <p className="hm-split__journal-deck" data-reveal style={{ ['--reveal-delay' as string]: '140ms' }}>
@@ -583,6 +604,9 @@ export default function HomePage() {
                       <h3>
                         <Link to={`/resources/${story.slug}`}>{story.title}</Link>
                       </h3>
+                      <span className="hm-journal-card__arrow" aria-hidden="true">
+                        <ArrowUpRight />
+                      </span>
                     </div>
                   </article>
                 );
@@ -590,7 +614,7 @@ export default function HomePage() {
             </div>
             <Link
               to="/resources"
-              className="hm-text-link hm-text-link--light"
+              className="hm-btn hm-btn--ink"
               data-reveal
               style={{ ['--reveal-delay' as string]: '460ms' }}
             >
@@ -602,30 +626,46 @@ export default function HomePage() {
 
       {/* ── 8. CONTACT ──────────────────────────────────────────────────── */}
       <section className="hm-contact" id="contact" aria-labelledby="hm-contact-title">
+        <span className="hm-contact__shape hm-contact__shape--star" aria-hidden="true" />
+        <span className="hm-contact__shape hm-contact__shape--ring" aria-hidden="true" />
         <div className="hm-wrap">
           <div className="hm-contact__top" data-reveal>
-            <div>
+            <div className="hm-contact__intro">
               <p className="hm-kicker hm-kicker--ink">
                 <span>08</span> / Contact
               </p>
               <h2 id="hm-contact-title" className="hm-contact__title">
                 <span className="hm-contact__line">
-                  <span style={{ ['--line-delay' as string]: '120ms' }}>Let&apos;s</span>
+                  <span style={{ ['--line-delay' as string]: '120ms' }}>Let&apos;s make</span>
                 </span>{' '}
                 <span className="hm-contact__line">
-                  <span style={{ ['--line-delay' as string]: '240ms' }}>make noise.</span>
+                  <span style={{ ['--line-delay' as string]: '240ms' }}>noise.</span>
                 </span>
               </h2>
               <p className="hm-contact__deck" data-reveal style={{ ['--reveal-delay' as string]: '160ms' }}>
-                Ready to build something unforgettable?
+                Ready to build something unforgettable? Tell us where you are headed and we will map the next move.
               </p>
+              <div className="hm-contact__cta" data-reveal style={{ ['--reveal-delay' as string]: '220ms' }}>
+                <Magnetic>
+                  <Link to="/contact" className="hm-btn hm-btn--white hm-btn--xl">
+                    Get in touch <ArrowUpRight />
+                  </Link>
+                </Magnetic>
+                <p className="hm-contact__form-note">Prefer email? Use the form or open the full project desk.</p>
+              </div>
             </div>
-            <div className="hm-contact__cta" data-reveal style={{ ['--reveal-delay' as string]: '220ms' }}>
-              <Magnetic>
-                <Link to="/contact" className="hm-btn hm-btn--white hm-btn--xl">
-                  Get in touch <ArrowUpRight />
-                </Link>
-              </Magnetic>
+            <div className="hm-contact__form" data-reveal style={{ ['--reveal-delay' as string]: '200ms' }}>
+              <EnquiryForm formId="home-enquiry" source="homepage_contact" />
+            </div>
+          </div>
+          <div className="hm-contact__ticker" aria-hidden="true">
+            <div className="hm-contact__ticker-track">
+              <span>Let&apos;s make noise</span><i>✦</i><span>Strategy</span><i>✦</i><span>Branding</span><i>✦</i>
+              <span>Content</span><i>✦</i><span>Web</span><i>✦</i><span>Search</span><i>✦</i>
+              <span>Analytics</span><i>✦</i><span>Performance</span><i>✦</i><span>Growth</span><i>✦</i>
+              <span>Let&apos;s make noise</span><i>✦</i><span>Strategy</span><i>✦</i><span>Branding</span><i>✦</i>
+              <span>Content</span><i>✦</i><span>Web</span><i>✦</i><span>Search</span><i>✦</i>
+              <span>Analytics</span><i>✦</i><span>Performance</span><i>✦</i><span>Growth</span><i>✦</i>
             </div>
           </div>
           <div className="hm-contact__details" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }}>
