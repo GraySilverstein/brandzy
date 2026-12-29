@@ -32,15 +32,16 @@ export function EcosystemOrbit() {
 
   return (
     <div className="hm-eco" data-active={activeId || 'none'}>
-      <div className="hm-eco__stage">
+      <div className="hm-eco__stage" data-reveal>
         <svg className="hm-eco__lines" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true">
           {ORBIT.map((node) => {
             const nx = (node.x / 100) * 1000;
             const ny = (node.y / 100) * 660;
             const on = activeId === node.id;
+            const delay = ORBIT.indexOf(node) * 70;
             return (
-              <g key={node.id} className={`hm-eco__line${on ? ' is-on' : ''}`}>
-                <line x1="500" y1="330" x2={nx} y2={ny} />
+              <g key={node.id} className={`hm-eco__line${on ? ' is-on' : ''}`} style={{ ['--d' as string]: delay }}>
+                <line x1="500" y1="330" x2={nx} y2={ny} pathLength={1} />
                 <circle cx={nx} cy={ny} r="5" />
               </g>
             );
@@ -59,7 +60,7 @@ export function EcosystemOrbit() {
             key={node.id}
             type="button"
             className={`hm-eco__node${activeId === node.id ? ' is-active' : ''}`}
-            style={{ left: `${node.x}%`, top: `${node.y}%`, ['--node' as string]: node.colour }}
+            style={{ left: `${node.x}%`, top: `${node.y}%`, ['--node' as string]: node.colour, ['--i' as string]: index }}
             aria-pressed={activeId === node.id}
             aria-label={`${node.label}: ${node.text}`}
             onMouseEnter={() => setHoverId(node.id)}
@@ -79,9 +80,9 @@ export function EcosystemOrbit() {
         ))}
       </div>
 
-      <div className="hm-eco__panel" aria-live="polite">
+      <div className="hm-eco__panel" aria-live="polite" data-reveal style={{ ['--reveal-delay' as string]: '140ms' }}>
         <p className="hm-eco__panel-kicker">{active ? `Capability / ${active.label}` : 'Select a capability'}</p>
-        <p className="hm-eco__panel-text">
+        <p key={active?.id || 'idle'} className="hm-eco__panel-text">
           {active
             ? active.text
             : 'Hover, tap or focus a node to see how it connects to the rest of the system.'}

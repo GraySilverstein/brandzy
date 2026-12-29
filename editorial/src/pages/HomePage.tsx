@@ -1,3 +1,4 @@
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 
 import { getResourceArt, readMinutes, resources, services, site } from '../content';
@@ -78,6 +79,106 @@ const WHY_POINTS = [
   { num: '04', title: 'One joined-up team', text: 'Strategy, creative, content, web and growth pull in the same direction.' },
 ];
 
+/**
+ * One IntersectionObserver adds `.is-visible` to each [data-reveal] element
+ * once it enters the viewport. CSS does the rest with opacity and translate,
+ * so no animation loops run off-screen. Reduced motion reveals everything
+ * immediately.
+ */
+function useHomeReveal(rootRef: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof IntersectionObserver === 'undefined') {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return undefined;
+    }
+    const show = (item: HTMLElement) => {
+      if (item.classList.contains('is-visible')) return;
+      item.classList.add('is-visible');
+      observer.unobserve(item);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) show(entry.target as HTMLElement);
+        });
+      },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.01 },
+    );
+    items.forEach((item) => observer.observe(item));
+
+    // Scroll fallback: reveals anything that enters or passes the viewport even
+    // when a fast programmatic jump skips an observer frame.
+    const onScroll = () => {
+      const limit = window.innerHeight * 0.96;
+      items.forEach((item) => {
+        if (item.classList.contains('is-visible')) return;
+        if (item.getBoundingClientRect().top < limit) show(item);
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [rootRef]);
+}
+
+/**
+ * Subtle pointer parallax for the hero and yellow perspective collages.
+ * Writes --px/--py (-1..1) on the section; CSS applies them to the layered
+ * artwork with transform-style translate, so layout never moves. Fine
+ * pointers and full-motion visitors only.
+ */
+function usePointerParallax(rootRef: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
+
+    const zones = Array.from(root.querySelectorAll<HTMLElement>('.hm-hero, .hm-perspective'));
+    const cleanups = zones.map((zone) => {
+      let frame = 0;
+      let nextX = 0;
+      let nextY = 0;
+      const apply = () => {
+        frame = 0;
+        zone.style.setProperty('--px', nextX.toFixed(3));
+        zone.style.setProperty('--py', nextY.toFixed(3));
+      };
+      const onMove = (event: PointerEvent) => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = zone.getBoundingClientRect();
+        nextX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+        nextY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+        if (!frame) frame = window.requestAnimationFrame(apply);
+      };
+      const onLeave = () => {
+        nextX = 0;
+        nextY = 0;
+        if (!frame) frame = window.requestAnimationFrame(apply);
+      };
+      zone.addEventListener('pointermove', onMove);
+      zone.addEventListener('pointerleave', onLeave);
+      return () => {
+        zone.removeEventListener('pointermove', onMove);
+        zone.removeEventListener('pointerleave', onLeave);
+        if (frame) window.cancelAnimationFrame(frame);
+        zone.style.removeProperty('--px');
+        zone.style.removeProperty('--py');
+      };
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, [rootRef]);
+}
+
 export default function HomePage() {
   usePageMeta({
     title: home.seo.title,
@@ -85,12 +186,33 @@ export default function HomePage() {
     path: '/',
   });
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  useHomeReveal(rootRef);
+  usePointerParallax(rootRef);
+
   const totalServices = services.length;
   const totalSpecialisms = services.reduce((sum, service) => sum + service.typeCount, 0);
   const journalStories = resources.slice(0, 3);
 
+  // Magazine page-turn tilt for work cards: pointer position sets --turn/--tilt.
+  const handleCardMove = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+    const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+    el.style.setProperty('--turn', x.toFixed(3));
+    el.style.setProperty('--tilt', y.toFixed(3));
+  };
+  const handleCardLeave = (event: ReactPointerEvent<HTMLElement>) => {
+    const el = event.currentTarget;
+    el.style.setProperty('--turn', '0');
+    el.style.setProperty('--tilt', '0');
+  };
+
   return (
-    <div className="home-v3">
+    <div className="home-v3" ref={rootRef}>
       {/* ── 1. HERO ─────────────────────────────────────────────────────── */}
       <section className="hm-hero" id="hero" aria-labelledby="hm-hero-title">
         <div className="hm-wrap hm-hero__inner">
@@ -101,7 +223,22 @@ export default function HomePage() {
           <div className="hm-hero__grid">
             <div className="hm-hero__copy">
               <h1 id="hm-hero-title" className="hm-hero__title">
-                Your brand deserves <span className="hm-hero__hl">more than attention.</span>
+                <span className="hm-line">
+                  <span style={{ ['--line-delay' as string]: '110ms' }}>Your brand</span>
+                </span>{' '}
+                <span className="hm-line">
+                  <span style={{ ['--line-delay' as string]: '190ms' }}>deserves</span>
+                </span>{' '}
+                <span className="hm-line">
+                  <span className="hm-hero__hl" style={{ ['--line-delay' as string]: '270ms' }}>
+                    more than
+                  </span>
+                </span>{' '}
+                <span className="hm-line">
+                  <span className="hm-hero__hl" style={{ ['--line-delay' as string]: '350ms' }}>
+                    attention.
+                  </span>
+                </span>
               </h1>
               <p className="hm-hero__deck">
                 Strategy, creativity and digital marketing for brands ready to grow.
@@ -135,21 +272,26 @@ export default function HomePage() {
       <section className="hm-perspective" id="perspective" aria-labelledby="hm-perspective-title">
         <div className="hm-wrap hm-perspective__grid">
           <div className="hm-perspective__copy">
-            <p className="hm-kicker hm-kicker--ink">
+            <p className="hm-kicker hm-kicker--ink" data-reveal>
               <span>01</span> / Perspective
             </p>
-            <h2 id="hm-perspective-title" className="hm-display">
+            <h2
+              id="hm-perspective-title"
+              className="hm-display"
+              data-reveal
+              style={{ ['--reveal-delay' as string]: '80ms' }}
+            >
               We build cultural momentum.
             </h2>
-            <p className="hm-lead">
+            <p className="hm-lead" data-reveal style={{ ['--reveal-delay' as string]: '160ms' }}>
               Brandzy is an experimental digital studio. We combine strategy, creativity and data-driven
               marketing to build brands people notice, understand and remember.
             </p>
-            <p className="hm-body">
+            <p className="hm-body" data-reveal style={{ ['--reveal-delay' as string]: '220ms' }}>
               Every engagement joins the dots between positioning, identity, content, web and growth.
               One team, one plan, one clear voice across every channel.
             </p>
-            <dl className="hm-stats">
+            <dl className="hm-stats" data-reveal style={{ ['--reveal-delay' as string]: '280ms' }}>
               <div>
                 <dt>Services</dt>
                 <dd>
@@ -165,9 +307,11 @@ export default function HomePage() {
                 </dd>
               </div>
             </dl>
-            <p className="hm-stats__note">Studio catalogue facts. Not client performance claims.</p>
+            <p className="hm-stats__note" data-reveal style={{ ['--reveal-delay' as string]: '320ms' }}>
+              Studio catalogue facts. Not client performance claims.
+            </p>
           </div>
-          <figure className="hm-perspective__art">
+          <figure className="hm-perspective__art" data-reveal style={{ ['--reveal-delay' as string]: '140ms' }}>
             <PerspectiveCollage />
           </figure>
         </div>
@@ -177,13 +321,18 @@ export default function HomePage() {
       <section className="hm-eco-section" id="ecosystem" aria-labelledby="hm-eco-title">
         <div className="hm-wrap">
           <div className="hm-sec-head">
-            <p className="hm-kicker hm-kicker--ink">
+            <p className="hm-kicker hm-kicker--ink" data-reveal>
               <span>02</span> / Ecosystem
             </p>
-            <h2 id="hm-eco-title" className="hm-display">
+            <h2
+              id="hm-eco-title"
+              className="hm-display"
+              data-reveal
+              style={{ ['--reveal-delay' as string]: '80ms' }}
+            >
               Interactive marketing ecosystem
             </h2>
-            <p className="hm-lead hm-sec-head__deck">
+            <p className="hm-lead hm-sec-head__deck" data-reveal style={{ ['--reveal-delay' as string]: '150ms' }}>
               Eight connected capabilities. Pick a node to see how it links to the rest of the system.
             </p>
           </div>
@@ -195,19 +344,24 @@ export default function HomePage() {
       <section className="hm-services" id="services" aria-labelledby="hm-services-title">
         <div className="hm-wrap">
           <div className="hm-sec-head">
-            <p className="hm-kicker hm-kicker--ink">
+            <p className="hm-kicker hm-kicker--ink" data-reveal>
               <span>03</span> / Services
             </p>
-            <h2 id="hm-services-title" className="hm-display">
+            <h2
+              id="hm-services-title"
+              className="hm-display"
+              data-reveal
+              style={{ ['--reveal-delay' as string]: '80ms' }}
+            >
               Twelve services. One loud studio.
             </h2>
-            <p className="hm-lead hm-sec-head__deck">
+            <p className="hm-lead hm-sec-head__deck" data-reveal style={{ ['--reveal-delay' as string]: '150ms' }}>
               Start with one service or join several. Each one is built to connect with the others.
             </p>
           </div>
 
           <div className="hm-bands">
-            {services.map((service) => {
+            {services.map((service, index) => {
               const band = BAND_STYLES[service.id] || { bg: '#fdc503', ink: '#111111', accent: '#0062f5' };
               return (
                 <Link
@@ -215,10 +369,12 @@ export default function HomePage() {
                   to={service.route}
                   className="hm-band"
                   data-service={service.id}
+                  data-reveal
                   style={{
                     ['--band' as string]: band.bg,
                     ['--band-ink' as string]: band.ink,
                     ['--band-accent' as string]: band.accent,
+                    ['--reveal-delay' as string]: `${Math.min(index, 5) * 45}ms`,
                   }}
                 >
                   <div className="hm-band__body">
@@ -257,23 +413,36 @@ export default function HomePage() {
         <div className="hm-wrap">
           <div className="hm-sec-head hm-sec-head--row">
             <div>
-              <p className="hm-kicker hm-kicker--ink">
+              <p className="hm-kicker hm-kicker--ink" data-reveal>
                 <span>04</span> / Featured work
               </p>
-              <h2 id="hm-work-title" className="hm-display">
+              <h2
+                id="hm-work-title"
+                className="hm-display"
+                data-reveal
+                style={{ ['--reveal-delay' as string]: '80ms' }}
+              >
                 Campaign concepts
               </h2>
             </div>
-            <p className="hm-sec-head__aside">
+            <p className="hm-sec-head__aside" data-reveal style={{ ['--reveal-delay' as string]: '150ms' }}>
               Conceptual studies only. These are not client projects and carry no performance claims.
             </p>
           </div>
 
           <div className="hm-work__grid">
-            {WORK_CONCEPTS.map((work) => (
-              <article key={work.id} className={`hm-work-card hm-work-card--${work.size}`}>
+            {WORK_CONCEPTS.map((work, index) => (
+              <article
+                key={work.id}
+                className={`hm-work-card hm-work-card--${work.size}`}
+                data-reveal
+                style={{ ['--reveal-delay' as string]: `${index * 110}ms` }}
+                onPointerMove={handleCardMove}
+                onPointerLeave={handleCardLeave}
+              >
                 <div className="hm-work-card__visual">
                   <WorkArtwork variant={work.variant} />
+                  <span className="hm-work-card__turn" aria-hidden="true" />
                   <span className="hm-work-card__badge">Conceptual study</span>
                   <span className="hm-work-card__num" aria-hidden="true">
                     {work.num}
@@ -300,16 +469,27 @@ export default function HomePage() {
       <section className="hm-method" id="process" aria-labelledby="hm-method-title">
         <div className="hm-wrap">
           <div className="hm-sec-head">
-            <p className="hm-kicker hm-kicker--ink">
+            <p className="hm-kicker hm-kicker--ink" data-reveal>
               <span>05</span> / Method
             </p>
-            <h2 id="hm-method-title" className="hm-display">
+            <h2
+              id="hm-method-title"
+              className="hm-display"
+              data-reveal
+              style={{ ['--reveal-delay' as string]: '80ms' }}
+            >
               From first question to launch
             </h2>
           </div>
           <ol className="hm-method__track">
             {METHOD.map((step, index) => (
-              <li key={step.num} className="hm-method__step" data-step={index + 1}>
+              <li
+                key={step.num}
+                className="hm-method__step"
+                data-step={index + 1}
+                data-reveal
+                style={{ ['--reveal-delay' as string]: `${index * 110}ms` }}
+              >
                 <div className="hm-method__head">
                   <span className="hm-method__num" aria-hidden="true">
                     {step.num}
@@ -335,13 +515,19 @@ export default function HomePage() {
       <section className="hm-split" id="why-brandzy" aria-label="Why Brandzy and The Journal">
         <div className="hm-split__why">
           <div className="hm-split__inner">
-            <p className="hm-kicker hm-kicker--ink">
+            <p className="hm-kicker hm-kicker--ink" data-reveal>
               <span>06</span> / Why Brandzy
             </p>
-            <h2 className="hm-display">Why Brandzy</h2>
+            <h2 className="hm-display" data-reveal style={{ ['--reveal-delay' as string]: '80ms' }}>
+              Why Brandzy
+            </h2>
             <ul className="hm-why__list">
-              {WHY_POINTS.map((point) => (
-                <li key={point.num}>
+              {WHY_POINTS.map((point, index) => (
+                <li
+                  key={point.num}
+                  data-reveal
+                  style={{ ['--reveal-delay' as string]: `${120 + index * 80}ms` }}
+                >
                   <span className="hm-why__num" aria-hidden="true">
                     {point.num}
                   </span>
@@ -352,7 +538,12 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link to="/about" className="hm-btn hm-btn--ink">
+            <Link
+              to="/about"
+              className="hm-btn hm-btn--ink"
+              data-reveal
+              style={{ ['--reveal-delay' as string]: '420ms' }}
+            >
               More about the studio <ArrowUpRight />
             </Link>
           </div>
@@ -360,18 +551,25 @@ export default function HomePage() {
 
         <div className="hm-split__journal" id="journal">
           <div className="hm-split__inner">
-            <p className="hm-kicker hm-kicker--light">
+            <p className="hm-kicker hm-kicker--light" data-reveal>
               <span>07</span> / The Journal
             </p>
-            <h2 className="hm-display hm-display--light">The Journal</h2>
-            <p className="hm-split__journal-deck">
+            <h2 className="hm-display hm-display--light" data-reveal style={{ ['--reveal-delay' as string]: '80ms' }}>
+              The Journal
+            </h2>
+            <p className="hm-split__journal-deck" data-reveal style={{ ['--reveal-delay' as string]: '140ms' }}>
               Practical notes on search, branding and marketing strategy.
             </p>
             <div className="hm-journal__list">
               {journalStories.map((story, index) => {
                 const art = getResourceArt(story);
                 return (
-                  <article key={story.slug} className="hm-journal-card">
+                  <article
+                    key={story.slug}
+                    className="hm-journal-card"
+                    data-reveal
+                    style={{ ['--reveal-delay' as string]: `${180 + index * 90}ms` }}
+                  >
                     <Link to={`/resources/${story.slug}`} className="hm-journal-card__visual" tabIndex={-1} aria-hidden="true">
                       <EditorialArt
                         variant={art.variant}
@@ -390,7 +588,12 @@ export default function HomePage() {
                 );
               })}
             </div>
-            <Link to="/resources" className="hm-text-link hm-text-link--light">
+            <Link
+              to="/resources"
+              className="hm-text-link hm-text-link--light"
+              data-reveal
+              style={{ ['--reveal-delay' as string]: '460ms' }}
+            >
               Read all journal notes <ArrowUpRight />
             </Link>
           </div>
@@ -400,23 +603,32 @@ export default function HomePage() {
       {/* ── 8. CONTACT ──────────────────────────────────────────────────── */}
       <section className="hm-contact" id="contact" aria-labelledby="hm-contact-title">
         <div className="hm-wrap">
-          <div className="hm-contact__top">
+          <div className="hm-contact__top" data-reveal>
             <div>
               <p className="hm-kicker hm-kicker--ink">
                 <span>08</span> / Contact
               </p>
               <h2 id="hm-contact-title" className="hm-contact__title">
-                Let&apos;s make noise.
+                <span className="hm-contact__line">
+                  <span style={{ ['--line-delay' as string]: '120ms' }}>Let&apos;s</span>
+                </span>{' '}
+                <span className="hm-contact__line">
+                  <span style={{ ['--line-delay' as string]: '240ms' }}>make noise.</span>
+                </span>
               </h2>
-              <p className="hm-contact__deck">Ready to build something unforgettable?</p>
+              <p className="hm-contact__deck" data-reveal style={{ ['--reveal-delay' as string]: '160ms' }}>
+                Ready to build something unforgettable?
+              </p>
             </div>
-            <Magnetic>
-              <Link to="/contact" className="hm-btn hm-btn--white hm-btn--xl">
-                Get in touch <ArrowUpRight />
-              </Link>
-            </Magnetic>
+            <div className="hm-contact__cta" data-reveal style={{ ['--reveal-delay' as string]: '220ms' }}>
+              <Magnetic>
+                <Link to="/contact" className="hm-btn hm-btn--white hm-btn--xl">
+                  Get in touch <ArrowUpRight />
+                </Link>
+              </Magnetic>
+            </div>
           </div>
-          <div className="hm-contact__details">
+          <div className="hm-contact__details" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }}>
             <p className="hm-contact__details-label">Verified studio contact</p>
             <ContactGrid variant="closing" />
           </div>

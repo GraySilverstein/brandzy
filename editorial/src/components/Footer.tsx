@@ -1,9 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { issue, services, site } from '../content';
 import { ContactGrid } from './ContactGrid';
 
 export function Footer() {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
   const footer = site.footer;
   const serviceLinks = services.slice(0, 5).map((service) => ({ label: service.name, href: service.route }));
   const columns = footer.columns.map((column) =>
@@ -13,7 +15,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="site-footer surface-dark">
+    <footer className={`site-footer surface-dark${isHome ? ' site-footer--home' : ''}`}>
       <div className="colour-ribbon" aria-hidden="true">
         <span />
         <span />

@@ -23,6 +23,7 @@ export function Masthead() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedServiceId, setExpandedServiceId] = useState<string | null>(null);
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
+  const [compact, setCompact] = useState(false);
 
   const servicesWrapRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
@@ -31,6 +32,29 @@ export function Masthead() {
   const drawerRef = useRef<HTMLDivElement>(null);
 
   const servicesActive = location.pathname.startsWith('/services');
+
+  // Home header: compact state on scroll. The header height stays fixed, so
+  // only the inner logo, links and CTA tighten; nothing below shifts.
+  useEffect(() => {
+    if (!isHome) {
+      setCompact(false);
+      return undefined;
+    }
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        setCompact(window.scrollY > 48);
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [isHome]);
 
   useEffect(() => {
     setServicesOpen(false);
@@ -264,7 +288,7 @@ export function Masthead() {
   );
 
   return (
-    <header className={`site-header${isHome ? ' site-header--home' : ''}`}>
+    <header className={`site-header${isHome ? ` site-header--home${compact ? ' is-compact' : ''}` : ''}`}>
       {isHome ? (
         <div className="home-pill">
           {logo}

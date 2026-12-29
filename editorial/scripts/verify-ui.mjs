@@ -2476,6 +2476,38 @@ try {
       (homeColour.navUnderline.includes('0, 98, 245') || homeColour.navUnderline.includes('0, 155, 249')),
     JSON.stringify(homeColour),
   );
+  const homeHeader = await taxonomyPage.evaluate(() => {
+    const header = document.querySelector('.site-header--home');
+    const logo = header?.querySelector('.masthead__logo img');
+    const link = header?.querySelector('.nav-desktop .nav-link');
+    const cta = header?.querySelector('.nav-desktop .nav-link.nav-cta');
+    const hero = document.querySelector('.hm-hero');
+    const hb = header?.getBoundingClientRect();
+    const hr = hero?.getBoundingClientRect();
+    return {
+      bg: header ? getComputedStyle(header).backgroundColor : '',
+      position: header ? getComputedStyle(header).position : '',
+      linkColor: link ? getComputedStyle(link).color : '',
+      ctaBg: cta ? getComputedStyle(cta).backgroundColor : '',
+      ctaColor: cta ? getComputedStyle(cta).color : '',
+      logoLoaded: Boolean(logo?.complete && logo.naturalWidth > 0),
+      logoBlend: logo ? getComputedStyle(logo).mixBlendMode : '',
+      headerBottom: hb?.bottom ?? 0,
+      heroTop: hr?.top ?? -1,
+    };
+  });
+  check(
+    "homepage header is solid black with cream links, yellow Let's Talk CTA and original logo above the blue hero",
+    homeHeader.bg === 'rgb(17, 17, 17)' &&
+      homeHeader.position === 'sticky' &&
+      homeHeader.linkColor === 'rgb(248, 246, 237)' &&
+      homeHeader.ctaBg === 'rgb(253, 197, 3)' &&
+      homeHeader.ctaColor === 'rgb(17, 17, 17)' &&
+      homeHeader.logoLoaded &&
+      homeHeader.logoBlend === 'lighten' &&
+      Math.abs(homeHeader.heroTop - homeHeader.headerBottom) < 1,
+    JSON.stringify(homeHeader),
+  );
   const brandTokenCounts = {};
   for (const token of ['blue', 'cyan', 'green', 'yellow', 'orange', 'red']) {
     brandTokenCounts[token] = (builtCss.match(new RegExp(`var\\(--${token}\\)`, 'g')) || []).length;
