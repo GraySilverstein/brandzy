@@ -182,6 +182,40 @@ function usePointerParallax(rootRef: RefObject<HTMLDivElement | null>) {
   }, [rootRef]);
 }
 
+function useHeroScroll(rootRef: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const hero = root.querySelector<HTMLElement>('.hm-hero');
+    if (!hero) return undefined;
+    let frame = 0;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = hero.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = rect.height - vh * 0.3;
+      const scrolled = -rect.top;
+      const p = Math.max(0, Math.min(1, total > 0 ? scrolled / total : 0));
+      hero.style.setProperty('--hp', p.toFixed(4));
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      hero.style.removeProperty('--hp');
+    };
+  }, [rootRef]);
+}
+
 export default function HomePage() {
   usePageMeta({
     title: home.seo.title,
@@ -192,6 +226,7 @@ export default function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null);
   useHomeReveal(rootRef);
   usePointerParallax(rootRef);
+  useHeroScroll(rootRef);
 
   const totalServices = services.length;
   const totalSpecialisms = services.reduce((sum, service) => sum + service.typeCount, 0);
