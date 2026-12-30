@@ -532,7 +532,7 @@ try {
       barHeight: bar ? Math.round(bar.getBoundingClientRect().height) : 0,
       headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
       hasRule: Boolean(root?.querySelector('.bz-intro__rule')),
-      heroLetters: document.querySelectorAll('.hm-word3d__char').length,
+      heroLetters: (document.querySelector('.hm-hero__word-text')?.textContent || '').trim().length,
       headerLogo: headerLogo?.getAttribute('src') || '',
       headerLogoSrcset: headerLogo?.getAttribute('srcset') || '',
     };
@@ -574,7 +574,7 @@ try {
       const img = document.querySelector('.masthead__logo img');
       return Boolean(img && img.complete && img.naturalWidth > 0);
     })(),
-    heroLetters: document.querySelectorAll('.hm-word3d__char').length,
+    heroLetters: (document.querySelector('.hm-hero__word-text')?.textContent || '').trim().length,
     footerCount: document.querySelectorAll('.hm-footer').length,
   }));
   check(
@@ -955,38 +955,391 @@ try {
   await navPage.evaluate(() => window.scrollTo(0, 0));
   await navPage.waitForTimeout(1250);
   const wordBase = await navPage.evaluate(() => {
-    const word = document.querySelector('.hm-word3d');
-    const depth = document.querySelector('.hm-word3d .hm-word3d__depth');
-    const bevel = document.querySelector('.hm-word3d .hm-word3d__bevel');
-    const face = document.querySelector('.hm-word3d .hm-word3d__face');
-    const sheen = document.querySelector('.hm-word3d .hm-word3d__sheen');
+    const word = document.querySelector('.hm-hero__word');
+    const text = document.querySelector('.hm-hero__word-text');
+    const wordStyle = word ? getComputedStyle(word) : null;
+    const textStyle = text ? getComputedStyle(text) : null;
+    const pseudos = [
+      word ? getComputedStyle(word, '::before') : null,
+      word ? getComputedStyle(word, '::after') : null,
+      text ? getComputedStyle(text, '::before') : null,
+      text ? getComputedStyle(text, '::after') : null,
+    ];
+    const rect = text?.getBoundingClientRect();
     return {
-      transform: word ? getComputedStyle(word).transform : '',
-      depthLayers: depth ? getComputedStyle(depth).textShadow.split(/rgb/).length - 1 : 0,
-      faceGradient: face ? getComputedStyle(face).backgroundImage : '',
-      bevelGradient: bevel ? getComputedStyle(bevel).backgroundImage : '',
-      sheenGradient: sheen ? getComputedStyle(sheen).backgroundImage : '',
-      faceOpacity: face ? getComputedStyle(face).opacity : '',
-      letters: document.querySelectorAll('.hm-word3d__char').length,
+      layers: word ? word.querySelectorAll('*').length : 0,
+      old3d: Boolean(document.querySelector('.hm-word3d, .hm-word3d__depth, .hm-word3d__bevel, .hm-word3d__sheen')),
+      text: (text?.textContent || '').trim(),
+      color: textStyle?.color || '',
+      fill: textStyle?.webkitTextFillColor || '',
+      strokeWidth: textStyle?.webkitTextStrokeWidth || '',
+      textShadow: textStyle?.textShadow || '',
+      filter: textStyle?.filter || '',
+      backgroundImage: textStyle?.backgroundImage || '',
+      wordShadow: wordStyle?.textShadow || '',
+      wordFilter: wordStyle?.filter || '',
+      wordBackground: wordStyle?.backgroundImage || '',
+      pseudoContent: pseudos.map((style) => style?.content || 'none').join(','),
+      pseudoShadow: pseudos.every((style) => !style || (style.textShadow === 'none' && style.filter === 'none')),
+      pseudoBackground: pseudos.every((style) => !style || (style.backgroundImage === 'none' && style.boxShadow === 'none')),
+      weight: Number(textStyle?.fontWeight || 0),
+      family: textStyle?.fontFamily || '',
+      tracking: wordStyle ? parseFloat(wordStyle.letterSpacing) || 0 : 0,
+      transform: wordStyle?.transform || '',
+      clipPath: wordStyle?.clipPath || '',
+      width: rect ? Math.round(rect.width) : 0,
+      fits: Boolean(rect && rect.left >= -1 && rect.right <= window.innerWidth + 1),
     };
   });
   check(
-    'hero wordmark is dimensional 3D lettering with extruded sides, bevel, polished face and light sweep',
-    wordBase.letters === 7 &&
-      wordBase.depthLayers >= 12 &&
-      wordBase.faceGradient.includes('linear-gradient') &&
-      wordBase.bevelGradient.includes('linear-gradient') &&
-      wordBase.sheenGradient.includes('linear-gradient') &&
-      wordBase.faceOpacity === '1',
-    `letters=${wordBase.letters}; depth layers=${wordBase.depthLayers}`,
+    'hero wordmark is one solid warm-white editorial type layer with no shadow, filter, pseudo-element or 3D outline',
+    wordBase.layers === 1 &&
+      !wordBase.old3d &&
+      wordBase.text === 'BRANDZY' &&
+      wordBase.color === 'rgb(248, 246, 237)' &&
+      wordBase.fill === 'rgb(248, 246, 237)' &&
+      wordBase.strokeWidth === '0px' &&
+      wordBase.textShadow === 'none' &&
+      wordBase.filter === 'none' &&
+      wordBase.backgroundImage === 'none' &&
+      wordBase.wordShadow === 'none' &&
+      wordBase.wordFilter === 'none' &&
+      wordBase.wordBackground === 'none' &&
+      wordBase.pseudoContent === 'none,none,none,none' &&
+      wordBase.pseudoShadow &&
+      wordBase.pseudoBackground &&
+      wordBase.weight >= 800 &&
+      wordBase.family.includes('Manrope') &&
+      wordBase.tracking < 0 &&
+      wordBase.transform === 'none' &&
+      wordBase.clipPath === 'none' &&
+      wordBase.fits,
+    `text=${wordBase.text}; weight=${wordBase.weight}; tracking=${wordBase.tracking}; stroke=${wordBase.strokeWidth}; shadow=${wordBase.textShadow}; filter=${wordBase.filter}; pseudo=${wordBase.pseudoContent}; width=${wordBase.width}`,
   );
   await navPage.evaluate(() => window.scrollTo(0, 560));
   await navPage.waitForTimeout(360);
-  const wordAfterScroll = await navPage.locator('.hm-word3d').evaluate((el) => getComputedStyle(el).transform);
+  const wordAfterScroll = await navPage.evaluate(() => {
+    const word = document.querySelector('.hm-hero__word');
+    const text = document.querySelector('.hm-hero__word-text');
+    return {
+      transform: word ? getComputedStyle(word).transform : '',
+      color: text ? getComputedStyle(text).color : '',
+      clipPath: word ? getComputedStyle(word).clipPath : '',
+    };
+  });
   check(
-    '3D hero wordmark holds a stable, readable pose after its entrance while scrolling',
-    wordBase.transform !== 'none' && wordBase.transform === wordAfterScroll,
-    `${wordBase.transform} -> ${wordAfterScroll}`,
+    'clean hero wordmark stays flat, crisp and unclipped while scrolling',
+    wordAfterScroll.transform === 'none' &&
+      wordAfterScroll.color === 'rgb(248, 246, 237)' &&
+      wordAfterScroll.clipPath === 'none',
+    JSON.stringify(wordAfterScroll),
+  );
+
+  // ── Ecosystem stability, rapid switching and offscreen pause ─────────────
+  const ecoSnapshot = () =>
+    navPage.evaluate(() => {
+      const eco = document.querySelector('.hm-eco');
+      const stage = document.querySelector('.hm-eco__stage');
+      if (!eco || !stage) return null;
+      const sr = stage.getBoundingClientRect();
+      const panel = document.querySelector('.hm-eco__panel');
+      const pr = panel?.getBoundingClientRect();
+      const hub = document.querySelector('.hm-eco__hub');
+      const hr = hub?.getBoundingClientRect();
+      return {
+        active: eco.getAttribute('data-active') || '',
+        pinned: eco.getAttribute('data-pinned') || '',
+        text: (document.querySelector('.hm-eco__panel-text')?.textContent || '').trim(),
+        selected: Array.from(document.querySelectorAll('.hm-eco__node'))
+          .filter((n) => n.getAttribute('aria-pressed') === 'true')
+          .map((n) => n.dataset.capability || ''),
+        panel: pr ? { w: +pr.width.toFixed(1), h: +pr.height.toFixed(1), left: +(pr.left - sr.left).toFixed(1) } : null,
+        hub: hr ? { w: +hr.width.toFixed(1), h: +hr.height.toFixed(1) } : null,
+        nodes: Array.from(document.querySelectorAll('.hm-eco__node')).map((n) => {
+          const r = n.getBoundingClientRect();
+          return {
+            id: n.dataset.capability || '',
+            x: +(r.left + r.width / 2 - sr.left).toFixed(1),
+            y: +(r.top + r.height / 2 - sr.top).toFixed(1),
+            active: n.classList.contains('is-active'),
+            related: n.classList.contains('is-related'),
+          };
+        }),
+        linesOn: document.querySelectorAll('.hm-eco__line.is-on').length,
+        arcsLit: document.querySelectorAll('.hm-eco__arc.is-lit').length,
+      };
+    });
+  const sameEcoGeometry = (a, b) =>
+    Boolean(a && b && a.panel && b.panel && a.hub && b.hub) &&
+    Math.abs(a.panel.w - b.panel.w) < 0.8 &&
+    Math.abs(a.panel.h - b.panel.h) < 0.8 &&
+    Math.abs(a.panel.left - b.panel.left) < 0.8 &&
+    Math.abs(a.hub.w - b.hub.w) < 0.8 &&
+    Math.abs(a.hub.h - b.hub.h) < 0.8 &&
+    a.nodes.every((node, index) => {
+      const next = b.nodes[index];
+      return Boolean(next) && Math.abs(node.x - next.x) < 0.8 && Math.abs(node.y - next.y) < 0.8;
+    });
+
+  await navPage.locator('#ecosystem').scrollIntoViewIfNeeded();
+  await navPage.waitForSelector('.hm-eco__stage.is-visible');
+  await navPage.waitForTimeout(950);
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(120);
+  const ecoIdle = await ecoSnapshot();
+  const ecoIds = ['strategy', 'branding', 'content', 'web', 'search', 'analytics', 'performance', 'growth'];
+  const ecoBoxes = await navPage.locator('.hm-eco__node').evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }),
+  );
+  await navPage.evaluate(() => {
+    const q = (sel) => Array.from(document.querySelectorAll(sel));
+    window.__ecoRefs = {
+      nodes: q('.hm-eco__node'),
+      arcs: q('.hm-eco__arc'),
+      lines: q('.hm-eco__line'),
+      panel: q('[data-eco-swap]'),
+    };
+  });
+
+  const contentNode = navPage.locator('.hm-eco__node').nth(2);
+  await contentNode.hover();
+  await navPage.waitForTimeout(300);
+  const ecoHoverPreview = await ecoSnapshot();
+  await contentNode.click();
+  await navPage.waitForTimeout(300);
+  const ecoPinned = await ecoSnapshot();
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(320);
+  const ecoPinnedLeft = await ecoSnapshot();
+  await navPage.locator('.hm-eco__node').nth(6).hover();
+  await navPage.waitForTimeout(300);
+  const ecoOtherPreview = await ecoSnapshot();
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(320);
+  const ecoBackPinned = await ecoSnapshot();
+  await contentNode.hover();
+  await contentNode.click();
+  await navPage.waitForTimeout(160);
+  const ecoUnpinned = await ecoSnapshot();
+  await navPage.mouse.move(ecoBoxes[2].x + 8, ecoBoxes[2].y + 6, { steps: 3 });
+  await navPage.waitForTimeout(200);
+  const ecoStillDefault = await ecoSnapshot();
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(180);
+  const pinBehaviourOk =
+    ecoHoverPreview.active === 'content' &&
+    ecoHoverPreview.pinned === 'none' &&
+    ecoHoverPreview.selected.length === 0 &&
+    ecoHoverPreview.linesOn === 1 &&
+    ecoHoverPreview.arcsLit === 4 &&
+    ecoPinned.active === 'content' &&
+    ecoPinned.pinned === 'content' &&
+    ecoPinned.selected.join() === 'content' &&
+    ecoPinnedLeft.active === 'content' &&
+    ecoPinnedLeft.pinned === 'content' &&
+    ecoPinnedLeft.selected.join() === 'content' &&
+    ecoPinnedLeft.linesOn === 1 &&
+    ecoPinnedLeft.arcsLit === 4 &&
+    ecoOtherPreview.active === 'performance' &&
+    ecoOtherPreview.pinned === 'content' &&
+    ecoOtherPreview.selected.join() === 'content' &&
+    ecoOtherPreview.nodes[6].active &&
+    !ecoOtherPreview.nodes[2].active &&
+    ecoBackPinned.active === 'content' &&
+    ecoBackPinned.pinned === 'content' &&
+    ecoBackPinned.linesOn === 1 &&
+    ecoUnpinned.active === 'none' &&
+    ecoUnpinned.pinned === 'none' &&
+    ecoUnpinned.selected.length === 0 &&
+    ecoUnpinned.linesOn === 0 &&
+    ecoUnpinned.arcsLit === 0 &&
+    ecoUnpinned.text.startsWith('Hover, tap or focus') &&
+    ecoStillDefault.active === 'none' &&
+    ecoStillDefault.linesOn === 0 &&
+    [ecoHoverPreview, ecoPinned, ecoPinnedLeft, ecoOtherPreview, ecoBackPinned, ecoUnpinned, ecoStillDefault].every((snap) => sameEcoGeometry(ecoIdle, snap));
+  check(
+    'hover previews, click pins, mouseleave keeps the pinned selection, hover returns to it and clicking the pinned node again resets to default',
+    pinBehaviourOk,
+    JSON.stringify({
+      hover: [ecoHoverPreview.active, ecoHoverPreview.pinned],
+      pinnedLeft: [ecoPinnedLeft.active, ecoPinnedLeft.pinned, ecoPinnedLeft.selected],
+      other: [ecoOtherPreview.active, ecoOtherPreview.pinned],
+      back: [ecoBackPinned.active, ecoBackPinned.pinned],
+      unpinned: [ecoUnpinned.active, ecoUnpinned.pinned, ecoUnpinned.linesOn],
+      stillDefault: [ecoStillDefault.active, ecoStillDefault.linesOn],
+    }),
+  );
+
+  const perCapability = [];
+  for (let index = 0; index < ecoIds.length; index += 1) {
+    await navPage.locator('.hm-eco__node').nth(index).click();
+    await navPage.waitForTimeout(340);
+    const snap = await ecoSnapshot();
+    perCapability.push({
+      id: ecoIds[index],
+      ok:
+        snap.active === ecoIds[index] &&
+        snap.selected.length === 1 &&
+        snap.selected[0] === ecoIds[index] &&
+        snap.linesOn === 1 &&
+        snap.arcsLit === 4 &&
+        snap.nodes[index].active &&
+        snap.text.length > 20 &&
+        sameEcoGeometry(ecoIdle, snap),
+    });
+  }
+  check(
+    'ecosystem keeps every node centre, hub and panel box fixed across all eight capability selections',
+    perCapability.every((entry) => entry.ok),
+    JSON.stringify({ failed: perCapability.filter((entry) => !entry.ok).map((entry) => entry.id), idle: ecoIdle.panel, hub: ecoIdle.hub }),
+  );
+  const ecoMounted = await navPage.evaluate(() => {
+    const refs = window.__ecoRefs;
+    if (!refs) return false;
+    const q = (sel) => Array.from(document.querySelectorAll(sel));
+    return (
+      refs.nodes.length === 8 &&
+      refs.nodes.every((el, index) => el === q('.hm-eco__node')[index]) &&
+      refs.arcs.length > 0 &&
+      refs.arcs.every((el, index) => el === q('.hm-eco__arc')[index]) &&
+      refs.lines.length === 8 &&
+      refs.lines.every((el, index) => el === q('.hm-eco__line')[index]) &&
+      refs.panel.length === 3 &&
+      refs.panel.every((el, index) => el === q('[data-eco-swap]')[index])
+    );
+  });
+  check(
+    'ecosystem keeps every node, spoke, arc and panel text element mounted while switching capabilities',
+    ecoMounted,
+    JSON.stringify({ mounted: ecoMounted }),
+  );
+
+  const hoverSweep = [2, 6, 0, 5, 1, 7, 3, 4, 2, 7, 5];
+  for (const index of hoverSweep) {
+    await navPage.mouse.move(ecoBoxes[index].x, ecoBoxes[index].y, { steps: 4 });
+    await navPage.waitForTimeout(28);
+  }
+  await navPage.waitForTimeout(380);
+  const afterSweep = await ecoSnapshot();
+  const hoverSweepOk =
+    afterSweep.active === ecoIds[hoverSweep[hoverSweep.length - 1]] &&
+    afterSweep.linesOn === 1 &&
+    afterSweep.arcsLit === 4 &&
+    afterSweep.selected.length === 1 &&
+    afterSweep.selected[0] === 'growth' &&
+    sameEcoGeometry(ecoIdle, afterSweep);
+
+  const clickOrder = [3, 0, 7, 5, 1, 6, 2, 4];
+  for (const index of clickOrder) {
+    await navPage.mouse.click(ecoBoxes[index].x, ecoBoxes[index].y);
+    await navPage.waitForTimeout(35);
+  }
+  await navPage.waitForTimeout(420);
+  const afterRapid = await ecoSnapshot();
+  const rapidClickOk =
+    afterRapid.active === ecoIds[clickOrder[clickOrder.length - 1]] &&
+    afterRapid.selected.length === 1 &&
+    afterRapid.selected[0] === ecoIds[clickOrder[clickOrder.length - 1]] &&
+    afterRapid.linesOn === 1 &&
+    afterRapid.arcsLit === 4 &&
+    afterRapid.text.length > 20 &&
+    sameEcoGeometry(ecoIdle, afterRapid);
+  check(
+    'rapid pointer sweeps and clicks resolve to the newest capability without stale state or geometry shifts',
+    hoverSweepOk && rapidClickOk,
+    JSON.stringify({
+      sweep: { active: afterSweep.active, selected: afterSweep.selected, lines: afterSweep.linesOn },
+      rapid: { active: afterRapid.active, selected: afterRapid.selected, lines: afterRapid.linesOn },
+    }),
+  );
+
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(120);
+  await navPage.locator('.hm-eco__legend--all .hm-eco__chip').nth(4).click();
+  await navPage.waitForTimeout(380);
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(160);
+  const ecoReset = await ecoSnapshot();
+  check(
+    'ecosystem returns cleanly to idle with the same panel box and no lingering highlight',
+    ecoReset.active === 'none' &&
+      ecoReset.selected.length === 0 &&
+      ecoReset.linesOn === 0 &&
+      ecoReset.arcsLit === 0 &&
+      ecoReset.text.startsWith('Hover, tap or focus') &&
+      ecoReset.nodes.every((node) => !node.active && !node.related) &&
+      sameEcoGeometry(ecoIdle, ecoReset),
+    JSON.stringify({ active: ecoReset.active, selected: ecoReset.selected, panel: ecoReset.panel }),
+  );
+
+  await navPage.locator('.hm-eco__node').first().focus();
+  await navPage.keyboard.press('Tab');
+  await navPage.waitForTimeout(180);
+  const ecoFocusPreview = await ecoSnapshot();
+  await navPage.keyboard.press('Enter');
+  await navPage.waitForTimeout(340);
+  const ecoKeyboardPin = await ecoSnapshot();
+  check(
+    'keyboard focus previews a capability and Enter pins it without a pointer',
+    ecoFocusPreview.active === 'branding' &&
+      ecoFocusPreview.pinned === 'none' &&
+      ecoFocusPreview.selected.length === 0 &&
+      ecoFocusPreview.linesOn === 1 &&
+      ecoFocusPreview.arcsLit === 4 &&
+      ecoFocusPreview.nodes[1].active &&
+      ecoKeyboardPin.active === 'branding' &&
+      ecoKeyboardPin.pinned === 'branding' &&
+      ecoKeyboardPin.selected.join() === 'branding' &&
+      ecoKeyboardPin.linesOn === 1 &&
+      ecoKeyboardPin.arcsLit === 4 &&
+      sameEcoGeometry(ecoIdle, ecoFocusPreview) &&
+      sameEcoGeometry(ecoIdle, ecoKeyboardPin),
+    JSON.stringify({ focus: [ecoFocusPreview.active, ecoFocusPreview.pinned], pin: [ecoKeyboardPin.active, ecoKeyboardPin.pinned, ecoKeyboardPin.selected] }),
+  );
+  await navPage.locator('.hm-eco__legend--all .hm-eco__chip').nth(1).click();
+  await navPage.waitForTimeout(220);
+  await navPage.mouse.move(3, 3);
+  await navPage.waitForTimeout(140);
+
+  await navPage.evaluate(() => window.scrollTo(0, 0));
+  await navPage.waitForTimeout(280);
+  const offscreenAnim = await navPage.evaluate(() => {
+    const play = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).animationPlayState : 'missing';
+    };
+    return {
+      offscreen: Boolean(document.querySelector('.hm-eco')?.classList.contains('is-offscreen')),
+      ring: play('.hm-eco__ring'),
+      innerRing: play('.hm-eco__ring--inner'),
+      float: play('.hm-eco__float'),
+      signal: play('.hm-eco__signal span'),
+    };
+  });
+  await navPage.locator('#ecosystem').scrollIntoViewIfNeeded();
+  await navPage.waitForTimeout(340);
+  const onscreenAnim = await navPage.evaluate(() => {
+    const play = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? getComputedStyle(el).animationPlayState : 'missing';
+    };
+    return {
+      offscreen: Boolean(document.querySelector('.hm-eco')?.classList.contains('is-offscreen')),
+      ring: play('.hm-eco__ring'),
+      innerRing: play('.hm-eco__ring--inner'),
+      float: play('.hm-eco__float'),
+      signal: play('.hm-eco__signal span'),
+    };
+  });
+  const pausedAll = [offscreenAnim.ring, offscreenAnim.innerRing, offscreenAnim.float, offscreenAnim.signal].every((v) => v === 'paused');
+  const runningAll = [onscreenAnim.ring, onscreenAnim.innerRing, onscreenAnim.float, onscreenAnim.signal].every((v) => v === 'running');
+  check(
+    'ecosystem decorative animations pause while offscreen and resume in view',
+    offscreenAnim.offscreen && pausedAll && !onscreenAnim.offscreen && runningAll,
+    JSON.stringify({ offscreen: offscreenAnim, onscreen: onscreenAnim }),
   );
   check('no console or network errors during navigation checks', navErrors.length === 0, navErrors.join(' | '));
   await navContext.close();
@@ -1089,7 +1442,7 @@ try {
     for (const el of document.querySelectorAll('.hm-eco__dot')) colours.add(getComputedStyle(el).backgroundColor);
     return {
       transitionClass: document.querySelector('.page-transition')?.className || '',
-      wordAnim: anim('.hm-word3d__char'),
+      wordAnim: anim('.hm-hero__word-text'),
       floatAnim: anim('.hm-collage'),
       ringAnim: anim('.hm-eco__ring'),
       heroBg: bg('.hm-hero'),
@@ -1102,9 +1455,9 @@ try {
   });
   const sixColours = ['rgb(0, 98, 245)', 'rgb(0, 155, 249)', 'rgb(42, 182, 37)', 'rgb(253, 197, 3)', 'rgb(253, 115, 3)', 'rgb(249, 37, 20)'];
   check(
-    'page transition, 3D wordmark entrance, floating collage and ecosystem orbit animations are active',
+    'page transition, editorial wordmark entrance, floating collage and ecosystem orbit animations are active',
     motionInfo.transitionClass.includes('page-transition') &&
-      motionInfo.wordAnim.includes('hm-char-in') &&
+      motionInfo.wordAnim.includes('hm-word-in') &&
       motionInfo.floatAnim.includes('hm-float') &&
       motionInfo.ringAnim.includes('hm-spin'),
     `word=${motionInfo.wordAnim}; float=${motionInfo.floatAnim}; ring=${motionInfo.ringAnim}`,
@@ -1122,18 +1475,24 @@ try {
 
   await motionPage.evaluate(() => window.scrollTo(0, 0));
   await motionPage.waitForTimeout(280);
-  const wordTiltBase = await motionPage.locator('.hm-word3d').evaluate((el) => getComputedStyle(el).transform);
+  const wordTiltBase = await motionPage.locator('.hm-hero__word').evaluate((el) => getComputedStyle(el).transform);
   const heroRect = await motionPage.locator('.hm-hero').boundingBox();
   if (heroRect) await motionPage.mouse.move(heroRect.x + heroRect.width * 0.82, heroRect.y + 150);
   await motionPage.waitForTimeout(420);
-  const wordTilt = await motionPage.locator('.hm-word3d').evaluate((el) => ({
-    transform: getComputedStyle(el).transform,
-    px: el.closest('.hm-hero')?.style.getPropertyValue('--px') || '',
-    py: el.closest('.hm-hero')?.style.getPropertyValue('--py') || '',
-  }));
+  const wordTilt = await motionPage.evaluate(() => {
+    const word = document.querySelector('.hm-hero__word');
+    const text = document.querySelector('.hm-hero__word-text');
+    const hero = document.querySelector('.hm-hero');
+    return {
+      transform: word ? getComputedStyle(word).transform : '',
+      color: text ? getComputedStyle(text).color : '',
+      px: hero?.style.getPropertyValue('--px') || '',
+      py: hero?.style.getPropertyValue('--py') || '',
+    };
+  });
   check(
-    '3D wordmark tilts with the desktop pointer for responsive depth and light',
-    wordTilt.transform !== wordTiltBase && wordTilt.px !== '' && wordTilt.py !== '',
+    'flat editorial wordmark stays crisp while the hero collage follows the desktop pointer',
+    wordTilt.transform === wordTiltBase && wordTilt.color === 'rgb(248, 246, 237)' && wordTilt.px !== '' && wordTilt.py !== '',
     `${wordTiltBase} -> ${wordTilt.transform}; px=${wordTilt.px} py=${wordTilt.py}`,
   );
   await motionPage.mouse.move(8, 8);
@@ -1190,13 +1549,14 @@ try {
   const ecoState = await motionPage.evaluate(() => ({
     panel: document.querySelector('.hm-eco__panel-text')?.textContent || '',
     activeLines: document.querySelectorAll('.hm-eco__line.is-on').length,
-    pressed: document.querySelector('.hm-eco__node')?.getAttribute('aria-pressed') || '',
+    active: document.querySelector('.hm-eco')?.getAttribute('data-active') || '',
+    nodeActive: Boolean(document.querySelector('.hm-eco__node')?.classList.contains('is-active')),
     text: document.querySelector('.hm-eco__node')?.getAttribute('aria-label') || '',
   }));
   check(
     'ecosystem node hover highlights its connections and updates the panel',
-    ecoState.panel !== ecoBefore && ecoState.activeLines === 1 && ecoState.pressed === 'true' && ecoState.text.length > 10,
-    JSON.stringify({ lines: ecoState.activeLines, pressed: ecoState.pressed, panel: ecoState.panel.slice(0, 44) }),
+    ecoState.panel !== ecoBefore && ecoState.activeLines === 1 && ecoState.active === 'strategy' && ecoState.nodeActive && ecoState.text.length > 10,
+    JSON.stringify({ lines: ecoState.activeLines, active: ecoState.active, panel: ecoState.panel.slice(0, 44) }),
   );
   await motionPage.mouse.move(8, 8);
 
@@ -1373,7 +1733,7 @@ try {
       pending: document.querySelectorAll('.reveal-pending').length,
       pageTransition: document.querySelectorAll('.page-transition').length,
       introPresent: Boolean(document.querySelector('.bz-intro')),
-      wordAnim: anim('.hm-word3d__char'),
+      wordAnim: anim('.hm-hero__word-text'),
       floatAnim: anim('.hm-collage'),
       ringAnim: anim('.hm-eco__ring'),
       portraitAnim: anim('.hm-portraits'),
@@ -1411,6 +1771,62 @@ try {
     finePointer: window.matchMedia('(hover: hover) and (pointer: fine)').matches,
     touchBandsExpanded: Array.from(document.querySelectorAll('.hm-band__more')).every((el) => getComputedStyle(el).opacity === '1'),
   }));
+
+  const mobileEcoSnapshot = () =>
+    touchPage.evaluate(() => {
+      const panel = document.querySelector('.hm-eco__panel');
+      const pr = panel?.getBoundingClientRect();
+      const hub = document.querySelector('.hm-eco__hub');
+      const hr = hub?.getBoundingClientRect();
+      return {
+        active: document.querySelector('.hm-eco')?.getAttribute('data-active') || '',
+        text: (document.querySelector('.hm-eco__panel-text')?.textContent || '').trim(),
+        panel: pr ? { w: +pr.width.toFixed(1), h: +pr.height.toFixed(1) } : null,
+        hub: hr ? { w: +hr.width.toFixed(1), h: +hr.height.toFixed(1) } : null,
+        linesOn: document.querySelectorAll('.hm-eco__line.is-on').length,
+        arcsLit: document.querySelectorAll('.hm-eco__arc.is-lit').length,
+        pressed: Array.from(document.querySelectorAll('.hm-eco__node'))
+          .filter((n) => n.getAttribute('aria-pressed') === 'true')
+          .map((n) => n.dataset.capability || ''),
+      };
+    });
+  await touchPage.locator('#ecosystem').scrollIntoViewIfNeeded();
+  await touchPage.waitForTimeout(750);
+  const mobileEcoIdle = await mobileEcoSnapshot();
+  await touchPage.locator('.hm-eco__node').first().tap();
+  await touchPage.waitForTimeout(380);
+  const mobileEcoFirst = await mobileEcoSnapshot();
+  await touchPage.locator('.hm-eco__node').nth(3).tap();
+  await touchPage.waitForTimeout(380);
+  const mobileEcoSecond = await mobileEcoSnapshot();
+  const mobileSameBox = (a, b) =>
+    Boolean(a?.panel && b?.panel && a?.hub && b?.hub) &&
+    Math.abs(a.panel.w - b.panel.w) < 0.8 &&
+    Math.abs(a.panel.h - b.panel.h) < 0.8 &&
+    Math.abs(a.hub.w - b.hub.w) < 0.8 &&
+    Math.abs(a.hub.h - b.hub.h) < 0.8;
+  check(
+    'touch selection updates the mobile ecosystem without hover and keeps the panel box fixed',
+    mobileEcoFirst.active === 'strategy' &&
+      mobileEcoFirst.pressed.join() === 'strategy' &&
+      mobileEcoFirst.linesOn === 1 &&
+      mobileEcoFirst.arcsLit === 4 &&
+      mobileEcoFirst.text.length > 20 &&
+      mobileEcoSecond.active === 'web' &&
+      mobileEcoSecond.pressed.join() === 'web' &&
+      mobileEcoSecond.linesOn === 1 &&
+      mobileEcoSecond.arcsLit === 4 &&
+      mobileSameBox(mobileEcoIdle, mobileEcoFirst) &&
+      mobileSameBox(mobileEcoIdle, mobileEcoSecond),
+    JSON.stringify({
+      idle: mobileEcoIdle.panel,
+      first: { active: mobileEcoFirst.active, panel: mobileEcoFirst.panel, pressed: mobileEcoFirst.pressed },
+      second: { active: mobileEcoSecond.active, panel: mobileEcoSecond.panel, pressed: mobileEcoSecond.pressed },
+    }),
+  );
+
+  await touchPage.evaluate(() => window.scrollTo(0, 0));
+  await touchPage.waitForTimeout(200);
   await touchPage.locator('.menu-toggle').tap();
   await touchPage.waitForSelector('#mobile-menu');
   await touchPage.locator('#mobile-menu a[href="/about"]').first().tap();

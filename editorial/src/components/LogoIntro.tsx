@@ -22,7 +22,7 @@ const LETTER_SLICES: Array<[number, number]> = [
 
 const RULE_COLOURS = ['#0062f5', '#009bf9', '#2ab625', '#fdc503', '#fd7303', '#f92514'];
 
-const INTRO_FALLBACK_MS = 3200;
+const INTRO_FALLBACK_MS = 3000;
 
 interface LogoIntroProps {
   onDone: () => void;

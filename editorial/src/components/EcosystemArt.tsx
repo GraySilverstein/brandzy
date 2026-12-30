@@ -4,7 +4,7 @@
  * All artwork uses the approved Brandzy palette and is decorative.
  */
 
-import type { ReactElement } from 'react';
+import { memo, type ReactElement } from 'react';
 
 const PALETTE = {
   blue: '#0062f5',
@@ -180,64 +180,95 @@ const GLYPHS: Record<string, () => ReactElement> = {
   brandzy: BrandzyGlyph,
 };
 
-export function EcoGlyph({ id }: { id: string }) {
+export const EcoGlyph = memo(function EcoGlyph({ id }: { id: string }) {
   const Glyph = GLYPHS[id] || BrandzyGlyph;
   return <Glyph />;
-}
+});
 
 /**
  * Backdrop for the ecosystem stage: layered planes, halftone blocks, arcs,
  * stars and squiggles behind the connecting paths and capability modules.
+ *
+ * The grid and static marks keep their own SVG layers. Each drifting group
+ * is an outer <svg> layer animated with a CSS transform, so the browser
+ * composites the motion instead of repainting the patterned stage every frame.
  */
-export function EcoStageDecor() {
+export const EcoStageDecor = memo(function EcoStageDecor() {
   return (
-    <svg className="hm-eco__decor" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <pattern id="hm-eco-dots" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="4" cy="4" r="2.6" fill={PALETTE.ink} opacity="0.55" />
-        </pattern>
-        <pattern id="hm-eco-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-          <path d="M44 0 H0 V44" fill="none" stroke={PALETTE.blue} strokeWidth="1.4" opacity="0.25" />
-        </pattern>
-        <pattern id="hm-eco-check" width="26" height="26" patternUnits="userSpaceOnUse">
-          <rect width="13" height="13" fill={PALETTE.ink} />
-          <rect x="13" y="13" width="13" height="13" fill={PALETTE.ink} />
-        </pattern>
-      </defs>
+    <>
+      <svg className="hm-eco__decor" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="hm-eco-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <path d="M44 0 H0 V44" fill="none" stroke={PALETTE.blue} strokeWidth="1.4" opacity="0.25" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1000" height="680" fill="url(#hm-eco-grid)" />
+      </svg>
 
-      <rect x="0" y="0" width="1000" height="680" fill="url(#hm-eco-grid)" />
+      <svg
+        className="hm-eco__float hm-eco__float--a"
+        viewBox="0 0 1000 680"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <g>
+          <rect x="322" y="138" width="356" height="404" rx="64" fill={PALETTE.blue} opacity="0.09" transform="rotate(-17 500 340)" />
+          <rect x="366" y="190" width="268" height="300" rx="44" fill="none" stroke={PALETTE.yellow} strokeWidth="3" opacity="0.65" transform="rotate(11 500 340)" />
+        </g>
+      </svg>
 
-      <g className="hm-eco__float hm-eco__float--a">
-        <rect x="322" y="138" width="356" height="404" rx="64" fill={PALETTE.blue} opacity="0.09" transform="rotate(-17 500 340)" />
-        <rect x="366" y="190" width="268" height="300" rx="44" fill="none" stroke={PALETTE.yellow} strokeWidth="3" opacity="0.65" transform="rotate(11 500 340)" />
-      </g>
+      <svg
+        className="hm-eco__float hm-eco__float--b"
+        viewBox="0 0 1000 680"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <g>
+          <path d="M-30 210 A 250 250 0 0 1 210 -40" fill="none" stroke={PALETTE.cyan} strokeWidth="22" opacity="0.35" />
+          <path d="M-30 280 A 320 320 0 0 1 280 -40" fill="none" stroke={PALETTE.orange} strokeWidth="5" strokeDasharray="14 12" opacity="0.55" />
+          <circle cx="58" cy="72" r="30" fill={PALETTE.yellow} opacity="0.85" />
+          <circle cx="58" cy="72" r="13" fill="none" stroke={PALETTE.ink} strokeWidth="3" opacity="0.45" />
+        </g>
+        <g>
+          <path d="M958 150 q44 60 0 120 q-44 60 0 120" fill="none" stroke={PALETTE.green} strokeWidth="7" strokeLinecap="round" opacity="0.55" />
+          <path d="M20 360 q28 -32 56 0 q28 32 56 0" fill="none" stroke={PALETTE.red} strokeWidth="5" strokeLinecap="round" opacity="0.5" />
+        </g>
+      </svg>
 
-      <g className="hm-eco__float hm-eco__float--b">
-        <path d="M-30 210 A 250 250 0 0 1 210 -40" fill="none" stroke={PALETTE.cyan} strokeWidth="22" opacity="0.35" />
-        <path d="M-30 280 A 320 320 0 0 1 280 -40" fill="none" stroke={PALETTE.orange} strokeWidth="5" strokeDasharray="14 12" opacity="0.55" />
-        <circle cx="58" cy="72" r="30" fill={PALETTE.yellow} opacity="0.85" />
-        <circle cx="58" cy="72" r="13" fill="none" stroke={PALETTE.ink} strokeWidth="3" opacity="0.45" />
-      </g>
+      <svg
+        className="hm-eco__float hm-eco__float--c"
+        viewBox="0 0 1000 680"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="hm-eco-dots-c" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="2.6" fill={PALETTE.ink} opacity="0.55" />
+          </pattern>
+        </defs>
+        <g>
+          <rect x="836" y="512" width="150" height="150" rx="30" fill={PALETTE.orange} opacity="0.28" transform="rotate(16 911 587)" />
+          <rect x="864" y="548" width="118" height="118" rx="22" fill="url(#hm-eco-dots-c)" transform="rotate(-8 923 607)" />
+          <path d="M884 36 l18 38 42 6 -30 30 7 42 -37 -20 -38 20 7 -42 -30 -30 42 -6 z" fill={PALETTE.red} opacity="0.82" transform="rotate(12 890 92)" />
+        </g>
+      </svg>
 
-      <g className="hm-eco__float hm-eco__float--c">
-        <rect x="836" y="512" width="150" height="150" rx="30" fill={PALETTE.orange} opacity="0.28" transform="rotate(16 911 587)" />
-        <rect x="864" y="548" width="118" height="118" rx="22" fill="url(#hm-eco-dots)" transform="rotate(-8 923 607)" />
-        <path d="M884 36 l18 38 42 6 -30 30 7 42 -37 -20 -38 20 7 -42 -30 -30 42 -6 z" fill={PALETTE.red} opacity="0.82" transform="rotate(12 890 92)" />
-      </g>
-
-      <g opacity="0.5">
-        <rect x="48" y="520" width="132" height="78" rx="18" fill="url(#hm-eco-check)" opacity="0.18" transform="rotate(-10 114 559)" />
-        <path d="M72 520 q22 -22 44 0 q22 22 44 0 q22 -22 44 0" fill="none" stroke={PALETTE.blue} strokeWidth="6" strokeLinecap="round" />
-        <path d="M744 142 q16 -18 32 0 q16 18 32 0" fill="none" stroke={PALETTE.red} strokeWidth="6" strokeLinecap="round" />
-        <circle cx="790" cy="586" r="16" fill="none" stroke={PALETTE.ink} strokeWidth="3.5" />
-        <circle cx="222" cy="86" r="10" fill={PALETTE.green} />
-        <rect x="748" y="418" width="44" height="14" rx="7" fill={PALETTE.yellow} transform="rotate(-28 770 425)" />
-      </g>
-
-      <g className="hm-eco__float hm-eco__float--b">
-        <path d="M958 150 q44 60 0 120 q-44 60 0 120" fill="none" stroke={PALETTE.green} strokeWidth="7" strokeLinecap="round" opacity="0.55" />
-        <path d="M20 360 q28 -32 56 0 q28 32 56 0" fill="none" stroke={PALETTE.red} strokeWidth="5" strokeLinecap="round" opacity="0.5" />
-      </g>
-    </svg>
+      <svg className="hm-eco__decor hm-eco__decor--marks" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="hm-eco-check" width="26" height="26" patternUnits="userSpaceOnUse">
+            <rect width="13" height="13" fill={PALETTE.ink} />
+            <rect x="13" y="13" width="13" height="13" fill={PALETTE.ink} />
+          </pattern>
+        </defs>
+        <g opacity="0.5">
+          <rect x="48" y="520" width="132" height="78" rx="18" fill="url(#hm-eco-check)" opacity="0.18" transform="rotate(-10 114 559)" />
+          <path d="M72 520 q22 -22 44 0 q22 22 44 0 q22 -22 44 0" fill="none" stroke={PALETTE.blue} strokeWidth="6" strokeLinecap="round" />
+          <path d="M744 142 q16 -18 32 0 q16 18 32 0" fill="none" stroke={PALETTE.red} strokeWidth="6" strokeLinecap="round" />
+          <circle cx="790" cy="586" r="16" fill="none" stroke={PALETTE.ink} strokeWidth="3.5" />
+          <circle cx="222" cy="86" r="10" fill={PALETTE.green} />
+          <rect x="748" y="418" width="44" height="14" rx="7" fill={PALETTE.yellow} transform="rotate(-28 770 425)" />
+        </g>
+      </svg>
+    </>
   );
-}
+});

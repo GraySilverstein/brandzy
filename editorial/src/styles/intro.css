@@ -14,7 +14,7 @@
   color: var(--cream);
   pointer-events: none;
   user-select: none;
-  animation: bz-intro-out 0.28s var(--hm-ease-soft) 1.4s forwards;
+  animation: bz-intro-out 0.26s var(--hm-ease-soft) 1.26s forwards;
 }
 
 /* Corner colour light stays away from the logo plate so the black asset
@@ -46,28 +46,28 @@
   overflow: visible;
   mix-blend-mode: lighten;
   transform-origin: 50% 52%;
-  animation: bz-logo-in 0.86s var(--hm-ease-out) 0.02s both;
+  animation: bz-logo-in 0.82s var(--hm-ease-out) 0.02s both;
 }
 
 /* Each letter group is a clipped copy of the same single official image. */
 .bz-intro__slice {
   transform-box: view-box;
   transform-origin: 50% 50%;
-  animation: bz-slice-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) calc(40ms + var(--i, 0) * 42ms) both;
+  animation: bz-slice-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) calc(30ms + var(--i, 0) * 38ms) both;
 }
 
 /* Once the slices land, the complete unsliced asset fades over them so the
    resting logo is the exact original artwork with no seams. */
 .bz-intro__settle {
   opacity: 0;
-  animation: bz-settle-in 0.16s linear 0.56s forwards;
+  animation: bz-settle-in 0.16s linear 0.5s forwards;
 }
 
 .bz-intro__rule {
   transform-box: view-box;
   transform-origin: 50% 93.5%;
   opacity: 0;
-  animation: bz-rule-in 0.42s var(--hm-ease-out) 0.46s both;
+  animation: bz-rule-in 0.38s var(--hm-ease-out) 0.42s both;
 }
 
 /* Four-point star specks echo the faint stars in the reference opening. */
@@ -132,8 +132,7 @@
   z-index: 2;
   background: var(--blue);
   transform: translateY(-102%);
-  animation: bz-wipe 0.56s cubic-bezier(0.5, 0, 0.25, 1) 0.86s forwards;
-  will-change: transform;
+  animation: bz-wipe 0.56s cubic-bezier(0.5, 0, 0.25, 1) 0.72s forwards;
 }
 
 /* Top ink strip matches the fixed homepage header, so the final frame of
