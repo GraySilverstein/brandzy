@@ -254,6 +254,7 @@
 
 .hm-magbook {
   position: relative;
+  touch-action: pan-y;
   width: min(1080px, 94vw);
   aspect-ratio: 3 / 2;
   transform-style: preserve-3d;

@@ -19,6 +19,7 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
   const [turning, setTurning] = useState<null | 'next' | 'prev'>(null);
   const [turnKey, setTurnKey] = useState(0);
   const lockRef = useRef(false);
+  const dragStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const onResize = () => setMobile(isMobile());
@@ -99,7 +100,18 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
           Close <ArrowUpRight />
         </button>
 
-        <div className={`hm-magbook ${mobile ? 'is-mobile' : ''}`} style={{ ['--mag-cover' as string]: mag.cover, ['--mag-spine' as string]: mag.spine, ['--mag-ink' as string]: mag.ink }}>
+        <div
+          className={`hm-magbook ${mobile ? 'is-mobile' : ''}`}
+          onPointerDown={(e) => { dragStartX.current = e.clientX; }}
+          onPointerUp={(e) => {
+            if (dragStartX.current !== null) {
+              const dx = e.clientX - dragStartX.current;
+              if (dx < -50) next();
+              else if (dx > 50) prev();
+            }
+            dragStartX.current = null;
+          }}
+          onPointerCancel={() => { dragStartX.current = null; }} style={{ ['--mag-cover' as string]: mag.cover, ['--mag-spine' as string]: mag.spine, ['--mag-ink' as string]: mag.ink }}>
           <div className="hm-magbook__spine" />
           <div className="hm-magbook__pages">
             <div className="hm-magbook__left">
