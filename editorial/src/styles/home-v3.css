@@ -581,7 +581,7 @@
   letter-spacing: 0.08em;
   line-height: 1;
   color: var(--cream);
-  opacity: 0.92;
+  opacity: calc(0.92 * (1 - var(--hp, 0)));
   animation: hm-fade-up 0.6s var(--hm-ease-out) 0.05s backwards;
 }
 
@@ -632,26 +632,31 @@
   color: var(--cream);
   -webkit-text-fill-color: var(--cream);
   text-shadow:
-    1px 1px 0 #003fa8,
-    2px 2px 0 #003fa8,
-    3px 3px 0 #003a99,
-    4px 4px 0 #00348a,
-    5px 5px 0 #002e7b,
+    1px 1px 0 rgb(0, 63, 168),
+    2px 2px 0 rgb(0, 63, 168),
+    3px 3px 0 rgb(0, 58, 153),
+    4px 4px 0 rgb(0, 52, 138),
+    5px 5px 0 rgb(0, 46, 123),
     6px 6px 12px rgba(0, 0, 0, 0.35);
+  /* Scroll progress drives a letter-by-letter 3D reveal: each glyph lifts,
+     rotates forward and steps out of the plane as --hp grows 0 -> 1. */
+  --li: var(--letter-index, 0);
+  opacity: calc(0.42 + 0.58 * clamp(0, (var(--hp, 0) - var(--li) * 0.05) * 2.6, 1));
   transform:
-    translateY(calc((1 - var(--hp, 0)) * 0.18em))
-    rotateX(calc((1 - var(--hp, 0)) * 18deg))
-    translateZ(calc(var(--hp, 0) * 40px));
+    translateY(calc((1 - var(--hp, 0)) * (0.24em + 0.014em * var(--li))))
+    rotateX(calc((1 - var(--hp, 0)) * (24deg - 1.6deg * var(--li))))
+    translateZ(calc(var(--hp, 0) * (30px + 5px * var(--li))))
+    rotateY(calc((var(--li) - 3) * (1 - var(--hp, 0)) * 2.4deg));
   transform-origin: center bottom;
   transform-style: preserve-3d;
   transition: none;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hm-hero__word-letter {
     transform: none;
-    text-shadow: 2px 2px 0 #003fa8, 4px 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 2px 2px 0 rgb(0, 63, 168), 4px 4px 8px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -669,6 +674,9 @@
   line-height: 0.99;
   letter-spacing: -0.045em;
   max-width: 13ch;
+  transform: translateY(calc(var(--hp, 0) * -14px));
+  transition: none;
+  will-change: transform;
 }
 
 .hm-hero__title .hm-line {
@@ -694,6 +702,7 @@
 
 .hm-hero__hl {
   color: var(--yellow);
+  text-shadow: 0 0 calc(var(--hp, 0) * 14px) rgba(253, 197, 3, 0.55);
 }
 
 /* Animated underline for yellow-highlighted words */
@@ -711,7 +720,7 @@
   background: var(--yellow);
   transform-origin: left;
   transform: scaleX(var(--hp, 0));
-  transition: transform 0.3s var(--hm-ease-out);
+  transition: none;
   border-radius: 2px;
   opacity: 0.8;
 }
@@ -757,8 +766,9 @@
   animation: hm-parallax linear both;
   animation-timeline: view();
   animation-range: entry 0% exit 100%;
-  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px);
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px + var(--hp, 0) * -46px);
   transition: translate 0.5s var(--hm-ease-out);
+  will-change: translate;
 }
 
 @keyframes hm-parallax {
@@ -3853,6 +3863,17 @@
   .hm-hero__word {
     font-size: 18vw;
     margin-bottom: 16px;
+    perspective: 700px;
+  }
+
+  .hm-hero__word-letter {
+    text-shadow:
+      1px 1px 0 rgb(0, 63, 168),
+      2px 2px 6px rgba(0, 0, 0, 0.3);
+    transform:
+      translateY(calc((1 - var(--hp, 0)) * 0.12em))
+      rotateX(calc((1 - var(--hp, 0)) * 10deg))
+      translateZ(calc(var(--hp, 0) * 14px));
   }
 
   .hm-hero__title {

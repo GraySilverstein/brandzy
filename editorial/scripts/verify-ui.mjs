@@ -992,8 +992,8 @@ try {
     };
   });
   check(
-    'hero wordmark is one solid warm-white editorial type layer with no shadow, filter, pseudo-element or 3D outline',
-    wordBase.layers === 1 &&
+    'hero wordmark is a warm-white 3D editorial type layer with per-letter spans and deep-blue extrusion',
+    wordBase.layers === 8 &&
       !wordBase.old3d &&
       wordBase.text === 'BRANDZY' &&
       wordBase.color === 'rgb(248, 246, 237)' &&
