@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="seo-sh" x="-35%" y="-35%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.3"/>
+    </filter>
+    <radialGradient id="seo-glass" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#f8f6ed"/>
+      <stop offset="0.55" stop-color="#f8f6ed" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#009bf9" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="seo-handle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#009bf9"/>
+      <stop offset="1" stop-color="#0062f5"/>
+    </linearGradient>
+    <linearGradient id="seo-win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111111"/>
+      <stop offset="1" stop-color="#111111" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="seo-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0062f5" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#0062f5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- grid paper sheet -->
+  <g transform="rotate(-13 70 152)" filter="url(#seo-sh)">
+    <rect x="26" y="104" width="94" height="102" rx="7" fill="#f8f6ed" stroke="#111111" stroke-width="2.6"/>
+    <path d="M38 118H108M38 130H108M38 142H108M38 154H108M38 166H108M38 178H96M50 112V196M62 112V196M74 112V196M86 112V196M98 112V196" stroke="#111111" stroke-width="1.2" opacity="0.22"/>
+    <path d="M44 112V196" stroke="#f92514" stroke-width="2.2" opacity="0.75"/>
+  </g>
+
+  <!-- search interface window -->
+  <g transform="rotate(-7 150 100)" filter="url(#seo-sh)">
+    <circle cx="164" cy="88" r="74" fill="url(#seo-glow)"/>
+    <rect x="64" y="34" width="170" height="128" rx="15" fill="url(#seo-win)" stroke="#111111" stroke-width="2.6"/>
+    <path d="M66 54H232" stroke="#f8f6ed" stroke-width="1.4" opacity="0.2"/>
+    <circle cx="82" cy="45" r="4.2" fill="#f92514"/>
+    <circle cx="96" cy="45" r="4.2" fill="#fdc503"/>
+    <circle cx="110" cy="45" r="4.2" fill="#2ab625"/>
+    <rect x="176" y="40" width="42" height="9" rx="4.5" fill="#f8f6ed" opacity="0.22"/>
+
+    <!-- search field -->
+    <rect x="78" y="62" width="100" height="23" rx="11.5" fill="#f8f6ed"/>
+    <circle cx="91" cy="73.5" r="4.6" fill="none" stroke="#111111" stroke-width="2"/>
+    <path d="M94.4 77L98 80.6" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+    <rect x="104" y="70.5" width="52" height="6" rx="3" fill="#111111" opacity="0.32"/>
+
+    <!-- result rows -->
+    <rect x="78" y="96" width="54" height="7" rx="3.5" fill="#009bf9"/>
+    <rect x="78" y="108" width="42" height="5" rx="2.5" fill="#f8f6ed" opacity="0.5"/>
+    <rect x="78" y="118" width="48" height="5" rx="2.5" fill="#f8f6ed" opacity="0.32"/>
+    <rect x="78" y="134" width="40" height="7" rx="3.5" fill="#fdc503"/>
+    <rect x="78" y="146" width="30" height="5" rx="2.5" fill="#f8f6ed" opacity="0.4"/>
+
+    <!-- ranking bars -->
+    <rect x="154" y="130" width="15" height="20" rx="4" fill="#009bf9"/>
+    <rect x="175" y="112" width="15" height="38" rx="4" fill="#fdc503"/>
+    <rect x="196" y="92" width="15" height="58" rx="4" fill="#2ab625"/>
+    <path d="M160 122L181 104L202 82" fill="none" stroke="#f8f6ed" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+    <path d="M195 80L206 78L205 89" fill="none" stroke="#f8f6ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- magnifying glass -->
+  <g transform="rotate(9 148 96)" filter="url(#seo-sh)">
+    <line x1="172" y1="116" x2="204" y2="152" stroke="#111111" stroke-width="21" stroke-linecap="round"/>
+    <line x1="172" y1="116" x2="200" y2="148" stroke="url(#seo-handle)" stroke-width="12" stroke-linecap="round"/>
+    <line x1="176" y1="117" x2="190" y2="133" stroke="#f8f6ed" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="148" cy="92" r="37" fill="#f8f6ed" stroke="#111111" stroke-width="3"/>
+    <circle cx="148" cy="92" r="27" fill="url(#seo-glass)" stroke="#111111" stroke-width="2.4"/>
+    <path d="M131 82C137 72 149 67 160 70" fill="none" stroke="#f8f6ed" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>
+    <path d="M136 104C143 111 153 114 163 111" fill="none" stroke="#0062f5" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- rank badge -->
+  <g transform="rotate(8 224 46)" filter="url(#seo-sh)">
+    <rect x="206" y="28" width="38" height="34" rx="11" fill="#fdc503" stroke="#111111" stroke-width="2.8"/>
+    <path d="M225 51V39M219 45L225 38L231 45" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M244 84L246.4 90.6L253 93L246.4 95.4L244 102L241.6 95.4L235 93L241.6 90.6Z" fill="#f8f6ed" opacity="0.92"/>
+</svg>

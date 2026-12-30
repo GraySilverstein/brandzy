@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="con-sh" x="-35%" y="-35%" width="170%" height="185%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.34"/>
+    </filter>
+    <pattern id="con-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="2.4" cy="2.4" r="1.7" fill="#111111"/>
+    </pattern>
+    <radialGradient id="con-lens" cx="0.36" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#009bf9"/>
+      <stop offset="0.55" stop-color="#0062f5"/>
+      <stop offset="1" stop-color="#111111"/>
+    </radialGradient>
+    <linearGradient id="con-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111111"/>
+      <stop offset="1" stop-color="#111111" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="con-grip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#009bf9"/>
+      <stop offset="1" stop-color="#0062f5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- dotted editorial sheet -->
+  <g transform="rotate(-13 96 134)" filter="url(#con-sh)">
+    <rect x="44" y="86" width="96" height="108" rx="7" fill="#f8f6ed" stroke="#111111" stroke-width="2.6"/>
+    <rect x="52" y="94" width="80" height="70" rx="3" fill="url(#con-dots)" opacity="0.55"/>
+    <path d="M54 180H118M54 188H96" stroke="#111111" stroke-width="2.4" opacity="0.28" stroke-linecap="round"/>
+  </g>
+
+  <!-- clapperboard -->
+  <g transform="rotate(8 188 62)" filter="url(#con-sh)">
+    <rect x="138" y="56" width="98" height="74" rx="9" fill="#111111"/>
+    <path d="M152 72H222M152 84H208M152 96H196" stroke="#f8f6ed" stroke-width="5" stroke-linecap="round" opacity="0.34"/>
+    <path d="M188 108L204 117L188 126Z" fill="#fdc503"/>
+    <g transform="rotate(-13 138 56)">
+      <rect x="130" y="44" width="112" height="16" rx="5" fill="#111111" stroke="#111111" stroke-width="2"/>
+      <path d="M142 45L152 59H164L154 45ZM170 45L180 59H192L182 45ZM198 45L208 59H220L210 45Z" fill="#f8f6ed"/>
+    </g>
+    <circle cx="146" cy="54" r="5" fill="#f8f6ed" stroke="#111111" stroke-width="2"/>
+  </g>
+
+  <!-- camera -->
+  <g filter="url(#con-sh)">
+    <rect x="116" y="86" width="52" height="30" rx="9" fill="#111111"/>
+    <rect x="72" y="102" width="136" height="88" rx="16" fill="url(#con-body)" stroke="#111111" stroke-width="2.6"/>
+    <rect x="72" y="102" width="136" height="16" rx="8" fill="#f8f6ed" opacity="0.12"/>
+    <rect x="82" y="114" width="27" height="64" rx="9" fill="url(#con-grip)"/>
+    <path d="M88 122V156" stroke="#f8f6ed" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <circle cx="188" cy="94" r="8.5" fill="#f92514" stroke="#111111" stroke-width="2.4"/>
+    <circle cx="185.5" cy="91.5" r="2.4" fill="#f8f6ed" opacity="0.8"/>
+    <circle cx="148" cy="146" r="40" fill="#f8f6ed" stroke="#111111" stroke-width="2.8"/>
+    <circle cx="148" cy="146" r="31" fill="#0062f5"/>
+    <circle cx="148" cy="146" r="23" fill="#111111"/>
+    <circle cx="148" cy="146" r="15" fill="url(#con-lens)"/>
+    <path d="M126 130C132 121 142 116 153 117" fill="none" stroke="#f8f6ed" stroke-width="4.6" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="158" cy="156" r="3.6" fill="#009bf9" opacity="0.85"/>
+    <rect x="176" y="164" width="22" height="7" rx="3.5" fill="#fdc503"/>
+  </g>
+
+  <!-- polaroid -->
+  <g transform="rotate(9 212 158)" filter="url(#con-sh)">
+    <rect x="180" y="116" width="72" height="88" rx="7" fill="#f8f6ed" stroke="#111111" stroke-width="2.6"/>
+    <rect x="187" y="123" width="58" height="52" rx="3" fill="#fdc503"/>
+    <circle cx="226" cy="138" r="9" fill="#f92514"/>
+    <path d="M187 162L204 142L217 156L224 149L245 170V175H187Z" fill="#111111"/>
+    <path d="M187 168L200 160L212 170L224 162L245 174V175H187Z" fill="#0062f5"/>
+    <path d="M190 186H226" stroke="#111111" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <path d="M232 186H242" stroke="#111111" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
+  </g>
+
+  <path d="M52 74L54.4 80.4L60.8 82.8L54.4 85.2L52 91.6L49.6 85.2L43.2 82.8L49.6 80.4Z" fill="#f8f6ed"/>
+</svg>

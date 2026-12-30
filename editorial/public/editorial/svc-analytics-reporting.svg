@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="ana-sh" x="-35%" y="-35%" width="170%" height="185%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.34"/>
+    </filter>
+    <linearGradient id="ana-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111111"/>
+      <stop offset="1" stop-color="#111111"/>
+    </linearGradient>
+    <linearGradient id="ana-bar-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#009bf9"/>
+      <stop offset="1" stop-color="#0062f5"/>
+    </linearGradient>
+    <linearGradient id="ana-bar-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6ed"/>
+      <stop offset="1" stop-color="#009bf9"/>
+    </linearGradient>
+    <linearGradient id="ana-bar-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2ab625"/>
+      <stop offset="1" stop-color="#009bf9"/>
+    </linearGradient>
+    <linearGradient id="ana-side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0062f5"/>
+      <stop offset="1" stop-color="#009bf9"/>
+    </linearGradient>
+    <radialGradient id="ana-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#009bf9" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#009bf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- dashboard panel -->
+  <g transform="rotate(-5 132 86)" filter="url(#ana-sh)">
+    <circle cx="168" cy="82" r="86" fill="url(#ana-glow)"/>
+    <rect x="42" y="20" width="190" height="128" rx="15" fill="url(#ana-screen)" stroke="#111111" stroke-width="2.6"/>
+    <path d="M44 40H230" stroke="#f8f6ed" stroke-width="1.3" opacity="0.22"/>
+    <circle cx="59" cy="31" r="4" fill="#f92514"/>
+    <circle cx="72" cy="31" r="4" fill="#fdc503"/>
+    <circle cx="85" cy="31" r="4" fill="#2ab625"/>
+    <rect x="172" y="27" width="44" height="8" rx="4" fill="#f8f6ed" opacity="0.22"/>
+
+    <!-- screen title + bars -->
+    <rect x="58" y="52" width="42" height="6" rx="3" fill="#f8f6ed" opacity="0.55"/>
+    <path d="M58 130H128M58 112H128M58 94H128" stroke="#f8f6ed" stroke-width="1" opacity="0.14"/>
+    <rect x="60" y="106" width="11" height="24" rx="3" fill="#009bf9"/>
+    <rect x="77" y="95" width="11" height="35" rx="3" fill="#f8f6ed"/>
+    <rect x="94" y="82" width="11" height="48" rx="3" fill="#2ab625"/>
+    <rect x="111" y="68" width="11" height="62" rx="3" fill="#fdc503"/>
+    <path d="M62 98L84 88L100 93L122 64" fill="none" stroke="#f8f6ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <circle cx="122" cy="64" r="3.4" fill="#f92514" stroke="#f8f6ed" stroke-width="1.6"/>
+
+    <!-- donut chart -->
+    <g transform="rotate(-90 190 76)">
+      <circle cx="190" cy="76" r="23" fill="none" stroke="#f8f6ed" stroke-width="11" opacity="0.18"/>
+      <circle cx="190" cy="76" r="23" fill="none" stroke="#fdc503" stroke-width="11" stroke-dasharray="72 145" stroke-linecap="butt"/>
+      <circle cx="190" cy="76" r="23" fill="none" stroke="#009bf9" stroke-width="11" stroke-dasharray="38 145" stroke-dashoffset="-76"/>
+      <circle cx="190" cy="76" r="23" fill="none" stroke="#f92514" stroke-width="11" stroke-dasharray="26 145" stroke-dashoffset="-118"/>
+    </g>
+    <circle cx="190" cy="76" r="10.5" fill="#111111"/>
+    <rect x="160" y="114" width="52" height="6" rx="3" fill="#f8f6ed" opacity="0.45"/>
+    <rect x="160" y="126" width="34" height="6" rx="3" fill="#009bf9"/>
+  </g>
+
+  <!-- isometric 3D bars -->
+  <g filter="url(#ana-sh)">
+    <g>
+      <path d="M22 140L34 130H62L50 140Z" fill="#f8f6ed"/>
+      <path d="M50 140L62 130V182L50 192Z" fill="url(#ana-side)"/>
+      <rect x="22" y="140" width="28" height="52" rx="2" fill="url(#ana-bar-a)" stroke="#111111" stroke-width="2"/>
+      <path d="M24 142H48V154" fill="none" stroke="#f8f6ed" stroke-width="2.4" opacity="0.55" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M54 112L66 102H94L82 112Z" fill="#f8f6ed"/>
+      <path d="M82 112L94 102V184L82 194Z" fill="url(#ana-side)"/>
+      <rect x="54" y="112" width="28" height="82" rx="2" fill="url(#ana-bar-b)" stroke="#111111" stroke-width="2"/>
+      <path d="M56 114H78V126" fill="none" stroke="#f8f6ed" stroke-width="2.4" opacity="0.7" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M86 128L98 118H126L114 128Z" fill="#f8f6ed"/>
+      <path d="M114 128L126 118V176L114 186Z" fill="url(#ana-side)"/>
+      <rect x="86" y="128" width="28" height="58" rx="2" fill="url(#ana-bar-c)" stroke="#111111" stroke-width="2"/>
+      <path d="M88 130H110V142" fill="none" stroke="#f8f6ed" stroke-width="2.4" opacity="0.6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- KPI card -->
+  <g transform="rotate(7 212 34)" filter="url(#ana-sh)">
+    <rect x="170" y="6" width="78" height="54" rx="12" fill="#f8f6ed" stroke="#111111" stroke-width="2.8"/>
+    <circle cx="184" cy="22" r="6.4" fill="#0062f5"/>
+    <rect x="195" y="18.4" width="28" height="5.4" rx="2.7" fill="#111111" opacity="0.78"/>
+    <rect x="178" y="34" width="16" height="5" rx="2.5" fill="#111111" opacity="0.3"/>
+    <rect x="178" y="44" width="22" height="5" rx="2.5" fill="#111111" opacity="0.18"/>
+    <path d="M200 48L208 37L215 42L229 23" fill="none" stroke="#2ab625" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M219 22L230 21L230 32" fill="none" stroke="#2ab625" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M236 100L238.2 106.2L244.4 108.4L238.2 110.6L236 116.8L233.8 110.6L227.6 108.4L233.8 106.2Z" fill="#fdc503"/>
+</svg>

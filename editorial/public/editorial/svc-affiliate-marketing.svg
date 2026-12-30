@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="aff-sh" x="-35%" y="-35%" width="170%" height="185%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.36"/>
+    </filter>
+    <linearGradient id="aff-link" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#009bf9"/>
+      <stop offset="1" stop-color="#0062f5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- orbit + connection lines -->
+  <circle cx="134" cy="112" r="82" fill="none" stroke="#f8f6ed" stroke-width="2" stroke-dasharray="4 9" opacity="0.45"/>
+  <g stroke="#f8f6ed" stroke-width="3.2" opacity="0.85" stroke-linecap="round">
+    <path d="M134 112L66 58"/>
+    <path d="M134 112L204 50"/>
+    <path d="M134 112L48 130"/>
+    <path d="M134 112L222 116"/>
+    <path d="M134 112L146 190"/>
+  </g>
+  <g fill="#fdc503">
+    <circle cx="102" cy="86" r="4"/>
+    <circle cx="170" cy="80" r="4"/>
+    <circle cx="92" cy="121" r="4"/>
+    <circle cx="177" cy="114" r="4"/>
+    <circle cx="140" cy="150" r="4"/>
+  </g>
+
+  <!-- partner nodes -->
+  <g filter="url(#aff-sh)">
+    <g>
+      <circle cx="64" cy="56" r="24" fill="#2ab625" stroke="#111111" stroke-width="2.8"/>
+      <circle cx="64" cy="50" r="7.6" fill="#f8f6ed"/>
+      <path d="M50 70C51 61 57 57 64 57C71 57 77 61 78 70Z" fill="#f8f6ed"/>
+    </g>
+    <g>
+      <circle cx="204" cy="48" r="25" fill="#fdc503" stroke="#111111" stroke-width="2.8"/>
+      <circle cx="204" cy="42" r="8" fill="#111111"/>
+      <path d="M189 63C190 54 197 50 204 50C211 50 218 54 219 63Z" fill="#111111"/>
+    </g>
+    <g>
+      <circle cx="44" cy="132" r="20" fill="#009bf9" stroke="#111111" stroke-width="2.8"/>
+      <circle cx="44" cy="127" r="6.4" fill="#f8f6ed"/>
+      <path d="M33 145C34 138 38 134 44 134C50 134 54 138 55 145Z" fill="#f8f6ed"/>
+    </g>
+    <g>
+      <circle cx="224" cy="116" r="21" fill="#f92514" stroke="#111111" stroke-width="2.8"/>
+      <circle cx="224" cy="111" r="6.8" fill="#f8f6ed"/>
+      <path d="M212 130C213 123 218 119 224 119C230 119 235 123 236 130Z" fill="#f8f6ed"/>
+    </g>
+    <g>
+      <circle cx="148" cy="192" r="23" fill="#fd7303" stroke="#111111" stroke-width="2.8"/>
+      <circle cx="148" cy="186" r="7.2" fill="#f8f6ed"/>
+      <path d="M134 206C135 198 141 194 148 194C155 194 161 198 162 206Z" fill="#f8f6ed"/>
+    </g>
+  </g>
+
+  <!-- central link hub -->
+  <g filter="url(#aff-sh)">
+    <circle cx="134" cy="112" r="33" fill="#f8f6ed" stroke="#111111" stroke-width="3"/>
+    <circle cx="134" cy="112" r="24" fill="none" stroke="#0062f5" stroke-width="2" opacity="0.25"/>
+    <g transform="rotate(-40 134 112)" fill="none" stroke-linecap="round">
+      <path d="M122 108L114 116C109 121 109 129 114 134C119 139 127 139 132 134L138 128" stroke="#0062f5" stroke-width="6.4"/>
+      <path d="M146 116L154 108C159 103 159 95 154 90C149 85 141 85 136 90L130 96" stroke="#009bf9" stroke-width="6.4"/>
+      <path d="M126 120L142 104" stroke="#0062f5" stroke-width="6.4"/>
+    </g>
+  </g>
+
+  <!-- commission badge -->
+  <g transform="rotate(-7 112 30)" filter="url(#aff-sh)">
+    <rect x="86" y="10" width="52" height="40" rx="12" fill="#fdc503" stroke="#111111" stroke-width="2.8"/>
+    <text x="112" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="24" fill="#111111">%</text>
+  </g>
+
+  <path d="M152 8L154.2 14.2L160.4 16.4L154.2 18.6L152 24.8L149.8 18.6L143.6 16.4L149.8 14.2Z" fill="#f8f6ed"/>
+  <circle cx="94" cy="178" r="4.4" fill="#fdc503"/>
+</svg>

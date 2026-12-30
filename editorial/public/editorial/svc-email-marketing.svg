@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="ema-sh" x="-35%" y="-35%" width="170%" height="185%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.34"/>
+    </filter>
+    <linearGradient id="ema-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6ed"/>
+      <stop offset="1" stop-color="#f8f6ed" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="ema-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#009bf9"/>
+      <stop offset="1" stop-color="#0062f5"/>
+    </linearGradient>
+    <linearGradient id="ema-yellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdc503"/>
+      <stop offset="1" stop-color="#fdc503" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- letter sheet -->
+  <g transform="rotate(-11 156 82)" filter="url(#ema-sh)">
+    <rect x="104" y="30" width="104" height="116" rx="8" fill="#f8f6ed" stroke="#111111" stroke-width="2.6"/>
+    <rect x="116" y="42" width="44" height="8" rx="4" fill="#0062f5"/>
+    <path d="M116 62H196M116 74H184M116 86H192M116 98H168M116 110H180" stroke="#111111" stroke-width="4.4" stroke-linecap="round" opacity="0.22"/>
+  </g>
+
+  <!-- back envelope (yellow) -->
+  <g transform="rotate(9 182 146)" filter="url(#ema-sh)">
+    <rect x="128" y="106" width="112" height="80" rx="11" fill="url(#ema-yellow)" stroke="#111111" stroke-width="2.8"/>
+    <path d="M130 114L184 150L238 114" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M132 178L170 148M236 178L198 148" stroke="#111111" stroke-width="2" opacity="0.25" stroke-linecap="round"/>
+  </g>
+
+  <!-- middle envelope (blue) -->
+  <g transform="rotate(-8 136 144)" filter="url(#ema-sh)">
+    <rect x="72" y="102" width="126" height="86" rx="11" fill="url(#ema-blue)" stroke="#111111" stroke-width="2.8"/>
+    <path d="M74 110L135 152L196 110" fill="none" stroke="#f8f6ed" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>
+    <path d="M76 180L116 148M194 180L154 148" stroke="#f8f6ed" stroke-width="2.2" opacity="0.35" stroke-linecap="round"/>
+  </g>
+
+  <!-- front envelope (cream) -->
+  <g transform="rotate(3 140 162)" filter="url(#ema-sh)">
+    <rect x="58" y="118" width="150" height="96" rx="13" fill="url(#ema-front)" stroke="#111111" stroke-width="3"/>
+    <path d="M60 128L133 180L208 128" fill="none" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M60 128L133 174" fill="none" stroke="#f8f6ed" stroke-width="1.6" opacity="0.7"/>
+    <path d="M62 208L104 174M204 208L162 174" stroke="#111111" stroke-width="2.4" stroke-linecap="round" opacity="0.28"/>
+    <path d="M62 121H204" stroke="#f8f6ed" stroke-width="2.4" opacity="0.9" stroke-linecap="round"/>
+  </g>
+
+  <!-- notification badge -->
+  <g filter="url(#ema-sh)">
+    <circle cx="198" cy="122" r="23" fill="#f92514" stroke="#f8f6ed" stroke-width="4.5"/>
+    <circle cx="198" cy="122" r="16" fill="none" stroke="#111111" stroke-width="1.6" opacity="0.25"/>
+    <text x="198" y="131" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#f8f6ed">1</text>
+  </g>
+
+  <!-- accents -->
+  <path d="M98 2L100.2 8.2L106.4 10.4L100.2 12.6L98 18.8L95.8 12.6L89.6 10.4L95.8 8.2Z" fill="#f8f6ed"/>
+  <circle cx="232" cy="70" r="6" fill="#0062f5"/>
+</svg>

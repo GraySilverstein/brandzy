@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="inf-sh" x="-35%" y="-35%" width="170%" height="185%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.34"/>
+    </filter>
+    <linearGradient id="inf-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6ed"/>
+      <stop offset="1" stop-color="#f8f6ed" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="inf-backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdc503"/>
+      <stop offset="1" stop-color="#fd7303"/>
+    </linearGradient>
+    <linearGradient id="inf-shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fd7303"/>
+      <stop offset="1" stop-color="#f92514"/>
+    </linearGradient>
+  </defs>
+
+  <!-- audience network orbit and links -->
+  <ellipse cx="146" cy="112" rx="86" ry="86" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="3 8" opacity="0.42" transform="rotate(-10 146 112)"/>
+  <g stroke="#f8f6ed" stroke-width="3.2" opacity="0.9" stroke-linecap="round">
+    <path d="M114 54L108 38"/>
+    <path d="M166 62L202 48"/>
+    <path d="M184 114L220 112"/>
+    <path d="M168 170L190 186"/>
+    <path d="M144 50L147 34"/>
+  </g>
+  <g fill="#fdc503">
+    <circle cx="134" cy="36" r="4"/>
+    <circle cx="202" cy="80" r="4"/>
+    <circle cx="180" cy="146" r="4"/>
+    <circle cx="222" cy="154" r="4"/>
+  </g>
+
+  <!-- audience nodes -->
+  <g filter="url(#inf-sh)">
+    <g>
+      <circle cx="106" cy="22" r="17" fill="#0062f5" stroke="#111111" stroke-width="2.6"/>
+      <circle cx="106" cy="17.6" r="5.2" fill="#f8f6ed"/>
+      <path d="M96 33C97 27.6 101 25 106 25C111 25 115 27.6 116 33Z" fill="#f8f6ed"/>
+    </g>
+    <g>
+      <circle cx="214" cy="42" r="18" fill="#fdc503" stroke="#111111" stroke-width="2.6"/>
+      <circle cx="214" cy="37.6" r="5.4" fill="#111111"/>
+      <path d="M204 54C205 48 208 45 214 45C220 45 223 48 224 54Z" fill="#111111"/>
+    </g>
+    <g>
+      <circle cx="234" cy="112" r="17" fill="#f92514" stroke="#111111" stroke-width="2.6"/>
+      <circle cx="234" cy="108" r="5.2" fill="#f8f6ed"/>
+      <path d="M224 123C225 117 229 115 234 115C239 115 243 117 244 123Z" fill="#f8f6ed"/>
+    </g>
+    <g>
+      <circle cx="198" cy="194" r="16" fill="#2ab625" stroke="#111111" stroke-width="2.6"/>
+      <circle cx="198" cy="190" r="4.8" fill="#f8f6ed"/>
+      <path d="M189 204C190 199 193 197 198 197C203 197 206 199 207 204Z" fill="#f8f6ed"/>
+    </g>
+  </g>
+
+  <!-- creator portrait card -->
+  <g transform="rotate(-4 126 120)" filter="url(#inf-sh)">
+    <rect x="62" y="44" width="128" height="150" rx="17" fill="url(#inf-card)" stroke="#111111" stroke-width="3"/>
+    <!-- portrait window -->
+    <rect x="71" y="53" width="110" height="90" rx="11" fill="url(#inf-backdrop)"/>
+    <circle cx="126" cy="102" r="38" fill="#0062f5"/>
+    <circle cx="100" cy="74" r="10" fill="#009bf9" opacity="0.9"/>
+    <circle cx="154" cy="124" r="14" fill="#fdc503" opacity="0.6"/>
+    <!-- shoulders -->
+    <path d="M82 143C84 122 102 113 126 113C150 113 168 122 170 143Z" fill="url(#inf-shirt)"/>
+    <path d="M110 116C116 124 136 124 142 116L138 113H114Z" fill="#f8f6ed"/>
+    <!-- neck + head -->
+    <rect x="118" y="100" width="16" height="18" rx="7" fill="#f8f6ed" stroke="#111111" stroke-width="2.4"/>
+    <circle cx="126" cy="86" r="21" fill="#f8f6ed" stroke="#111111" stroke-width="2.8"/>
+    <!-- hair -->
+    <path d="M105 84C103 68 113 58 127 58C142 58 151 68 148 86C144 76 138 71 126 71C115 71 108 76 105 84Z" fill="#111111"/>
+    <circle cx="146" cy="62" r="9" fill="#111111"/>
+    <path d="M118 68C122 64 132 64 136 68" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+    <!-- sunglasses + smile -->
+    <rect x="112" y="82" width="12" height="9" rx="4" fill="#111111"/>
+    <rect x="128" y="82" width="12" height="9" rx="4" fill="#111111"/>
+    <path d="M124 86H128" stroke="#111111" stroke-width="2.6"/>
+    <path d="M120 98C123 101 129 101 132 98" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- caption lines -->
+    <rect x="76" y="150" width="60" height="7" rx="3.5" fill="#111111" opacity="0.86"/>
+    <rect x="76" y="162" width="40" height="5" rx="2.5" fill="#111111" opacity="0.32"/>
+    <!-- follow pill -->
+    <rect x="76" y="173" width="46" height="13" rx="6.5" fill="#0062f5"/>
+    <rect x="85" y="177.6" width="28" height="4" rx="2" fill="#f8f6ed" opacity="0.92"/>
+    <!-- heart -->
+    <circle cx="166" cy="178" r="11" fill="#f92514" stroke="#111111" stroke-width="2.2"/>
+    <path d="M166 184C166 184 160 180.4 160 176.8C160 174.8 161.6 173.4 163.4 173.4C164.6 173.4 165.6 174.2 166 175.2C166.4 174.2 167.4 173.4 168.6 173.4C170.4 173.4 172 174.8 172 176.8C172 180.4 166 184 166 184Z" fill="#f8f6ed"/>
+  </g>
+
+  <!-- verified badge -->
+  <g filter="url(#inf-sh)">
+    <circle cx="180" cy="52" r="14" fill="#0062f5" stroke="#f8f6ed" stroke-width="3.2"/>
+    <path d="M173.6 52.6L178 57L187 47" fill="none" stroke="#f8f6ed" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- floating heart bubble -->
+  <g filter="url(#inf-sh)">
+    <circle cx="148" cy="20" r="13" fill="#f8f6ed" stroke="#111111" stroke-width="2.6"/>
+    <path d="M148 26.6C148 26.6 141.2 22 141.2 17.8C141.2 15.4 143 13.8 145.2 13.8C146.5 13.8 147.4 14.5 148 15.4C148.6 14.5 149.5 13.8 150.8 13.8C153 13.8 154.8 15.4 154.8 17.8C154.8 22 148 26.6 148 26.6Z" fill="#f92514"/>
+  </g>
+
+  <path d="M232 62L234.2 68.2L240.4 70.4L234.2 72.6L232 78.8L229.8 72.6L223.6 70.4L229.8 68.2Z" fill="#f8f6ed"/>
+  <circle cx="60" cy="162" r="4" fill="#fdc503"/>
+</svg>

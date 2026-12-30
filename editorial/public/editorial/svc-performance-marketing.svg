@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="520" height="440">
+  <defs>
+    <filter id="per-sh" x="-35%" y="-35%" width="170%" height="185%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#111111" flood-opacity="0.32"/>
+    </filter>
+    <linearGradient id="per-ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6ed"/>
+      <stop offset="1" stop-color="#f8f6ed" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="per-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f92514"/>
+      <stop offset="1" stop-color="#f92514" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="per-board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111111"/>
+      <stop offset="1" stop-color="#111111" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="per-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#009bf9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#009bf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- blue wedge behind target -->
+  <path d="M260 8V106C222 102 190 76 182 40C210 48 238 40 260 8Z" fill="#0062f5" opacity="0.92"/>
+
+  <!-- growth tag -->
+  <g transform="translate(48 -14) rotate(-6 62 54)" filter="url(#per-sh)">
+    <rect x="28" y="36" width="70" height="36" rx="11" fill="#f8f6ed" stroke="#111111" stroke-width="2.7"/>
+    <path d="M42 62L54 50L62 56L76 42" fill="none" stroke="#0062f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 41H77V52" fill="none" stroke="#0062f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="62" r="3.4" fill="#f92514"/>
+  </g>
+
+  <!-- target -->
+  <g transform="rotate(-8 160 98)" filter="url(#per-sh)">
+    <!-- disc side (thickness) -->
+    <ellipse cx="160" cy="104" rx="68" ry="62" fill="#f92514"/>
+    <ellipse cx="160" cy="102" rx="68" ry="62" fill="#111111" opacity="0.22"/>
+    <!-- face rings -->
+    <ellipse cx="160" cy="96" rx="68" ry="62" fill="url(#per-ring)" stroke="#111111" stroke-width="3"/>
+    <ellipse cx="160" cy="96" rx="50" ry="45.6" fill="url(#per-red)" stroke="#111111" stroke-width="2.6"/>
+    <ellipse cx="160" cy="96" rx="32" ry="29.2" fill="url(#per-ring)" stroke="#111111" stroke-width="2.6"/>
+    <ellipse cx="160" cy="96" rx="15" ry="13.7" fill="#f92514" stroke="#111111" stroke-width="2.6"/>
+    <path d="M108 66C118 52 136 42 158 41" fill="none" stroke="#f8f6ed" stroke-width="4.4" stroke-linecap="round" opacity="0.85" transform="translate(0 -2)"/>
+  </g>
+
+  <!-- arrow stuck in bullseye -->
+  <g filter="url(#per-sh)">
+    <path d="M226 22L168 92" stroke="#111111" stroke-width="8" stroke-linecap="round"/>
+    <path d="M222 26L170 88" stroke="#009bf9" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- fletching -->
+    <path d="M228 18L244 22L238 34Z" fill="#f8f6ed" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M232 28L248 40L234 44Z" fill="#0062f5" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M216 14L228 18L224 30Z" fill="#f92514" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- impact sparks -->
+    <path d="M148 84L142 78M172 84L178 78M146 98L138 98M174 100L182 100" stroke="#111111" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- metric card -->
+  <g transform="rotate(-5 84 160)" filter="url(#per-sh)">
+    <circle cx="104" cy="150" r="54" fill="url(#per-glow)"/>
+    <rect x="26" y="122" width="116" height="76" rx="13" fill="url(#per-board)" stroke="#111111" stroke-width="2.7"/>
+    <rect x="38" y="134" width="38" height="6" rx="3" fill="#f8f6ed" opacity="0.65"/>
+    <rect x="38" y="150" width="11" height="34" rx="3" fill="#009bf9"/>
+    <rect x="54" y="142" width="11" height="42" rx="3" fill="#f8f6ed" opacity="0.9"/>
+    <rect x="70" y="156" width="11" height="28" rx="3" fill="#2ab625"/>
+    <path d="M90 176L104 160L114 166L130 142" fill="none" stroke="#009bf9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M120 140L132 140L132 152" fill="none" stroke="#009bf9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="126" cy="134" r="4" fill="#f92514" stroke="#111111" stroke-width="1.8"/>
+  </g>
+
+  <path d="M44 108L46.2 114.2L52.4 116.4L46.2 118.6L44 124.8L41.8 118.6L35.6 116.4L41.8 114.2Z" fill="#f8f6ed" stroke="#111111" stroke-width="1.6"/>
+</svg>
