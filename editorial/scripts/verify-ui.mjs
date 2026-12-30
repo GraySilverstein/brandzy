@@ -3528,6 +3528,83 @@ try {
   }
   await frameContext.close();
 
+  // ── Phase 2: Featured Work magazines ─────────────────────────────────────
+  const magContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  const magPage = await magContext.newPage();
+  const magErrors = [];
+  trackPage(magPage, magErrors);
+  await magPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await magPage.waitForTimeout(2600);
+  await magPage.evaluate(() => document.fonts.ready);
+  await magPage.locator('#featured-work').scrollIntoViewIfNeeded();
+  await magPage.waitForTimeout(500);
+  const closedCovers = await magPage.evaluate(() => Array.from(document.querySelectorAll('.hm-mag__object')).map((el) => {
+    const r = el.getBoundingClientRect();
+    return { w: r.width, h: r.height, spine: !!el.querySelector('.hm-mag__spine'), edges: !!el.querySelector('.hm-mag__edges'), shadow: !!el.querySelector('.hm-mag__shadow'), title: el.querySelector('.hm-mag__cover-title')?.textContent || '', num: el.querySelector('.hm-mag__num')?.textContent || '' };
+  }));
+  check('featured work shows three physical closed magazine covers with spine, page edges and shadow', closedCovers.length === 3 && closedCovers.every((c) => c.spine && c.edges && c.shadow && c.num.includes('No.') && c.title.trim().length > 3), JSON.stringify(closedCovers.map((c) => ({ w: Math.round(c.w), h: Math.round(c.h), num: c.num }))));
+  check('closed magazine covers are zoomed out (not full-card or viewport-filling)', closedCovers.every((c) => c.w > 80 && c.w < 420 && c.h > 100 && c.h < 560 && c.h > c.w), JSON.stringify(closedCovers.map((c) => ({ w: Math.round(c.w), h: Math.round(c.h) }))));
+  await magPage.locator('.hm-work-card__visual').first().click();
+  await magPage.waitForSelector('.hm-magviewer', { timeout: 3000 });
+  await magPage.waitForTimeout(700);
+  const openState = await magPage.evaluate(() => ({
+    openCount: document.querySelectorAll('.hm-magviewer').length,
+    leftPages: document.querySelectorAll('.hm-magbook__left .hm-magpage').length,
+    rightPages: document.querySelectorAll('.hm-magbook__right .hm-magpage').length,
+    spine: !!document.querySelector('.hm-magbook__spine'),
+    counter: document.querySelector('.hm-magviewer__counter')?.textContent || '',
+    book: (() => { const r = document.querySelector('.hm-magbook')?.getBoundingClientRect(); return r ? { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom) } : null; })(),
+  }));
+  check('opening a magazine shows a two-page spread with visible binding and page counter', openState.openCount === 1 && openState.leftPages === 1 && openState.rightPages === 1 && openState.spine && openState.counter.includes('1 / 4'), JSON.stringify(openState));
+  check('open magazine spread fits inside the viewport with breathing room', Boolean(openState.book) && openState.book.top >= 0 && openState.book.bottom <= 900 && openState.book.w < 1440, JSON.stringify(openState.book));
+  await magPage.locator('.hm-magviewer__controls button', { hasText: 'Next' }).click();
+  await magPage.waitForTimeout(120);
+  const turningSheet = await magPage.locator('.hm-magbook__sheet.is-next').count();
+  check('next page turn uses a rotating 3D sheet over the binding', turningSheet === 1);
+  await magPage.waitForTimeout(650);
+  const afterNext = await magPage.locator('.hm-magviewer__counter').innerText();
+  check('page turn advances the counter', afterNext.includes('2 / 4'), afterNext);
+  await magPage.keyboard.press('ArrowRight');
+  await magPage.waitForTimeout(700);
+  check('ArrowRight turns the page', (await magPage.locator('.hm-magviewer__counter').innerText()).includes('3 / 4'));
+  await magPage.keyboard.press('ArrowLeft');
+  await magPage.waitForTimeout(700);
+  check('ArrowLeft turns back', (await magPage.locator('.hm-magviewer__counter').innerText()).includes('2 / 4'));
+  check('magazine viewer opened without console errors', magErrors.length === 0, magErrors.join(' | ').slice(0, 200));
+  await magPage.keyboard.press('Escape');
+  await magPage.waitForTimeout(400);
+  check('Escape closes the magazine viewer', (await magPage.locator('.hm-magviewer').count()) === 0);
+  for (const idx of [1, 2]) {
+    await magPage.locator('.hm-work-card__visual').nth(idx).click();
+    await magPage.waitForSelector('.hm-magviewer', { timeout: 3000 });
+    await magPage.waitForTimeout(400);
+    check(`magazine ${idx + 1} opens with a single viewer instance`, (await magPage.locator('.hm-magviewer').count()) === 1 && (await magPage.locator('.hm-magviewer__counter').innerText()).includes('1 / 4'));
+    await magPage.locator('.hm-magviewer__close').click();
+    await magPage.waitForTimeout(300);
+  }
+  await magContext.close();
+
+  const magMobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
+  const magMobilePage = await magMobileContext.newPage();
+  await magMobilePage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await magMobilePage.waitForTimeout(2600);
+  await magMobilePage.locator('#featured-work').scrollIntoViewIfNeeded();
+  await magMobilePage.waitForTimeout(500);
+  await magMobilePage.locator('.hm-work-card__visual').first().click();
+  await magMobilePage.waitForSelector('.hm-magviewer', { timeout: 3000 });
+  await magMobilePage.waitForTimeout(600);
+  const mobileState = await magMobilePage.evaluate(() => ({
+    mobile: !!document.querySelector('.hm-magbook.is-mobile'),
+    leftPages: document.querySelectorAll('.hm-magbook__left .hm-magpage').length,
+    rightPages: document.querySelectorAll('.hm-magbook__right .hm-magpage').length,
+    counter: document.querySelector('.hm-magviewer__counter')?.textContent || '',
+  }));
+  check('mobile magazine uses a single-page reader (not a compressed spread)', mobileState.mobile && mobileState.leftPages === 1 && mobileState.rightPages === 0 && mobileState.counter.includes('1 / 8'), JSON.stringify(mobileState));
+  await magMobilePage.locator('.hm-magviewer__controls button', { hasText: 'Next' }).click();
+  await magMobilePage.waitForTimeout(700);
+  check('mobile page turn advances the counter', (await magMobilePage.locator('.hm-magviewer__counter').innerText()).includes('2 / 8'));
+  await magMobileContext.close();
+
   // ── Visual captures for the required widths ──────────────────────────────
   const visualContext = await browser.newContext({ viewport: { width: 768, height: 1024 }, deviceScaleFactor: 1 });
   const visualPage = await visualContext.newPage();

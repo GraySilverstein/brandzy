@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 
 import { getResourceArt, readMinutes, resources, services, site } from '../content';
@@ -8,7 +8,9 @@ import { ContactGrid } from '../components/ContactGrid';
 import { EditorialArt } from '../components/EditorialArt';
 import { EcosystemOrbit } from '../components/EcosystemOrbit';
 import { EnquiryForm } from '../components/EnquiryForm';
-import { HeroCollage, PerspectiveCollage, WorkArtwork, type WorkVariant } from '../components/HomeArt';
+import { HeroCollage, PerspectiveCollage, type WorkVariant } from '../components/HomeArt';
+import { MagazineCover } from '../components/MagazineCover';
+import { MagazineViewer } from '../components/MagazineViewer';
 import { HeroWordmark } from '../components/HeroWordmark';
 import { Magnetic } from '../components/Magnetic';
 import { ServiceGlyph } from '../components/ServiceGlyph';
@@ -224,6 +226,7 @@ export default function HomePage() {
   });
 
   const rootRef = useRef<HTMLDivElement>(null);
+  const [openMagazineId, setOpenMagazineId] = useState<string | null>(null);
   useHomeReveal(rootRef);
   usePointerParallax(rootRef);
   useHeroScroll(rootRef);
@@ -490,8 +493,20 @@ export default function HomePage() {
                 onPointerMove={handleCardMove}
                 onPointerLeave={handleCardLeave}
               >
-                <div className="hm-work-card__visual">
-                  <WorkArtwork variant={work.variant} />
+                <div
+                  className="hm-work-card__visual"
+                  onClick={() => setOpenMagazineId(work.id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setOpenMagazineId(work.id);
+                    }
+                  }}
+                  aria-label={`Open ${work.title} magazine`}
+                >
+                  <MagazineCover variant={work.variant} num={work.num} title={work.title} tag={work.tag} />
                   <span className="hm-work-card__turn" aria-hidden="true" />
                   <span className="hm-work-card__badge">Conceptual study</span>
                   <span className="hm-work-card__num" aria-hidden="true">
@@ -708,6 +723,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <MagazineViewer magazineId={openMagazineId} onClose={() => setOpenMagazineId(null)} />
     </div>
   );
 }
