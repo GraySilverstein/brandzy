@@ -1,0 +1,520 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import HeroProductPreview from "../components/homepage/HeroProductPreview";
+import ProductWalkthroughs from "../components/homepage/ProductWalkthroughs";
+import HomepageLeadForm from "../components/homepage/HomepageLeadForm";
+
+// Section 3: Honest integration readiness taxonomy (no fake partnerships/certifications)
+const integrations = [
+  { name: "Wix", detail: "CMS · Members · Plans · Media", status: "Live" },
+  { name: "Shopify", detail: "OAuth init · HMAC webhooks", status: "Ready · Key Pending" },
+  { name: "Gemini", detail: "Business Brain · Strategy", status: "Ready · Key Pending" },
+  { name: "OpenRouter", detail: "Creative copy · Nemotron critic", status: "Ready · Key Pending" },
+  { name: "Meta", detail: "Graph v21.0 · Approval-gated", status: "Ready · Key Pending" },
+  { name: "Razorpay", detail: "Orders REST · HMAC verify", status: "Ready · Key Pending" },
+  { name: "Sarvam AI", detail: "Saaras multilingual STT", status: "Ready · Key Pending" },
+  { name: "Brevo", detail: "Queued via email_send job", status: "Planned" },
+];
+
+// Section 4: Core problems + connected chain
+const problems = [
+  {
+    index: "01",
+    title: "Marketing tools operate in isolation",
+    body: "Storefronts, creative drafts, campaigns, and compliance checks live in separate tabs with no shared source of truth.",
+  },
+  {
+    index: "02",
+    title: "Business decisions lack connected context",
+    body: "Without structured discovery and product data linked together, strategy defaults to guesswork.",
+  },
+  {
+    index: "03",
+    title: "Campaigns launch without deep understanding",
+    body: "Generic prompts generate copy detached from brand positioning, audience focus, and disclosure requirements.",
+  },
+  {
+    index: "04",
+    title: "Performance rarely informs the next move",
+    body: "Disconnected metrics make it hard to trace what came from live provider data versus calculated observations.",
+  },
+];
+
+const intelligenceFlow = [
+  "Business Context",
+  "Intelligence",
+  "Strategy",
+  "Creative",
+  "Execution",
+  "Measurement",
+];
+
+// Section 5: Six core capabilities mapped to verified live routes
+const capabilities = [
+  {
+    num: "01",
+    title: "Business Discovery",
+    description:
+      "Understand a business through its website, products, pricing cues, social links, and compliance baseline using SSRF-safe extraction.",
+    href: "/features/business-discovery",
+    status: "Live",
+    cta: "Explore Discovery",
+    iconPath: "M21 21l-4.3-4.3M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z",
+  },
+  {
+    num: "02",
+    title: "Business Intelligence",
+    description:
+      "Build a tenant-scoped profile of positioning, target audience, catalog records, and operating context inside Wix Data CMS.",
+    href: "/features/business-brain",
+    status: "Live · AI Key Optional",
+    cta: "Explore Intelligence",
+    iconPath: "M4 19h16M7 15v-4M12 15V7M17 15v-2",
+  },
+  {
+    num: "03",
+    title: "Marketing Strategy",
+    description:
+      "Translate connected business context into structured 90-day growth briefs and prioritized recommendations with clear source attribution.",
+    href: "/features/growth-briefs",
+    status: "Live",
+    cta: "Explore Strategy",
+    iconPath: "M12 3v18M3 12h18M5.6 5.6l12.8 12.8",
+  },
+  {
+    num: "04",
+    title: "Creative Studio",
+    description:
+      "Manage brand-aligned creative assets through direct Wix Media Manager uploads with optional OpenRouter copy generation.",
+    href: "/features/campaign-studio",
+    status: "Live · OpenRouter Ready",
+    cta: "Explore Creative",
+    iconPath: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm4 10 3-4 3 3 2-2 2 3",
+  },
+  {
+    num: "05",
+    title: "Campaign Management",
+    description:
+      "Organize campaign plans locked in pending_review, invalidate prior sign-off on material edits, and gate external publishing.",
+    href: "/features/governance-compliance",
+    status: "Live · Approval-Gated",
+    cta: "Explore Campaigns",
+    iconPath: "M9 12l2 2 4-4M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3Z",
+  },
+  {
+    num: "06",
+    title: "Performance Intelligence",
+    description:
+      "Track tenant-specific products, mirrored orders, channel observations, and queued actions without fabricating results.",
+    href: "/workspace",
+    status: "Live in Workspace",
+    cta: "Open Workspace",
+    iconPath: "M3 17l6-6 4 4 8-8M17 7h4v4",
+  },
+];
+
+// Section 7: 4-step roadmap
+const steps = [
+  {
+    num: "01",
+    title: "Discover",
+    description: "Connect your business context through SSRF-safe Business Discovery and profile setup.",
+  },
+  {
+    num: "02",
+    title: "Understand",
+    description: "Build structured, tenant-scoped business intelligence from available storefront and market signals.",
+  },
+  {
+    num: "03",
+    title: "Strategise",
+    description: "Generate evidence-based 90-day growth briefs and prioritized marketing recommendations.",
+  },
+  {
+    num: "04",
+    title: "Execute & Measure",
+    description: "Create campaigns, review and explicitly approve execution, then inspect source-tagged performance data.",
+  },
+];
+
+// Section 8: Authentic product principles (replaces fabricated testimonials)
+const principles = [
+  {
+    num: "01",
+    title: "Evidence over assumptions",
+    description:
+      "Every brief, recommendation, and readiness finding traces to recorded inputs — never invented metrics, fake research, or unverified claims.",
+  },
+  {
+    num: "02",
+    title: "Connected business context",
+    description:
+      "Discovery, products, profiles, creative assets, and campaigns share one verified tenant workspace instead of drifting across disconnected tools.",
+  },
+  {
+    num: "03",
+    title: "Human-controlled execution",
+    description:
+      "Plans remain locked in pending_review until explicitly approved by the owner. Material edits automatically reset approval status.",
+  },
+  {
+    num: "04",
+    title: "Transparent governance",
+    description:
+      "DPDP consent tracking, ASCI disclosure awareness, SHA-256 append-only audit digests, and honest provider readiness statuses are built in.",
+  },
+];
+---
+
+<SiteLayout
+  title="Brandzy — AI Business Intelligence & Marketing Platform"
+  description="Understand your business, master your marketing, and grow with connected intelligence. Owner-approved campaigns, Wix Headless infrastructure, and transparent governance."
+  fullBleed={true}
+  backdropMode="landing"
+>
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 2: HERO (Editorial two-column + interactive product preview)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section
+    id="platform"
+    class="bz-hero-scrim relative mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] pb-24 pt-[140px] lg:pt-[168px]"
+    aria-labelledby="brandzy-hero-title"
+  >
+    <div class="relative z-10 grid w-full grid-cols-1 items-start gap-9 lg:grid-cols-[1.15fr_0.95fr] lg:items-end lg:gap-16">
+      <div class="max-w-[560px]">
+        <p class="eyebrow bz-reveal is-revealed mb-5 text-white/50">
+          AI Business Intelligence &amp; Marketing Platform
+        </p>
+        <h1 id="brandzy-hero-title" class="bz-hero-title bz-reveal is-revealed max-w-[21ch]">
+          Understand your business.<br class="hidden sm:inline" /> Master your marketing.<br class="hidden sm:inline" /> Grow with intelligence.
+        </h1>
+      </div>
+
+      <div class="flex max-w-[440px] flex-col gap-7 lg:justify-self-end lg:pb-1">
+        <p class="bz-hero-desc bz-reveal is-revealed bz-delay-1">
+          Brandzy brings business intelligence, strategy, creative execution, and measurement into one workspace—giving you the context to decide and the tools to act.
+        </p>
+
+        <div class="bz-reveal is-revealed bz-delay-2 flex flex-wrap items-center gap-3.5">
+          <a href="/discovery" class="brandzy-btn-primary h-11 px-5 text-[14px]">
+            <span>Start Business Discovery</span>
+            <svg class="bz-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#capabilities" class="brandzy-btn-secondary h-11 px-5 text-[13.5px]">
+            Explore the Platform
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curated interactive workspace architecture preview -->
+    <div class="bz-reveal is-revealed bz-delay-3 relative z-10 mt-20 lg:mt-28">
+      <HeroProductPreview client:load />
+    </div>
+  </section>
+
+  <!-- Pure-black gentle lower scrim so typography stays effortlessly readable -->
+  <div class="bz-section-vignette">
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 3: TRUST & INTEGRATION STRIP (strictly honest statuses)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section
+      class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-14"
+      aria-label="Platform integrations"
+    >
+      <div class="border-y border-white/12 py-10">
+        <div class="mb-7 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <p class="eyebrow text-white/55">Built to connect your business ecosystem.</p>
+          <p class="text-xs text-white/45">
+            Live = operational · Ready = implemented, awaiting API credentials · Planned = queued adapter
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+          {integrations.map((item) => {
+            const isLive = item.status === "Live";
+            const isPlanned = item.status === "Planned";
+            return (
+              <div class="bz-glow-subtle flex flex-col justify-between rounded-xl border border-white/10 bg-[#080808] p-3.5">
+                <div>
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="font-heading text-sm font-semibold text-white">{item.name}</span>
+                    <span
+                      class={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${
+                        isLive ? "bg-[#1f832e]" : isPlanned ? "bg-white/25" : "bg-[#D5D0C8]/75"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p class="mt-1 text-[11px] leading-snug text-white/45">{item.detail}</p>
+                </div>
+                <p class="mt-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                  {item.status}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 4: THE PROBLEM & THE BRANDZY APPROACH
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28">
+      <div class="bz-reveal grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="eyebrow">The Disconnect</p>
+          <h2 class="bz-section-title mt-3 text-[clamp(2rem,4vw,44px)]">
+            Your business data is connected. Your decisions should be too.
+          </h2>
+        </div>
+        <p class="text-[16px] leading-relaxed text-white/65 lg:col-span-5">
+          Disconnected tools fragment what your brand knows about its products, positioning, and customers. Brandzy replaces scattered handoffs with one structured intelligence loop.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {problems.map((p, idx) => (
+          <div class={`bz-glow-subtle bz-reveal bz-delay-${idx + 1} rounded-2xl border border-white/10 bg-[#080808] p-6`}>
+            <span class="font-heading text-xs font-bold tracking-[0.18em] text-white/40">{p.index}</span>
+            <h3 class="mt-4 font-heading text-lg font-semibold leading-snug text-white">{p.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/62">{p.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- One connected intelligence layer -->
+      <div class="bz-glow-panel bz-reveal mt-10 rounded-2xl border border-white/14 bg-[#0a0a0a] p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="eyebrow text-[#F5F2EC]">The Brandzy Approach</p>
+            <h3 class="mt-2 font-editorial text-[clamp(1.5rem,2.6vw,2rem)] font-normal text-white">
+              One connected intelligence layer.
+            </h3>
+          </div>
+          <a href="/discovery" class="brandzy-btn-secondary w-fit text-sm">
+            Start with Discovery →
+          </a>
+        </div>
+
+        <ol class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label="Connected intelligence chain">
+          {intelligenceFlow.map((stage, i) => (
+            <li class="bz-glow-subtle relative flex flex-col justify-between rounded-xl border border-white/10 bg-black p-4">
+              <span class="font-heading text-[10px] font-bold tracking-[0.18em] text-white/40">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="mt-3 font-heading text-sm font-semibold text-white">{stage}</span>
+              {i < intelligenceFlow.length - 1 && (
+                <span class="mt-1 hidden text-xs text-white/35 lg:block" aria-hidden="true">→ Next stage</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 5: CORE CAPABILITIES (6 offerings)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section
+      id="capabilities"
+      class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28"
+    >
+      <div class="border-t border-white/12 pt-20">
+        <div class="bz-reveal mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Core Capabilities</p>
+            <h2 class="bz-section-title mt-3">
+              Six connected modules built for deliberate brand growth
+            </h2>
+            <p class="mt-3 text-[16px] leading-relaxed text-white/65">
+              Every module maps directly to real Brandzy routes, tenant-scoped Wix Data collections, and server-side authorization rules.
+            </p>
+          </div>
+          <a href="/features" class="brandzy-btn-secondary w-fit">
+            View full catalog →
+          </a>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((cap, idx) => (
+            <a
+              href={cap.href}
+              class={`brandzy-card-dark bz-glow-card bz-reveal bz-delay-${Math.min((idx % 3) + 1, 3)} group flex flex-col justify-between p-7 no-underline`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="bz-glow-icon inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/14 bg-white/[0.03] text-white/85 group-hover:text-white">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={cap.iconPath} />
+                    </svg>
+                  </span>
+                  <span class="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[10.5px] font-medium text-white/65">
+                    {cap.status}
+                  </span>
+                </div>
+
+                <p class="mt-6 font-heading text-[11px] font-bold tracking-[0.18em] text-white/40">{cap.num}</p>
+                <h3 class="mt-1.5 font-heading text-[21px] font-semibold tracking-[-0.02em] text-white">
+                  {cap.title}
+                </h3>
+                <p class="mt-2.5 text-[14.5px] leading-relaxed text-white/65 transition-colors group-hover:text-white/82">
+                  {cap.description}
+                </p>
+              </div>
+
+              <div class="mt-8 flex items-center justify-between border-t border-white/8 pt-4 text-[13px] font-medium text-[#F5F2EC]/85 group-hover:text-white">
+                <span>{cap.cta}</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 6: PRODUCT PROOF (no fake case studies — honest walkthroughs)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section
+      id="proof"
+      class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28"
+    >
+      <div class="border-t border-white/12 pt-20">
+        <div class="bz-reveal mb-12 max-w-2xl">
+          <p class="eyebrow">Product Walkthroughs</p>
+          <h2 class="bz-section-title mt-3">
+            See how connected intelligence works.
+          </h2>
+          <p class="mt-3 text-[16px] leading-relaxed text-white/65">
+            Brandzy does not publish fabricated customer stories or invented ROAS figures. Explore how the platform's real data flow moves from website signals to an approval-ready campaign.
+          </p>
+        </div>
+
+        <ProductWalkthroughs client:load />
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 7: HOW BRANDZY WORKS (4-step connected roadmap)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section
+      id="how-it-works"
+      class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28"
+    >
+      <div class="border-t border-white/12 pt-20">
+        <div class="bz-reveal mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-xl">
+            <p class="eyebrow">How Brandzy Works</p>
+            <h2 class="bz-section-title mt-3">
+              Four deliberate stages from context to governed execution
+            </h2>
+          </div>
+          <div class="inline-flex w-fit items-center gap-2.5 rounded-full border border-white/18 bg-[#0a0a0a] px-4 py-2 text-xs font-medium text-[#F5F2EC]">
+            <span class="h-2 w-2 rounded-full bg-[#D5D0C8]" aria-hidden="true" />
+            <span>Nothing publishes without your approval.</span>
+          </div>
+        </div>
+
+        <div class="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, idx) => (
+            <div class={`bz-reveal bz-delay-${idx + 1} relative flex flex-col justify-between rounded-2xl border border-white/12 bg-[#080808] p-7`}>
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="font-heading text-3xl font-bold tracking-tight text-white/90">{s.num}</span>
+                  {idx < steps.length - 1 && (
+                    <span class="text-white/30 hidden lg:inline" aria-hidden="true">→</span>
+                  )}
+                </div>
+                <h3 class="mt-6 font-heading text-xl font-semibold text-white">{s.title}</h3>
+                <p class="mt-2.5 text-[14.5px] leading-relaxed text-white/65">{s.description}</p>
+              </div>
+              <div class="mt-7 h-px w-full bg-white/10" aria-hidden="true" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 8: CREDIBILITY & PRINCIPLES (replaces fabricated testimonials)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section
+      id="principles"
+      class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] py-20 lg:py-28"
+    >
+      <div class="border-t border-white/12 pt-20">
+        <div class="bz-reveal mb-12 max-w-2xl">
+          <p class="eyebrow">Product Principles</p>
+          <h2 class="bz-section-title mt-3">
+            Designed around better business decisions.
+          </h2>
+          <p class="mt-3 text-[16px] leading-relaxed text-white/65">
+            No invented reviews or placeholder customer quotes — Brandzy earns trust through verifiable architecture and clear operating boundaries.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          {principles.map((pr, idx) => {
+            const isStone = idx === 0 || idx === 3;
+            return (
+              <div
+                class={`${isStone ? "brandzy-card-light" : "brandzy-card-dark"} bz-reveal bz-delay-${Math.min(idx + 1, 4)} p-8`}
+              >
+                <p class={`font-heading text-xs font-bold tracking-[0.18em] ${isStone ? "text-[#4A4741]" : "text-white/45"}`}>
+                  {pr.num}
+                </p>
+                <h3 class={`mt-3 font-heading text-2xl font-semibold tracking-[-0.02em] ${isStone ? "text-black" : "text-white"}`}>
+                  {pr.title}
+                </h3>
+                <p class={`mt-3 text-[15px] leading-relaxed ${isStone ? "text-[#26241F]" : "text-white/68"}`}>
+                  {pr.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         SECTION 9: FINAL CONVERSION SECTION (+ live Wix-backed lead form)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section
+      id="lead-capture"
+      class="mx-auto max-w-[1440px] px-[clamp(1.25rem,3vw,40px)] pb-28 pt-16"
+    >
+      <div class="border-t border-white/12 pt-20">
+        <div class="grid items-start gap-12 lg:grid-cols-12">
+          <div class="bz-reveal space-y-7 lg:col-span-7">
+            <p class="eyebrow">Begin Today</p>
+            <h2 class="bz-hero-title text-[clamp(2.2rem,4.6vw,48px)]">
+              Your next growth decision starts with understanding your business.
+            </h2>
+            <p class="max-w-[54ch] text-[16px] leading-relaxed text-white/68">
+              Discover what your business needs, understand where opportunities exist, and turn connected intelligence into deliberate marketing action — with full owner sign-off before anything publishes.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="/discovery" class="brandzy-btn-primary h-12 px-6 text-[15px]">
+                <span>Start Business Discovery</span>
+                <svg class="bz-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="/plans" class="brandzy-btn-secondary h-12 px-6 text-[14.5px]">
+                Explore Pricing
+              </a>
+            </div>
+          </div>
+
+          <div class="bz-reveal bz-delay-1 lg:col-span-5">
+            <HomepageLeadForm client:load />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

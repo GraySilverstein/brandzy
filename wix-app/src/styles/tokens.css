@@ -1,0 +1,130 @@
+/* ─── Brandzy Shared Design Token System ─────────────────────────────────────
+ * Pure #000000 black primary background (zero purple/blue/grey undertone),
+ * neutral near-black surface layers for depth, warm stone #D5D0C8 focal
+ * surfaces, and restrained white/ivory/stone Flux Lines.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Ground & Pure Neutral Surfaces ────────────────────────────────────── */
+  --bz-black: #000000;          /* Primary page ground — exact rgb(0, 0, 0) */
+  --bz-dark-surface: #080808;   /* Deep elevated surface */
+  --bz-charcoal: #0d0d0d;       /* Subtle neutral dark layer */
+  --bz-card-dark: #0a0a0a;      /* Matte dark capability / feature card */
+  --bz-card-elevated: #141414;  /* Elevated media / preview frame */
+  --bz-dyn-surface: #080808;    /* Dynamic pricing / analytical block */
+  --bz-grey: #9c9c9c;           /* Utility neutral */
+
+  /* ── Warm Stone Light Surface (CTA pills & contrast pricing cards) ────── */
+  --bz-surface-light: #d5d0c8;
+  --bz-surface-light-hover: #dfdad2;
+  --bz-surface-light-ink: #26241f;
+  --bz-surface-light-muted: #4a4741;
+
+  /* ── Foregrounds & Accents ─────────────────────────────────────────────── */
+  --bz-white: #ffffff;
+  --bz-ivory: #f5f2ec;
+  --bz-stone: #ded9d0;
+  --bz-bronze: #987654;         /* Subtle semantic accent only — never background glow */
+  --bz-bronze-soft: #c6a47e;
+  --bz-green: #1f832e;          /* Validated / approved semantic status */
+  --bz-danger: #e57373;
+
+  --bz-text-primary: #ffffff;
+  --bz-text-ivory: #f5f2ec;
+  --bz-text-muted: rgba(255, 255, 255, 0.7);
+  --bz-text-subtle: rgba(255, 255, 255, 0.5);
+  --bz-text-warm-muted: rgba(245, 242, 236, 0.68);
+  --bz-text-dark: #000000;
+
+  /* ── Hairlines & Borders ───────────────────────────────────────────────── */
+  --bz-line: rgba(255, 255, 255, 0.12);
+  --bz-line-strong: rgba(255, 255, 255, 0.24);
+  --bz-line-faint: rgba(255, 255, 255, 0.08);
+  --bz-line-bright: rgba(255, 255, 255, 0.28);
+
+  /* ── Pure Neutral Glass Hierarchy (no purple/blue cast) ────────────────── */
+  --glass-bg: rgba(10, 10, 10, 0.86);
+  --glass-bg-soft: rgba(12, 12, 12, 0.78);
+  --glass-bg-faint: rgba(255, 255, 255, 0.03);
+  --glass-nav-bg: rgba(8, 8, 8, 0.78);
+  --glass-blur: blur(22px);
+  --glass-blur-nav: blur(24px);
+  --glass-blur-soft: blur(14px);
+  --glass-blur-faint: blur(8px);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-nav: rgba(255, 255, 255, 0.14);
+  --glass-border-strong: rgba(255, 255, 255, 0.22);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
+  --glass-shadow-card: 0 20px 40px rgba(0, 0, 0, 0.72);
+  --glass-shadow-nav: 0 8px 32px rgba(0, 0, 0, 0.65);
+  --glass-shadow-nav-scrolled: 0 12px 36px rgba(0, 0, 0, 0.72);
+  --glass-focus-ring: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  --glass-scrollbar-thumb: rgba(255, 255, 255, 0.2);
+  --glass-scrollbar-thumb-hover: rgba(255, 255, 255, 0.34);
+
+  --obsidian-window: rgba(8, 8, 8, 0.9);
+  --obsidian-nav: rgba(10, 10, 10, 0.78);
+  --obsidian-panel: rgba(12, 12, 12, 0.62);
+  --obsidian-inset: rgba(0, 0, 0, 0.65);
+
+  /* ── Typography ────────────────────────────────────────────────────────── */
+  --bz-font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --bz-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --bz-font-display: 'Libre Bodoni', 'Bodoni 72', Didot, 'Bodoni MT', 'Times New Roman', serif;
+  --bz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --bz-text-hero: clamp(2.05rem, 3.35vw, 44px);
+  --bz-text-section: clamp(1.85rem, 3.4vw, 36px);
+  --bz-text-editorial: clamp(1.5rem, 2.8vw, 2.25rem);
+  --bz-text-display: clamp(24px, 2.4vw, 29px);
+  --bz-text-title: 20px;
+  --bz-text-body: 15px;
+  --bz-text-small: 14px;
+  --bz-text-meta: 13px;
+  --bz-text-caption: 12px;
+  --bz-text-micro: 11px;
+  --bz-leading-body: 1.55;
+  --bz-leading-snug: 1.12;
+  --bz-tracking-hero: -0.028em;
+  --bz-tracking-section: -0.025em;
+  --bz-tracking-eyebrow: 0.2em;
+
+  /* ── Layout & Spacing ──────────────────────────────────────────────────── */
+  --bz-container-max: 1440px;
+  --bz-pad-x: clamp(1.25rem, 3vw, 40px);
+  --bz-header-h: 88px;
+  --bz-section-gap: clamp(4.5rem, 8vw, 120px);
+
+  /* ── Radii ─────────────────────────────────────────────────────────────── */
+  --bz-radius-pill: 9999px;
+  --bz-radius-2xl: 24px;
+  --bz-radius-xl: 16px;
+  --bz-radius-lg: 14px;
+  --bz-radius-md: 10px;
+  --bz-radius-sm: 6px;
+
+  /* ── Motion ────────────────────────────────────────────────────────────── */
+  --bz-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --bz-dur-fast: 0.2s;
+  --bz-dur-base: 0.24s;
+  --bz-dur-nav: 0.26s;
+  --bz-dur-card: 0.35s;
+  --bz-dur-reveal: 0.75s;
+
+  /* ── Flux Lines Neutral Palette ────────────────────────────────────────── */
+  --bz-flux-color-1: #ffffff;
+  --bz-flux-color-2: #f5f2ec;
+  --bz-flux-color-3: #ded9d0;
+  --bz-flux-opacity-landing: 0.5;
+  --bz-flux-opacity-workspace: 0.28;
+
+  /* ── Z-Index Layering ──────────────────────────────────────────────────── */
+  --bz-z-backdrop: 0;
+  --bz-z-content: 10;
+  --bz-z-header: 999;
+  --bz-z-drawer: 1100;
+  --bz-z-modal: 1200;
+}

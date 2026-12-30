@@ -1,0 +1,74 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { queryItems } from "../wix/cms/items";
+import type { CmsItem } from "../wix/cms/types";
+
+let items: CmsItem[] = [];
+try {
+  const page = await queryItems("BrandzyPlatformFeatures", {
+    sort: [{ field: "sortOrder", direction: "asc" }],
+    limit: 50,
+  });
+  items = page.items || [];
+} catch {
+  items = [];
+}
+---
+
+<SiteLayout
+  title="Platform Capabilities — Brandzy"
+  description="Live catalog of Brandzy's AI marketing, Business Brain, Governance, and Wix Headless platform capabilities."
+>
+  <div class="bz-reveal is-revealed mb-14 max-w-3xl">
+    <p class="eyebrow">Wix Data CMS · Live Catalog</p>
+    <h1 class="bz-hero-title mt-3 text-[clamp(2.2rem,4.5vw,48px)]">
+      Brandzy Platform Architecture
+    </h1>
+    <p class="bz-hero-desc mt-4 text-[17px] text-white/70">
+      Every capability below is fetched live from <code class="rounded bg-white/8 px-1.5 py-0.5 text-[14px] text-[#EDE5D8]">BrandzyPlatformFeatures</code> on Wix Data CMS.
+    </p>
+  </div>
+
+  {items.length === 0 ? (
+    <div class="brandzy-glass-soft rounded-2xl p-8 text-sm text-white/65">
+      No platform capabilities returned from Wix Data yet.
+    </div>
+  ) : (
+    <div class="grid gap-6 md:grid-cols-2">
+      {items.map((item, idx) => (
+        <a
+          href={`/features/${item.slug}`}
+          class={`brandzy-card-dark bz-reveal bz-delay-${Math.min((idx % 2) + 1, 2)} group flex flex-col justify-between p-7 no-underline`}
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">
+                {String(item.category || "")}
+              </span>
+              <div class="flex gap-2">
+                <span class="rounded-full border border-white/14 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-white/75">
+                  {String(item.phase || "Phase 1")}
+                </span>
+                {item.legacyRoute && (
+                  <span class="rounded-full bg-white/[0.05] px-2.5 py-0.5 font-mono text-[11px] text-white/50">
+                    {String(item.legacyRoute)}
+                  </span>
+                )}
+              </div>
+            </div>
+            <h2 class="mt-4 text-2xl font-semibold tracking-[-0.02em] text-white">
+              {String(item.title || "")}
+            </h2>
+            <p class="mt-2.5 text-[15px] leading-relaxed text-white/68 group-hover:text-white/85">
+              {String(item.summary || "")}
+            </p>
+          </div>
+          <div class="mt-7 flex items-center justify-between border-t border-white/8 pt-4 text-[13.5px] font-medium text-[#EDE5D8]/85 group-hover:text-white">
+            <span>{String(item.metricLabel || "Read details")}</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">Read details →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  )}
+</SiteLayout>
