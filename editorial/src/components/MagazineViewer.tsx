@@ -12,6 +12,12 @@ function isMobile() {
   return typeof window !== 'undefined' && window.innerWidth < 768;
 }
 
+/* Number of vertical strips used to bend a turning page. Four strips read as
+   a smooth curl without a heavy 3D mesh. */
+const CURL_SEGS = 6;
+const CURL_MAX = 7.5;
+const TURN_MS = 620;
+
 export function MagazineViewer({ magazineId, onClose }: Props) {
   const mag = magazineId ? getMagazine(magazineId) : null;
   const [mobile, setMobile] = useState(isMobile());
@@ -20,6 +26,7 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
   const [turnKey, setTurnKey] = useState(0);
   const lockRef = useRef(false);
   const dragStartX = useRef<number | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onResize = () => setMobile(isMobile());
@@ -46,6 +53,57 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mag, spread, mobile]);
 
+  /* Drive the page-turn progress with requestAnimationFrame so the nested
+     strips can bend as the sheet rotates. Pure scroll/timer-free interaction:
+     this only runs after the visitor asks for the next or previous page. */
+  useEffect(() => {
+    if (!turning) return undefined;
+    const sheet = sheetRef.current;
+    if (!sheet) return undefined;
+    const reduce =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const finish = () => {
+      setSpread((s) => s + (turning === 'next' ? 1 : -1));
+      setTurning(null);
+      lockRef.current = false;
+    };
+
+    if (reduce) {
+      finish();
+      return undefined;
+    }
+
+    const from = turning === 'next' ? 0 : 1;
+    const to = turning === 'next' ? 1 : 0;
+    const startTime = performance.now();
+    let raf = 0;
+
+    const setVars = (p: number) => {
+      sheet.style.setProperty('--turn', p.toFixed(4));
+      const curl = Math.sin(Math.PI * p);
+      sheet.style.setProperty('--curl', (curl * CURL_MAX).toFixed(2));
+      sheet.style.setProperty('--shade', (curl * 0.55).toFixed(3));
+    };
+
+    setVars(from);
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - startTime) / TURN_MS);
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      setVars(from + (to - from) * ease);
+      if (t < 1) {
+        raf = window.requestAnimationFrame(tick);
+      } else {
+        finish();
+      }
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [turning, turnKey]);
+
   if (!mag) return null;
 
   const spreadsCount = mobile
@@ -61,7 +119,6 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
   const rightPage = getPage(rightIndex);
 
   const nextLeftIndex = mobile ? spread + 1 : (spread + 1) * 2;
-
   const prevLeftIndex = mobile ? spread - 1 : (spread - 1) * 2;
   const prevRightIndex = mobile ? -1 : (spread - 1) * 2 + 1;
 
@@ -73,11 +130,6 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
     lockRef.current = true;
     setTurning('next');
     setTurnKey((k) => k + 1);
-    window.setTimeout(() => {
-      setSpread((s) => s + 1);
-      setTurning(null);
-      lockRef.current = false;
-    }, 460);
   };
 
   const prev = () => {
@@ -85,12 +137,20 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
     lockRef.current = true;
     setTurning('prev');
     setTurnKey((k) => k + 1);
-    window.setTimeout(() => {
-      setSpread((s) => s - 1);
-      setTurning(null);
-      lockRef.current = false;
-    }, 460);
   };
+
+  // The turning sheet is always hinged on the left (spine) edge. A previous
+  // turn plays the same geometry in reverse: it starts flat on the left side
+  // (showing its back) and rotates back to flat on the right (showing its front).
+  let sheetFront: MagPage | null = null;
+  let sheetBack: MagPage | null = null;
+  if (turning === 'next') {
+    sheetFront = mobile ? leftPage : rightPage;
+    sheetBack = getPage(nextLeftIndex);
+  } else if (turning === 'prev') {
+    sheetFront = mobile ? getPage(prevLeftIndex) : getPage(prevRightIndex);
+    sheetBack = leftPage;
+  }
 
   return createPortal(
     <div className="hm-magviewer" role="dialog" aria-modal="true" aria-label={`${mag.title} magazine`}>
@@ -111,7 +171,9 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
             }
             dragStartX.current = null;
           }}
-          onPointerCancel={() => { dragStartX.current = null; }} style={{ ['--mag-cover' as string]: mag.cover, ['--mag-spine' as string]: mag.spine, ['--mag-ink' as string]: mag.ink }}>
+          onPointerCancel={() => { dragStartX.current = null; }}
+          style={{ ['--mag-cover' as string]: mag.cover, ['--mag-spine' as string]: mag.spine, ['--mag-ink' as string]: mag.ink }}
+        >
           <div className="hm-magbook__spine" />
           <div className="hm-magbook__pages">
             <div className="hm-magbook__left">
@@ -124,25 +186,15 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
             )}
           </div>
 
-          {/* turning sheet */}
+          {/* turning sheet: nested strips bend as one page */}
           {turning && (
             <div
               key={turnKey}
+              ref={sheetRef}
               className={`hm-magbook__sheet is-${turning}`}
+              style={{ ['--segs' as string]: CURL_SEGS }}
             >
-              <div className="hm-magbook__sheet-front">
-                {turning === 'next'
-                  ? (mobile ? leftPage : rightPage) && <MagPageView page={(mobile ? leftPage! : rightPage!)} side={mobile ? 'left' : 'right'} mag={mag} />
-                  : (mobile ? leftPage : leftPage) && <MagPageView page={leftPage!} side="left" mag={mag} />
-                }
-              </div>
-              <div className="hm-magbook__sheet-back">
-                {turning === 'next'
-                  ? (mobile ? getPage(nextLeftIndex) : getPage(nextLeftIndex)) && <MagPageView page={getPage(nextLeftIndex)!} side="left" mag={mag} />
-                  : (mobile ? getPage(prevLeftIndex) : getPage(prevRightIndex)) && <MagPageView page={(mobile ? getPage(prevLeftIndex)! : getPage(prevRightIndex)!)} side={mobile ? 'left' : 'right'} mag={mag} />
-                }
-              </div>
-              <span className="hm-magbook__sheet-curl" />
+              <PageSegments level={0} front={sheetFront} back={sheetBack} mag={mag} />
             </div>
           )}
         </div>
@@ -150,9 +202,7 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
         <div className="hm-magviewer__controls">
           <button onClick={prev} disabled={!canPrev || !!turning} aria-label="Previous page">Prev</button>
           <span className="hm-magviewer__counter">
-            {mobile
-              ? `${spread + 1} / ${spreadsCount}`
-              : `${spread + 1} / ${spreadsCount}`}
+            {spread + 1} / {spreadsCount}
           </span>
           <button onClick={next} disabled={!canNext || !!turning} aria-label="Next page">Next</button>
         </div>
@@ -160,6 +210,82 @@ export function MagazineViewer({ magazineId, onClose }: Props) {
       </div>
     </div>,
     document.body
+  );
+}
+
+/* One nested strip of the turning page. The child strip attaches to the right
+   edge of its parent, so each rotateY bends the sheet around the previous one. */
+function PageSegments({
+  level,
+  front,
+  back,
+  mag,
+}: {
+  level: number;
+  front: MagPage | null;
+  back: MagPage | null;
+  mag: Magazine;
+}) {
+  const leaf = level >= CURL_SEGS - 1;
+  return (
+    <div className="hm-magbook__seg" data-level={level}>
+      <div className="hm-magbook__face hm-magbook__face--front">
+        {front && (
+          <PageSlice
+            page={front}
+            side="right"
+            mag={mag}
+            segIndex={level}
+            total={CURL_SEGS}
+            mirrored={false}
+          />
+        )}
+        <span className="hm-magbook__face-shade" />
+      </div>
+      <div className="hm-magbook__face hm-magbook__face--back">
+        {back && (
+          <PageSlice
+            page={back}
+            side="left"
+            mag={mag}
+            segIndex={level}
+            total={CURL_SEGS}
+            mirrored
+          />
+        )}
+        <span className="hm-magbook__face-shade" />
+      </div>
+      {!leaf && (
+        <PageSegments level={level + 1} front={front} back={back} mag={mag} />
+      )}
+    </div>
+  );
+}
+
+function PageSlice({
+  page,
+  side,
+  mag,
+  segIndex,
+  total,
+  mirrored,
+}: {
+  page: MagPage;
+  side: 'left' | 'right';
+  mag: Magazine;
+  segIndex: number;
+  total: number;
+  mirrored: boolean;
+}) {
+  const slice = mirrored ? total - 1 - segIndex : segIndex;
+  const shift = slice * (100 / total);
+  return (
+    <div
+      className="hm-magbook__slice"
+      style={{ width: `${total * 100}%`, transform: `translateX(-${shift}%)` }}
+    >
+      <MagPageView page={page} side={side} mag={mag} />
+    </div>
   );
 }
 

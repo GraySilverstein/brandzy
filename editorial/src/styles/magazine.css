@@ -425,65 +425,64 @@
   opacity: 0.6;
 }
 
-/* Turning sheet */
+/* Turning sheet: a page built from nested vertical strips that bend as the
+   sheet rotates. --turn (0..1), --curl (bend angle) and --shade (moving
+   paper shadow) are set by script for each frame of a turn. */
 .hm-magbook__sheet {
   position: absolute;
   top: 0;
   bottom: 0;
+  right: 0;
   width: 50%;
   z-index: 4;
   transform-style: preserve-3d;
+  transform-origin: left center;
+  transform: rotateY(calc(var(--turn, 0) * -180deg));
   pointer-events: none;
+  will-change: transform;
 }
 
 .hm-magbook.is-mobile .hm-magbook__sheet { width: 100%; }
 
-.hm-magbook__sheet.is-next {
-  right: 0;
-  transform-origin: left center;
-  animation: hm-mag-turn-next 0.46s cubic-bezier(0.45, 0.05, 0.35, 1) both;
-}
-
-.hm-magbook__sheet.is-prev {
+.hm-magbook__seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
   left: 0;
-  transform-origin: right center;
-  animation: hm-mag-turn-prev 0.46s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
 }
 
-@keyframes hm-mag-turn-next {
-  0% { transform: rotateY(0deg); }
-  100% { transform: rotateY(-180deg); }
+.hm-magbook__sheet > .hm-magbook__seg { width: calc(100% / var(--segs, 6)); }
+
+.hm-magbook__seg > .hm-magbook__seg {
+  left: 100%;
+  transform: rotateY(calc(var(--curl, 0) * 1deg));
 }
 
-@keyframes hm-mag-turn-prev {
-  0% { transform: rotateY(0deg); }
-  100% { transform: rotateY(180deg); }
-}
-
-.hm-magbook__sheet-front,
-.hm-magbook__sheet-back {
+.hm-magbook__face {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
   overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.hm-magbook__sheet-back { transform: rotateY(180deg); }
+.hm-magbook__face--back { transform: rotateY(180deg); }
 
-.hm-magbook__sheet-curl {
+.hm-magbook__face-shade {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 22%, rgba(248, 246, 237, 0.18) 55%, rgba(0, 0, 0, 0.3));
-  opacity: 0.75;
-  animation: hm-mag-curl 0.46s ease-in-out both;
+  opacity: var(--shade, 0);
+  background: rgba(0, 0, 0, 0.16);
 }
 
-@keyframes hm-mag-curl {
-  0% { opacity: 0; }
-  45% { opacity: 0.9; }
-  100% { opacity: 0; }
+.hm-magbook__slice {
+  position: relative;
+  height: 100%;
 }
 
 /* Controls */
@@ -538,7 +537,4 @@
 @media (prefers-reduced-motion: reduce) {
   .hm-magbook,
   .hm-magviewer__backdrop { animation: none; }
-  .hm-magbook__sheet.is-next,
-  .hm-magbook__sheet.is-prev { animation-duration: 0.01s; }
-  .hm-magbook__sheet-curl { animation: none; opacity: 0.4; }
 }
