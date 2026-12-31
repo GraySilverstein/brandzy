@@ -433,8 +433,8 @@ export default function HomePage() {
                       <span className="hm-band__status">{service.statusLabel}</span>
                     </div>
                     <h3 className="hm-band__title">{service.name}</h3>
+                    <p className="hm-band__text">{service.summary}</p>
                     <div className="hm-band__more">
-                      <p className="hm-band__text">{service.summary}</p>
                       <ul className="hm-band__tags">
                         {service.taxonomy.categories.slice(0, 3).map((category) => (
                           <li key={category.id}>{category.name}</li>
