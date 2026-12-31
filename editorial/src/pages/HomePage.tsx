@@ -276,7 +276,7 @@ export default function HomePage() {
                   <span style={{ ['--line-delay' as string]: '190ms' }}>deserves</span>
                 </span>{' '}
                 <span className="hm-line">
-                  <span className="hm-hero__hl" style={{ ['--line-delay' as string]: '270ms' }}>
+                  <span style={{ ['--line-delay' as string]: '270ms' }}>
                     more than
                   </span>
                 </span>{' '}
@@ -292,12 +292,12 @@ export default function HomePage() {
               <div className="hm-hero__actions">
                 <Magnetic className="hm-magnet">
                   <Link to={home.hero.primaryCta.href} className="hm-btn hm-btn--light">
-                    Explore our services <ArrowUpRight />
+                    {home.hero.primaryCta.label} <ArrowUpRight />
                   </Link>
                 </Magnetic>
                 <Magnetic className="hm-magnet">
                   <Link to={home.hero.secondaryCta.href} className="hm-btn hm-btn--yellow">
-                    Start a conversation <ArrowUpRight />
+                    {home.hero.secondaryCta.label} <ArrowUpRight />
                   </Link>
                 </Magnetic>
               </div>

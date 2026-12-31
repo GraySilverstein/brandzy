@@ -641,7 +641,7 @@
   /* Scroll progress drives a letter-by-letter 3D reveal: each glyph lifts,
      rotates forward and steps out of the plane as --hp grows 0 -> 1. */
   --li: var(--letter-index, 0);
-  opacity: calc(0.42 + 0.58 * clamp(0, (var(--hp, 0) - var(--li) * 0.05) * 2.6, 1));
+  opacity: calc(0.94 + 0.06 * clamp(0, (var(--hp, 0) - var(--li) * 0.05) * 2.6, 1));
   transform:
     translateY(calc((1 - var(--hp, 0)) * (0.24em + 0.014em * var(--li))))
     rotateX(calc((1 - var(--hp, 0)) * (24deg - 1.6deg * var(--li))))

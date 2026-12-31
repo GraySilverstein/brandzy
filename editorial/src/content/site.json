@@ -74,12 +74,12 @@
       "headlineEmphasis": "more than attention.",
       "supporting": "Strategy, creativity and digital marketing for brands ready to grow.",
       "primaryCta": {
-        "label": "Explore our services",
-        "href": "/services"
+        "label": "Explore our work",
+        "href": "/our-work"
       },
       "secondaryCta": {
-        "label": "Start a conversation",
-        "href": "/contact"
+        "label": "Discover our services",
+        "href": "/services"
       },
       "logo": "brandzy-logo-official.png",
       "logoAlt": "Brandzy — Building Brands",
