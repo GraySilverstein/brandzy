@@ -30,9 +30,20 @@
   box-shadow:
     0 1px 0 rgba(248, 246, 237, 0.05),
     0 10px 24px -20px rgba(0, 0, 0, 0.9);
+  transform: translateY(0);
   transition:
+    transform 0.42s var(--hm-ease-out),
     box-shadow 0.35s var(--hm-ease-soft),
     border-color 0.35s var(--hm-ease-soft);
+  will-change: transform;
+}
+
+/* Directional navigation: scrolling down slides the whole bar out of the
+   viewport; scrolling up brings it back. There is no empty header strip. */
+.site-header--home.is-header-hidden {
+  transform: translateY(calc(-100% - 2px));
+  box-shadow: none;
+  pointer-events: none;
 }
 
 .site-header--home.is-compact {
@@ -40,6 +51,13 @@
   box-shadow:
     0 1px 0 rgba(248, 246, 237, 0.08),
     0 20px 38px -22px rgba(0, 0, 0, 0.95);
+}
+
+.site-header--home.is-header-hidden,
+.site-header--home.is-compact.is-header-hidden {
+  transform: translateY(calc(-100% - 2px));
+  box-shadow: none;
+  pointer-events: none;
 }
 
 .home-pill {
@@ -568,13 +586,84 @@
 /* ── 1. Hero ─────────────────────────────────────────────────────────────── */
 .hm-hero {
   --hero-header: 76px;
-  --hero-pin: 65svh;
+  --hero-pin: 78svh;
   position: relative;
-  background: var(--blue);
+  background-color: var(--blue);
+  /* Dimensional studio backdrop: off-axis light bands and a soft glow. */
+  background-image:
+    linear-gradient(112deg, rgba(0, 155, 249, 0.34) 0%, rgba(0, 98, 245, 0) 34%, rgba(0, 0, 0, 0.14) 70%, rgba(0, 0, 0, 0) 100%),
+    radial-gradient(95% 80% at 82% 6%, rgba(0, 155, 249, 0.55), rgba(0, 98, 245, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.1));
   color: var(--cream);
   padding: 0;
   overflow: visible;
   min-height: calc(100svh + var(--hero-pin));
+}
+
+/* Opening-state ornaments: four-point sparks and a soft particle cluster. */
+.hm-hero__shape {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  background: rgba(248, 246, 237, 0.9);
+  animation: hm-twinkle 4.8s ease-in-out infinite alternate;
+}
+
+.hm-hero__shape--ring,
+.hm-hero__shape--burst,
+.hm-hero__shape--tile {
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+
+.hm-hero__shape--ring {
+  top: 17%;
+  right: 6%;
+  width: clamp(22px, 2.6vw, 44px);
+  aspect-ratio: 1;
+  opacity: 0.92;
+}
+
+.hm-hero__shape--burst {
+  top: 15%;
+  left: 5.5%;
+  width: clamp(12px, 1.4vw, 24px);
+  aspect-ratio: 1;
+  animation-delay: -1.6s;
+}
+
+.hm-hero__shape--dots {
+  left: 43%;
+  bottom: 19%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 0 0 rgba(248, 246, 237, 0.75),
+    -22px 20px 0 0 rgba(248, 246, 237, 0.5),
+    16px 30px 0 0 rgba(248, 246, 237, 0.38),
+    -8px -18px 0 0 rgba(248, 246, 237, 0.45);
+  animation-delay: -2.8s;
+}
+
+.hm-hero__shape--tile {
+  right: 4.5%;
+  bottom: 9%;
+  width: clamp(40px, 5.6vw, 92px);
+  aspect-ratio: 1;
+  opacity: 0.55;
+  background: linear-gradient(135deg, rgba(248, 246, 237, 0.95), rgba(0, 155, 249, 0.35));
+  animation-delay: -0.9s;
+}
+
+@keyframes hm-twinkle {
+  from { opacity: 0.55; transform: scale(0.92) rotate(0deg); }
+  to { opacity: 0.95; transform: scale(1.06) rotate(8deg); }
+}
+
+.hm-hero__inner {
+  z-index: 1;
 }
 
 /* The hero composition is pinned below the header while --hp plays the
@@ -595,7 +684,7 @@
 @media (max-width: 920px) {
   .hm-hero {
     --hero-header: 66px;
-    --hero-pin: 55svh;
+    --hero-pin: 68svh;
   }
 }
 
@@ -619,20 +708,18 @@ html.is-embedded .hm-hero__inner {
   letter-spacing: 0.08em;
   line-height: 1;
   color: var(--cream);
-  opacity: calc(0.92 * (1 - var(--hp, 0)));
-  animation: hm-fade-up 0.6s var(--hm-ease-out) 0.05s backwards;
+  opacity: 0.92;
 }
 
 /* ── BRANDZY wordmark: oversized editorial type in solid warm white ──────── */
 .hm-hero__word {
   position: relative;
-  perspective: 1200px;
-  perspective-origin: center bottom;
-  margin: 0 0 clamp(18px, 2.2vw, 34px);
+  perspective: 1300px;
+  perspective-origin: 50% 68%;
+  margin: 0 0 clamp(16px, 2vw, 30px);
   color: var(--cream);
   font-family: inherit;
-  font-size: clamp(3.2rem, 18.6vw, 15.5rem);
-  font-size: clamp(3.2rem, min(18.6vw, 21svh), 15.5rem);
+  font-size: clamp(3.2rem, min(18.6vw, 26svh), 15.5rem);
   font-weight: 800;
   font-kerning: normal;
   font-feature-settings: 'kern' 1;
@@ -644,6 +731,8 @@ html.is-embedded .hm-hero__inner {
   user-select: none;
 }
 
+/* The whole wordmark block tilts back and rises out of the blue, then settles
+   and eases back a touch as the final composition locks in. */
 .hm-hero__word-text {
   position: relative;
   left: -0.06em; /* optical centring: balances the glyph side bearings and tight track */
@@ -652,17 +741,27 @@ html.is-embedded .hm-hero__inner {
   -webkit-text-fill-color: var(--cream);
   -webkit-text-stroke: 0;
   text-shadow: none;
-  animation: hm-word-in 0.82s var(--hm-ease-out) 0.08s backwards;
+  opacity: clamp(0, calc((var(--hp, 0) - 0.02) * 7), 1);
+  transform:
+    translateY(calc((1 - clamp(0, calc((var(--hp, 0) - 0.04) * 3), 1)) * 0.3em
+      - clamp(0, calc((var(--hp, 0) - 0.6) * 2.6), 1) * 0.035em))
+    rotateX(calc((1 - clamp(0, calc((var(--hp, 0) - 0.04) * 2.6), 1)) * 26deg))
+    rotateZ(calc((1 - clamp(0, calc((var(--hp, 0) - 0.04) * 2.6), 1)) * -2.2deg))
+    scale(calc((0.86 + 0.14 * clamp(0, calc((var(--hp, 0) - 0.04) * 2.6), 1))
+      * (1 - clamp(0, calc((var(--hp, 0) - 0.6) * 2.6), 1) * 0.055)));
+  transform-origin: 50% 70%;
+  transform-style: preserve-3d;
+  transition: none;
+  will-change: transform, opacity;
+  animation: hm-word-in 0.01s linear 0.08s backwards;
 }
 
 @keyframes hm-word-in {
   from {
     opacity: 0;
-    transform: translateY(0.1em);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0;
   }
 }
 /* ── 3D BRANDZY wordmark letters (scroll-driven) ─────────────────────────── */
@@ -670,22 +769,28 @@ html.is-embedded .hm-hero__inner {
   display: inline-block;
   color: var(--cream);
   -webkit-text-fill-color: var(--cream);
+  /* Deep electric-blue extrusion built from stacked shadows. */
   text-shadow:
-    1px 1px 0 rgb(0, 63, 168),
-    2px 2px 0 rgb(0, 63, 168),
-    3px 3px 0 rgb(0, 58, 153),
-    4px 4px 0 rgb(0, 52, 138),
-    5px 5px 0 rgb(0, 46, 123),
-    6px 6px 12px rgba(0, 0, 0, 0.35);
-  /* Scroll progress drives a letter-by-letter 3D reveal: each glyph lifts,
-     rotates forward and steps out of the plane as --hp grows 0 -> 1. */
+    1px 1px 0 rgb(0, 70, 186),
+    2px 2px 0 rgb(0, 67, 180),
+    3px 3px 0 rgb(0, 64, 174),
+    4px 4px 0 rgb(0, 61, 168),
+    5px 5px 0 rgb(0, 58, 160),
+    6px 6px 0 rgb(0, 55, 152),
+    7px 7px 0 rgb(0, 51, 144),
+    8px 8px 0 rgb(0, 47, 136),
+    9px 9px 0 rgb(0, 43, 126),
+    10px 10px 18px rgba(0, 22, 80, 0.5);
+  /* Scroll progress drives a letter-by-letter 3D reveal: each glyph lifts out
+     of the blue, rotates forward and steps out of the plane as --hp grows. */
   --li: var(--letter-index, 0);
-  opacity: calc(0.52 + 0.48 * clamp(0, (var(--hp, 0) - var(--li) * 0.065) * 2.2, 1));
+  --lp: clamp(0, calc((var(--hp, 0) - 0.07 - var(--li, 0) * 0.042) * 4.2), 1);
+  opacity: var(--lp);
   transform:
-    translateY(calc((1 - var(--hp, 0)) * (0.28em + 0.016em * var(--li))))
-    rotateX(calc((1 - var(--hp, 0)) * (34deg - 1.8deg * var(--li))))
-    translateZ(calc(var(--hp, 0) * (38px + 6px * var(--li))))
-    rotateY(calc((var(--li) - 3) * (1 - var(--hp, 0)) * 2.8deg));
+    translateY(calc((1 - var(--lp)) * (0.3em + 0.02em * var(--li))))
+    rotateX(calc((1 - var(--lp)) * (38deg - 2deg * var(--li))))
+    translateZ(calc(var(--lp) * (34px + 6px * var(--li))))
+    rotateY(calc((var(--li) - 3) * (1 - var(--lp)) * 3deg));
   transform-origin: center bottom;
   transform-style: preserve-3d;
   transition: none;
@@ -695,9 +800,10 @@ html.is-embedded .hm-hero__inner {
 @media (prefers-reduced-motion: reduce) {
   .hm-hero__word-letter {
     /* No 3D motion, but keep a calm scroll-linked fade reveal. */
-    opacity: calc(0.5 + 0.5 * clamp(0, (var(--hp, 0) - var(--li, 0) * 0.05) * 2.2, 1));
+    --lp: clamp(0, calc((var(--hp, 0) - 0.07 - var(--li, 0) * 0.042) * 4.2), 1);
+    opacity: var(--lp);
     transform: none;
-    text-shadow: 2px 2px 0 rgb(0, 63, 168), 4px 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 2px 2px 0 rgb(0, 63, 168), 5px 5px 10px rgba(0, 0, 0, 0.32);
   }
 }
 
@@ -708,32 +814,37 @@ html.is-embedded .hm-hero__inner {
   align-items: center;
 }
 
+.hm-hero__copy {
+  position: relative;
+}
+
 .hm-hero__title {
-  margin: 0 0 18px;
-  font-size: clamp(2.2rem, 4.8vw, 4.9rem);
-  font-size: clamp(2.2rem, min(4.8vw, 5.8svh), 4.9rem);
+  margin: 0 0 clamp(14px, 1.6vw, 22px);
+  font-size: clamp(2.2rem, min(4.8vw, 6.2svh), 4.9rem);
   font-weight: 800;
   line-height: 0.99;
   letter-spacing: -0.045em;
-  max-width: 13ch;
-  transform: translateY(calc(var(--hp, 0) * -14px));
+  max-width: 16ch;
+  text-wrap: balance;
   transition: none;
-  will-change: transform;
 }
 
+/* Headline lines enter one after another as --hp crosses their own window. */
 .hm-hero__title .hm-line {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
-  transform: translateY(calc((1 - clamp(0, (var(--hp, 0) - 0.08) * 2.2, 1)) * 22px));
+  opacity: clamp(0, calc((var(--hp, 0) - var(--in, 0.24)) * 10), 1);
+  transform: translateY(calc((1 - clamp(0, calc((var(--hp, 0) - var(--in, 0.24)) * 10), 1)) * 26px));
   transition: none;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 .hm-hero__title .hm-line > span {
   display: inline-block;
+  font-weight: 800;
   animation: hm-line-up 0.72s var(--hm-ease-out) backwards;
   animation-delay: var(--line-delay, 0ms);
 }
@@ -747,27 +858,93 @@ html.is-embedded .hm-hero__inner {
 
 .hm-hero__hl {
   color: var(--yellow);
-  text-shadow: 0 0 calc(var(--hp, 0) * 14px) rgba(253, 197, 3, 0.55);
-}
-
-/* Animated underline for yellow-highlighted words */
-.hm-hero__hl {
+  text-shadow: 0 0 calc(clamp(0, calc((var(--hp, 0) - 0.44) * 5), 1) * 16px) rgba(253, 197, 3, 0.5);
   position: relative;
   display: inline-block;
 }
+
+/* Animated underline for the yellow-highlighted word */
 .hm-hero__hl::after {
   content: '';
   position: absolute;
   left: 0;
   bottom: -0.08em;
   width: 100%;
-  height: 0.06em;
+  height: 0.07em;
   background: var(--yellow);
   transform-origin: left;
-  transform: scaleX(var(--hp, 0));
+  transform: scaleX(clamp(0, calc((var(--hp, 0) - 0.44) * 5), 1));
   transition: none;
   border-radius: 2px;
+  opacity: 0.9;
+}
+
+/* Scroll-driven yellow emphasis: the big ATTENTION word and its swoosh.
+   It lives in the copy's lower area where the deck and CTAs settle later,
+   so the final layout never shifts. */
+.hm-hero__shout {
+  position: absolute;
+  left: 0;
+  top: clamp(104px, 13svh, 168px);
+  z-index: 4;
+  display: block;
+  pointer-events: none;
+  transform-origin: left top;
+  opacity: min(
+    clamp(0, calc((var(--hp, 0) - 0.38) * 9), 1),
+    clamp(0, calc((0.8 - var(--hp, 0)) * 10), 1)
+  );
+  transform: translateY(calc((1 - clamp(0, calc((var(--hp, 0) - 0.38) * 6), 1)) * 26px))
+    scale(calc(1.06 - 0.06 * clamp(0, calc((var(--hp, 0) - 0.38) * 6), 1)));
+  transition: none;
+  will-change: transform, opacity;
+}
+
+.hm-hero__shout-word {
+  display: block;
+  color: var(--yellow);
+  font-size: clamp(2.5rem, min(6.6vw, 8svh), 5.6rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 28px rgba(253, 197, 3, 0.45), 0 6px 0 rgba(160, 96, 0, 0.28);
+}
+
+.hm-hero__shout-line {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  margin-top: clamp(2px, 0.6vw, 8px);
+  overflow: visible;
+}
+
+.hm-hero__shout-glow,
+.hm-hero__shout-stroke {
+  stroke: var(--yellow);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc((var(--hp, 0) - 0.44) * 5), 1));
+}
+
+.hm-hero__shout-glow {
+  stroke-width: 13;
+  opacity: 0.24;
+}
+
+.hm-hero__shout-stroke {
+  stroke-width: 5;
+}
+
+.hm-hero__shout-stroke--thin {
+  stroke-width: 2.4;
   opacity: 0.8;
+}
+
+.hm-hero__shout-dot {
+  fill: var(--yellow);
+  opacity: clamp(0, calc((var(--hp, 0) - 0.50) * 8), 1);
 }
 
 .hm-hero__deck {
@@ -776,7 +953,10 @@ html.is-embedded .hm-hero__inner {
   font-size: clamp(1rem, 1.35vw, 1.3rem);
   font-weight: 500;
   line-height: 1.45;
-  animation: hm-fade-up 0.72s var(--hm-ease-out) 0.42s backwards;
+  opacity: clamp(0, calc((var(--hp, 0) - 0.8) * 10), 1);
+  transform: translateY(calc((1 - clamp(0, calc((var(--hp, 0) - 0.8) * 10), 1)) * 18px));
+  transition: none;
+  will-change: transform, opacity;
 }
 
 .hm-hero__actions {
@@ -784,7 +964,10 @@ html.is-embedded .hm-hero__inner {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: clamp(24px, 3vw, 40px);
-  animation: hm-fade-up 0.72s var(--hm-ease-out) 0.52s backwards;
+  opacity: clamp(0, calc((var(--hp, 0) - 0.84) * 10), 1);
+  transform: translateY(calc((1 - clamp(0, calc((var(--hp, 0) - 0.84) * 10), 1)) * 18px));
+  transition: none;
+  will-change: transform, opacity;
 }
 
 .hm-hero__meta {
@@ -796,14 +979,6 @@ html.is-embedded .hm-hero__inner {
   letter-spacing: 0.12em;
   line-height: 1.4;
   text-transform: uppercase;
-  animation: hm-fade-up 0.72s var(--hm-ease-out) 0.62s backwards;
-}
-
-@keyframes hm-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
 }
 
 .hm-hero__art {
@@ -811,20 +986,20 @@ html.is-embedded .hm-hero__inner {
   width: 100%;
   max-width: min(100%, 58svh);
   margin-left: auto;
-  animation: hm-parallax linear both;
-  animation-timeline: view();
-  animation-range: entry 0% exit 100%;
-  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px + var(--hp, 0) * -36px);
-  scale: calc(0.9 + 0.1 * clamp(0, var(--hp, 0) * 2.4, 1));
+  opacity: clamp(0, calc((var(--hp, 0) - 0.4) * 6), 1);
+  translate:
+    calc(var(--px, 0) * 10px)
+    calc(var(--py, 0) * 8px + (1 - clamp(0, calc((var(--hp, 0) - 0.4) * 4.5), 1)) * 64px);
+  scale: calc(0.78 + 0.22 * clamp(0, calc((var(--hp, 0) - 0.4) * 4.5), 1));
+  rotate: calc((1 - clamp(0, calc((var(--hp, 0) - 0.4) * 4.5), 1)) * 5deg);
   transform-origin: 50% 62%;
   transition: translate 0.5s var(--hm-ease-out);
-  will-change: translate, scale;
+  will-change: translate, scale, rotate, opacity;
 }
 
-@keyframes hm-parallax {
-  to {
-    transform: translateY(-34px);
-  }
+.hm-hero__art .hm-collage > g {
+  /* Each group resolves from its own scroll window for a layered entrance. */
+  opacity: clamp(0, calc((var(--hp, 0) - 0.4 - var(--par-i, 0) * 0.018) * 7), 1);
 }
 
 .hm-collage {
@@ -3918,7 +4093,11 @@ html.is-embedded .hm-hero__inner {
   }
 
   .hm-hero__art {
-    max-width: min(100%, 32svh);
+    max-width: min(100%, 27svh);
+  }
+
+  .hm-hero__shout {
+    top: 140px;
   }
 
   .hm-hero__word-letter {
@@ -4235,6 +4414,7 @@ html.is-embedded .hm-hero__inner {
   .home-v3 *,
   .home-v3 *::before,
   .home-v3 *::after,
+  .site-header--home,
   .site-header--home *,
   .site-header--home *::before,
   .site-header--home *::after,
@@ -4266,13 +4446,22 @@ html.is-embedded .hm-hero__inner {
     scale: 1 !important;
   }
 
-  .hm-hero__title .hm-line {
-    transform: translateY(calc((1 - clamp(0, (var(--hp, 0) - 0.08) * 2.2, 1)) * 8px)) !important;
+  .hm-hero__title .hm-line,
+  .hm-hero__deck,
+  .hm-hero__actions,
+  .hm-hero__shout {
+    transform: none !important;
   }
 
   .hm-hero__art {
-    opacity: calc(0.55 + 0.45 * clamp(0, var(--hp, 0) * 2.2, 1));
-    scale: calc(0.94 + 0.06 * clamp(0, var(--hp, 0) * 2.2, 1)) !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: 0deg !important;
+  }
+
+  .hm-hero__shout-glow,
+  .hm-hero__shout-stroke {
+    stroke-dashoffset: 0 !important;
   }
 
   .hm-perspective::after,
@@ -4293,7 +4482,7 @@ html.is-embedded .hm-hero__inner {
     animation: none !important;
     transition: none !important;
     transform: none !important;
-    opacity: 1 !important;
+    opacity: clamp(0, calc((var(--hp, 0) - 0.02) * 7), 1) !important;
   }
 
   .hm-eco__node,

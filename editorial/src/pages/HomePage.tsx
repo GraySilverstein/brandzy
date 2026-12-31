@@ -273,23 +273,44 @@ export default function HomePage() {
           <div className="hm-hero__grid">
             <div className="hm-hero__copy">
               <h1 id="hm-hero-title" className="hm-hero__title">
-                <span className="hm-line">
-                  <span style={{ ['--line-delay' as string]: '110ms' }}>Your brand</span>
+                <span className="hm-line" style={{ ['--in' as string]: '0.22' }}>
+                  <span style={{ ['--line-delay' as string]: '110ms' }}>Your brand deserves</span>
                 </span>{' '}
-                <span className="hm-line">
-                  <span style={{ ['--line-delay' as string]: '190ms' }}>deserves</span>
-                </span>{' '}
-                <span className="hm-line">
-                  <span style={{ ['--line-delay' as string]: '270ms' }}>
-                    more than
-                  </span>
-                </span>{' '}
-                <span className="hm-line">
-                  <span className="hm-hero__hl" style={{ ['--line-delay' as string]: '350ms' }}>
-                    attention.
+                <span className="hm-line" style={{ ['--in' as string]: '0.29' }}>
+                  <span style={{ ['--line-delay' as string]: '190ms' }}>
+                    more than{' '}
+                    <span className="hm-hero__hl" style={{ ['--line-delay' as string]: '270ms' }}>
+                      attention.
+                    </span>
                   </span>
                 </span>
               </h1>
+              {/* Scroll-driven yellow emphasis stage: the word ATTENTION
+                  swells in under the headline, draws its swoosh, then hands
+                  over to the settled sentence and supporting copy. */}
+              <span className="hm-hero__shout" aria-hidden="true">
+                <span className="hm-hero__shout-word">ATTENTION</span>
+                <svg className="hm-hero__shout-line" viewBox="0 0 480 56" fill="none" aria-hidden="true">
+                  <path
+                    className="hm-hero__shout-glow"
+                    pathLength="1"
+                    d="M8 36 C 104 12, 216 16, 306 27 C 368 34, 428 28, 474 18"
+                  />
+                  <path
+                    className="hm-hero__shout-stroke"
+                    pathLength="1"
+                    d="M8 36 C 104 12, 216 16, 306 27 C 368 34, 428 28, 474 18"
+                  />
+                  <path
+                    className="hm-hero__shout-stroke hm-hero__shout-stroke--thin"
+                    pathLength="1"
+                    d="M150 42 C 232 33, 332 35, 432 29"
+                  />
+                  <circle className="hm-hero__shout-dot" cx="452" cy="43" r="3" />
+                  <circle className="hm-hero__shout-dot" cx="66" cy="46" r="2" />
+                  <circle className="hm-hero__shout-dot" cx="120" cy="48" r="1.6" />
+                </svg>
+              </span>
               <p className="hm-hero__deck">
                 Strategy, creativity and digital marketing for brands ready to grow.
               </p>
@@ -499,6 +520,7 @@ export default function HomePage() {
               >
                 <div
                   className="hm-work-card__visual"
+                  data-variant={work.variant}
                   onClick={() => setOpenMagazineId(work.id)}
                   role="button"
                   tabIndex={0}

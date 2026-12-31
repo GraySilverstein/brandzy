@@ -24,6 +24,7 @@ export function Masthead() {
   const [expandedServiceId, setExpandedServiceId] = useState<string | null>(null);
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
   const [compact, setCompact] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
 
   const servicesWrapRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
@@ -33,28 +34,43 @@ export function Masthead() {
 
   const servicesActive = location.pathname.startsWith('/services');
 
-  // Home header: compact state on scroll. The header height stays fixed, so
-  // only the inner logo, links and CTA tighten; nothing below shifts.
+  // Home header: compact state + directional hide/reveal. The header keeps its
+  // sticky layout box and only slides out of view with a transform; a small
+  // scroll threshold stops tiny movements from flickering the bar.
   useEffect(() => {
     if (!isHome) {
       setCompact(false);
+      setHeaderHidden(false);
       return undefined;
     }
-    let frame = 0;
+    let lastY = Math.max(0, window.scrollY);
+    let hidden = false;
+    const HIDE_THRESHOLD = 8;
+    const TOP_ZONE = 96;
     const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        setCompact(window.scrollY > 48);
-      });
+      const y = Math.max(0, window.scrollY);
+      setCompact(y > 48);
+      if (menuOpen || servicesOpen || y <= TOP_ZONE) {
+        lastY = y;
+        if (hidden) {
+          hidden = false;
+          setHeaderHidden(false);
+        }
+        return;
+      }
+      const delta = y - lastY;
+      if (Math.abs(delta) < HIDE_THRESHOLD) return;
+      lastY = y;
+      const nextHidden = delta > 0;
+      if (nextHidden !== hidden) {
+        hidden = nextHidden;
+        setHeaderHidden(nextHidden);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [isHome]);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome, menuOpen, servicesOpen]);
 
   useEffect(() => {
     setServicesOpen(false);
@@ -288,7 +304,9 @@ export function Masthead() {
   );
 
   return (
-    <header className={`site-header${isHome ? ` site-header--home${compact ? ' is-compact' : ''}` : ''}`}>
+    <header
+      className={`site-header${isHome ? ` site-header--home${compact ? ' is-compact' : ''}${headerHidden && !menuOpen && !servicesOpen ? ' is-header-hidden' : ''}` : ''}`}
+    >
       {isHome ? (
         <div className="home-pill">
           {logo}

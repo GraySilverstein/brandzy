@@ -215,25 +215,17 @@ export type WorkVariant = 'aether' | 'nexus' | 'kinetic';
 export function WorkArtwork({ variant }: { variant: WorkVariant }) {
   if (variant === 'aether') {
     return (
-      <svg className="hm-work-art" viewBox="0 0 800 520" role="presentation" focusable="false" aria-hidden="true">
-        <defs>
-          <linearGradient id="hm-a-chrome" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f8f6ed" />
-            <stop offset="0.4" stopColor="#a3a3a3" />
-            <stop offset="0.7" stopColor="#202020" />
-            <stop offset="1" stopColor="#d0d0d0" />
-          </linearGradient>
-          <filter id="hm-a-shadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="16" stdDeviation="16" floodColor="#050505" floodOpacity="0.28" />
-          </filter>
-        </defs>
+      <svg className="hm-work-art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false" aria-hidden="true">
         <rect width="800" height="520" fill="#fdc503" />
         <circle cx="590" cy="140" r="150" fill="#0062f5" />
         <rect x="40" y="360" width="230" height="120" fill="#009bf9" />
         <path d="M40 40 H280 V120 H40 Z" fill="#fd7303" />
-        <g filter="url(#hm-a-shadow)">
-          <path d="M250 300 C 250 140, 550 140, 550 300" fill="none" stroke="url(#hm-a-chrome)" strokeWidth="46" strokeLinecap="round" />
-          <path d="M250 300 C 250 164, 550 164, 550 300" fill="none" stroke="#f8f6ed" strokeWidth="9" strokeLinecap="round" opacity="0.7" />
+        <ellipse cx="400" cy="452" rx="196" ry="22" fill="#050505" opacity="0.2" />
+        <g>
+          <path d="M250 300 C 250 140, 550 140, 550 300" fill="none" stroke="#202020" strokeWidth="52" strokeLinecap="round" />
+          <path d="M250 300 C 250 140, 550 140, 550 300" fill="none" stroke="#d0d0d0" strokeWidth="44" strokeLinecap="round" />
+          <path d="M250 300 C 250 154, 550 154, 550 300" fill="none" stroke="#a3a3a3" strokeWidth="30" strokeLinecap="round" />
+          <path d="M264 286 C 264 160, 536 160, 536 286" fill="none" stroke="#f8f6ed" strokeWidth="8" strokeLinecap="round" opacity="0.85" />
           <rect x="196" y="266" width="118" height="176" rx="54" fill="#111111" />
           <rect x="212" y="286" width="86" height="136" rx="40" fill="#202020" />
           <rect x="224" y="296" width="26" height="116" rx="13" fill="#0062f5" />
@@ -253,7 +245,7 @@ export function WorkArtwork({ variant }: { variant: WorkVariant }) {
   }
   if (variant === 'nexus') {
     return (
-      <svg className="hm-work-art" viewBox="0 0 800 520" role="presentation" focusable="false" aria-hidden="true">
+      <svg className="hm-work-art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false" aria-hidden="true">
         <defs>
           <linearGradient id="hm-n-glass" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#f8f6ed" stopOpacity="0.95" />
@@ -289,7 +281,7 @@ export function WorkArtwork({ variant }: { variant: WorkVariant }) {
     );
   }
   return (
-    <svg className="hm-work-art" viewBox="0 0 800 520" role="presentation" focusable="false" aria-hidden="true">
+    <svg className="hm-work-art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false" aria-hidden="true">
       <defs>
         <linearGradient id="hm-k-car" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fd7303" />

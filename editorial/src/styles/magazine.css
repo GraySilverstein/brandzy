@@ -1,28 +1,56 @@
 /* ==========================================================================
-   Featured Work — closed physical magazine covers (Phase 2, closed state only)
-   Scope: .hm-mag and descendants. No page-turning yet.
+   Featured Work — physical magazines (closed covers + open viewer)
+   Scope: .hm-mag, .hm-magviewer and descendants. Does not touch service cards.
    ========================================================================== */
 
+/* Studio table behind each closed publication. */
 .hm-work-card__visual {
   position: relative;
+  background: #0d0d0d;
 }
+
+.hm-work-card__visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 68% at 50% 44%, var(--stage-glow, rgba(0, 98, 245, 0.55)), transparent 72%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 42px),
+    linear-gradient(180deg, #171717, #050505);
+}
+
+.hm-work-card__visual[data-variant='aether'] {
+  --stage-glow: rgba(0, 98, 245, 0.68);
+}
+
+.hm-work-card__visual[data-variant='nexus'] {
+  --stage-glow: rgba(0, 155, 249, 0.6);
+}
+
+.hm-work-card__visual[data-variant='kinetic'] {
+  --stage-glow: rgba(249, 37, 20, 0.56);
+}
+
+/* ── Closed publication ─────────────────────────────────────────────────── */
 
 .hm-mag {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  perspective: 1100px;
+  perspective: 1200px;
   pointer-events: none;
   overflow: hidden;
 }
 
 .hm-mag__object {
   position: relative;
-  width: 56%;
-  max-width: 230px;
+  height: min(80%, 244px);
+  width: auto;
   aspect-ratio: 3 / 4;
-  transform: rotateY(-20deg) rotateX(7deg);
+  transform: rotateY(-21deg) rotateX(6deg);
   transform-style: preserve-3d;
   transition: transform 0.5s var(--hm-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
@@ -30,26 +58,38 @@
 
 .hm-work-card:hover .hm-mag__object,
 .hm-work-card:focus-within .hm-mag__object {
-  transform: rotateY(-10deg) rotateX(4deg) translateZ(6px);
+  transform: rotateY(-12deg) rotateX(3deg) translateZ(10px);
 }
 
 .hm-mag__shadow {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -10px;
-  height: 16px;
-  background: radial-gradient(ellipse at center, rgba(5, 5, 5, 0.5), transparent 70%);
-  filter: blur(6px);
-  transform: translateZ(-2px);
+  left: -6%;
+  right: -6%;
+  bottom: -10%;
+  height: 22%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72), transparent 68%);
+  filter: blur(8px);
+  transform: translateZ(-10px) rotateX(80deg);
+  transform-origin: center top;
+}
+
+/* Page block behind the cover: visible along the fore-edge. */
+.hm-mag__stack {
+  position: absolute;
+  inset: 1.5% -2.5% -2% 1%;
+  border-radius: 2px 5px 5px 2px;
+  background:
+    repeating-linear-gradient(90deg, #f5f5f5 0 1px, #d0d0d0 1px 2px, #a3a3a3 2px 3px);
+  transform: translateZ(-3px);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.65);
 }
 
 .hm-mag__edges {
   position: absolute;
   right: 0;
-  top: 4px;
-  bottom: 4px;
-  width: 7px;
+  top: 1.5%;
+  bottom: 1.5%;
+  width: 5px;
   background: repeating-linear-gradient(
     to bottom,
     #f8f6ed 0px 1px,
@@ -59,7 +99,7 @@
   transform: rotateY(90deg) translateX(50%);
   transform-origin: right center;
   border-radius: 0 2px 2px 0;
-  box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.25);
+  box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.3);
 }
 
 .hm-mag__spine {
@@ -67,32 +107,52 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 7%;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), var(--mag-spine, #0062f5) 40%, var(--mag-spine, #0062f5));
+  width: 9%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      color-mix(in srgb, var(--mag-spine, #0062f5) 82%, #000 18%) 34%,
+      var(--mag-spine, #0062f5) 58%,
+      color-mix(in srgb, var(--mag-spine, #0062f5) 65%, #fff 35%) 68%,
+      color-mix(in srgb, var(--mag-spine, #0062f5) 70%, #000 30%) 100%
+    );
   transform: rotateY(-90deg) translateX(-50%);
   transform-origin: left center;
   border-radius: 2px 0 0 2px;
-  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35);
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.4);
 }
 
 .hm-mag__cover {
   position: absolute;
   inset: 0;
   background: var(--mag-cover, #0062f5);
-  border: 1px solid rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.32);
   border-radius: 2px 6px 6px 2px;
   overflow: hidden;
   transform: translateZ(3px);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 18px 36px -16px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 36px -16px rgba(0, 0, 0, 0.65);
+}
+
+/* Paper grain + a soft spine-side highlight on the cover. */
+.hm-mag__cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 5%, rgba(255, 255, 255, 0.14) 6.5%, rgba(255, 255, 255, 0) 14%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
 }
 
 .hm-mag__cover-art {
   position: absolute;
   inset: 0;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
@@ -100,75 +160,85 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
-.hm-mag__cover::after {
-  content: '';
+.hm-mag__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.0) 40%, rgba(0, 0, 0, 0.35) 100%);
+  z-index: 2;
   pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0.06) 26%, rgba(5, 5, 5, 0) 48%, rgba(5, 5, 5, 0.62) 72%, rgba(5, 5, 5, 0.92) 100%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 34%);
 }
 
 .hm-mag__num {
   position: absolute;
-  top: 8%;
-  right: 9%;
-  font-size: 10px;
+  top: 5.5%;
+  right: 6%;
+  z-index: 4;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--mag-ink, #f8f6ed);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  z-index: 2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 .hm-mag__meta {
   position: absolute;
-  top: 8%;
-  left: 10%;
-  font-size: 8px;
+  top: 5.5%;
+  left: 8%;
+  right: 30%;
+  z-index: 4;
+  font-size: 7.5px;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
   text-transform: uppercase;
-  color: var(--mag-meta, rgba(248, 246, 237, 0.85));
-  z-index: 2;
-  max-width: 60%;
-  line-height: 1.2;
+  color: var(--mag-meta, rgba(248, 246, 237, 0.9));
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-.hm-mag__cover-title {
+.hm-mag__cover-lines {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 16%;
-  margin: 0;
-  font-size: clamp(0.85rem, 1.9vw, 1.25rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  left: 8%;
+  right: 7%;
+  bottom: 6.5%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   color: var(--mag-ink, #f8f6ed);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-  white-space: pre-line;
-  z-index: 2;
 }
 
 .hm-mag__tag {
-  position: absolute;
-  left: 10%;
-  bottom: 7%;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--mag-meta, rgba(248, 246, 237, 0.85));
-  z-index: 2;
-  max-width: 80%;
-  line-height: 1.3;
+  color: var(--yellow, #fdc503);
 }
 
-/* Reduced motion: flatten the magazine object */
+.hm-mag__cover-title {
+  margin: 0;
+  font-size: clamp(0.82rem, 1.2vw, 1.12rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: pre-line;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hm-mag__issue {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mag-meta, rgba(248, 246, 237, 0.85));
+}
+
+/* Reduced motion: flatten the closed publication */
 @media (prefers-reduced-motion: reduce) {
   .hm-mag__object {
     transform: none !important;
@@ -179,20 +249,18 @@
   }
 }
 
-/* Mobile: smaller, flatter cover */
 @media (max-width: 760px) {
   .hm-mag__object {
-    width: 48%;
-    max-width: 160px;
-    transform: rotateY(-12deg) rotateX(4deg);
+    height: min(78%, 210px);
+    transform: rotateY(-16deg) rotateX(4deg);
   }
   .hm-mag__cover-title {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
   }
 }
 
 /* ==========================================================================
-   Magazine viewer — open spread, physical page flip
+   Magazine viewer — zoomed-out open spread, physical page turns
    ========================================================================== */
 
 .hm-magviewer {
@@ -201,15 +269,14 @@
   z-index: 400;
   display: grid;
   place-items: center;
-  padding: clamp(12px, 3vw, 40px);
-  perspective: 2200px;
+  padding: clamp(12px, 3vh, 32px) clamp(12px, 3vw, 40px);
+  perspective: 2400px;
 }
 
 .hm-magviewer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 5, 5, 0.82);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 5, 5, 0.9);
   animation: hm-mag-fade 0.3s ease-out both;
 }
 
@@ -224,7 +291,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   max-height: 100%;
 }
@@ -240,7 +307,7 @@
   padding: 10px 16px;
   border: 1px solid rgba(248, 246, 237, 0.5);
   border-radius: 999px;
-  background: rgba(17, 17, 17, 0.7);
+  background: rgba(17, 17, 17, 0.74);
   color: var(--cream, #f8f6ed);
   font-family: inherit;
   font-size: 12px;
@@ -248,39 +315,52 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
-.hm-magviewer__close:hover { background: var(--cream, #f8f6ed); color: var(--ink, #111111); }
+.hm-magviewer__close:hover {
+  background: var(--cream, #f8f6ed);
+  color: var(--ink, #111111);
+  transform: translateY(-1px);
+}
 
+.hm-magviewer__close:focus-visible,
+.hm-magviewer__controls button:focus-visible {
+  outline: 2px solid var(--yellow, #fdc503);
+  outline-offset: 2px;
+}
+
+/* Zoomed-out publication: generous breathing room around the object. */
 .hm-magbook {
   position: relative;
   touch-action: pan-y;
-  width: min(1080px, 94vw);
+  width: min(1000px, 78vw, 118vh);
   aspect-ratio: 3 / 2;
   transform-style: preserve-3d;
-  transform: rotateX(3deg);
-  animation: hm-mag-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes hm-mag-open {
-  from { opacity: 0; transform: rotateX(12deg) translateY(18px) scale(0.96); }
-  to { opacity: 1; transform: rotateX(3deg) translateY(0) scale(1); }
+  transform: rotateX(2.5deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hm-magbook.is-mobile {
-  width: min(430px, 86vw);
+  width: min(430px, 86vw, 62vh);
   aspect-ratio: 3 / 4;
   transform: rotateX(2deg);
 }
 
+/* Layered page edges under the spread + ambient shadow. */
 .hm-magbook__pages {
   position: absolute;
   inset: 0;
   display: flex;
   border-radius: 3px;
+  background: var(--cream, #f8f6ed);
   box-shadow:
-    0 40px 80px -30px rgba(0, 0, 0, 0.8),
-    0 12px 24px -12px rgba(0, 0, 0, 0.6);
+    0 1px 0 #f5f5f5,
+    0 2px 0 #d0d0d0,
+    0 3px 0 #c0c0c0,
+    0 4px 0 #a3a3a3,
+    0 26px 48px -20px rgba(0, 0, 0, 0.82),
+    0 10px 22px -12px rgba(0, 0, 0, 0.6);
 }
 
 .hm-magbook__left,
@@ -291,138 +371,519 @@
   background: var(--cream, #f8f6ed);
 }
 
-.hm-magbook__left { border-radius: 4px 0 0 4px; }
-.hm-magbook__right { border-radius: 0 4px 4px 0; }
-
-.hm-magbook.is-mobile .hm-magbook__left {
-  border-radius: 4px;
+.hm-magbook__left {
+  border-radius: 3px 0 0 3px;
 }
 
-/* Spine shadow at the binding */
+.hm-magbook__right {
+  border-radius: 0 3px 3px 0;
+}
+
+.hm-magbook.is-mobile .hm-magbook__left {
+  border-radius: 3px;
+}
+
+/* Spine shadow, groove and highlight at the binding. */
 .hm-magbook__spine {
   position: absolute;
   left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 34px;
+  top: -1px;
+  bottom: -1px;
+  width: 44px;
   transform: translateX(-50%);
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(90deg,
-    rgba(0, 0, 0, 0.0),
-    rgba(0, 0, 0, 0.22) 45%,
-    rgba(0, 0, 0, 0.32) 50%,
-    rgba(0, 0, 0, 0.22) 55%,
-    rgba(0, 0, 0, 0.0));
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.14) 34%,
+      rgba(0, 0, 0, 0.38) 48%,
+      rgba(0, 0, 0, 0.52) 50%,
+      rgba(255, 255, 255, 0.16) 52%,
+      rgba(0, 0, 0, 0.3) 57%,
+      rgba(0, 0, 0, 0.1) 72%,
+      rgba(0, 0, 0, 0) 100%
+    );
 }
 
-.hm-magbook.is-mobile .hm-magbook__spine { display: none; }
+.hm-magbook.is-mobile .hm-magbook__spine {
+  display: none;
+}
 
-/* Page content */
+/* Page paper + binding curvature. */
 .hm-magpage {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background:
-    repeating-linear-gradient(0deg, rgba(17, 17, 17, 0.015) 0px, rgba(17, 17, 17, 0.015) 1px, transparent 1px, transparent 3px),
+    radial-gradient(120% 90% at 0% 0%, rgba(17, 17, 17, 0.04), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(17, 17, 17, 0.018) 0 1px, transparent 1px 3px),
     var(--cream, #f8f6ed);
   color: var(--ink, #111111);
 }
 
-.hm-magpage--left { box-shadow: inset -18px 0 24px -18px rgba(0, 0, 0, 0.4); }
-.hm-magpage--right { box-shadow: inset 18px 0 24px -18px rgba(0, 0, 0, 0.4); }
+.hm-magpage--left {
+  box-shadow:
+    inset -26px 0 30px -22px rgba(0, 0, 0, 0.5),
+    inset 10px 0 16px -12px rgba(0, 0, 0, 0.14);
+}
+
+.hm-magpage--right {
+  box-shadow:
+    inset 26px 0 30px -22px rgba(0, 0, 0, 0.5),
+    inset -10px 0 16px -12px rgba(0, 0, 0, 0.14);
+}
+
+.hm-magbook.is-mobile .hm-magpage--left {
+  box-shadow: inset 8px 0 16px -10px rgba(0, 0, 0, 0.24);
+}
 
 .hm-magpage__inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: clamp(16px, 2.4vw, 34px);
+  padding: clamp(16px, 2.2vw, 32px);
   overflow: hidden;
+}
+
+.hm-magpage__folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(8px, 1.4vh, 14px);
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .hm-magpage__kicker {
-  margin: 0 0 6px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--mag-spine, #0062f5);
 }
 
+.hm-magpage__pageno {
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
 .hm-magpage__title {
-  margin: 0 0 10px;
-  font-size: clamp(1.1rem, 2.1vw, 1.9rem);
+  margin: 0 0 clamp(8px, 1.2vh, 12px);
+  font-size: clamp(1.4rem, 2.35vw, 2.1rem);
   font-weight: 800;
   line-height: 0.98;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.hm-magpage__big {
-  position: absolute;
-  right: 10px;
-  bottom: 28px;
-  font-size: clamp(4rem, 11vw, 9rem);
-  font-weight: 800;
-  line-height: 0.7;
-  letter-spacing: -0.06em;
-  color: rgba(17, 17, 17, 0.08);
-  pointer-events: none;
-}
-
-.hm-magpage__art {
-  position: relative;
-  margin: 4px 0 10px;
-  border-radius: 3px;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: #111;
-}
-
-.hm-magpage__art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hm-magpage__body {
+  min-height: 0;
 }
 
 .hm-magpage__body p {
   margin: 0 0 8px;
-  font-size: clamp(10.5px, 1.05vw, 13px);
+  font-size: clamp(11.5px, 1.05vw, 13.5px);
   font-weight: 500;
   line-height: 1.5;
 }
 
-.hm-magpage__stats {
+.hm-magpage__caption {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+
+.hm-magpage__art {
+  position: relative;
+  overflow: hidden;
+  background: var(--mag-cover, #0062f5);
+}
+
+.hm-magpage__art .hm-work-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+  transition: none;
+}
+
+.hm-magpage__big {
+  position: absolute;
+  right: 4%;
+  bottom: 7%;
+  z-index: 0;
+  font-size: clamp(6rem, 14vw, 12rem);
+  font-weight: 800;
+  line-height: 0.7;
+  letter-spacing: -0.06em;
+  color: var(--mag-spine, #0062f5);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.hm-magpage__foot {
+  flex: 0 0 auto;
   display: flex;
-  gap: 20px;
-  margin: 6px 0 0;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 8px clamp(6px, 1.2vw, 16px) 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+/* ── Layout: feature (text + large art plate) ────────────────────────────── */
+.hm-magpage--feature .hm-magpage__art--plate {
+  flex: 1 1 auto;
+  min-height: 84px;
+  margin: 2px 0 6px;
+  border-radius: 2px;
+  box-shadow: 0 12px 22px -16px rgba(0, 0, 0, 0.6);
+}
+
+.hm-magpage__plate-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 20%);
+}
+
+.hm-magpage--feature .hm-magpage__body p:first-child::first-letter {
+  float: left;
+  padding: 0.06em 0.14em 0 0;
+  font-size: 2.7em;
+  font-weight: 800;
+  line-height: 0.82;
+  color: var(--mag-spine, #0062f5);
+}
+
+/* ── Layout: immersive (full-bleed artwork with overlay copy) ────────────── */
+.hm-magpage--immersive {
+  background: var(--ink, #111111);
+  color: var(--cream, #f8f6ed);
+}
+
+.hm-magpage__art--bleed {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hm-magpage--immersive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.62) 0%,
+    rgba(5, 5, 5, 0.08) 28%,
+    rgba(5, 5, 5, 0.5) 58%,
+    rgba(5, 5, 5, 0.94) 100%
+  );
+}
+
+.hm-magpage--immersive .hm-magpage__folio {
+  border-bottom-color: rgba(248, 246, 237, 0.32);
+}
+
+.hm-magpage--immersive .hm-magpage__kicker {
+  color: var(--yellow, #fdc503);
+}
+
+.hm-magpage--immersive .hm-magpage__pageno {
+  border-color: rgba(248, 246, 237, 0.55);
+}
+
+.hm-magpage__spacer {
+  flex: 1 1 auto;
+  min-height: 36px;
+}
+
+.hm-magpage--immersive .hm-magpage__title {
+  margin-bottom: 6px;
+  font-size: clamp(1.65rem, 2.9vw, 2.55rem);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+}
+
+.hm-magpage--immersive .hm-magpage__caption--light {
+  color: var(--yellow, #fdc503);
+  opacity: 0.92;
+}
+
+.hm-magpage--immersive .hm-magpage__body p {
+  max-width: 36ch;
+  color: rgba(248, 246, 237, 0.92);
+}
+
+.hm-magpage--immersive .hm-magpage__foot {
+  border-top-color: rgba(248, 246, 237, 0.28);
+  color: var(--cream, #f8f6ed);
+  opacity: 0.72;
+}
+
+/* ── Layout: quote (bold colour field + display statement) ───────────────── */
+.hm-magpage--quote {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 3px),
+    var(--mag-cover, #fdc503);
+  color: var(--mag-ink, #111111);
+}
+
+.hm-magpage--quote::before {
+  content: '\201C';
+  position: absolute;
+  right: 5%;
+  bottom: 1%;
+  z-index: 0;
+  font-size: clamp(8rem, 18vw, 15rem);
+  font-weight: 800;
+  line-height: 0.7;
+  color: currentColor;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.hm-magpage--quote .hm-magpage__folio {
+  border-bottom-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.hm-magpage--quote .hm-magpage__kicker {
+  color: currentColor;
+  opacity: 0.78;
+}
+
+.hm-magpage--quote .hm-magpage__pageno {
+  border-color: currentColor;
+}
+
+.hm-magpage--quote .hm-magpage__title--quote {
+  max-width: 12ch;
+  margin-top: clamp(12px, 4vh, 40px);
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  line-height: 0.92;
+}
+
+.hm-magpage--quote .hm-magpage__body {
+  margin-top: clamp(12px, 2vw, 20px);
+  max-width: 42ch;
+}
+
+.hm-magpage--quote .hm-magpage__body p {
+  font-weight: 600;
+}
+
+.hm-magpage--quote .hm-magpage__foot {
+  border-top-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+/* ── Layout: data (art strip + stats) ────────────────────────────────────── */
+.hm-magpage--data .hm-magpage__art--strip {
+  flex: 1 1 auto;
+  min-height: 96px;
+  margin: 2px 0 10px;
+  border-radius: 2px;
+  box-shadow: 0 12px 22px -16px rgba(0, 0, 0, 0.55);
+}
+
+.hm-magpage--data .hm-magpage__title,
+.hm-magpage--data .hm-magpage__body,
+.hm-magpage--data .hm-magpage__stats {
+  position: relative;
+  z-index: 1;
+}
+
+.hm-magpage__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+
+.hm-magpage__stats > div {
+  padding: 8px 10px 9px;
+  border-top: 3px solid var(--mag-cover, #0062f5);
+  background: rgba(17, 17, 17, 0.045);
 }
 
 .hm-magpage__stats dt {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
   text-transform: uppercase;
   opacity: 0.7;
 }
 
 .hm-magpage__stats dd {
-  margin: 2px 0 0;
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  margin: 3px 0 0;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
   font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.03em;
 }
 
-.hm-magpage__foot {
-  margin: auto 0 0;
-  padding-top: 8px;
-  border-top: 1px solid rgba(17, 17, 17, 0.15);
-  font-size: 9px;
-  font-weight: 700;
+/* ── Layout: index (numbered deliverables) ───────────────────────────────── */
+.hm-magpage--index::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  height: 28%;
+  background: var(--mag-cover, #0062f5);
+  opacity: 0.16;
+}
+
+.hm-magpage--index .hm-magpage__title,
+.hm-magpage--index .hm-magpage__list,
+.hm-magpage--index .hm-magpage__body {
+  position: relative;
+  z-index: 1;
+}
+
+.hm-magpage__list {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-magpage__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.18);
+  font-size: clamp(0.95rem, 1.4vw, 1.22rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.hm-magpage__list li span {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 800;
   letter-spacing: 0.1em;
+  color: var(--mag-spine, #0062f5);
+}
+
+.hm-magpage--index .hm-magpage__body {
+  margin-top: auto;
+}
+
+/* ── Layout: closing (dark statement page) ───────────────────────────────── */
+.hm-magpage--closing {
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--mag-cover, #fdc503) 28%, transparent), transparent 62%),
+    var(--ink, #111111);
+  color: var(--cream, #f8f6ed);
+}
+
+.hm-magpage--closing::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  height: 7px;
+  background: var(--mag-cover, #fdc503);
+}
+
+.hm-magpage--closing .hm-magpage__folio {
+  border-bottom-color: rgba(248, 246, 237, 0.3);
+}
+
+.hm-magpage--closing .hm-magpage__kicker {
+  color: var(--yellow, #fdc503);
+}
+
+.hm-magpage--closing .hm-magpage__pageno {
+  border-color: rgba(248, 246, 237, 0.55);
+}
+
+.hm-magpage__closing-mark {
+  margin: clamp(12px, 3vh, 34px) 0 8px;
+  font-size: clamp(0.78rem, 1.1vw, 1rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
   text-transform: uppercase;
-  opacity: 0.6;
+  color: var(--mag-cover, #fdc503);
+}
+
+.hm-magpage--closing .hm-magpage__title--closing {
+  max-width: 11ch;
+  margin-bottom: clamp(12px, 2vh, 18px);
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 0.92;
+}
+
+.hm-magpage--closing .hm-magpage__body {
+  position: relative;
+  z-index: 1;
+  max-width: 36ch;
+}
+
+.hm-magpage--closing .hm-magpage__body p {
+  color: rgba(248, 246, 237, 0.9);
+}
+
+.hm-magpage--closing .hm-magpage__body p:last-child {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(248, 246, 237, 0.22);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+
+.hm-magpage--closing .hm-magpage__foot {
+  border-top-color: rgba(248, 246, 237, 0.26);
+  color: var(--cream, #f8f6ed);
+  opacity: 0.7;
+}
+
+.hm-magpage__closing-num {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  z-index: 0;
+  font-size: clamp(6rem, 13vw, 11rem);
+  font-weight: 800;
+  line-height: 0.7;
+  letter-spacing: -0.06em;
+  color: var(--mag-cover, #fdc503);
+  opacity: 0.85;
+  pointer-events: none;
 }
 
 /* Turning sheet: a page built from nested vertical strips that bend as the
@@ -442,7 +903,13 @@
   will-change: transform;
 }
 
-.hm-magbook.is-mobile .hm-magbook__sheet { width: 100%; }
+.hm-magbook__sheet--cover {
+  z-index: 7;
+}
+
+.hm-magbook.is-mobile .hm-magbook__sheet {
+  width: 100%;
+}
 
 .hm-magbook__seg {
   position: absolute;
@@ -454,7 +921,9 @@
   transform-origin: left center;
 }
 
-.hm-magbook__sheet > .hm-magbook__seg { width: calc(100% / var(--segs, 6)); }
+.hm-magbook__sheet > .hm-magbook__seg {
+  width: calc(100% / var(--segs, 6));
+}
 
 .hm-magbook__seg > .hm-magbook__seg {
   left: 100%;
@@ -469,7 +938,9 @@
   -webkit-backface-visibility: hidden;
 }
 
-.hm-magbook__face--back { transform: rotateY(180deg); }
+.hm-magbook__face--back {
+  transform: rotateY(180deg);
+}
 
 .hm-magbook__face-shade {
   position: absolute;
@@ -485,6 +956,227 @@
   height: 100%;
 }
 
+/* Folded-corner click zones. */
+.hm-magbook__corner {
+  position: absolute;
+  bottom: 0;
+  z-index: 8;
+  width: clamp(30px, 3.2vw, 44px);
+  height: clamp(30px, 3.2vw, 44px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.hm-magbook__corner span {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hm-magbook__corner--next {
+  right: 0;
+}
+
+.hm-magbook__corner--next span {
+  background: linear-gradient(315deg, #f8f6ed 0 46%, #d0d0d0 46% 49%, rgba(0, 0, 0, 0.45) 49% 50%, transparent 50%);
+  filter: drop-shadow(-4px -4px 5px rgba(0, 0, 0, 0.28));
+}
+
+.hm-magbook__corner--prev {
+  left: 0;
+}
+
+.hm-magbook__corner--prev span {
+  background: linear-gradient(45deg, #f8f6ed 0 46%, #d0d0d0 46% 49%, rgba(0, 0, 0, 0.4) 49% 50%, transparent 50%);
+  filter: drop-shadow(4px -4px 5px rgba(0, 0, 0, 0.24));
+}
+
+.hm-magbook__corner:hover:not(:disabled),
+.hm-magbook__corner:focus-visible {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.hm-magbook__corner:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Opening cover faces (front cover + inside cover). */
+.hm-magcover-sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--cream, #f8f6ed);
+  background: var(--cream, #f8f6ed);
+}
+
+.hm-magcover-sheet--front {
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+}
+
+.hm-magcover-sheet__art {
+  position: absolute;
+  inset: 0;
+}
+
+.hm-magcover-sheet__art .hm-work-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+}
+
+.hm-magcover-sheet__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0.06) 28%, rgba(5, 5, 5, 0) 50%, rgba(5, 5, 5, 0.68) 74%, rgba(5, 5, 5, 0.94) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.08) 5%, rgba(255, 255, 255, 0.12) 7%, rgba(255, 255, 255, 0) 15%);
+}
+
+.hm-magcover-sheet__top {
+  position: absolute;
+  top: 5%;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(9px, 1vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hm-magcover-sheet__bottom {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hm-magcover-sheet__tag {
+  font-size: clamp(9px, 1vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yellow, #fdc503);
+}
+
+.hm-magcover-sheet__title {
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.hm-magcover-sheet__issue {
+  font-size: clamp(9px, 1vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.86;
+}
+
+.hm-magcover-sheet--back {
+  padding: clamp(20px, 3vw, 36px);
+  background:
+    radial-gradient(110% 80% at 0% 0%, rgba(17, 17, 17, 0.05), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(17, 17, 17, 0.02) 0 1px, transparent 1px 3px),
+    var(--cream, #f8f6ed);
+  color: var(--ink, #111111);
+  box-shadow: inset 22px 0 30px -24px rgba(0, 0, 0, 0.45);
+}
+
+.hm-magcover-sheet__rule {
+  display: block;
+  width: clamp(34px, 4vw, 54px);
+  height: 4px;
+  background: var(--mag-spine, #0062f5);
+}
+
+.hm-magcover-sheet__eyebrow {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(9px, 0.9vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mag-spine, #0062f5);
+}
+
+.hm-magcover-sheet__backtitle {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.hm-magcover-sheet__backissue {
+  display: block;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.hm-magcover-sheet__contents {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: clamp(14px, 3vh, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-magcover-sheet__contents li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: clamp(6px, 1.2vh, 10px) 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+  font-size: clamp(11px, 1.15vw, 13.5px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hm-magcover-sheet__contents li span {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--mag-spine, #0062f5);
+}
+
+.hm-magcover-sheet__foot {
+  position: absolute;
+  left: clamp(20px, 3vw, 36px);
+  right: clamp(20px, 3vw, 36px);
+  bottom: clamp(16px, 2.4vw, 28px);
+  padding-top: 8px;
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  font-size: clamp(9px, 0.9vw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
 /* Controls */
 .hm-magviewer__controls {
   display: flex;
@@ -494,7 +1186,7 @@
 }
 
 .hm-magviewer__controls button {
-  padding: 10px 18px;
+  padding: 9px 17px;
   border: 1px solid rgba(248, 246, 237, 0.4);
   border-radius: 999px;
   background: transparent;
@@ -508,8 +1200,15 @@
   transition: background 0.2s, color 0.2s;
 }
 
-.hm-magviewer__controls button:hover:not(:disabled) { background: var(--cream, #f8f6ed); color: var(--ink, #111111); }
-.hm-magviewer__controls button:disabled { opacity: 0.35; cursor: not-allowed; }
+.hm-magviewer__controls button:hover:not(:disabled) {
+  background: var(--cream, #f8f6ed);
+  color: var(--ink, #111111);
+}
+
+.hm-magviewer__controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
 
 .hm-magviewer__counter {
   min-width: 64px;
@@ -521,20 +1220,174 @@
 
 .hm-magviewer__hint {
   margin: 0;
-  color: rgba(248, 246, 237, 0.6);
-  font-size: 11px;
+  color: rgba(248, 246, 237, 0.62);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
   text-align: center;
 }
 
-@media (max-width: 760px) {
-  .hm-magpage__inner { padding: 14px; }
-  .hm-magpage__body p { font-size: 11px; line-height: 1.45; }
-  .hm-magpage__title { font-size: 1.05rem; }
+/* Tablet/small-laptop spreads: keep the same art direction but tighten type
+   and spacing so pages never overflow their paper. */
+@media (max-width: 900px) {
+  .hm-magbook:not(.is-mobile) .hm-magpage__inner {
+    padding: 14px 16px 12px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__folio {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    font-size: 9px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__pageno {
+    padding: 1px 5px;
+    font-size: 9.5px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__title {
+    margin-bottom: 6px;
+    font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage--immersive .hm-magpage__title {
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage--quote .hm-magpage__title--quote {
+    margin-top: 8px;
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage--closing .hm-magpage__title--closing {
+    font-size: clamp(1.4rem, 2.9vw, 2rem);
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__body p {
+    margin-bottom: 5px;
+    font-size: 10.5px;
+    line-height: 1.42;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__caption {
+    margin-bottom: 5px;
+    font-size: 8.5px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__foot {
+    padding-top: 5px;
+    font-size: 8.5px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__art--plate,
+  .hm-magbook:not(.is-mobile) .hm-magpage__art--strip {
+    min-height: 60px;
+    margin: 2px 0 4px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__stats {
+    gap: 6px;
+    margin: 5px 0 5px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__stats > div {
+    padding: 5px 7px 6px;
+    border-top-width: 2px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__stats dt {
+    font-size: 8px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__stats dd {
+    margin-top: 1px;
+    font-size: 1.2rem;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__list li {
+    padding: 6px 0;
+    font-size: 0.92rem;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__list li span {
+    font-size: 9px;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage__closing-mark {
+    margin: 8px 0 5px;
+    font-size: 0.7rem;
+  }
+  .hm-magbook:not(.is-mobile) .hm-magpage--closing .hm-magpage__body p:last-child {
+    margin-top: 6px;
+    padding-top: 6px;
+    font-size: 8.5px;
+    line-height: 1.4;
+  }
+}
+
+/* Mobile single-page reader: preserve readable type on a real portrait page. */
+.hm-magbook.is-mobile .hm-magpage__inner {
+  padding: 16px 16px 14px;
+}
+
+.hm-magbook.is-mobile .hm-magpage__folio {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  font-size: 9.5px;
+}
+
+.hm-magbook.is-mobile .hm-magpage__pageno {
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+.hm-magbook.is-mobile .hm-magpage__title {
+  margin-bottom: 8px;
+  font-size: 1.45rem;
+}
+
+.hm-magbook.is-mobile .hm-magpage__body p {
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.hm-magbook.is-mobile .hm-magpage__caption {
+  margin-bottom: 6px;
+  font-size: 9px;
+}
+
+.hm-magbook.is-mobile .hm-magpage__foot {
+  padding-top: 6px;
+  font-size: 8.5px;
+}
+
+.hm-magbook.is-mobile .hm-magpage--immersive .hm-magpage__title {
+  font-size: 1.7rem;
+}
+
+.hm-magbook.is-mobile .hm-magpage--quote .hm-magpage__title--quote {
+  margin-top: 10px;
+  font-size: 2rem;
+}
+
+.hm-magbook.is-mobile .hm-magpage--closing .hm-magpage__title--closing {
+  font-size: 2.1rem;
+}
+
+.hm-magbook.is-mobile .hm-magpage__list li {
+  padding: 8px 0;
+  font-size: 0.95rem;
+}
+
+.hm-magbook.is-mobile .hm-magpage__stats > div {
+  padding: 6px 8px 7px;
+}
+
+.hm-magbook.is-mobile .hm-magpage__stats dd {
+  font-size: 1.35rem;
+}
+
+.hm-magbook.is-mobile .hm-magcover-sheet--back {
+  padding: 20px 18px;
+}
+
+.hm-magbook.is-mobile .hm-magcover-sheet__foot {
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hm-magviewer__backdrop {
+    animation: none;
+  }
   .hm-magbook,
-  .hm-magviewer__backdrop { animation: none; }
+  .hm-magbook__corner {
+    transition: none;
+  }
 }
