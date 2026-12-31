@@ -196,9 +196,15 @@ function useHeroScroll(rootRef: RefObject<HTMLDivElement | null>) {
       ticking = false;
       const rect = hero.getBoundingClientRect();
       const vh = window.innerHeight;
-      const total = rect.height - vh * 0.3;
-      const scrolled = -rect.top;
-      const p = Math.max(0, Math.min(1, total > 0 ? scrolled / total : 0));
+      // On desktop the hero stage is pinned for a short scroll distance so the
+      // wordmark/headline/collage sequence plays while it stays in view.
+      const pinned =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(min-width: 1100px) and (min-height: 720px)').matches;
+      const total = pinned ? Math.max(1, rect.height - vh) : Math.max(1, rect.height - vh * 0.3);
+      const heroOffset = rect.top + window.scrollY;
+      const scrolled = Math.max(0, window.scrollY - heroOffset);
+      const p = Math.max(0, Math.min(1, scrolled / total));
       hero.style.setProperty('--hp', p.toFixed(4));
     };
     const onScroll = () => {
