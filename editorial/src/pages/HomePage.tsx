@@ -190,35 +190,33 @@ function useHeroScroll(rootRef: RefObject<HTMLDivElement | null>) {
     if (!root) return undefined;
     const hero = root.querySelector<HTMLElement>('.hm-hero');
     if (!hero) return undefined;
-    let frame = 0;
-    let ticking = false;
+    // Inside an auto-height iframe there is no internal scroll; show the
+    // settled hero instead of a pinned stage.
+    if (window.parent !== window) {
+      hero.style.setProperty('--hp', '1');
+      return () => hero.style.removeProperty('--hp');
+    }
+    // Update synchronously on scroll so the progress always follows the
+    // viewport, even when requestAnimationFrame is throttled in background
+    // tabs or embedded preview panels.
     const update = () => {
-      ticking = false;
       const rect = hero.getBoundingClientRect();
       const vh = window.innerHeight;
-      // On desktop the hero stage is pinned for a short scroll distance so the
-      // wordmark/headline/collage sequence plays while it stays in view.
-      const pinned =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(min-width: 1100px) and (min-height: 720px)').matches;
-      const total = pinned ? Math.max(1, rect.height - vh) : Math.max(1, rect.height - vh * 0.3);
+      const pinnedDistance = rect.height - vh;
+      const total = pinnedDistance > 40 ? pinnedDistance : Math.max(1, rect.height * 0.65);
       const heroOffset = rect.top + window.scrollY;
       const scrolled = Math.max(0, window.scrollY - heroOffset);
       const p = Math.max(0, Math.min(1, scrolled / total));
       hero.style.setProperty('--hp', p.toFixed(4));
     };
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      frame = window.requestAnimationFrame(update);
-    };
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    document.addEventListener('visibilitychange', update);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      document.removeEventListener('visibilitychange', update);
       hero.style.removeProperty('--hp');
     };
   }, [rootRef]);

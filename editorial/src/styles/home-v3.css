@@ -567,34 +567,49 @@
 
 /* ── 1. Hero ─────────────────────────────────────────────────────────────── */
 .hm-hero {
+  --hero-header: 76px;
+  --hero-pin: 65svh;
   position: relative;
   background: var(--blue);
   color: var(--cream);
-  padding: clamp(48px, 5.6vw, 88px) 0 clamp(28px, 3.6vw, 48px);
-  overflow: clip;
+  padding: 0;
+  overflow: visible;
+  min-height: calc(100svh + var(--hero-pin));
 }
 
-/* Desktop hero stage: keep the composition pinned for a short scroll distance
-   so the scroll-driven sequence is visible before the page moves on. */
-@media (min-width: 1100px) and (min-height: 720px) {
-  .hm-hero {
-    min-height: calc(100vh + 70vh);
-    padding-top: 0;
-    padding-bottom: 0;
-    overflow: visible;
-  }
+/* The hero composition is pinned below the header while --hp plays the
+   scroll sequence, then releases into the next section. It is sized to fit
+   the viewport at every breakpoint so it never leaves before it finishes. */
+.hm-hero__inner {
+  position: sticky;
+  top: var(--hero-header);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--hero-header));
+  padding-top: clamp(12px, 1.6vw, 24px);
+  padding-bottom: clamp(20px, 2.6vw, 36px);
+}
 
-  .hm-hero__inner {
-    position: sticky;
-    top: 76px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(100vh - 76px);
-    padding-top: clamp(12px, 1.6vw, 24px);
-    padding-bottom: clamp(20px, 2.6vw, 36px);
+@media (max-width: 920px) {
+  .hm-hero {
+    --hero-header: 66px;
+    --hero-pin: 55svh;
   }
+}
+
+/* Auto-height iframe embed: no pinned stage, show the settled composition. */
+html.is-embedded .hm-hero {
+  min-height: 0;
+  padding: 0 0 clamp(28px, 3.6vw, 48px);
+}
+
+html.is-embedded .hm-hero__inner {
+  position: relative;
+  top: auto;
+  min-height: 0;
+  padding-top: clamp(48px, 5.6vw, 88px);
 }
 
 .hm-hero__hex {
@@ -616,7 +631,8 @@
   margin: 0 0 clamp(18px, 2.2vw, 34px);
   color: var(--cream);
   font-family: inherit;
-  font-size: clamp(4rem, 18.6vw, 17.4rem);
+  font-size: clamp(3.2rem, 18.6vw, 15.5rem);
+  font-size: clamp(3.2rem, min(18.6vw, 21svh), 15.5rem);
   font-weight: 800;
   font-kerning: normal;
   font-feature-settings: 'kern' 1;
@@ -678,7 +694,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hm-hero__word-letter {
-    opacity: 1;
+    /* No 3D motion, but keep a calm scroll-linked fade reveal. */
+    opacity: calc(0.5 + 0.5 * clamp(0, (var(--hp, 0) - var(--li, 0) * 0.05) * 2.2, 1));
     transform: none;
     text-shadow: 2px 2px 0 rgb(0, 63, 168), 4px 4px 8px rgba(0, 0, 0, 0.3);
   }
@@ -693,7 +710,8 @@
 
 .hm-hero__title {
   margin: 0 0 18px;
-  font-size: clamp(2.5rem, 4.8vw, 4.9rem);
+  font-size: clamp(2.2rem, 4.8vw, 4.9rem);
+  font-size: clamp(2.2rem, min(4.8vw, 5.8svh), 4.9rem);
   font-weight: 800;
   line-height: 0.99;
   letter-spacing: -0.045em;
@@ -790,6 +808,9 @@
 
 .hm-hero__art {
   position: relative;
+  width: 100%;
+  max-width: min(100%, 58svh);
+  margin-left: auto;
   animation: hm-parallax linear both;
   animation-timeline: view();
   animation-range: entry 0% exit 100%;
@@ -3860,7 +3881,7 @@
   }
 
   .hm-hero__art {
-    max-width: 560px;
+    max-width: min(100%, 42svh);
     margin: 8px auto 0;
     width: 100%;
   }
@@ -3886,14 +3907,18 @@
     gap: 8px;
   }
 
-  .hm-hero {
-    padding-top: 40px;
+  .hm-hero__inner {
+    padding-top: 20px;
   }
 
   .hm-hero__word {
-    font-size: 18vw;
+    font-size: min(18vw, 14svh);
     margin-bottom: 16px;
     perspective: 700px;
+  }
+
+  .hm-hero__art {
+    max-width: min(100%, 32svh);
   }
 
   .hm-hero__word-letter {
@@ -3907,7 +3932,7 @@
   }
 
   .hm-hero__title {
-    font-size: clamp(2.35rem, 10vw, 3rem);
+    font-size: clamp(2.1rem, min(10vw, 7svh), 3rem);
     max-width: none;
   }
 
@@ -4152,22 +4177,61 @@
   }
 }
 
+/* Short viewports (small windows, split screens): tighten the composition so
+   the pinned hero still fits and shows the full sequence. */
+@media (max-height: 720px) {
+  .hm-hero__inner {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .hm-hero__hex {
+    display: none;
+  }
+
+  .hm-hero__word {
+    margin-bottom: 10px;
+  }
+
+  .hm-hero__title {
+    margin-bottom: 8px;
+    font-size: clamp(1.8rem, 6.5svh, 2.4rem);
+  }
+
+  .hm-hero__deck {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .hm-hero__actions {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hm-hero__actions .magnetic {
+    flex: 0 1 auto;
+  }
+
+  .hm-hero__actions .hm-btn {
+    width: auto;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .hm-hero__meta {
+    font-size: 11px;
+    gap: 2px 12px;
+  }
+
+  .hm-hero__art {
+    max-width: min(100%, 30svh);
+    margin: 4px auto 0;
+  }
+}
+
 /* ── Reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .hm-hero {
-    min-height: 0;
-    padding-top: clamp(48px, 5.6vw, 88px);
-    padding-bottom: clamp(28px, 3.6vw, 48px);
-  }
-
-  .hm-hero__inner {
-    position: relative;
-    top: auto;
-    min-height: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
   .home-v3 *,
   .home-v3 *::before,
   .home-v3 *::after,
@@ -4203,7 +4267,12 @@
   }
 
   .hm-hero__title .hm-line {
-    transform: none !important;
+    transform: translateY(calc((1 - clamp(0, (var(--hp, 0) - 0.08) * 2.2, 1)) * 8px)) !important;
+  }
+
+  .hm-hero__art {
+    opacity: calc(0.55 + 0.45 * clamp(0, var(--hp, 0) * 2.2, 1));
+    scale: calc(0.94 + 0.06 * clamp(0, var(--hp, 0) * 2.2, 1)) !important;
   }
 
   .hm-perspective::after,
